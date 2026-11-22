@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+project(xdm_mesh CXX)
+set(CMAKE_CXX_STANDARD 17)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+# Local dependencies (see docs/RUNBOOK): CGAL git checkout, Boost and Eigen headers.
+set(DEPS ${CMAKE_CURRENT_SOURCE_DIR}/../deps)
+set(CGAL_DIR ${DEPS}/cgal-src CACHE PATH "")
+set(Boost_DIR ${DEPS}/boost-cmake CACHE PATH "")
+# No MPFR on this machine: use Boost.Multiprecision instead of GMP/MPFR.
+set(CGAL_DISABLE_GMP ON CACHE BOOL "")
+set(Eigen3_DIR ${DEPS}/eigen-build CACHE PATH "")
+find_package(CGAL REQUIRED COMPONENTS ImageIO)
+add_executable(xdm_mesh src/xdm_mesh.cpp)
+target_include_directories(xdm_mesh PRIVATE ${DEPS}/eigen)
+target_link_libraries(xdm_mesh PRIVATE CGAL::CGAL CGAL::CGAL_ImageIO)
+target_compile_definitions(xdm_mesh PRIVATE CGAL_EIGEN3_ENABLED)

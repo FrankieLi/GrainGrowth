@@ -1,0 +1,11 @@
+deps/
+ref/
+data/
+build/
+runs/
+*.npz
+*.mesh
+*.bin
+.venv/
+__pycache__/
+.DS_Store
