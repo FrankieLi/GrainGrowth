@@ -6,6 +6,7 @@ Crop is z0:z1,y0:y1,x0:x1 in voxels. --keep-every 2 keeps layers 0,2,4.. (held-o
 Grain labels are relabelled 1..G inside the crop and the map is saved to <prefix>.labelmap.npy.
 """
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -27,8 +28,10 @@ v = Volume.load(a.volume)
 lab = v.labels
 org = np.array(v.origin, float)
 sp = np.array(v.spacing, float)
+box = [0, lab.shape[0], 0, lab.shape[1], 0, lab.shape[2]]
 if a.crop:
     sl = tuple(slice(*map(int, s.split(":"))) for s in a.crop.split(","))
+    box = [v for s in sl for v in (s.start, s.stop)]
     lab = lab[sl]
     org = org + sp * np.array([s.start for s in sl])
 if a.keep_every > 1:
@@ -43,6 +46,11 @@ lab2 = remap[lab].astype(np.uint16)
 Path(a.prefix).parent.mkdir(parents=True, exist_ok=True)
 np.save(a.prefix + ".labelmap.npy", u)          # new label i -> original label u[i-1]
 write_inr(a.prefix + ".inr", lab2, tuple(sp), tuple(org))
+seen = list(range(box[0] + a.keep_offset, box[1], a.keep_every))
+meta = dict(volume=a.volume, crop=box, keep_every=a.keep_every, keep_offset=a.keep_offset,
+            sigma=a.sigma, layers_seen=seen,
+            layers_heldout=[z for z in range(seen[0], seen[-1] + 1) if z not in seen])
+Path(a.prefix + ".json").write_text(json.dumps(meta, indent=1))
 print(f"{a.prefix}.inr: shape {lab2.shape}, spacing {tuple(sp)}, grains {len(u)}")
 if a.sigma > 0:
     w = label_weights(lab2, tuple(sp), a.sigma)

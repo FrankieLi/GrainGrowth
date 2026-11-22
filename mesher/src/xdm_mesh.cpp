@@ -268,6 +268,7 @@ static void write_xmesh(const std::string& fn, const C3t3& c3t3) {
 }
 
 int main(int argc, char** argv) {
+  std::cout << std::unitbuf;
   Options o = parse(argc, argv);
   {
     auto parent = std::filesystem::path(o.out).parent_path();
@@ -293,6 +294,10 @@ int main(int argc, char** argv) {
   if (o.facet_size == 0) o.facet_size = 2 * h;
   if (o.facet_distance == 0) o.facet_distance = 0.5 * h;
   if (o.cell_size == 0) o.cell_size = 4 * h;
+  // Protecting balls can shrink without end where junction lines run close together
+  // (common with anisotropic voxels); a minimum edge size guarantees termination.
+  if (o.edge_min == 0) o.edge_min = 0.25 * std::min({image.vx(), image.vy(), image.vz()});
+  if (o.edge_min < 0) o.edge_min = 0;   // --edge-min -1: no minimum
 
   // Features (triple and quad junction lines)
   std::vector<Polyline> features;
