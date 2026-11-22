@@ -4,12 +4,14 @@ Test bed: the pilot crop (z 14:56, y 80:230, x 90:240; 738 grains in the seen la
 build (every other layer seen, 8 um apart), 2026-11-22. Code at the commit that adds this page.
 Numbers: `docs/autoresearch/results/mr0.csv`.
 
-Reading the table: one row per arm. BBA is the held-out boundary-band accuracy (higher is
+Reading the table: one row per arm. BBA (boundary-band accuracy) is the share of points within
+4 um of a grain boundary, on the layers the mesher never saw, that the mesh puts in the right
+grain. It is the held-out boundary-band accuracy (higher is
 better); the copy-layer baseline on this crop is 82.6%. "Split" counts grains whose mesh falls
 into more pieces than the reference. "Slivers" is the share of tetrahedra with a dihedral angle
 under 5 deg.
 
-| arm | BBA | boundary dist. mean / p95 (um) | grains lost | split | staircase | slivers | cells | s |
+| arm | BBA (held-out boundary-band accuracy) | boundary dist. mean / p95 (um) | grains lost | split | staircase | slivers | cells | s |
 |---|---|---|---|---|---|---|---|---|
 | default (junction lines, image seeds) | 92.14% | 1.87 / 4.68 | 0 | 62 | 0.086 | 1.6% | 1.20 M | 23 |
 | no junction lines | 88.15% | 2.86 / 7.73 | 0 | 153 | 0.038 | 0.8% | 0.30 M | 2 |
