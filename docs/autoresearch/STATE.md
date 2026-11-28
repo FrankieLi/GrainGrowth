@@ -28,8 +28,7 @@ Read this first after any restart or wake. Under 120 lines; rewrite, do not appe
 2. MR4 DONE (findings_mr4.md, decision N5): zp cubic is the held-out reference
    (A 94.52%, B 94.65%). Inputs: `scripts/autoresearch/mr4/make_zp_inputs.py`.
    Caveats: split grains 2 -> 10 on A; staircase index only 0.106 -> 0.093; p95 unchanged.
-3. Full build with zp 2 um upsampling + production arm: `runs/full/prod_zp` (running or done;
-   compare with `runs/full/prod`, findings_full_prod.md).
+3. Full build with zp 2 um upsampling: DONE, fails G1 (N6); full builds stay plain.
 4. Owner questions: is a true surface-first build still wanted for smoothness (staircase
    barely moves)? Port the analysis programs next?
 5. Next loop ideas on the 5 points of headroom left (ceiling about 99%): learn the gap
