@@ -10,3 +10,7 @@
 
 ## 2026-11-28: MR2
 - Junction-line smoothing stalls protection; edge 4 um ties on BBA, better p95. findings_mr2.md. Decision N3.
+
+## 2026-11-28: MR3 and the full build
+- MR3: BBA flat; production arm N4. findings_mr3.md.
+- Full-volume production build passes all gates (findings_full_prod.md).
