@@ -1,0 +1,8 @@
+{
+ "base": {"args": ["--facet-topology", "2", "--facet-distance", "0.001"]},
+ "zp_cubic": {"input": "runs/in/bedA_even_zp", "args": ["--facet-topology", "2", "--facet-distance", "0.001"]},
+ "zp_linear": {"input": "runs/in/bedA_even_zplin", "args": ["--facet-topology", "2", "--facet-distance", "0.001"]},
+ "zp_catmull": {"input": "runs/in/bedA_even_zpcr", "args": ["--facet-topology", "2", "--facet-distance", "0.001"]},
+ "zp_cubic_s1": {"input": "runs/in/bedA_even_zps1", "args": ["--facet-topology", "2", "--facet-distance", "0.001"]},
+ "zp_cubic_prod": {"input": "runs/in/bedA_even_zp", "args": ["--facet-topology", "2", "--facet-distance", "0.001", "--facet-size", "0.004", "--edge-size", "0.004", "--perturb", "60", "--exude", "60"]}
+}
