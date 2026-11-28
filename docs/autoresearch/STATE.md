@@ -25,13 +25,16 @@ Read this first after any restart or wake. Under 120 lines; rewrite, do not appe
 1. WAITING FOR THE OWNER: approve the fidelity metric and beds (D-N0); `shmem add` permission
    (allow rule `Bash(shmem add:*)`, or "remember this" in the thread); then add the lines in
    SHMEM_PENDING.md and empty it.
-2. V1 DONE (findings_mr5_v1.md): reference is not the limit; held-out ceiling about 99%.
-3. MR4 (surface first, H6): a Fable 5.2 agent, 3 h budget; uses `--features-file` and a
-   smoothed multi-label surface; target = beat base BBA or match it with lower staircase.
-4. Owner item: port the analysis programs (curvature, boundary motion) to CGAL 6, reading
-   `mesh.binary.cgal` / `mesh.xmesh` (PORT_NOTES section 3).
-
-Production arm (N4) and full build: findings_full_prod.md (all gates pass).
+2. MR4 DONE (findings_mr4.md, decision N5): zp cubic is the held-out reference
+   (A 94.52%, B 94.65%). Inputs: `scripts/autoresearch/mr4/make_zp_inputs.py`.
+   Caveats: split grains 2 -> 10 on A; staircase index only 0.106 -> 0.093; p95 unchanged.
+3. Full build with zp 2 um upsampling + production arm: `runs/full/prod_zp` (running or done;
+   compare with `runs/full/prod`, findings_full_prod.md).
+4. Owner questions: is a true surface-first build still wanted for smoothness (staircase
+   barely moves)? Port the analysis programs next?
+5. Next loop ideas on the 5 points of headroom left (ceiling about 99%): learn the gap
+   prediction (train on keep-every-2 of the seen data itself, e.g. predict layer k from
+   k-1 and k+1 within the full volume, which needs no held-out truth), tune cap/sigma/a on A.
 
 ## Running jobs
 
