@@ -1,0 +1,4 @@
+{
+  "default": {"args": []},
+  "base": {"args": ["--facet-topology", "2", "--facet-distance", "0.001"]}
+}

@@ -8,3 +8,7 @@ Each line below is one fact to add (`shmem add --source llm "<line>"`), oldest f
 - GrainGrowth Anneal0 reference volume: 4 um voxels, 0.5 deg cubic flood fill, 2430 grains, data/anneal0_4um.npz, made by scripts/voxelize_mic.py.
 - GrainGrowth mesh autoresearch MR0 (pilot crop, held-out layers): default BBA 92.14% vs copy-layer 82.6%; no junction lines 88.15%; weights sigma 6 um 91.18%; facet distance 1 um 92.36% with 8 split grains; centroid seeds lose 1 grain; see docs/autoresearch/findings_mr0.md.
 - GrainGrowth mesh decision D-20261122-N1: MR1 base arm = default + facet topology 2 + facet distance 1 um; see docs/autoresearch/DECISIONS.md.
+- GrainGrowth mesh autoresearch MR1 (bed A held-out): base arm (facet topology 2, facet distance 1 um) BBA 92.21% vs default 92.03% and copy-layer 82.71%, split grains 2 vs 54; confirmed on bed B 92.39% vs 92.18%; see docs/autoresearch/findings_mr1.md.
+- GrainGrowth mesh autoresearch MR1 H1 refuted: Gaussian label weights sigma 6-8 um cost 1.2-1.3 BBA points on bed A; sigma 2-4 um with junction protection did not finish in 20 min.
+- GrainGrowth mesh autoresearch MR1 H2 refuted: shape-based z interpolation x2 gives BBA 90.37% on bed A and adjacency Jaccard 0.907 (fails gate G2); python/ggm/interp.py.
+- GrainGrowth mesh decision D-20261128-N2: base arm is the MR2 reference; MR2 = junction lines next.

@@ -1,0 +1,9 @@
+arm,bba,bba_copy_below,acc_all,bdist_sym_mean_um,bdist_ref_to_mesh_p95_um,grains_missing_seen,adjacency_jaccard,grains_split,staircase_index,n_cells,frac_dihedral_below_5,seconds_total,error
+base_w2,,,,,,,,,,,,,"Warning : features protection has reached maximal  number of loops.
+          It might result in a crash.
+"
+base_w4,,,,,,,,,,,,,"Warning : features protection has reached maximal  number of loops.
+          It might result in a crash.
+"
+base_w8,0.9089156371136374,0.8270880802827177,0.9562719085891352,1.8244275070778113,4.061686929375639,0,0.9476495726495726,3,0.06574808661088502,1774319,0.01474424835669347,30.4448,
+base_zi2,0.9036860104429489,0.8270880802827177,0.9539885736419096,1.775504251245543,3.761237129360479,0,0.907399577167019,5,0.09938368689941307,1739913,0.014789245209386907,30.5757,

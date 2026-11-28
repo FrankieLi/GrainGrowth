@@ -4,3 +4,4 @@
 |---|---|---|---|
 | D-20261122-N0 | 2026-11-22 | Fidelity metric = held-out boundary-band accuracy with gates G1 to G4; test beds A (tune) and B (confirm). Proposed; needs the owner's approval of PLAN.md | PLAN.md |
 | D-20261122-N1 | 2026-11-22 | MR1 base arm: default + `--facet-topology 2` + `--facet-distance 0.001`; repeat MR0 on bed A first. Yours to overrule | findings_mr0.md |
+| D-20261128-N2 | 2026-11-28 | Base arm (topology 2, facet distance 1 um) confirmed on bed B (92.39% vs 92.18%); it is the MR2 reference; MR1 combined arm dropped (H1, H2 both lost). Yours to overrule | findings_mr1.md |

@@ -1,0 +1,6 @@
+{
+  "base_w2": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--weights", "runs/in/bedA_even_s2.weights.inr"]},
+  "base_w4": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--weights", "runs/in/bedA_even_s4.weights.inr"]},
+  "base_w8": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--weights", "runs/in/bedA_even_s8.weights.inr"]},
+  "base_zi2": {"input": "runs/in/bedA_even_zi2", "args": ["--facet-topology", "2", "--facet-distance", "0.001"]}
+}

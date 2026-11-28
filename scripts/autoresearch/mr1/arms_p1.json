@@ -1,0 +1,10 @@
+{
+  "default": {"args": []},
+  "no_features": {"args": ["--features", "none"]},
+  "weights_s6": {"input": "runs/in/bedA_even", "args": ["--weights", "runs/in/bedA_even_s6.weights.inr"]},
+  "centroid_init": {"args": ["--init", "centroid"]},
+  "topology2": {"args": ["--facet-topology", "2"]},
+  "fine_dist": {"args": ["--facet-distance", "0.001"]},
+  "base": {"args": ["--facet-topology", "2", "--facet-distance", "0.001"]},
+  "base_repeat": {"args": ["--facet-topology", "2", "--facet-distance", "0.001"]}
+}

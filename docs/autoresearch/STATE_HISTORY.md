@@ -3,3 +3,7 @@
 ## 2026-11-22: setup and MR0
 - Port to CGAL 6.2 done (docs/PORT_NOTES.md). Evaluator done (python/ggm/fidelity.py).
 - MR0 on the pilot crop: findings_mr0.md. Decision N1.
+
+## 2026-11-28: MR1
+- Base arm confirmed on B; H1 and H2 refuted. findings_mr1.md. Decision N2.
+- shmem add still refused by the auto-mode guard after the owner's 'Allow shmem' in project chat (relayed); needs an allow rule or 'remember this' in the thread.
