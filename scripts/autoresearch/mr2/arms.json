@@ -1,0 +1,11 @@
+{
+  "base": {"args": ["--facet-topology", "2", "--facet-distance", "0.001"]},
+  "file_s0": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--features-file", "runs/in/feat/bedA_s0.polylines.txt"]},
+  "file_s2": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--features-file", "runs/in/feat/bedA_s2.polylines.txt"]},
+  "file_s4": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--features-file", "runs/in/feat/bedA_s4.polylines.txt"]},
+  "file_s8": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--features-file", "runs/in/feat/bedA_s8.polylines.txt"]},
+  "edge_4um": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--edge-size", "0.004"]},
+  "edge_12um": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--edge-size", "0.012"]},
+  "w4_emin2": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--weights", "runs/in/bedA_even_s4.weights.inr", "--edge-min", "0.002"]},
+  "w4_emin4": {"args": ["--facet-topology", "2", "--facet-distance", "0.001", "--weights", "runs/in/bedA_even_s4.weights.inr", "--edge-min", "0.004"]}
+}

@@ -7,3 +7,6 @@
 ## 2026-11-28: MR1
 - Base arm confirmed on B; H1 and H2 refuted. findings_mr1.md. Decision N2.
 - shmem add still refused by the auto-mode guard after the owner's 'Allow shmem' in project chat (relayed); needs an allow rule or 'remember this' in the thread.
+
+## 2026-11-28: MR2
+- Junction-line smoothing stalls protection; edge 4 um ties on BBA, better p95. findings_mr2.md. Decision N3.

@@ -12,3 +12,5 @@ Each line below is one fact to add (`shmem add --source llm "<line>"`), oldest f
 - GrainGrowth mesh autoresearch MR1 H1 refuted: Gaussian label weights sigma 6-8 um cost 1.2-1.3 BBA points on bed A; sigma 2-4 um with junction protection did not finish in 20 min.
 - GrainGrowth mesh autoresearch MR1 H2 refuted: shape-based z interpolation x2 gives BBA 90.37% on bed A and adjacency Jaccard 0.907 (fails gate G2); python/ggm/interp.py.
 - GrainGrowth mesh decision D-20261128-N2: base arm is the MR2 reference; MR2 = junction lines next.
+- GrainGrowth mesh autoresearch MR2 (bed A): smoothed junction polylines (sigma 2-8 um) make CGAL feature protection stall; edge size 4 um ties on BBA (A 92.26%, B 92.41%) but cuts boundary p95 from 3.55 to 3.29 um; weights + edge-min 4 um lose 7 grains; see docs/autoresearch/findings_mr2.md.
+- GrainGrowth mesh decision D-20261128-N3: reference arm stays base; full builds use --edge-size 0.004; MR3 next.
