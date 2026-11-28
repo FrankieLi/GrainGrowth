@@ -16,7 +16,7 @@ Reading the table: one row per arm; "did not finish" means junction protection s
 | A | base (lines detected inside the mesher) | 92.21% | 1.70 / 3.55 | 0 | 2 | 1.65 M | 35 |
 | A | same lines read from a file (path check) | 92.25% | 1.70 / 3.55 | 0 | 2 | 1.66 M | 34 |
 | A | lines smoothed, sigma 2, 4 or 8 um | did not finish | | | | | |
-| A | edge size 4 um (default 8 um) | 92.26% | 1.65 / 3.29 | 0 | 3 | 1.78 M | 46 |
+| A | edge size 4 um (default 16 um = 2 x the 8 um z spacing) | 92.26% | 1.65 / 3.29 | 0 | 3 | 1.78 M | 46 |
 | A | edge size 12 um | 92.21% | 1.70 / 3.55 | 0 | 2 | 1.65 M | 44 |
 | A | weights sigma 4 um, edge-min 2 um | did not finish | | | | | |
 | A | weights sigma 4 um, edge-min 4 um | 91.36% | 1.90 / 4.15 | **7** | 40 | 0.83 M | 17 |
@@ -31,7 +31,7 @@ What it says:
   lines, which is the surface-first pipeline (H6, MR4), not a change to the lines alone.
 - Reading lines from a file reproduces the built-in detection, so `--features-file` is
   ready for MR4.
-- A 4 um edge size moves BBA by only +0.02 to +0.05 points (a tie under the ranking rule) but
+- A 4 um edge size (default 16 um in held-out builds) moves BBA by only +0.02 to +0.05 points (a tie under the ranking rule) but
   lowers the boundary distance p95 from 3.5 to 3.3 um on both beds, for 7 to 34% more time.
   It is worth using for the full-volume build, where boundary distance is what we read.
 - Weights plus junction protection only terminate with a coarse edge-min (4 um), and then

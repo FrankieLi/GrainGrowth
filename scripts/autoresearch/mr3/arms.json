@@ -1,0 +1,94 @@
+{
+ "fd0.0005_fs0.004": {
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.0005",
+   "--facet-size",
+   "0.004"
+  ]
+ },
+ "fd0.0005_fs0.008": {
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.0005",
+   "--facet-size",
+   "0.008"
+  ]
+ },
+ "fd0.001_fs0.004": {
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.001",
+   "--facet-size",
+   "0.004"
+  ]
+ },
+ "fd0.001_fs0.008": {
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.001",
+   "--facet-size",
+   "0.008"
+  ]
+ },
+ "fd0.002_fs0.004": {
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.002",
+   "--facet-size",
+   "0.004"
+  ]
+ },
+ "fd0.002_fs0.008": {
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.002",
+   "--facet-size",
+   "0.008"
+  ]
+ },
+ "odt60": {
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.001",
+   "--odt",
+   "60"
+  ]
+ },
+ "lloyd60": {
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.001",
+   "--lloyd",
+   "60"
+  ]
+ },
+ "perturb60_exude60": {
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.001",
+   "--perturb",
+   "60",
+   "--exude",
+   "60"
+  ]
+ }
+}

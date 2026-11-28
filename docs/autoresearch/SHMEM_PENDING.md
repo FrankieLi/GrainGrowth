@@ -14,3 +14,5 @@ Each line below is one fact to add (`shmem add --source llm "<line>"`), oldest f
 - GrainGrowth mesh decision D-20261128-N2: base arm is the MR2 reference; MR2 = junction lines next.
 - GrainGrowth mesh autoresearch MR2 (bed A): smoothed junction polylines (sigma 2-8 um) make CGAL feature protection stall; edge size 4 um ties on BBA (A 92.26%, B 92.41%) but cuts boundary p95 from 3.55 to 3.29 um; weights + edge-min 4 um lose 7 grains; see docs/autoresearch/findings_mr2.md.
 - GrainGrowth mesh decision D-20261128-N3: reference arm stays base; full builds use --edge-size 0.004; MR3 next.
+- GrainGrowth mesh autoresearch MR3 (bed A): BBA flat 92.06-92.32% over facet distance/size and optimizers; finer facets cut boundary p95 3.55->2.86 um; perturb+exude cut slivers 1.6%->0.37%; ODT/Lloyd split grains; see docs/autoresearch/findings_mr3.md.
+- GrainGrowth mesh decision D-20261128-N4: production arm = topology 2, facet distance 1 um, facet size 4 um, edge size 4 um, perturb 60 s, exude 60 s.
