@@ -165,6 +165,26 @@ the MR1 type. Budget: 2 hours.
 
 After each step: the full-volume build of the current winner, gates and boundary distance.
 
+### MR6: learned gap prediction (after MR4)
+
+MR4 fills each gap with a hand-set rule (clip 1 voxel, blur 0.8, cubic a 0.1) and scores
+94.5% on A. MR6 learns the rule from data instead.
+
+- **Training data without leakage.** The held-out layers of A and B are never read. Training
+  uses the frame of the volume outside the A/B x-y crop (y 70:250, x 85:265), all 70 layers:
+  odd layers there are targets, even layers are the inputs, exactly as in a held-out build.
+  About 1.2 M sample voxels.
+- **Model.** For each voxel of a gap, the candidates are the grains within 2 voxels in the
+  seen layer below or above. Each candidate gets features: clipped, blurred signed distances
+  at the four nearest seen layers for a few (clip, blur) settings, and (H7) the fit
+  confidence near the voxel. A linear score per candidate, softmax over candidates, fitted
+  by cross-entropy (numpy, no new packages); then a small nonlinear variant.
+- **Arms** (voxel-domain BBA on A first, since the mesh keeps the voxel score):
+  zp cubic (reference); learned linear, MR4 features only; + more (clip, blur) scales;
+  + confidence; nonlinear. The best one is meshed with the base arm on A and confirmed on B.
+- **Prediction:** +0.5 to 1.5 BBA points on A over zp cubic, gates unchanged.
+- **Budget:** 2 hours. Script dir `scripts/autoresearch/mr6/`, findings `findings_mr6.md`.
+
 ## Stop rule
 
 Stop and report if a step runs past twice its budget, if a baseline does not reproduce (the

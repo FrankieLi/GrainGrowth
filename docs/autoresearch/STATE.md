@@ -22,18 +22,16 @@ Read this first after any restart or wake. Under 120 lines; rewrite, do not appe
 
 ## Next action
 
-1. WAITING FOR THE OWNER: approve the fidelity metric and beds (D-N0); `shmem add` permission
-   (allow rule `Bash(shmem add:*)`, or "remember this" in the thread); then add the lines in
-   SHMEM_PENDING.md and empty it.
-2. MR4 DONE (findings_mr4.md, decision N5): zp cubic is the held-out reference
-   (A 94.52%, B 94.65%). Inputs: `scripts/autoresearch/mr4/make_zp_inputs.py`.
-   Caveats: split grains 2 -> 10 on A; staircase index only 0.106 -> 0.093; p95 unchanged.
-3. Full build with zp 2 um upsampling: DONE, fails G1 (N6); full builds stay plain.
-4. Owner questions: is a true surface-first build still wanted for smoothness (staircase
-   barely moves)? Port the analysis programs next?
-5. Next loop ideas on the 5 points of headroom left (ceiling about 99%): learn the gap
-   prediction (train on keep-every-2 of the seen data itself, e.g. predict layer k from
-   k-1 and k+1 within the full volume, which needs no held-out truth), tune cap/sigma/a on A.
+1. MR6 DONE (findings_mr6.md, decision N7): learned gap rule "zl quad" is the held-out
+   reference (A 95.24%, B 95.39%; zp cubic 94.52/94.65). Code: scripts/autoresearch/mr6/.
+   About 3.7 points left to the ~99% ceiling; bigger models of the same features tie.
+2. Next loop ideas: add orientation (misorientation between the voxel's neighbours and each
+   candidate), or a patch model (small CNN-like filter over the candidate's field). Both need
+   new features, not more capacity.
+3. Owner questions still open: PLAN approval (D-N0); surface-first build for smoothness;
+   port the analysis programs (the boundary-motion thread works on this in its own worktree).
+4. Agents use their own git worktree (CLAUDE.md). This mesh thread was allowed to finish MR6
+   in the main checkout; later mesh work should start in a worktree.
 
 ## Running jobs
 

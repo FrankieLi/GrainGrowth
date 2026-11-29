@@ -14,3 +14,7 @@
 ## 2026-11-28: MR3 and the full build
 - MR3: BBA flat; production arm N4. findings_mr3.md.
 - Full-volume production build passes all gates (findings_full_prod.md).
+
+## 2026-11-29: MR6 (local, main checkout)
+- Learned gap prediction: A 95.24%, B 95.39% vs zp cubic 94.52/94.65. findings_mr6.md. Decision N7.
+- CLAUDE.md added: every agent in its own git worktree (owner's request); MR6 finished in main by the owner's word.
