@@ -7,7 +7,8 @@ Read this first after any restart. Rewrite it, do not append. Keep it under 80 l
 | why (derivations, the 2021 study, independence) | docs/boundary_motion/ANALYSIS.md |
 | plan, claims, metrics, gates, steps | docs/boundary_motion/PLAN.md |
 | BM0 inventory and data facts | docs/boundary_motion/findings_bm0.md |
-| derivations with figures | Claude doc: https://claude.ai/artifact/4pCFG8yNSHpF4Z9gCqDdcD |
+| derivations with figures (source of ANALYSIS) | Claude doc: https://claude.ai/artifact/4pCFG8yNSHpF4Z9gCqDdcD |
+| owner's working doc: steps, decisions, questions, answers | Claude doc: https://claude.ai/artifact/QAGM9NGTZ7Q5FmtMaA8QNH (keep in sync with this file) |
 | mesh loop (the input to this work) | docs/autoresearch/STATE.md |
 | rules for agents | CLAUDE.md |
 
@@ -28,7 +29,9 @@ Python: the main checkout's `.venv/bin/python`, run from the worktree root.
 
 ## Next action
 
-1. WAITING FOR THE OWNER: B0 to B2, Q1, Q4 to Q6; confirm the approval; supply other states.
+1. WAITING FOR THE OWNER: B0 to B2, Q0 (source of Anneal1 to 5), Q1, Q4 to Q6, and the six
+   gaps between PLAN and the velocity-estimation doc (R6 joint fit, gate B6, lag analysis,
+   per-interval fit, survival term, BM8 rename). Answers arrive in the working doc.
 2. BM1 (null pair on Anneal0 and synthetic bed). It needs B1 (faces as the unit) and Q6 (code
    location; `python/ggm/motion/` proposed) for its code.
 
