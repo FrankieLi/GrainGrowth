@@ -6,27 +6,31 @@ Read this first after any restart. Rewrite it, do not append. Keep it under 80 l
 |---|---|
 | why (derivations, the 2021 study, independence) | docs/boundary_motion/ANALYSIS.md |
 | plan, claims, metrics, gates, steps | docs/boundary_motion/PLAN.md |
+| BM0 inventory and data facts | docs/boundary_motion/findings_bm0.md |
 | derivations with figures | Claude doc: https://claude.ai/artifact/4pCFG8yNSHpF4Z9gCqDdcD |
 | mesh loop (the input to this work) | docs/autoresearch/STATE.md |
-| rules for agents | CLAUDE.md in the main checkout |
+| rules for agents | CLAUDE.md |
 
-Branch `boundary-motion-plan`, worktree `.worktrees/boundary-motion-plan`.
+Branch `boundary-motion-plan`, worktree `.worktrees/boundary-motion-plan`. `main` merged in
+(c791a46). `data` and `deps` are symlinks to the main checkout (untracked; do not commit).
+Python: the main checkout's `.venv/bin/python`, run from the worktree root.
 
 ## Position (2026-11-29)
 
-- The analysis and the plan are written. **Nothing has been run.** No code exists for this
-  work yet.
-- The plan is **proposed**. It waits for the owner (PLAN "Open owner items").
-- These three files were written by a cloud session that cannot run git here. They are
-  **not committed**.
+- BM0 done (`findings_bm0.md`). Only Anneal0 exists on this machine; Anneal1 to Anneal5 must
+  come from the owner or the reconstruction thread. BM3 onward is blocked until then.
+- Q2 answered for Anneal0 (exterior inside, diameter about 1.0 mm), Q3 answered (no fiducial,
+  no end face). Q1 not settled by the data.
+- The owner's message of 2026-11-29 approved PLAN with the proposed gates (step 6 of that
+  message, left in although marked optional); asked to confirm.
+- The eight resume facts were added to shmem from the main checkout's SHMEM_PENDING.md
+  (lines 23 to 30); the owner clears them there.
 
 ## Next action
 
-1. Commit the three files on this branch (a local agent or the owner):
-   `git add docs/boundary_motion && git commit -m "Boundary motion: analysis, plan, state"`.
-2. WAITING FOR THE OWNER: approve PLAN (D-20261129-B0 to B2) and answer Q1 to Q6.
-3. Then BM0 (inventory of states) and BM1 (null pair on Anneal0, synthetic bed). BM1 needs
-   only Anneal0 and the production mesh, so it can start before the other states exist.
+1. WAITING FOR THE OWNER: B0 to B2, Q1, Q4 to Q6; confirm the approval; supply other states.
+2. BM1 (null pair on Anneal0 and synthetic bed). It needs B1 (faces as the unit) and Q6 (code
+   location; `python/ggm/motion/` proposed) for its code.
 
 ## Running jobs
 
@@ -35,7 +39,5 @@ None.
 ## Notes for the next agent
 
 - Never rank a method by a velocity-curvature statistic (PLAN "Metrics").
-- Eight shmem facts for this work are queued at the end of `docs/autoresearch/SHMEM_PENDING.md`
-  **in the main checkout** (uncommitted, written before CLAUDE.md set the worktree rule). They
-  are not on this branch. The owner decides whether to replay them from there or move them here.
-- The branch was cut from `778dceb`. `main` has moved since (CLAUDE.md was added).
+- Layers 22 to 45 of Anneal0 look reconstructed differently (smaller radius, many more
+  low-confidence triangles). Check the cylinder fit per layer block.
