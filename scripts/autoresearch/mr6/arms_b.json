@@ -1,0 +1,20 @@
+{
+ "zp_cubic": {
+  "input": "runs/in/bedB_even_zp",
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.001"
+  ]
+ },
+ "zl_quad": {
+  "input": "runs/in/bedB_even_zl",
+  "args": [
+   "--facet-topology",
+   "2",
+   "--facet-distance",
+   "0.001"
+  ]
+ }
+}
