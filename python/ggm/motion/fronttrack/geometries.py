@@ -71,15 +71,17 @@ def sphere(radius=80 * UM, box=256 * UM, level=4, law=None, center=None) -> Netw
 
 
 # ------------------------------------------------------------------------ 2. cylinder
-def cylinder(radius=60 * UM, box=256 * UM, edge=3 * UM, law=None) -> Network:
+def cylinder(radius=60 * UM, box=256 * UM, edge=3 * UM, law=None, depth=None) -> Network:
     """Grain 1 = cylinder along z through the whole box, grain 2 = matrix. Default law:
-    curvature flow plus a constant driving force that makes the cylinder grow."""
-    lo, hi = np.zeros(3), np.full(3, box)
+    curvature flow plus a constant driving force that makes the cylinder grow. `depth` is
+    the box size along z (default `box`); a thin slab gives the same solution cheaply."""
+    depth = box if depth is None else depth
+    lo, hi = np.zeros(3), np.array([depth, box, box])
     nth = int(round(2 * np.pi * radius / edge))
-    nz = int(round(box / edge)) + 1
+    nz = int(round(depth / edge)) + 1
     th = 2 * np.pi * np.arange(nth) / nth
-    z = np.linspace(0.0, box, nz)
-    z[-1] = box
+    z = np.linspace(0.0, depth, nz)
+    z[-1] = depth
     T, Z = np.meshgrid(th, z, indexing="ij")
     X = np.stack([Z.ravel(), box / 2 + radius * np.sin(T.ravel()),
                   box / 2 + radius * np.cos(T.ravel())], 1)
@@ -89,8 +91,8 @@ def cylinder(radius=60 * UM, box=256 * UM, edge=3 * UM, law=None) -> Network:
     tris = _orient(X, tris, radial)
     law = law or L.curvature(1.0, 1.6e-4, c=(4 + 160 / 60) * UM)
     net = Network(X, tris, np.zeros(len(tris), int), [[1, 2]], lo, hi, [law], name="cylinder")
-    v1 = 0.5 * nth * radius ** 2 * np.sin(2 * np.pi / nth) * box
-    net.volume0 = {1: v1, 2: box ** 3 - v1}
+    v1 = 0.5 * nth * radius ** 2 * np.sin(2 * np.pi / nth) * depth
+    net.volume0 = {1: v1, 2: box * box * depth - v1}
     net.meta = dict(geometry="cylinder", axis="z", center_yx=[box / 2, box / 2],
                     radius0=radius, M_gamma=law.M * law.gamma,
                     c=None if callable(law.c) else law.c, box=box, n_theta=nth,
@@ -124,20 +126,39 @@ def grim_reaper(s, a, w):
     return -np.log(np.cos(a * (w - s))) / a
 
 
-def tricrystal(box=256 * UM, edge=5 * UM, speed=4 * UM, y_wall=80 * UM, gamma=1.0) -> Network:
+def tricrystal(box=256 * UM, edge=5 * UM, speed=4 * UM, y_wall=80 * UM, gamma=1.0,
+               gamma_v=None, m_v_ratio=1.0, depth=None, profile_gamma_v=None) -> Network:
     """Grains 1 (x < centre) and 2 (x > centre) above, grain 3 below; all three boundaries
     with the same M gamma, chosen so the exact steady profile climbs at `speed` along +y.
 
     Arms y = y_wall + f(|x - xc|) with a w = pi / 6 (120 degrees at the triple line, 90 at
     the walls), travelling at V = a M gamma. The straight boundary 1-2 runs from the triple
-    line to the top wall and shortens as grain 3 grows."""
-    lo, hi = np.zeros(3), np.full(3, box)
+    line to the top wall and shortens as grain 3 grows.
+
+    Unequal energies (T1v): the arms 1-3 and 2-3 keep `gamma`, the straight boundary 1-2
+    gets `gamma_v` (and `m_v_ratio` times the mobility of the arms, which the solution does
+    not depend on). The Herring
+    balance at the triple line is 2 gamma sin(phi) = gamma_v, phi the slope of the arms
+    there, and the travelling wave has a w = phi: the same grim reaper with another opening
+    angle, climbing at V = a M gamma. `profile_gamma_v` starts the arms from the steady
+    profile of another gamma_v (to watch the junction relax); `depth` is the box size along
+    z (default `box`)."""
+    depth_ = box if depth is None else depth
+    lo, hi = np.zeros(3), np.array([depth_, box, box])
     w, xc = box / 2, box / 2
-    a = np.pi / (6 * w)
-    k = speed / a
-    lmax = np.log(np.sqrt(3.0)) / a                       # arc length of one arm
+    if gamma_v is None:
+        a = np.pi / (6 * w)
+        k = speed / a
+        lmax = np.log(np.sqrt(3.0)) / a                   # arc length of one arm
+    else:
+        phi = np.arcsin(gamma_v / (2 * gamma))
+        k = speed / (phi / w)                             # M gamma of the arms
+        if profile_gamma_v is not None:
+            phi = np.arcsin(profile_gamma_v / (2 * gamma))
+        a = phi / w
+        lmax = np.log(1 / np.cos(phi) + np.tan(phi)) / a
     ns = int(round(lmax / edge))
-    nz = int(round(box / edge)) + 1
+    nz = int(round(depth_ / edge)) + 1
     ell = np.linspace(0, lmax, ns + 1)[::-1]              # arc length from the wall; s = 0 first
     phi = 2 * np.arctan(np.tanh(a * ell / 2))
     s = w - phi / a
@@ -147,8 +168,8 @@ def tricrystal(box=256 * UM, edge=5 * UM, speed=4 * UM, y_wall=80 * UM, gamma=1.
     ny = int(round((box - y_tj) / edge))
     yv = np.linspace(y_tj, box, ny + 1)
     yv[-1] = box
-    z = np.linspace(0, box, nz)
-    z[-1] = box
+    z = np.linspace(0, depth_, nz)
+    z[-1] = depth_
     # vertex blocks: triple line (nz), left arm (ns * nz), right arm (ns * nz), vertical (ny * nz)
     def block(yy, xx):
         Y, Z = np.meshgrid(yy, z, indexing="ij")
@@ -173,13 +194,17 @@ def tricrystal(box=256 * UM, edge=5 * UM, speed=4 * UM, y_wall=80 * UM, gamma=1.
     toward[len(tv):, 1] = -1.0                             # 1 -> 3 and 2 -> 3 point down
     tris = _orient(X, tris, toward)
     law = L.curvature(k / gamma, gamma)
-    net = Network(X, tris, tri_face, [[1, 2], [1, 3], [2, 3]], lo, hi, [law, law, law],
+    law_v = law if gamma_v is None else L.curvature(m_v_ratio * k / gamma, gamma_v)
+    net = Network(X, tris, tri_face, [[1, 2], [1, 3], [2, 3]], lo, hi, [law_v, law, law],
                   name="tricrystal")
-    below = float(((f[1:] + f[:-1]) / 2 * np.diff(s)).sum()) * box     # volume under an arm
-    net.volume0 = {1: w * box * box - below, 2: w * box * box - below, 3: 2 * below}
+    below = float(((f[1:] + f[:-1]) / 2 * np.diff(s)).sum()) * depth_  # volume under an arm
+    net.volume0 = {1: w * box * depth_ - below, 2: w * box * depth_ - below, 3: 2 * below}
     net.meta = dict(geometry="tricrystal", extruded_along="z", x_center=xc, half_width=w,
                     a=a, M_gamma=k, speed=speed, y_wall0=y_wall, y_triple0=float(y_tj),
                     box=box, mesh_edge_mm=float(_mean_edge(net)))
+    if gamma_v is not None:
+        net.meta.update(gamma=gamma, gamma_v=gamma_v, M_v=law_v.M,
+                        phi_deg=float(np.degrees(np.arcsin(gamma_v / (2 * gamma)))))
     return net
 
 
@@ -437,6 +462,32 @@ def voronoi(n_grains=9, box=256 * UM, edge=4 * UM, v_max=4 * UM, t_end=5.0, seed
                     mesh_edge_mm=float(_mean_edge(net)))
     if compatible:
         net.exact = dict(seeds=seeds, rate=rate)
+    return net
+
+
+def voronoi_curvature(m_gamma=200 * UM * UM, c_max=0.0, speed_seed=5, n_grains=9,
+                      box=256 * UM, edge=4 * UM, seed=0) -> Network:
+    """The Voronoi cluster of `voronoi` (same seeds) under v = M gamma kappa + c_ij (T1v).
+
+    c_max = 0: equal-energy curvature flow (junction angles, MacPherson-Srolovitz).
+    c_max > 0: an independent random constant c_ij in (-c_max, c_max) per face, drawn from
+    `speed_seed`. The curvature term makes the junction motion well posed (120 degrees at
+    every triple line), so the faces bend instead of folding, and the 25 face speeds are
+    not tied to a per-grain law (D-20261130-N37, N41). Nothing guarantees that a draw keeps
+    every face alive over a run: `scripts/boundary_motion/t1v/run_t1v.py` lists the draws
+    that do, and the default `speed_seed` is one of them at M gamma 100 um^2, c_max 4 um."""
+    lo, hi = np.zeros(3), np.full(3, box)
+    seeds, _, attempt, s0, _ = _voronoi_search(n_grains, box, 4 * UM, 5.0, seed, 12 * UM, 4000)
+    rng = np.random.default_rng([seed, attempt, 2, speed_seed])
+
+    def laws_for(pairs):
+        c = rng.uniform(-c_max, c_max, len(pairs)) if c_max > 0 else np.zeros(len(pairs))
+        return [L.curvature(1.0, m_gamma, c=float(x)) for x in c]
+    name = "voronoi_driven" if c_max > 0 else "voronoi_curvature"
+    net = power_network(seeds, np.zeros(n_grains), lo, hi, edge, laws_for, name=name)
+    net.meta = dict(geometry=name, n_grains=n_grains, seeds=seeds.tolist(), box=box,
+                    M_gamma=m_gamma, c_max=c_max, rng_seed=[seed, attempt, 2, speed_seed],
+                    c=[float(l.c) for l in net.laws], mesh_edge_mm=float(_mean_edge(net)))
     return net
 
 
