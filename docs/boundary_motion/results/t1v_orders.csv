@@ -1,0 +1,18 @@
+geometry,study,quantity,reference,n,error_um_coarsest,error_um_finest,rel_error_finest,order,note
+cylinder,dt,radius,exact,3,0.00038969,0.00020881,2.549e-06,0.54,"change of the value on halving the step: 1.07e-04, 7.38e-05 um"
+cylinder,mesh,radius,exact,3,0.0033236,9.615e-09,1.174e-10,9.14,
+four_grains_curvature,dt,face_disp_rms,half the step,2,0.00040165,0.00020537,4.134e-05,0.97,
+four_grains_curvature,mesh,face_disp_rms,next finer mesh,2,0.01585,0.0025839,0.0005202,2.55,
+four_grains_flow,dt,quad_point,exact,3,1.7814e-05,1.049e-06,3.881e-08,2.04,
+four_grains_flow,mesh,quad_point,exact,3,2.7788e-05,3.3275e-06,1.231e-07,1.5,
+four_grains_flow,mesh,surface_max,exact,3,0.069623,0.02564,0.006029,0.71,
+four_grains_flow,mesh,surface_rms,exact,3,0.0088907,0.0012454,0.0002928,1.4,
+sphere,dt,radius,exact,3,0.0038227,0.0015062,2.663e-05,0.74,"change of the value on halving the step: 1.45e-03, 8.67e-04 um"
+sphere,mesh,radius,exact,3,0.021935,0.00054207,9.582e-06,2.69,
+tricrystal,dt,triple_line_y,exact,3,0.016438,0.016521,0.0008261,0.98,"change of the value on halving the step: 5.52e-05, 2.80e-05 um"
+tricrystal,mesh,triple_line_y,exact,3,0.016438,0.00097652,4.883e-05,2.02,
+tricrystal_herring,mesh,triple_line_y,exact,2,0.023979,0.0060577,0.0003029,1.99,
+voronoi_curvature,dt,face_disp_rms,half the step,2,0.00066105,0.00033773,3.302e-05,0.97,
+voronoi_curvature,mesh,face_disp_rms,next finer mesh,2,0.13018,0.033955,0.00332,1.86,
+voronoi_power,dt,surface_max,exact,2,2.4718e-12,4.9557e-12,2.478e-13,,error below 1e-6 um at every resolution
+voronoi_power,mesh,surface_max,exact,2,2.4718e-12,1.4676e-12,7.338e-14,,error below 1e-6 um at every resolution

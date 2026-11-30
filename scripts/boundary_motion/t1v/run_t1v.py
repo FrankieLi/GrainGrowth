@@ -552,8 +552,9 @@ def build_gate(R, ords):
     ord_ok = {f"{o['geometry']}/{o['study']}/{o['quantity']}":
               (o["order"] if o["order"] != "" else o["note"]) for o in ords}
     # judged on RMS and point errors; the max-norm surface error is reported only
-    ord_pass = all(o["order"] == "" or o["order"] >= ORDER_MIN for o in ords
-                   if o["quantity"] != "surface_max")
+    def ord_pass(study):
+        return all(o["order"] == "" or o["order"] >= ORDER_MIN for o in ords
+                   if o["quantity"] != "surface_max" and o["study"] == study)
     vol = R["volume"]
     her = worst_angle("tricrystal_herring")
     her_rel = worst_angle("tricrystal_herring_relax")
@@ -577,7 +578,12 @@ def build_gate(R, ords):
             and abs(v["label_vs_mesh_last"] - v["label_vs_mesh_first"]) < VOL_TOL
             and v["label_chain_breaks"] == 0 and not v["outside_box"] for v in vol.values()),
         "item1_orders": ord_ok,
-        "item1_first_order_or_better": ord_pass,
+        "item1_first_order_or_better_in_mesh_size": ord_pass("mesh"),
+        "item1_first_order_or_better_in_time_step": ord_pass("dt"),
+        "item1_time_step_orders_below_first": {
+            f"{o['geometry']}/{o['quantity']}": dict(order=o["order"], note=o["note"])
+            for o in ords if o["study"] == "dt" and o["order"] != ""
+            and o["order"] < ORDER_MIN},
         "item2_macpherson_srolovitz": msr,
         "item2_tolerance_rel_to_2piMgamma_max_L_E6": MS_TOL,
         "item2_within_tolerance": all(v["rate_max_rel_err"] < MS_TOL

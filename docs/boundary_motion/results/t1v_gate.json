@@ -1,0 +1,311 @@
+{
+ "item1_closed_form_rel_error_finest_mesh": {
+  "sphere/radius": 9.582e-06,
+  "cylinder/radius": 1.174e-10,
+  "tricrystal/triple_line_y": 4.883e-05,
+  "four_grains_flow/quad_point": 1.231e-07,
+  "four_grains_flow/surface_rms": 0.0002928,
+  "voronoi_power/surface_max": 7.338e-14
+ },
+ "item1_closed_forms_within_1pct": true,
+ "item1_junction_angles_deg_states_1_to_5": {
+  "tricrystal": {
+   "mesh_edge_um": 2.82,
+   "line_mean_dev_max_deg": 0.002,
+   "point_rms_dev_deg": 0.001,
+   "point_max_dev_deg": 0.002
+  },
+  "four_grains_curvature": {
+   "mesh_edge_um": 4.03,
+   "line_mean_dev_max_deg": 0.086,
+   "point_rms_dev_deg": 0.176,
+   "point_max_dev_deg": 2.423
+  },
+  "voronoi_curvature": {
+   "mesh_edge_um": 4.06,
+   "line_mean_dev_max_deg": 0.864,
+   "point_rms_dev_deg": 0.316,
+   "point_max_dev_deg": 3.403
+  }
+ },
+ "item1_angles_within_2deg": true,
+ "item1_volume": {
+  "four_grains_curvature": {
+   "sum_vs_box": 4.440892098500626e-16,
+   "outside_box": false,
+   "label_vs_mesh_first": 3.0307311356114752e-06,
+   "label_vs_mesh_last": 0.00010389841701896607,
+   "label_chain_breaks": 0
+  },
+  "voronoi_curvature": {
+   "sum_vs_box": 1.5543122344752192e-15,
+   "outside_box": false,
+   "label_vs_mesh_first": 1.8017531443592638e-05,
+   "label_vs_mesh_last": 4.280506667475592e-05,
+   "label_chain_breaks": 0
+  }
+ },
+ "item1_volume_within_0p1pct": true,
+ "item1_orders": {
+  "cylinder/dt/radius": 0.54,
+  "cylinder/mesh/radius": 9.14,
+  "four_grains_curvature/dt/face_disp_rms": 0.97,
+  "four_grains_curvature/mesh/face_disp_rms": 2.55,
+  "four_grains_flow/dt/quad_point": 2.04,
+  "four_grains_flow/mesh/quad_point": 1.5,
+  "four_grains_flow/mesh/surface_max": 0.71,
+  "four_grains_flow/mesh/surface_rms": 1.4,
+  "sphere/dt/radius": 0.74,
+  "sphere/mesh/radius": 2.69,
+  "tricrystal/dt/triple_line_y": 0.98,
+  "tricrystal/mesh/triple_line_y": 2.02,
+  "tricrystal_herring/mesh/triple_line_y": 1.99,
+  "voronoi_curvature/dt/face_disp_rms": 0.97,
+  "voronoi_curvature/mesh/face_disp_rms": 1.86,
+  "voronoi_power/dt/surface_max": "error below 1e-6 um at every resolution",
+  "voronoi_power/mesh/surface_max": "error below 1e-6 um at every resolution"
+ },
+ "item1_first_order_or_better_in_mesh_size": true,
+ "item1_first_order_or_better_in_time_step": false,
+ "item1_time_step_orders_below_first": {
+  "cylinder/radius": {
+   "order": 0.54,
+   "note": "change of the value on halving the step: 1.07e-04, 7.38e-05 um"
+  },
+  "sphere/radius": {
+   "order": 0.74,
+   "note": "change of the value on halving the step: 1.45e-03, 8.67e-04 um"
+  }
+ },
+ "item2_macpherson_srolovitz": {
+  "four_grains_curvature": {
+   "mesh_edge_um": 4.03,
+   "grains": 4,
+   "rate_max_rel_err": 6.964e-05,
+   "interval_max_rel_err": 0.001279
+  },
+  "voronoi_curvature": {
+   "mesh_edge_um": 4.06,
+   "grains": 9,
+   "rate_max_rel_err": 0.0004947,
+   "interval_max_rel_err": 0.0007089
+  }
+ },
+ "item2_tolerance_rel_to_2piMgamma_max_L_E6": 0.01,
+ "item2_within_tolerance": true,
+ "item3_herring": {
+  "steady": {
+   "mesh_edge_um": 5.62,
+   "line_mean_dev_max_deg": 0.011,
+   "point_rms_dev_deg": 0.008,
+   "point_max_dev_deg": 0.011
+  },
+  "relaxing_from_equal_profile": {
+   "mesh_edge_um": 5.63,
+   "line_mean_dev_max_deg": 0.005,
+   "point_rms_dev_deg": 0.003,
+   "point_max_dev_deg": 0.005
+  },
+  "triple_line_position_rel_err": 0.0003029,
+  "angles": [
+   {
+    "case": "tricrystal_herring",
+    "grain": 1,
+    "time": 5.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87
+   },
+   {
+    "case": "tricrystal_herring",
+    "grain": 2,
+    "time": 5.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87
+   },
+   {
+    "case": "tricrystal_herring",
+    "grain": 3,
+    "time": 5.0,
+    "angle_deg": 106.256,
+    "expected_deg": 106.26
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 1,
+    "time": 1.0,
+    "angle_deg": 126.871,
+    "expected_deg": 126.87,
+    "line_speed_um": 7.6546,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 2,
+    "time": 1.0,
+    "angle_deg": 126.871,
+    "expected_deg": 126.87,
+    "line_speed_um": 7.6546,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 3,
+    "time": 1.0,
+    "angle_deg": 106.257,
+    "expected_deg": 106.26,
+    "line_speed_um": 7.6546,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 1,
+    "time": 2.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87,
+    "line_speed_um": 5.0285,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 2,
+    "time": 2.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87,
+    "line_speed_um": 5.0285,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 3,
+    "time": 2.0,
+    "angle_deg": 106.256,
+    "expected_deg": 106.26,
+    "line_speed_um": 5.0285,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 1,
+    "time": 3.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87,
+    "line_speed_um": 4.5954,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 2,
+    "time": 3.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87,
+    "line_speed_um": 4.5954,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 3,
+    "time": 3.0,
+    "angle_deg": 106.255,
+    "expected_deg": 106.26,
+    "line_speed_um": 4.5954,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 1,
+    "time": 4.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87,
+    "line_speed_um": 4.3758,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 2,
+    "time": 4.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87,
+    "line_speed_um": 4.3758,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 3,
+    "time": 4.0,
+    "angle_deg": 106.255,
+    "expected_deg": 106.26,
+    "line_speed_um": 4.3758,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 1,
+    "time": 5.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87,
+    "line_speed_um": 4.2431,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 2,
+    "time": 5.0,
+    "angle_deg": 126.872,
+    "expected_deg": 126.87,
+    "line_speed_um": 4.2431,
+    "steady_speed_um": 4.0
+   },
+   {
+    "case": "tricrystal_herring_relax",
+    "grain": 3,
+    "time": 5.0,
+    "angle_deg": 106.255,
+    "expected_deg": 106.26,
+    "line_speed_um": 4.2431,
+    "steady_speed_um": 4.0
+   }
+  ]
+ },
+ "item3_herring_within_2deg_and_1pct": true,
+ "item4_voronoi_driven": {
+  "mesh_edge_um": 4.06,
+  "triangles": 30797,
+  "M_gamma_um2": 100.00000000000001,
+  "c_max_um": 4.0,
+  "states": 6,
+  "steps": 2038,
+  "states_validate_and_reload": true,
+  "label_chain_breaks": 0,
+  "label_vs_mesh_volume_max_rel": 8.415803785577491e-05,
+  "sum_vs_box": 1.7763568394002505e-15,
+  "faces_matched": 125,
+  "faces_truth": 125,
+  "d1_naive_rms_um": 0.809,
+  "d1_crofton_rms_um": 0.293,
+  "face_disp_rms_um_per_interval": 2.643,
+  "face_disp_max_um_per_interval": 5.678,
+  "disp_8um_vs_4um_rms_um": 0.0615,
+  "disp_8um_vs_4um_rel": 0.00465,
+  "disp_vs_ct_rms_um_per_interval": 0.87,
+  "disp_vs_ct_max_um_per_interval": 2.005,
+  "corr_disp_c": 0.946,
+  "per_grain_loo_rms_um": 2.582,
+  "per_grain_loo_rel": 0.977,
+  "min_quality": 0.266,
+  "min_area_ratio": 0.495
+ },
+ "item4_runs_5_intervals_without_folding": true,
+ "item5_min_triangle_quality": {
+  "sphere": 0.974,
+  "cylinder": 0.771,
+  "tricrystal": 0.853,
+  "four_grains_flow": 0.244,
+  "voronoi_power": 0.355,
+  "four_grains_curvature": 0.391,
+  "voronoi_curvature": 0.282,
+  "tricrystal_herring": 0.852,
+  "tricrystal_herring_relax": 0.844,
+  "voronoi_driven": 0.266
+ },
+ "gate_pass": false
+}
