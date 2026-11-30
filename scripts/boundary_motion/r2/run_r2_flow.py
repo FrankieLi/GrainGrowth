@@ -586,15 +586,17 @@ def aniso_flow(F, C, Fl, Cl, sel, n_boot, rng):
                     continue
                 qa = np.array([ia[c] for c in common]); qb = np.array([ib[c] for c in common])
                 ea, eb = T[val][qa] - T[tru][qa], T[val][qb] - T[tru][qb]
-                if quant == "curvature":
+                unit = "um" if quant == "displacement" else "per_um"
+                w = T["area_um2"][qa]
+                if quant == "curvature" and cls == "curved":
+                    # curved single faces only (scale known), relative errors
                     rel = np.isfinite(T["scale_um"][qa])
-                    if cls == "curved" and rel.all():
-                        ea, eb = ea / np.abs(T[tru][qa]), eb / np.abs(T[tru][qa])
-                        w = np.ones(len(qa))
-                    else:
-                        w = T["area_um2"][qa]
-                else:
-                    w = T["area_um2"][qa]
+                    qa, qb, ea, eb = qa[rel], qb[rel], ea[rel], eb[rel]
+                    ea, eb = ea / np.abs(T[tru][qa]), eb / np.abs(T[tru][qa])
+                    w = np.ones(len(qa))
+                    unit = "relative"
+                    if len(qa) < 5:
+                        continue
                 gl = np.array([f"{T['bed'][q]}/{T['seed'][q]}" for q in qa])
                 u, inv = np.unique(gl, return_inverse=True)
                 g = [np.flatnonzero(inv == k) for k in range(len(u))]
@@ -609,9 +611,8 @@ def aniso_flow(F, C, Fl, Cl, sel, n_boot, rng):
                                  np.sqrt((w2 * ea[idx] ** 2).sum())
                                  - np.sqrt((w2 * eb[idx] ** 2).sum())))
                 lo, hi = np.percentile(vals, [2.5, 97.5], axis=0)
-                out.append(dict(quantity=quant, estimator=est, bed_class=cls, n=len(common),
-                                unit=("um" if quant == "displacement" else
-                                      "relative" if cls == "curved" else "per_um"),
+                out.append(dict(quantity=quant, estimator=est, bed_class=cls, n=len(qa),
+                                unit=unit,
                                 bias_a4=(ww * ea).sum(), bias_c4=(ww * eb).sum(),
                                 extra_bias=(ww * ea).sum() - (ww * eb).sum(),
                                 extra_bias_lo=lo[0], extra_bias_hi=hi[0],
@@ -628,23 +629,27 @@ def plot_flow(maps_rows, sel, path):
     fig, ax = plt.subplots(1, 2, figsize=(13, 4.8))
     pal = ["#c0392b", "#2471a3", "#27ae60", "#8e44ad", "#d68910", "#17202a", "#7f8c8d",
            "#e84393"]
+    keep = {"displacement": ("D1-l1local", "D1-l1face", "D4-ind-norm-1h", "mesh-lap-ray",
+                             "mesh-taubin-ray", "mesh-lap-ray-A5"),
+            "curvature": ("D3-off-r2h", "D3-off-r3h", "D4-indc-1.5h", "mesh-lap",
+                          "mesh-taubin")}
     for a, quant, rg in ((ax[0], "displacement", "all"), (ax[1], "curvature", "curved")):
-        ests = sorted({r["estimator"] for r in maps_rows if r["quantity"] == quant
-                       and r["regime"] == rg and "sym" not in r["estimator"]})
-        for c, est in enumerate(ests):
+        for c, fam in enumerate(keep[quant]):
             for hk, ls in (("c4", "-"), ("c2", "--")):
                 rr = [r for r in maps_rows if r["quantity"] == quant and r["regime"] == rg
-                      and r["estimator"] == est and r["hkey"] == hk]
+                      and family(r["estimator"]) == fam and r["hkey"] == hk]
                 if not rr:
                     continue
                 hi_ = lambda r, d: (r["bin_hi"] if r["bin_hi"] != "inf" else d)
                 x = [np.sqrt(max(r["bin_lo"], 0.1 if quant == "displacement" else 2.0)
                              * hi_(r, 8 if quant == "displacement" else 64)) for r in rr]
+                lab = rr[0]["estimator"].replace("@", " s/h ")
                 a.plot(x, [r["rms"] for r in rr], ls, marker="o", ms=3,
-                       color=pal[c % len(pal)], label=est.replace("@", " s/h ")
-                       if hk == "c4" else None)
+                       color=pal[c % len(pal)], label=f"{lab} (h {hval(hk):g})")
         a.set_xscale("log"); a.set_yscale("log")
-        a.legend(fontsize=6.5, frameon=False)
+        tk = [0.125, 0.25, 0.5, 1, 2, 4] if quant == "displacement" else [6, 12, 24, 48]
+        a.set_xticks(tk, [f"{t:g}" for t in tk]); a.minorticks_off()
+        a.legend(fontsize=6.5, frameon=False, ncol=2)
     ax[0].set_xlabel("|d| / h (bin centre)"); ax[0].set_ylabel("face displacement RMS (um)")
     ax[0].set_title("(a) displacement, flow beds, test seeds; solid h 4, dashed h 2",
                     fontsize=9)

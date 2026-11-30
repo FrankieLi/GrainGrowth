@@ -1,4 +1,396 @@
 {
+ "flow": {
+  "aniso_rows": 51,
+  "assumption_tests": 117,
+  "design": {
+   "beds": [
+    "sphR20",
+    "sphR80",
+    "plane_translate",
+    "cylinder_shrink",
+    "t1_sphere",
+    "t1_tricrystal",
+    "t1_voronoi",
+    "t1_voronoi_driven"
+   ],
+   "noise": 0.2,
+   "noise_beds": [
+    "sphR20",
+    "plane_translate",
+    "t1_voronoi"
+   ],
+   "s_over_h": [
+    0.0,
+    0.5,
+    1.0,
+    1.41,
+    2.0,
+    2.83,
+    4.0
+   ],
+   "scoring": "seeds 1 and 2",
+   "seeds": 3,
+   "selection": "seed 0",
+   "spacings": {
+    "a4": [
+     4.0,
+     2.3,
+     2.3
+    ],
+    "c2": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "c4": [
+     4.0,
+     4.0,
+     4.0
+    ]
+   },
+   "states": 4
+  },
+  "error_maps_rows": 253,
+  "selected": [
+   {
+    "family": "mesh-lap-pin-ray",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.0
+   },
+   {
+    "family": "mesh-lap-pin-ray-A5",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.5
+   },
+   {
+    "family": "mesh-lap-pin-sym",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-lap-ray",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.5
+   },
+   {
+    "family": "mesh-lap-ray-A5",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.5
+   },
+   {
+    "family": "mesh-lap-sym",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-taubin-ray",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.5
+   },
+   {
+    "family": "mesh-taubin-ray-A5",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.5
+   },
+   {
+    "family": "mesh-taubin-sym",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-lap-pin-ray",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "displacement",
+    "s_over_h_selected": 2.0
+   },
+   {
+    "family": "mesh-lap-pin-ray-A5",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-lap-pin-sym",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "displacement",
+    "s_over_h_selected": 2.83
+   },
+   {
+    "family": "mesh-lap-ray",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-lap-ray-A5",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-lap-sym",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "displacement",
+    "s_over_h_selected": 4.0
+   },
+   {
+    "family": "mesh-taubin-ray",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-taubin-ray-A5",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-taubin-sym",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "displacement",
+    "s_over_h_selected": 2.0
+   },
+   {
+    "family": "mesh-lap-pin-ray",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-lap-pin-ray-A5",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-lap-pin-sym",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 2.0
+   },
+   {
+    "family": "mesh-lap-ray",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-lap-ray-A5",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-lap-sym",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-taubin-ray",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-taubin-ray-A5",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-taubin-sym",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 2.0
+   },
+   {
+    "family": "mesh-lap-pin-ray",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.0
+   },
+   {
+    "family": "mesh-lap-pin-ray-A5",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.5
+   },
+   {
+    "family": "mesh-lap-pin-sym",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-lap-ray",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.5
+   },
+   {
+    "family": "mesh-lap-ray-A5",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 0.5
+   },
+   {
+    "family": "mesh-lap-sym",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-taubin-ray",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-taubin-ray-A5",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-taubin-sym",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "displacement",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-lap",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "curvature",
+    "s_over_h_selected": 0.0
+   },
+   {
+    "family": "mesh-lap-pin",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "curvature",
+    "s_over_h_selected": 2.0
+   },
+   {
+    "family": "mesh-taubin",
+    "hkey": "c4",
+    "noise": 0.0,
+    "quantity": "curvature",
+    "s_over_h_selected": 0.0
+   },
+   {
+    "family": "mesh-lap",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "curvature",
+    "s_over_h_selected": 0.5
+   },
+   {
+    "family": "mesh-lap-pin",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "curvature",
+    "s_over_h_selected": 2.0
+   },
+   {
+    "family": "mesh-taubin",
+    "hkey": "c4",
+    "noise": 0.2,
+    "quantity": "curvature",
+    "s_over_h_selected": 1.0
+   },
+   {
+    "family": "mesh-lap",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "curvature",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-lap-pin",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "curvature",
+    "s_over_h_selected": 2.83
+   },
+   {
+    "family": "mesh-taubin",
+    "hkey": "c2",
+    "noise": 0.0,
+    "quantity": "curvature",
+    "s_over_h_selected": 2.0
+   },
+   {
+    "family": "mesh-lap",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "curvature",
+    "s_over_h_selected": 0.0
+   },
+   {
+    "family": "mesh-lap-pin",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "curvature",
+    "s_over_h_selected": 1.41
+   },
+   {
+    "family": "mesh-taubin",
+    "hkey": "a4",
+    "noise": 0.0,
+    "quantity": "curvature",
+    "s_over_h_selected": 0.0
+   }
+  ],
+  "tasks": 81
+ },
  "static": {
   "aniso_rows": 280,
   "design": {
