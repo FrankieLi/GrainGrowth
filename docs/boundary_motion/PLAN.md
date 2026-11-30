@@ -260,3 +260,41 @@ unequal mobilities shown to change face velocities as assigned. **Budget** 3 hou
 implementer Fable 5.2 (complex step). **Stop rule.** If threshold dynamics cannot meet the
 junction or refinement clauses in budget, report the measured errors and propose the level-set
 fallback rather than continuing.
+
+## R2: trade-off sweep (smoothing scale x assumption sets)
+
+**Goal.** Map the trade-off between discretization and reconstruction error in surface,
+curvature and velocity space, per assumption set A1-A6 of the plan, and settle the error-model
+hypothesis that position and curvature have different optimal smoothing scales
+(s*_x ~ h^(2/3) kappa^(-1/3), s*_kappa ~ h^(2/5) kappa^(-3/5)).
+**Deliverables** (new `python/ggm/motion/recon_r2.py` or extensions of `recon_r1.py` in a
+backward-compatible way, scripts `scripts/boundary_motion/r2/`): mesh-based arms with an
+explicit smoothing scale s (surface fairing: Laplacian, Taubin; the mesher's own smoothing;
+Monge fit radius tied to s), each assumption set as an arm alone and in combination (A1
+smoothness, A2 curvature smoothness per face, A3 junction handling as available, A4 lag
+analysis where states allow, A5 volume consistency, A6 label noise injected); the R1 open items
+(one mesh initialisation for all states, ray-arm smoothing scale tuned, Monge neighbourhoods
+bounded to the face); the D-family best settings (D1 l1local/l1face, D3 off, D4 ind corr 1.5 h /
+ind norm 1 h) as references on the same beds; the anisotropic 2.3 x 2.3 x 4 um measurement as a
+sweep axis (D-N12), its extra bias reported as the difference from cubic.
+**Judging rule.** For each arm, error maps over R/h and v dt / h and the Pareto front of surface
+error against curvature error; the measured optimal s for position and for curvature with
+intervals, compared with the predicted exponents (the hypothesis H "two optimal scales" settled
+either way); the anisotropic extra bias measured; under 2 hours of compute, no run over 30
+minutes. **Budget** 2 hours of runs; implementer Opus.
+
+## R3: junction estimators
+
+**Goal.** Triple-line and quadruple-point position and velocity from measured labels, and
+junction-aware face means (the network floor of 2e-4 to 6e-4 per um found by D3 and D4).
+**Deliverables** (new `python/ggm/motion/junctions.py`, scripts `scripts/boundary_motion/r3/`):
+arms A3a (junction lines as sharp features of the mesh, as the mesher writes them), A3b (120
+degree dihedral constraint, equal energies), A3c (smooth curve and point fits), and a voxel-based
+arm (lines where three labels meet in the label field, smoothed); junction velocity by matching
+lines between states; a junction-aware face mean for curvature and displacement (extrapolation
+to the whole face, or truth restricted to what the estimator sees, compared).
+**Judging rule.** Junction position and velocity errors (mean, p95, intervals) on the T1
+tricrystal, four-grain, Voronoi and driven Voronoi cases at h = 4 and 2 um, plus T1v's unequal-
+energy tricrystal for A3b's bias; best arm named per case; the junction-aware face mean's effect
+on the network floor reported for D3, D4 and the mesh; under an hour of compute. **Budget**
+2 hours of runs; implementer Opus.
