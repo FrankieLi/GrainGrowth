@@ -1,0 +1,265 @@
+arm,quantity,sigma,group,h_um,scaling,factor,n,cov68,cov95,z_sd,z_mad,z_mean
+D5-r4,curvature,fit+cov,T1 isolated,4.0,raw,1.0,24,0.958333,1.0,0.450295,0.307431,0.101129
+D5-r4,curvature,fit+cov,T1 isolated,4.0,out-of-sample,0.816628,24,0.958333,1.0,0.551408,0.376464,0.123838
+D5-r4,curvature,fit+cov,T1 isolated,2.0,raw,1.0,12,0.666667,1.0,0.652094,0.675761,0.6475
+D5-r4,curvature,fit+cov,T1 isolated,2.0,out-of-sample,0.471547,12,0.166667,0.666667,1.38288,1.43307,1.37314
+D5-r4,curvature,fit+cov,T1 isolated,both,raw,1.0,36,0.861111,1.0,0.585882,0.646236,0.283253
+D5-r4,curvature,fit+cov,T1 isolated,both,out-of-sample,,36,0.694444,0.888889,1.08949,0.84535,0.540272
+D5-r4,curvature,fit+cov,T1 network,4.0,raw,1.0,36,1.0,1.0,0.383317,0.599934,-0.444253
+D5-r4,curvature,fit+cov,T1 network,4.0,out-of-sample,0.816628,36,0.666667,1.0,0.46939,0.734648,-0.54401
+D5-r4,curvature,fit+cov,T1 network,2.0,raw,1.0,18,0.666667,1.0,0.657236,0.816655,-0.711984
+D5-r4,curvature,fit+cov,T1 network,2.0,out-of-sample,0.471547,18,0.333333,0.666667,1.39379,1.73186,-1.50989
+D5-r4,curvature,fit+cov,T1 network,both,raw,1.0,54,0.888889,1.0,0.507809,0.67115,-0.533497
+D5-r4,curvature,fit+cov,T1 network,both,out-of-sample,,54,0.555556,0.888889,1.00087,0.839952,-0.86597
+D5-r4,curvature,fit+cov,analytic,4.0,raw,1.0,24,1.0,1.0,0.330218,0.357579,0.321583
+D5-r4,curvature,fit+cov,analytic,4.0,out-of-sample,0.816628,24,1.0,1.0,0.404368,0.437873,0.393794
+D5-r4,curvature,fit+cov,analytic,2.0,raw,1.0,36,0.833333,1.0,0.500054,0.561874,0.320773
+D5-r4,curvature,fit+cov,analytic,2.0,out-of-sample,0.471547,36,0.583333,0.833333,1.06045,1.19155,0.680256
+D5-r4,curvature,fit+cov,analytic,both,raw,1.0,60,0.9,1.0,0.440057,0.469367,0.321097
+D5-r4,curvature,fit+cov,analytic,both,out-of-sample,,60,0.75,0.9,0.871687,0.59075,0.565671
+D5-r4,curvature,fit+cov,all,4.0,raw,1.0,84,0.988095,1.0,0.514067,0.471547,-0.0696193
+D5-r4,curvature,fit+cov,all,4.0,out-of-sample,0.816628,84,0.845238,1.0,0.6295,0.577432,-0.0852521
+D5-r4,curvature,fit+cov,all,2.0,raw,1.0,66,0.757576,1.0,0.769683,0.842314,0.0985168
+D5-r4,curvature,fit+cov,all,2.0,out-of-sample,0.471547,66,0.439394,0.757576,1.63225,1.78628,0.208922
+D5-r4,curvature,fit+cov,all,both,raw,1.0,150,0.886667,1.0,0.644683,0.594559,0.00436059
+D5-r4,curvature,fit+cov,all,both,out-of-sample,,150,0.666667,0.893333,1.18975,0.89191,0.0441847
+D5-r4,curvature,scatter,T1 isolated,4.0,raw,1.0,24,0.75,0.916667,1.17528,0.894218,0.311767
+D5-r4,curvature,scatter,T1 isolated,4.0,out-of-sample,2.21575,24,0.958333,0.958333,0.530422,0.403574,0.140705
+D5-r4,curvature,scatter,T1 isolated,2.0,raw,1.0,12,0.333333,0.666667,1.78698,0.754059,1.09758
+D5-r4,curvature,scatter,T1 isolated,2.0,out-of-sample,1.51585,12,0.5,0.833333,1.17887,0.497449,0.72407
+D5-r4,curvature,scatter,T1 isolated,both,raw,1.0,36,0.611111,0.833333,1.45689,1.00092,0.573705
+D5-r4,curvature,scatter,T1 isolated,both,out-of-sample,,36,0.805556,0.916667,0.85231,0.525985,0.33516
+D5-r4,curvature,scatter,T1 network,4.0,raw,1.0,36,0.222222,0.444444,1.88458,2.33152,-2.30286
+D5-r4,curvature,scatter,T1 network,4.0,out-of-sample,2.21575,36,0.472222,0.666667,0.85054,1.05225,-1.03931
+D5-r4,curvature,scatter,T1 network,2.0,raw,1.0,18,0.0,0.0,2.27738,2.0328,-5.2747
+D5-r4,curvature,scatter,T1 network,2.0,out-of-sample,1.51585,18,0.0,0.0,1.50238,1.34103,-3.4797
+D5-r4,curvature,scatter,T1 network,both,raw,1.0,54,0.148148,0.296296,2.46155,2.2182,-3.29347
+D5-r4,curvature,scatter,T1 network,both,out-of-sample,,54,0.314815,0.444444,1.59941,1.39964,-1.85278
+D5-r4,curvature,scatter,analytic,4.0,raw,1.0,24,0.541667,0.833333,0.979162,0.911162,0.874827
+D5-r4,curvature,scatter,analytic,4.0,out-of-sample,2.21575,24,0.875,1.0,0.44191,0.411221,0.394822
+D5-r4,curvature,scatter,analytic,2.0,raw,1.0,36,0.638889,0.777778,1.81088,0.946893,1.1561
+D5-r4,curvature,scatter,analytic,2.0,out-of-sample,1.51585,36,0.75,0.777778,1.19463,0.624662,0.762673
+D5-r4,curvature,scatter,analytic,both,raw,1.0,60,0.6,0.8,1.5395,0.90153,1.04359
+D5-r4,curvature,scatter,analytic,both,out-of-sample,,60,0.8,0.866667,0.983298,0.486107,0.615533
+D5-r4,curvature,scatter,all,4.0,raw,1.0,84,0.464286,0.690476,2.07127,1.84627,-0.647912
+D5-r4,curvature,scatter,all,4.0,out-of-sample,2.21575,84,0.72619,0.845238,0.934793,0.833249,-0.292412
+D5-r4,curvature,scatter,all,2.0,raw,1.0,66,0.409091,0.545455,3.45683,2.26214,-0.608396
+D5-r4,curvature,scatter,all,2.0,out-of-sample,1.51585,66,0.5,0.575758,2.28046,1.49232,-0.401357
+D5-r4,curvature,scatter,all,both,raw,1.0,150,0.44,0.626667,2.7678,1.79569,-0.630525
+D5-r4,curvature,scatter,all,both,out-of-sample,,150,0.626667,0.726667,1.66748,0.949601,-0.340348
+D5-r4,displacement,fit+cov,T0 flows,4.0,raw,1.0,248,0.725806,0.935484,1.22254,0.601155,0.197472
+D5-r4,displacement,fit+cov,T0 flows,4.0,out-of-sample,1.24336,248,0.818548,0.96371,0.98326,0.483493,0.158822
+D5-r4,displacement,fit+cov,T0 flows,2.0,raw,1.0,124,0.524194,0.903226,1.19352,1.04858,0.442885
+D5-r4,displacement,fit+cov,T0 flows,2.0,out-of-sample,0.889769,124,0.475806,0.790323,1.34138,1.17849,0.497753
+D5-r4,displacement,fit+cov,T0 flows,both,raw,1.0,372,0.658602,0.924731,1.21845,0.753608,0.279276
+D5-r4,displacement,fit+cov,T0 flows,both,out-of-sample,,372,0.704301,0.905914,1.12687,0.655538,0.271799
+D5-r4,displacement,fit+cov,T1 isolated,4.0,raw,1.0,20,0.6,0.95,1.11821,1.20005,-0.228089
+D5-r4,displacement,fit+cov,T1 isolated,4.0,out-of-sample,1.24336,20,0.65,0.95,0.899349,0.965169,-0.183446
+D5-r4,displacement,fit+cov,T1 isolated,2.0,raw,1.0,10,0.4,0.5,2.09143,2.11137,-0.361533
+D5-r4,displacement,fit+cov,T1 isolated,2.0,out-of-sample,0.889769,10,0.3,0.5,2.35053,2.37294,-0.406322
+D5-r4,displacement,fit+cov,T1 isolated,both,raw,1.0,30,0.533333,0.8,1.51512,1.35352,-0.27257
+D5-r4,displacement,fit+cov,T1 isolated,both,out-of-sample,,30,0.533333,0.8,1.54658,1.18232,-0.257738
+D5-r4,displacement,fit+cov,T1 network,4.0,raw,1.0,30,1.0,1.0,0.194631,0.0578758,0.120219
+D5-r4,displacement,fit+cov,T1 network,4.0,out-of-sample,1.24336,30,1.0,1.0,0.156536,0.0465479,0.0966885
+D5-r4,displacement,fit+cov,T1 network,2.0,raw,1.0,15,1.0,1.0,0.204872,0.318479,0.269743
+D5-r4,displacement,fit+cov,T1 network,2.0,out-of-sample,0.889769,15,1.0,1.0,0.230253,0.357935,0.303161
+D5-r4,displacement,fit+cov,T1 network,both,raw,1.0,45,1.0,1.0,0.21027,0.112296,0.17006
+D5-r4,displacement,fit+cov,T1 network,both,out-of-sample,,45,1.0,1.0,0.208522,0.0913188,0.165513
+D5-r4,displacement,fit+cov,all,4.0,raw,1.0,298,0.744966,0.942953,1.15888,0.603302,0.161134
+D5-r4,displacement,fit+cov,all,4.0,out-of-sample,1.24336,298,0.825503,0.966443,0.932058,0.485219,0.129596
+D5-r4,displacement,fit+cov,all,2.0,raw,1.0,149,0.563758,0.885906,1.23475,1.08285,0.371467
+D5-r4,displacement,fit+cov,all,2.0,out-of-sample,0.889769,149,0.516779,0.791946,1.38772,1.21701,0.417487
+D5-r4,displacement,fit+cov,all,both,raw,1.0,447,0.684564,0.923937,1.18885,0.682718,0.231245
+D5-r4,displacement,fit+cov,all,both,out-of-sample,,447,0.722595,0.908277,1.11333,0.558491,0.225559
+D5-r4,displacement,scatter,T0 flows,4.0,raw,1.0,248,0.209677,0.41129,3.19888,2.55648,1.37516
+D5-r4,displacement,scatter,T0 flows,4.0,out-of-sample,4.21213,248,0.818548,0.983871,0.759446,0.606934,0.326476
+D5-r4,displacement,scatter,T0 flows,2.0,raw,1.0,124,0.201613,0.395161,4.67178,4.10628,2.86669
+D5-r4,displacement,scatter,T0 flows,2.0,out-of-sample,3.35326,124,0.516129,0.725806,1.39321,1.22457,0.854898
+D5-r4,displacement,scatter,T0 flows,both,raw,1.0,372,0.206989,0.405914,3.81988,2.98294,1.87234
+D5-r4,displacement,scatter,T0 flows,both,out-of-sample,,372,0.717742,0.897849,1.04574,0.75483,0.502617
+D5-r4,displacement,scatter,T1 isolated,4.0,raw,1.0,20,0.3,0.6,3.02116,2.36579,-0.200795
+D5-r4,displacement,scatter,T1 isolated,4.0,out-of-sample,4.21213,20,0.8,0.95,0.717252,0.561662,-0.0476707
+D5-r4,displacement,scatter,T1 isolated,2.0,raw,1.0,10,0.0,0.4,6.01916,3.95406,0.217928
+D5-r4,displacement,scatter,T1 isolated,2.0,out-of-sample,3.35326,10,0.6,0.7,1.79502,1.17917,0.0649901
+D5-r4,displacement,scatter,T1 isolated,both,raw,1.0,30,0.2,0.533333,4.26622,2.92226,-0.0612205
+D5-r4,displacement,scatter,T1 isolated,both,out-of-sample,,30,0.733333,0.866667,1.19156,0.693773,-0.0101171
+D5-r4,displacement,scatter,T1 network,4.0,raw,1.0,30,0.333333,0.533333,24.0878,2.55535,10.7606
+D5-r4,displacement,scatter,T1 network,4.0,out-of-sample,4.21213,30,0.8,0.8,5.71867,0.606665,2.55467
+D5-r4,displacement,scatter,T1 network,2.0,raw,1.0,15,0.0,0.466667,0.809341,0.607524,2.33956
+D5-r4,displacement,scatter,T1 network,2.0,out-of-sample,3.35326,15,0.933333,1.0,0.24136,0.181174,0.697698
+D5-r4,displacement,scatter,T1 network,both,raw,1.0,45,0.222222,0.511111,20.0697,1.56868,7.9536
+D5-r4,displacement,scatter,T1 network,both,out-of-sample,,45,0.844444,0.866667,4.75267,0.496209,1.93568
+D5-r4,displacement,scatter,all,4.0,raw,1.0,298,0.228188,0.436242,8.71037,2.65437,2.21423
+D5-r4,displacement,scatter,all,4.0,out-of-sample,4.21213,298,0.815436,0.963087,2.06793,0.630173,0.525681
+D5-r4,displacement,scatter,all,2.0,raw,1.0,149,0.167785,0.402685,4.59419,3.72798,2.63585
+D5-r4,displacement,scatter,all,2.0,out-of-sample,3.35326,149,0.563758,0.751678,1.37007,1.11175,0.786058
+D5-r4,displacement,scatter,all,both,raw,1.0,447,0.208054,0.425056,7.59311,2.89626,2.35477
+D5-r4,displacement,scatter,all,both,out-of-sample,,447,0.731544,0.892617,1.86859,0.732181,0.612473
+D5-r6,curvature,fit+cov,T1 isolated,4.0,raw,1.0,24,0.833333,1.0,0.545907,0.54901,0.37841
+D5-r6,curvature,fit+cov,T1 isolated,4.0,out-of-sample,0.620283,24,0.625,0.875,0.880092,0.885096,0.61006
+D5-r6,curvature,fit+cov,T1 isolated,2.0,raw,1.0,12,0.916667,1.0,0.541893,0.551463,0.20787
+D5-r6,curvature,fit+cov,T1 isolated,2.0,out-of-sample,0.687554,12,0.916667,0.916667,0.788146,0.802064,0.302332
+D5-r6,curvature,fit+cov,T1 isolated,both,raw,1.0,36,0.861111,1.0,0.550474,0.508075,0.321563
+D5-r6,curvature,fit+cov,T1 isolated,both,out-of-sample,,36,0.722222,0.888889,0.862831,0.819101,0.507484
+D5-r6,curvature,fit+cov,T1 network,4.0,raw,1.0,626,0.859425,0.990415,0.696371,0.68846,-0.0705175
+D5-r6,curvature,fit+cov,T1 network,4.0,out-of-sample,0.620283,626,0.600639,0.92492,1.12267,1.10991,-0.113686
+D5-r6,curvature,fit+cov,T1 network,2.0,raw,1.0,353,0.892351,1.0,0.631917,0.620194,-0.095937
+D5-r6,curvature,fit+cov,T1 network,2.0,out-of-sample,0.687554,353,0.713881,0.957507,0.91908,0.902029,-0.139534
+D5-r6,curvature,fit+cov,T1 network,both,raw,1.0,979,0.871297,0.993871,0.673953,0.672795,-0.0796831
+D5-r6,curvature,fit+cov,T1 network,both,out-of-sample,,979,0.641471,0.93667,1.05388,1.02826,-0.123006
+D5-r6,curvature,fit+cov,analytic,4.0,raw,1.0,12,1.0,1.0,0.255119,0.236976,0.256197
+D5-r6,curvature,fit+cov,analytic,4.0,out-of-sample,0.620283,12,0.916667,1.0,0.411295,0.382045,0.413032
+D5-r6,curvature,fit+cov,analytic,2.0,raw,1.0,24,0.666667,1.0,0.591978,0.885935,0.502975
+D5-r6,curvature,fit+cov,analytic,2.0,out-of-sample,0.687554,24,0.583333,0.916667,0.860991,1.28853,0.731542
+D5-r6,curvature,fit+cov,analytic,both,raw,1.0,36,0.777778,1.0,0.518511,0.428684,0.420715
+D5-r6,curvature,fit+cov,analytic,both,out-of-sample,,36,0.694444,0.944444,0.757058,0.675194,0.625372
+D5-r6,curvature,fit+cov,all,4.0,raw,1.0,662,0.861027,0.990937,0.692311,0.680456,-0.0483199
+D5-r6,curvature,fit+cov,all,4.0,out-of-sample,0.620283,662,0.607251,0.924471,1.11612,1.09701,-0.0778997
+D5-r6,curvature,fit+cov,all,2.0,raw,1.0,389,0.879177,1.0,0.644884,0.617732,-0.0496142
+D5-r6,curvature,fit+cov,all,2.0,out-of-sample,0.687554,389,0.712082,0.953728,0.937939,0.898448,-0.0721604
+D5-r6,curvature,fit+cov,all,both,raw,1.0,1051,0.867745,0.994291,0.675146,0.66047,-0.048799
+D5-r6,curvature,fit+cov,all,both,out-of-sample,,1051,0.646051,0.9353,1.05369,1.02999,-0.0757755
+D5-r6,curvature,scatter,T1 isolated,4.0,raw,1.0,24,0.625,0.833333,0.968318,0.987579,0.723233
+D5-r6,curvature,scatter,T1 isolated,4.0,out-of-sample,1.74241,24,0.833333,1.0,0.555735,0.566789,0.415076
+D5-r6,curvature,scatter,T1 isolated,2.0,raw,1.0,12,0.916667,0.916667,1.09672,0.653062,0.326379
+D5-r6,curvature,scatter,T1 isolated,2.0,out-of-sample,1.72839,12,0.916667,0.916667,0.634534,0.377844,0.188834
+D5-r6,curvature,scatter,T1 isolated,both,raw,1.0,36,0.722222,0.861111,1.03006,0.68483,0.590948
+D5-r6,curvature,scatter,T1 isolated,both,out-of-sample,,36,0.861111,0.972222,0.592857,0.396224,0.339662
+D5-r6,curvature,scatter,T1 network,4.0,raw,1.0,621,0.4219,0.716586,3.03127,1.73225,-0.255985
+D5-r6,curvature,scatter,T1 network,4.0,out-of-sample,1.74241,621,0.647343,0.914654,1.7397,0.994167,-0.146914
+D5-r6,curvature,scatter,T1 network,2.0,raw,1.0,353,0.388102,0.657224,1.99637,1.9651,-0.321173
+D5-r6,curvature,scatter,T1 network,2.0,out-of-sample,1.72839,353,0.623229,0.915014,1.15504,1.13695,-0.185822
+D5-r6,curvature,scatter,T1 network,both,raw,1.0,974,0.409651,0.695072,2.70256,1.82857,-0.279611
+D5-r6,curvature,scatter,T1 network,both,out-of-sample,,974,0.638604,0.914784,1.55355,1.0507,-0.161015
+D5-r6,curvature,scatter,analytic,4.0,raw,1.0,12,0.833333,1.0,0.511675,0.274679,0.591997
+D5-r6,curvature,scatter,analytic,4.0,out-of-sample,1.74241,12,1.0,1.0,0.293659,0.157643,0.339758
+D5-r6,curvature,scatter,analytic,2.0,raw,1.0,24,0.5,0.833333,1.26539,0.643973,0.955781
+D5-r6,curvature,scatter,analytic,2.0,out-of-sample,1.72839,24,0.833333,0.916667,0.732118,0.372585,0.552989
+D5-r6,curvature,scatter,analytic,both,raw,1.0,36,0.611111,0.888889,1.08819,0.643765,0.83452
+D5-r6,curvature,scatter,analytic,both,out-of-sample,,36,0.888889,0.944444,0.629429,0.377638,0.481912
+D5-r6,curvature,scatter,all,4.0,raw,1.0,657,0.436834,0.726027,2.96136,1.70998,-0.204726
+D5-r6,curvature,scatter,all,4.0,out-of-sample,1.74241,657,0.660578,0.91933,1.69958,0.981387,-0.117496
+D5-r6,curvature,scatter,all,2.0,raw,1.0,389,0.411311,0.676093,1.96375,1.83632,-0.222414
+D5-r6,curvature,scatter,all,2.0,out-of-sample,1.72839,389,0.645244,0.915167,1.13617,1.06244,-0.128682
+D5-r6,curvature,scatter,all,both,raw,1.0,1046,0.427342,0.707457,2.63486,1.76919,-0.211304
+D5-r6,curvature,scatter,all,both,out-of-sample,,1046,0.654876,0.917782,1.51474,1.0203,-0.121656
+D5-r6,displacement,fit+cov,T0 flows,4.0,raw,1.0,248,0.770161,0.891129,1.46661,0.655466,0.146522
+D5-r6,displacement,fit+cov,T0 flows,4.0,out-of-sample,0.544011,248,0.556452,0.78629,2.69593,1.20488,0.269337
+D5-r6,displacement,fit+cov,T0 flows,2.0,raw,1.0,124,0.58871,0.879032,1.18059,0.988566,0.202363
+D5-r6,displacement,fit+cov,T0 flows,2.0,out-of-sample,0.515302,124,0.443548,0.58871,2.29106,1.91842,0.392706
+D5-r6,displacement,fit+cov,T0 flows,both,raw,1.0,372,0.709677,0.887097,1.37814,0.673416,0.165135
+D5-r6,displacement,fit+cov,T0 flows,both,out-of-sample,,372,0.518817,0.72043,2.56873,1.24207,0.31046
+D5-r6,displacement,fit+cov,T1 isolated,4.0,raw,1.0,20,0.45,0.9,1.40517,1.62451,-0.145584
+D5-r6,displacement,fit+cov,T1 isolated,4.0,out-of-sample,0.544011,20,0.3,0.45,2.58299,2.98618,-0.267613
+D5-r6,displacement,fit+cov,T1 isolated,2.0,raw,1.0,10,0.5,0.6,2.81529,1.25782,-0.124196
+D5-r6,displacement,fit+cov,T1 isolated,2.0,out-of-sample,0.515302,10,0.5,0.5,5.46338,2.44093,-0.241015
+D5-r6,displacement,fit+cov,T1 isolated,both,raw,1.0,30,0.466667,0.8,1.98957,1.62451,-0.138455
+D5-r6,displacement,fit+cov,T1 isolated,both,out-of-sample,,30,0.366667,0.466667,3.79441,2.98618,-0.258747
+D5-r6,displacement,fit+cov,T1 network,4.0,raw,1.0,516,0.881783,0.957364,0.814048,0.443718,-0.00382991
+D5-r6,displacement,fit+cov,T1 network,4.0,out-of-sample,0.544011,516,0.753876,0.883721,1.49638,0.815643,-0.00704014
+D5-r6,displacement,fit+cov,T1 network,2.0,raw,1.0,294,0.911565,0.986395,0.648802,0.435537,-0.0373878
+D5-r6,displacement,fit+cov,T1 network,2.0,out-of-sample,0.515302,294,0.687075,0.914966,1.25907,0.845206,-0.072555
+D5-r6,displacement,fit+cov,T1 network,both,raw,1.0,810,0.892593,0.967901,0.758416,0.444203,-0.0160102
+D5-r6,displacement,fit+cov,T1 network,both,out-of-sample,,810,0.72963,0.895062,1.41521,0.823236,-0.0308196
+D5-r6,displacement,fit+cov,all,4.0,raw,1.0,784,0.835459,0.934949,1.08289,0.50292,0.0401142
+D5-r6,displacement,fit+cov,all,4.0,out-of-sample,0.544011,784,0.679847,0.841837,1.99057,0.924467,0.0737379
+D5-r6,displacement,fit+cov,all,2.0,raw,1.0,428,0.808411,0.946262,0.943624,0.53426,0.0300444
+D5-r6,displacement,fit+cov,all,2.0,out-of-sample,0.515302,428,0.61215,0.810748,1.8312,1.03679,0.0583044
+D5-r6,displacement,fit+cov,all,both,raw,1.0,1212,0.825908,0.938944,1.03586,0.512936,0.0365582
+D5-r6,displacement,fit+cov,all,both,out-of-sample,,1212,0.655941,0.830858,1.93581,0.956666,0.0682878
+D5-r6,displacement,scatter,T0 flows,4.0,raw,1.0,248,0.423387,0.637097,2.41604,1.89781,0.573082
+D5-r6,displacement,scatter,T0 flows,4.0,out-of-sample,1.84295,248,0.612903,0.923387,1.31096,1.02977,0.310959
+D5-r6,displacement,scatter,T0 flows,2.0,raw,1.0,124,0.330645,0.580645,2.78639,2.78655,0.970765
+D5-r6,displacement,scatter,T0 flows,2.0,out-of-sample,1.48032,124,0.459677,0.629032,1.88228,1.88239,0.655779
+D5-r6,displacement,scatter,T0 flows,both,raw,1.0,372,0.392473,0.61828,2.55238,2.01955,0.705643
+D5-r6,displacement,scatter,T0 flows,both,out-of-sample,,372,0.561828,0.825269,1.534,1.16082,0.425899
+D5-r6,displacement,scatter,T1 isolated,4.0,raw,1.0,20,0.3,0.5,2.43481,2.80339,-0.210665
+D5-r6,displacement,scatter,T1 isolated,4.0,out-of-sample,1.84295,20,0.5,0.85,1.32115,1.52114,-0.114308
+D5-r6,displacement,scatter,T1 isolated,2.0,raw,1.0,10,0.5,0.5,5.38923,1.49024,-0.051987
+D5-r6,displacement,scatter,T1 isolated,2.0,out-of-sample,1.48032,10,0.5,0.6,3.64058,1.0067,-0.0351187
+D5-r6,displacement,scatter,T1 isolated,both,raw,1.0,30,0.366667,0.5,3.69311,2.65671,-0.157772
+D5-r6,displacement,scatter,T1 isolated,both,out-of-sample,,30,0.5,0.766667,2.36283,1.42456,-0.0879118
+D5-r6,displacement,scatter,T1 network,4.0,raw,1.0,510,0.545098,0.813725,2.43244,1.31366,0.0738259
+D5-r6,displacement,scatter,T1 network,4.0,out-of-sample,1.84295,510,0.803922,0.923529,1.31986,0.712803,0.0400585
+D5-r6,displacement,scatter,T1 network,2.0,raw,1.0,294,0.493197,0.748299,2.09133,1.52559,-0.0702032
+D5-r6,displacement,scatter,T1 network,2.0,out-of-sample,1.48032,294,0.595238,0.884354,1.41275,1.03058,-0.0474242
+D5-r6,displacement,scatter,T1 network,both,raw,1.0,804,0.526119,0.789801,2.31459,1.36108,0.0211586
+D5-r6,displacement,scatter,T1 network,both,out-of-sample,,804,0.727612,0.909204,1.35522,0.777391,0.00806858
+D5-r6,displacement,scatter,all,4.0,raw,1.0,778,0.5,0.749357,2.4393,1.479,0.225658
+D5-r6,displacement,scatter,all,4.0,out-of-sample,1.84295,778,0.735219,0.921594,1.32358,0.802517,0.122444
+D5-r6,displacement,scatter,all,2.0,raw,1.0,428,0.446262,0.693925,2.48093,1.85933,0.231811
+D5-r6,displacement,scatter,all,2.0,out-of-sample,1.48032,428,0.553738,0.803738,1.67594,1.25603,0.156595
+D5-r6,displacement,scatter,all,both,raw,1.0,1206,0.480929,0.729685,2.45416,1.57121,0.227842
+D5-r6,displacement,scatter,all,both,out-of-sample,,1206,0.670813,0.879768,1.4585,0.893286,0.134564
+D5-r6-nomask,curvature,fit+cov,T1 isolated,4.0,raw,1.0,24,0.791667,0.958333,0.944748,0.505744,0.330842
+D5-r6-nomask,curvature,fit+cov,T1 isolated,4.0,out-of-sample,1.16747,24,0.791667,0.958333,0.80923,0.433198,0.283384
+D5-r6-nomask,curvature,fit+cov,T1 isolated,2.0,raw,1.0,12,0.75,0.916667,1.4143,0.780872,0.0639772
+D5-r6-nomask,curvature,fit+cov,T1 isolated,2.0,out-of-sample,1.70408,12,0.75,0.916667,0.829949,0.458236,0.0375435
+D5-r6-nomask,curvature,fit+cov,T1 isolated,both,raw,1.0,36,0.777778,0.944444,1.13031,0.607274,0.241887
+D5-r6-nomask,curvature,fit+cov,T1 isolated,both,out-of-sample,,36,0.777778,0.944444,0.824381,0.378604,0.201437
+D5-r6-nomask,curvature,fit+cov,T1 network,4.0,raw,1.0,708,0.440678,0.75565,1.88592,1.73303,0.0262078
+D5-r6-nomask,curvature,fit+cov,T1 network,4.0,out-of-sample,1.16747,708,0.492938,0.816384,1.61539,1.48444,0.0224484
+D5-r6-nomask,curvature,fit+cov,T1 network,2.0,raw,1.0,354,0.573446,0.822034,1.92854,1.20775,-0.104444
+D5-r6-nomask,curvature,fit+cov,T1 network,2.0,out-of-sample,1.70408,354,0.771186,0.920904,1.13172,0.70874,-0.0612908
+D5-r6-nomask,curvature,fit+cov,T1 network,both,raw,1.0,1062,0.484934,0.777778,1.90123,1.54059,-0.0173429
+D5-r6-nomask,curvature,fit+cov,T1 network,both,out-of-sample,,1062,0.585687,0.851224,1.47246,1.17149,-0.00546464
+D5-r6-nomask,curvature,fit+cov,all,4.0,raw,1.0,732,0.452186,0.762295,1.8634,1.67848,0.0361958
+D5-r6-nomask,curvature,fit+cov,all,4.0,out-of-sample,1.16747,732,0.502732,0.821038,1.59611,1.43771,0.0310037
+D5-r6-nomask,curvature,fit+cov,all,2.0,raw,1.0,366,0.579235,0.825137,1.91411,1.17882,-0.0989223
+D5-r6-nomask,curvature,fit+cov,all,2.0,out-of-sample,1.70408,366,0.770492,0.920765,1.12325,0.691761,-0.0580503
+D5-r6-nomask,curvature,fit+cov,all,both,raw,1.0,1098,0.494536,0.783242,1.88154,1.50899,-0.00884361
+D5-r6-nomask,curvature,fit+cov,all,both,out-of-sample,,1098,0.591985,0.854281,1.45626,1.12263,0.00131904
+D5-r6-nomask,curvature,scatter,T1 isolated,4.0,raw,1.0,24,0.75,0.958333,0.755418,0.494529,0.2166
+D5-r6-nomask,curvature,scatter,T1 isolated,4.0,out-of-sample,1.07892,24,0.75,1.0,0.700159,0.458354,0.200756
+D5-r6-nomask,curvature,scatter,T1 isolated,2.0,raw,1.0,12,0.75,0.916667,1.07884,0.69644,0.137898
+D5-r6-nomask,curvature,scatter,T1 isolated,2.0,out-of-sample,1.27458,12,0.916667,0.916667,0.846424,0.546406,0.108191
+D5-r6-nomask,curvature,scatter,T1 isolated,both,raw,1.0,36,0.75,0.944444,0.87737,0.537089,0.190366
+D5-r6-nomask,curvature,scatter,T1 isolated,both,out-of-sample,,36,0.805556,0.972222,0.753346,0.471624,0.169901
+D5-r6-nomask,curvature,scatter,T1 network,4.0,raw,1.0,708,0.535311,0.817797,1.44533,1.31589,-0.0271852
+D5-r6-nomask,curvature,scatter,T1 network,4.0,out-of-sample,1.07892,708,0.562147,0.84887,1.3396,1.21964,-0.0251966
+D5-r6-nomask,curvature,scatter,T1 network,2.0,raw,1.0,354,0.59322,0.824859,1.894,1.09783,-0.168474
+D5-r6-nomask,curvature,scatter,T1 network,2.0,out-of-sample,1.27458,354,0.680791,0.903955,1.48597,0.861325,-0.132179
+D5-r6-nomask,curvature,scatter,T1 network,both,raw,1.0,1062,0.554614,0.820151,1.61022,1.23277,-0.0742813
+D5-r6-nomask,curvature,scatter,T1 network,both,out-of-sample,,1062,0.601695,0.867232,1.39102,1.09103,-0.0608575
+D5-r6-nomask,curvature,scatter,all,4.0,raw,1.0,732,0.54235,0.822404,1.42866,1.26882,-0.0191922
+D5-r6-nomask,curvature,scatter,all,4.0,out-of-sample,1.07892,732,0.568306,0.853825,1.32415,1.17601,-0.0177883
+D5-r6-nomask,curvature,scatter,all,2.0,raw,1.0,366,0.598361,0.827869,1.8737,1.08056,-0.158429
+D5-r6-nomask,curvature,scatter,all,2.0,out-of-sample,1.27458,366,0.688525,0.904372,1.47005,0.847773,-0.124298
+D5-r6-nomask,curvature,scatter,all,both,raw,1.0,1098,0.56102,0.824226,1.59225,1.20194,-0.0656043
+D5-r6-nomask,curvature,scatter,all,both,out-of-sample,,1098,0.608379,0.870674,1.37542,1.06336,-0.0532916
+D5-r6-nomask,displacement,fit+cov,T1 isolated,4.0,raw,1.0,20,0.35,0.55,3.81211,2.56494,-0.0699627
+D5-r6-nomask,displacement,fit+cov,T1 isolated,4.0,out-of-sample,2.16757,20,0.55,0.7,1.7587,1.18332,-0.032277
+D5-r6-nomask,displacement,fit+cov,T1 isolated,2.0,raw,1.0,10,0.5,0.6,8.21779,1.39576,1.09952
+D5-r6-nomask,displacement,fit+cov,T1 isolated,2.0,out-of-sample,0.940285,10,0.5,0.6,8.73968,1.4844,1.16935
+D5-r6-nomask,displacement,fit+cov,T1 isolated,both,raw,1.0,30,0.4,0.566667,5.70111,2.18601,0.319864
+D5-r6-nomask,displacement,fit+cov,T1 isolated,both,out-of-sample,,30,0.533333,0.666667,5.2767,1.05579,0.368264
+D5-r6-nomask,displacement,fit+cov,T1 network,4.0,raw,1.0,590,0.667797,0.867797,1.37162,0.884899,0.455093
+D5-r6-nomask,displacement,fit+cov,T1 network,4.0,out-of-sample,2.16757,590,0.891525,0.986441,0.632791,0.408244,0.209955
+D5-r6-nomask,displacement,fit+cov,T1 network,2.0,raw,1.0,295,0.410169,0.589831,3.93813,2.21823,1.53212
+D5-r6-nomask,displacement,fit+cov,T1 network,2.0,out-of-sample,0.940285,295,0.379661,0.566102,4.18823,2.3591,1.62942
+D5-r6-nomask,displacement,fit+cov,T1 network,both,raw,1.0,885,0.581921,0.775141,2.58488,1.17261,0.814102
+D5-r6-nomask,displacement,fit+cov,T1 network,both,out-of-sample,,885,0.720904,0.846328,2.5616,0.669886,0.683111
+D5-r6-nomask,displacement,fit+cov,all,4.0,raw,1.0,610,0.657377,0.857377,1.51818,0.91051,0.437878
+D5-r6-nomask,displacement,fit+cov,all,4.0,out-of-sample,2.16757,610,0.880328,0.977049,0.700405,0.42006,0.202013
+D5-r6-nomask,displacement,fit+cov,all,2.0,raw,1.0,305,0.413115,0.590164,4.14976,2.20616,1.51794
+D5-r6-nomask,displacement,fit+cov,all,2.0,out-of-sample,0.940285,305,0.383607,0.567213,4.4133,2.34627,1.61434
+D5-r6-nomask,displacement,fit+cov,all,both,raw,1.0,915,0.575956,0.768306,2.74517,1.17884,0.797898
+D5-r6-nomask,displacement,fit+cov,all,both,out-of-sample,,915,0.714754,0.840437,2.69494,0.685292,0.672788
+D5-r6-nomask,displacement,scatter,T1 isolated,4.0,raw,1.0,20,0.25,0.5,2.56598,2.86101,-0.307179
+D5-r6-nomask,displacement,scatter,T1 isolated,4.0,out-of-sample,1.14136,20,0.35,0.65,2.24819,2.50667,-0.269135
+D5-r6-nomask,displacement,scatter,T1 isolated,2.0,raw,1.0,10,0.5,0.5,5.4693,1.49024,-0.154443
+D5-r6-nomask,displacement,scatter,T1 isolated,2.0,out-of-sample,0.779121,10,0.5,0.5,7.01983,1.91272,-0.198227
+D5-r6-nomask,displacement,scatter,T1 isolated,both,raw,1.0,30,0.333333,0.5,3.79022,2.59541,-0.256267
+D5-r6-nomask,displacement,scatter,T1 isolated,both,out-of-sample,,30,0.4,0.6,4.44935,2.18263,-0.245499
+D5-r6-nomask,displacement,scatter,T1 network,4.0,raw,1.0,590,0.727119,0.884746,1.08578,0.769689,0.35904
+D5-r6-nomask,displacement,scatter,T1 network,4.0,out-of-sample,1.14136,590,0.761017,0.923729,0.951304,0.674363,0.314573
+D5-r6-nomask,displacement,scatter,T1 network,2.0,raw,1.0,295,0.586441,0.776271,1.64474,1.04789,0.564933
+D5-r6-nomask,displacement,scatter,T1 network,2.0,out-of-sample,0.779121,295,0.508475,0.708475,2.11103,1.34497,0.725091
+D5-r6-nomask,displacement,scatter,T1 network,both,raw,1.0,885,0.680226,0.848588,1.30272,0.832988,0.427671
+D5-r6-nomask,displacement,scatter,T1 network,both,out-of-sample,,885,0.676836,0.851977,1.45817,0.830216,0.451412
+D5-r6-nomask,displacement,scatter,all,4.0,raw,1.0,610,0.711475,0.872131,1.17056,0.781529,0.337197
+D5-r6-nomask,displacement,scatter,all,4.0,out-of-sample,1.14136,610,0.747541,0.914754,1.02559,0.684737,0.295435
+D5-r6-nomask,displacement,scatter,all,2.0,raw,1.0,305,0.583607,0.767213,1.90096,1.06885,0.541347
+D5-r6-nomask,displacement,scatter,all,2.0,out-of-sample,0.779121,305,0.508197,0.701639,2.43988,1.37187,0.694818
+D5-r6-nomask,displacement,scatter,all,both,raw,1.0,915,0.668852,0.837158,1.45852,0.856908,0.405247
+D5-r6-nomask,displacement,scatter,all,both,out-of-sample,,915,0.66776,0.843716,1.64955,0.84185,0.428563
