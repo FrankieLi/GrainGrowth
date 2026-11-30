@@ -14,7 +14,8 @@ Beds (regenerate first, into this worktree's runs/):
         --only driven --jobs 1 --results runs/t1v/results
     uv run --group dev python -W ignore scripts/boundary_motion/d5/run_d5.py --out runs/d5 \
         --parts A        (then --parts B; --parts C --geoms sphere,cylinder,tricrystal;
-                          --parts C --geoms four_grains,voronoi,voronoi_driven; and
+                          --parts C --geoms G --d5-arms D5-r6,D5-r6-nomask for each
+                          G in four_grains, voronoi, voronoi_driven; and
                           --parts none to write the results from runs/d5/part_*.json)
 
 Parts:
@@ -311,13 +312,13 @@ def task_flow(args):
 
 # ====================================================================== C: T1
 def task_t1(args):
-    g, states, h_um, placements, n_boot = args
+    g, states, h_um, placements, n_boot, d5_arms = args
     h = h_um * UM
     lo, hi = np.asarray(states[0].domain["lo"]), np.asarray(states[0].domain["hi"])
     rng = np.random.default_rng(3000 + int(h_um * 10) + 17 * R4.T1_GEOMS.index(g))  # D4's
     K = len(states)
     pairs = [(k, k + 1) for k in range(K - 1)]
-    arms = list(D5_ARMS)
+    arms = list(d5_arms)
     kr = {a: [] for a in arms + ["D4-ind-corr-1.5h", "D3-off-r2h", "D3-off-r3h"]}
     dr = {a: [] for a in arms + ["D4-ind-norm-1h", "D1-l1local"]}
     faces, timer, costs = [], {}, {a: [0, 0, 0] for a in arms}
@@ -563,6 +564,8 @@ def main():
     ap.add_argument("--n-boot", type=int, default=500)
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--parts", default="A,B,C", help="A,B,C or none (analysis only)")
+    ap.add_argument("--d5-arms", default=",".join(D5_ARMS),
+                    help="D5 arms for part C (the network runs used D5-r6,D5-r6-nomask)")
     ap.add_argument("--geoms", default=",".join(R4.T1_GEOMS),
                     help="T1 geometries for part C (split C into runs under 15 minutes)")
     ap.add_argument("--results", default=str(REPO / "docs/boundary_motion/results"))
@@ -579,7 +582,7 @@ def main():
         for g in args.geoms.split(","):
             st = R4.load_t1(args.t1, args.t1v, g)
             for h in SPACINGS:
-                tasks.append(("C", (g, st, h, tp[h], args.n_boot)))
+                tasks.append(("C", (g, st, h, tp[h], args.n_boot, args.d5_arms.split(","))))
     if "B" in parts:
         beds = R4.load_t0(args.t0)
         for b in R4.T0_FLOWS:

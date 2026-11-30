@@ -533,8 +533,8 @@ def _fit_on(labels, origin, h, fr, pair, prm: D5Params, td: ThirdDistance | None
                 # exact shortcut: when even the farthest foot point is jm clear of every
                 # third label, nothing is masked and the tree queries are skipped
                 FU = foot(U)
-                far = np.sqrt(max(((FG - fr.centre) ** 2).sum(1).max(),
-                                  ((FU - fr.centre) ** 2).sum(1).max()))
+                far = np.sqrt(max(((FG - fr.centre) ** 2).sum(1).max(initial=0.0),
+                                  ((FU - fr.centre) ** 2).sum(1).max(initial=0.0)))
                 if td(fr.centre[None])[0] - far < jm:
                     keep = td(FU) >= jm
                     gm = td(FG) >= jm
