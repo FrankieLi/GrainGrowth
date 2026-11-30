@@ -123,7 +123,10 @@ class GBPD:
 
     def _put(self, key, val):
         if len(self._cache) > 128:
+            full = self._cache.get("full")
             self._cache.clear()
+            if full is not None:
+                self._cache["full"] = full
         self._cache[key] = val
 
     def quad_coeffs(self, t: float):
@@ -206,6 +209,17 @@ class GBPD:
         all copies in the tests)."""
         reach = self.meta.get("reach", float(self.period.max()) / 2)
         return np.flatnonzero(np.abs(sz - z) <= reach)
+
+    def full(self) -> "GBPD":
+        """The same diagram with every copy shift in {-1, 0, 1}^3 (cached), so that a whole
+        face near a wall has all its competitors."""
+        if "full" not in self._cache:
+            sh = np.stack(np.meshgrid(*[np.arange(-1, 2)] * 3, indexing="ij"), -1).reshape(-1, 3)
+            cp = np.array([(i, *k) for i in range(self.n_grains) for k in sh], np.int64)
+            self._cache["full"] = GBPD(lo=self.lo, hi=self.hi, p0=self.p0, v=self.v,
+                                       amp=self.amp, omega=self.omega, phase=self.phase,
+                                       copies=cp, meta=self.meta)
+        return self._cache["full"]
 
     def describe(self) -> dict:
         return dict(type="gbpd", lo_um=self.lo.tolist(), hi_um=self.hi.tolist(),
@@ -376,14 +390,20 @@ class FaceMesh:
     info: dict
     corner_v: np.ndarray = field(default_factory=lambda: np.zeros(0, np.int64))
     corner_codes: np.ndarray = field(default_factory=lambda: np.zeros((0, 2), np.int64))
+    uv: np.ndarray | None = None       # (nv, 2) coordinates in the face's plane frame
+    frame: tuple | None = None         # (p0, n0) of that frame
 
     def vertex_codes(self) -> dict:
         """Constraint codes of rim vertices: one code, or two at a corner."""
-        d = {int(v): {int(c)} for v, c in zip(np.flatnonzero(self.active > NONE + 1),
-                                               self.active[self.active > NONE + 1])}
+        sel = self.active > CORNER
+        d = {int(v): {int(c)} for v, c in zip(np.flatnonzero(sel), self.active[sel])}
         for v, cc in zip(self.corner_v, self.corner_codes):
             d[int(v)] = {int(cc[0]), int(cc[1])}
         return d
+
+
+CORNER = NONE + 1                      # vertex where two constraints meet
+UNKNOWN = NONE + 2                     # rim code of a copy missing from the copy list
 
 
 def _plane_frame(n0):
@@ -396,18 +416,19 @@ def _plane_frame(n0):
 
 class _FaceGeom:
     """Lifting from a face's plane onto the quadric F = phi_a - phi_b = 0 (copies a, b)
-    and the clip function there."""
+    and the clip functions there."""
 
-    def __init__(self, g: GBPD, a: int, b: int, t: float, p0, n0):
+    def __init__(self, g: GBPD, a: int, b: int, t: float, p0, n0, others=None):
         self.g, self.a, self.b, self.t = g, a, b, t
         A, bb, c, *_ = g.quad_coeffs(t)
         self.Ad = A[a] - A[b]
         self.bd = bb[a] - bb[b]
         self.cd = c[a] - c[b]
-        self.p0, self.n0 = p0, n0
-        self.e1, self.e2 = _plane_frame(n0)
-        self.a2 = n0 @ self.Ad @ n0
-        self.others = np.array([k for k in range(g.n) if k not in (a, b)], int)
+        self.p0, self.n0 = np.asarray(p0, float), np.asarray(n0, float)
+        self.e1, self.e2 = _plane_frame(self.n0)
+        self.a2 = self.n0 @ self.Ad @ self.n0
+        self.others = (np.array([k for k in range(g.n) if k not in (a, b)], int)
+                       if others is None else np.asarray(others, int))
 
     def lift(self, uv):
         q = self.p0 + uv[:, :1] * self.e1 + uv[:, 1:2] * self.e2
@@ -422,38 +443,27 @@ class _FaceGeom:
         ok &= np.isfinite(tau)
         return q + np.nan_to_num(tau)[:, None] * self.n0, ok
 
-    def clip(self, x):
-        """c(x) = min over other copies (phi_k - phi_a) and wall distances, and the code of
-        the active constraint (copy index >= 0, or WALL - (2 axis + side))."""
-        g = self.g
-        ph = g.phi(x, self.t, np.r_[self.a, self.others])
-        C = np.concatenate([ph[:, 1:] - ph[:, :1], x - g.lo, g.hi - x], 1)
+    def uv_of(self, x):
+        r = x - self.p0
+        return np.stack([r @ self.e1, r @ self.e2], 1)
+
+    def clip_copies(self, x):
+        """c(x) = min over the other copies of phi_k - phi_a, and the minimising copy."""
+        ph = self.g.phi(x, self.t, np.r_[self.a, self.others])
+        C = ph[:, 1:] - ph[:, :1]
         k = C.argmin(1)
-        no = len(self.others)
-        wk = k - no                                   # 0..2 lo walls, 3..5 hi walls
-        code = np.where(k < no, self.others[np.minimum(k, no - 1)],
-                        WALL - (2 * (wk % 3) + (wk // 3)))
-        return C[np.arange(len(x)), k], code
+        return C[np.arange(len(x)), k], self.others[k]
+
+    def clip_walls(self, x):
+        """c(x) = distance to the nearest box wall, and its code WALL - (2 axis + side)."""
+        g = self.g
+        C = np.concatenate([x - g.lo, g.hi - x], 1)
+        k = C.argmin(1)
+        return C[np.arange(len(x)), k], WALL - (2 * (k % 3) + (k // 3))
 
 
-def mesh_face(g: GBPD, a: int, b: int, t: float, support: np.ndarray, edge: float = 1.0,
-              margin: float = 4.0, n_bisect: int = 48, rim_refine: int = 4) -> FaceMesh:
-    """Fine mesh of the face between copies a and b (owner(a) < owner(b)) at time t, from
-    support points near the face (label-pair midpoints). Rim edges are split into
-    `rim_refine` pieces on the exact triple curve (or wall curve), so the chords of
-    neighbouring faces along a triple line leave gaps of order (edge / rim_refine)^2 times
-    the line curvature."""
-    p0 = support.mean(0)
-    gF0 = g.grad(p0[None], t, a)[0] - g.grad(p0[None], t, b)[0]
-    if len(support) >= 3:
-        _, _, vt = np.linalg.svd(support - p0, full_matrices=False)
-        n0 = vt[-1]
-    else:
-        n0 = gF0 / np.linalg.norm(gF0)
-    if gF0 @ n0 < 0:
-        n0 = -n0
-    geo = _FaceGeom(g, a, b, t, p0, n0)
-    rel = support - p0
+def _lattice(geo, support, edge, margin):
+    rel = support - geo.p0
     u, v = rel @ geo.e1, rel @ geo.e2
     u0, u1 = u.min() - margin, u.max() + margin
     v0, v1 = v.min() - margin, v.max() + margin
@@ -462,9 +472,6 @@ def mesh_face(g: GBPD, a: int, b: int, t: float, support: np.ndarray, edge: floa
     nv = int(np.ceil((v1 - v0) / hv)) + 1
     iu, iv = np.meshgrid(np.arange(nu), np.arange(nv), indexing="xy")
     UV = np.stack([(u0 + edge * (iu + 0.5 * (iv % 2))).ravel(), (v0 + hv * iv).ravel()], 1)
-    X, ok = geo.lift(UV)
-    c, _ = geo.clip(X)
-    inside = ok & (c >= 0)
     vid = lambda i, r: r * nu + i
     tris = []
     for r in range(nv - 1):
@@ -475,17 +482,32 @@ def mesh_face(g: GBPD, a: int, b: int, t: float, support: np.ndarray, edge: floa
         else:
             tris += [np.stack([vid(i, r), vid(i + 1, r + 1), vid(i, r + 1)], 1),
                      np.stack([vid(i, r), vid(i + 1, r), vid(i + 1, r + 1)], 1)]
-    T = np.concatenate(tris)
+    edge_lat = ((iu == 0) | (iu == nu - 1) | (iv == 0) | (iv == nv - 1)).ravel()
+    return UV, np.concatenate(tris), edge_lat
+
+
+def _march(geo, UV, X, ok, T, active, flags, corners, clipfn, edge, n_bisect, info):
+    """Keep the part of the triangle mesh (UV, X, T) where clipfn(x)[0] >= 0 (marching
+    triangles). Crossings are found by bisection on the exact surface; a crossing on an
+    edge that already lies on a constraint curve (both ends carry that code) is solved on
+    both constraints and becomes a corner; a triangle whose two crossings have different
+    codes gets the exact corner point. `corners` is a list of (vertex, code1, code2),
+    `flags` a per-vertex bool carried along."""
+    c, _ = clipfn(X)
+    inside = ok & (c >= 0)
     cnt = inside[T].sum(1)
     keep_full = T[cnt == 3]
     part = T[(cnt == 1) | (cnt == 2)]
     bad = ~ok[part].all(1)
-    info = dict(n_lattice=int(len(UV)), unliftable=int(bad.sum()))
+    info["unliftable"] = info.get("unliftable", 0) + int(bad.sum())
     part = part[~bad]
     pins = inside[part]
     one = pins.sum(1) == 1
     odd = np.where(one, pins.argmax(1), (~pins).argmax(1))
-    rot = np.stack([part[np.arange(len(part)), (odd + k) % 3] for k in range(3)], 1)
+    rot = np.stack([part[np.arange(len(part)), (odd + k) % 3] for k in range(3)], 1) \
+        if len(part) else np.zeros((0, 3), np.int64)
+    if not len(rot):
+        return UV, X, keep_full, active, flags, list(corners)
     ea = np.concatenate([rot[:, [0, 1]], rot[:, [0, 2]]])
     uk, inv = np.unique(np.sort(ea, 1), axis=0, return_inverse=True)
     inv = inv.ravel()
@@ -495,43 +517,47 @@ def mesh_face(g: GBPD, a: int, b: int, t: float, support: np.ndarray, edge: floa
     for _ in range(n_bisect):
         mid = 0.5 * (lo_s + hi_s)
         xm, okm = geo.lift(UV[ia] + mid[:, None] * (UV[ib] - UV[ia]))
-        cm, _ = geo.clip(xm)
-        inn = okm & (cm >= 0)
+        inn = okm & (clipfn(xm)[0] >= 0)
         lo_s = np.where(inn, mid, lo_s)
         hi_s = np.where(inn, hi_s, mid)
     s_ = 0.5 * (lo_s + hi_s)
-    XE, okE = geo.lift(UV[ia] + s_[:, None] * (UV[ib] - UV[ia]))
-    _, codeE = geo.clip(XE)
+    UVE = UV[ia] + s_[:, None] * (UV[ib] - UV[ia])
+    XE, okE = geo.lift(UVE)
+    _, codeE = clipfn(XE)
     info["unliftable"] += int((~okE).sum())
+    actE = codeE.copy()
     nV = len(UV)
-    Vall = np.concatenate([X, XE])
-    active = np.concatenate([np.full(nV, NONE), codeE])
+    corners = list(corners)
+    on_curve = (active[ia] == active[ib]) & (active[ia] > UNKNOWN)
+    for k in np.flatnonzero(on_curve):
+        x = _solve_point(geo, XE[k], [int(active[ia[k]]), int(codeE[k])])
+        if x is not None and np.linalg.norm(x - XE[k]) < edge:
+            XE[k] = x
+            UVE[k] = geo.uv_of(x[None])[0]
+            actE[k] = CORNER
+            corners.append((nV + k, int(active[ia[k]]), int(codeE[k])))
     n_p = len(rot)
     e01, e02 = nV + inv[:n_p], nV + inv[n_p:]
-    r2 = rot[~one]                 # odd vertex outside: (o, p, q), keep p, q
-    # a corner of the face (third copy or wall changes between the two crossings) inside
-    # a triangle: insert the exact corner point instead of cutting it off
     ca, cb = codeE[inv[:n_p]], codeE[inv[n_p:]]
-    corner = ca != cb
-    cpts, cidx, ccodes = [], np.full(n_p, -1), []
-    nxt = len(Vall)
-    for k in np.flatnonzero(corner):
+    cpts, cidx = [], np.full(n_p, -1)
+    nxt = nV + len(uk)
+    for k in np.flatnonzero(ca != cb):
         x0 = 0.5 * (XE[inv[k]] + XE[inv[n_p + k]])
         x = _solve_point(geo, x0, [int(ca[k]), int(cb[k])])
         if x is not None and np.linalg.norm(x - x0) < 2 * edge:
             cpts.append(x)
-            ccodes.append((int(ca[k]), int(cb[k])))
+            corners.append((nxt, int(ca[k]), int(cb[k])))
             cidx[k] = nxt
             nxt += 1
-    info["corners"] = int(len(cpts))
-    n_corner0 = len(Vall)
-    if cpts:
-        Vall = np.concatenate([Vall, np.array(cpts)])
-        active = np.concatenate([active, np.full(len(cpts), NONE + 1)])  # two constraints
-    c1 = one & (cidx >= 0)
-    c2 = ~one & (cidx >= 0)
+    info["corners"] = info.get("corners", 0) + len(cpts)
+    Xc = np.array(cpts).reshape(-1, 3)
+    UV = np.concatenate([UV, UVE, geo.uv_of(Xc)])
+    X = np.concatenate([X, XE, Xc])
+    active = np.concatenate([active, actE, np.full(len(cpts), CORNER)])
+    flags = np.concatenate([flags, np.zeros(len(uk) + len(cpts), bool)])
+    c1, c2 = one & (cidx >= 0), ~one & (cidx >= 0)
     p1, p2 = one & ~c1, ~one & ~c2
-    Tall = np.concatenate([
+    T = np.concatenate([
         keep_full,
         np.stack([rot[p1][:, 0], e01[p1], e02[p1]], 1),
         np.stack([rot[c1][:, 0], e01[c1], cidx[c1]], 1),
@@ -540,27 +566,100 @@ def mesh_face(g: GBPD, a: int, b: int, t: float, support: np.ndarray, edge: floa
         np.stack([rot[p2][:, 1], e02[p2], e01[p2]], 1),
         np.stack([rot[c2][:, 1], e02[c2], cidx[c2]], 1),
         np.stack([rot[c2][:, 1], cidx[c2], e01[c2]], 1)])
-    if rim_refine > 1:
-        Vall, Tall, active = _refine_rim(geo, Vall, Tall, active, rim_refine)
-    edge_lat = np.zeros(len(Vall), bool)              # lattice vertices on the domain edge
-    edge_lat[:nV] = ((iu == 0) | (iu == nu - 1) | (iv == 0) | (iv == nv - 1)).ravel()
-    used = np.unique(Tall)
-    remap = np.full(len(Vall), -1)
+    return UV, X, T, active, flags, corners
+
+
+def _finish(g, geo, UV, X, T, active, flags, corners, info, cpair) -> FaceMesh:
+    """Drop unused vertices, find the rim, build the FaceMesh."""
+    used = np.unique(T)
+    remap = np.full(len(X), -1)
     remap[used] = np.arange(len(used))
-    V, T, active = Vall[used], remap[Tall], active[used]
-    ed = np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1)
+    V, T2 = X[used], remap[T].reshape(-1, 3)
+    ed = np.sort(np.concatenate([T2[:, [0, 1]], T2[:, [1, 2]], T2[:, [2, 0]]]), 1)
     ue, ce = np.unique(ed, axis=0, return_counts=True)
     rim = np.zeros(len(V), bool)
     rim[ue[ce == 1].ravel()] = True
-    info["truncated"] = int((rim & edge_lat[used]).sum())     # face reaches the lattice edge
-    gF = g.grad(V, t, a) - g.grad(V, t, b)
-    info["min_cos_graph"] = float(((gF @ n0) / np.linalg.norm(gF, axis=1)).min()) \
-        if len(V) else np.nan
+    info["truncated"] = int((rim & flags[used]).sum())        # face reaches the lattice edge
+    a, b = cpair
+    if len(V):
+        gF = g.grad(V, geo.t, a) - g.grad(V, geo.t, b)
+        info["min_cos_graph"] = float(((gF @ geo.n0) / np.linalg.norm(gF, axis=1)).min())
+    else:
+        info["min_cos_graph"] = np.nan
+    cl = [(remap[v], c1, c2) for v, c1, c2 in corners if remap[v] >= 0]
     o = g.owner
-    cv = remap[np.arange(len(cpts)) + n_corner0] if cpts else np.zeros(0, np.int64)
-    return FaceMesh(pair=(int(o[a]) + 1, int(o[b]) + 1), cpair=(a, b), V=V, T=T,
-                    active=active, rim=rim, info=info, corner_v=cv,
-                    corner_codes=np.array(ccodes, np.int64).reshape(-1, 2))
+    return FaceMesh(pair=(int(o[a]) + 1, int(o[b]) + 1), cpair=(a, b), V=V, T=T2,
+                    active=active[used], rim=rim, info=info,
+                    corner_v=np.array([v for v, _, _ in cl], np.int64),
+                    corner_codes=np.array([(c1, c2) for _, c1, c2 in cl],
+                                          np.int64).reshape(-1, 2),
+                    uv=UV[used], frame=(geo.p0, geo.n0))
+
+
+def mesh_face(g: GBPD, a: int, b: int, t: float, support: np.ndarray, edge: float = 1.0,
+              margin: float = 4.0, n_bisect: int = 48, rim_refine: int = 4,
+              walls: bool = True, reach: float | None = None) -> FaceMesh:
+    """Fine mesh of the face between copies a and b (owner(a) < owner(b)) at time t, from
+    support points near the face. Pass 1 clips a lifted lattice by the other copies (rim on
+    the exact triple curves, split into `rim_refine` pieces there, so the chords of
+    neighbouring faces along a triple line leave gaps of order (edge / rim_refine)^2 times
+    the line curvature); with `walls`, pass 2 clips by the box walls (`clip_to_box`)."""
+    p0 = support.mean(0)
+    gF0 = g.grad(p0[None], t, a)[0] - g.grad(p0[None], t, b)[0]
+    if len(support) >= 3:
+        n0 = np.linalg.svd(support - p0, full_matrices=False)[2][-1]
+    else:
+        n0 = gF0 / np.linalg.norm(gF0)
+    if gF0 @ n0 < 0:
+        n0 = -n0
+    others = None
+    if reach is not None:                      # competitors near the face only
+        sc = g.params(t)[0]
+        lo_, hi_ = support.min(0) - reach, support.max(0) + reach
+        near = np.all((sc >= lo_) & (sc <= hi_), 1)
+        near[[a, b]] = False
+        others = np.flatnonzero(near)
+    geo = _FaceGeom(g, a, b, t, p0, n0, others)
+    UV, T, edge_lat = _lattice(geo, support, edge, margin)
+    X, ok = geo.lift(UV)
+    info = dict(n_lattice=int(len(UV)))
+    UV, X, T, act, flags, corners = _march(geo, UV, X, ok, T, np.full(len(UV), NONE),
+                                           edge_lat, [], geo.clip_copies, edge, n_bisect,
+                                           info)
+    if rim_refine > 1:
+        UV, X, T, act, flags = _refine_rim(geo, UV, X, T, act, flags, rim_refine,
+                                           lambda c: c >= 0)
+    fm = _finish(g, geo, UV, X, T, act, flags, corners, info, (a, b))
+    if walls:
+        fm = clip_to_box(g, fm, a, b, t, np.zeros(3), lambda k: k, edge=edge,
+                         n_bisect=n_bisect, rim_refine=rim_refine)
+    return fm
+
+
+def clip_to_box(g: GBPD, fm: FaceMesh, a: int, b: int, t: float, shift: np.ndarray,
+                code_map, *, edge: float, n_bisect: int = 48, rim_refine: int = 4) -> FaceMesh:
+    """The part inside the box of the pass-1 face mesh `fm` moved by `shift` (um, a whole
+    number of periods) onto copies (a, b); `code_map` maps the third copies of fm's rim to
+    the moved copies (UNKNOWN when missing). Clip points on a triple line are solved on
+    the triple line and the wall together."""
+    p0, n0 = fm.frame
+    geo = _FaceGeom(g, a, b, t, p0 + shift, n0)
+    X = fm.V + shift
+    act = fm.active.copy()
+    sel = act >= 0
+    act[sel] = [code_map(int(k)) for k in act[sel]]
+    cm = lambda c: code_map(int(c)) if c >= 0 else int(c)
+    corners = [(int(v), cm(c1), cm(c2)) for v, (c1, c2) in zip(fm.corner_v, fm.corner_codes)]
+    info = dict(fm.info)
+    UV, X, T, act, flags, corners = _march(geo, fm.uv, X, np.ones(len(X), bool), fm.T, act,
+                                           np.zeros(len(X), bool), corners, geo.clip_walls,
+                                           edge, n_bisect, info)
+    if rim_refine > 1:
+        UV, X, T, act, flags = _refine_rim(geo, UV, X, T, act, flags, rim_refine,
+                                           lambda c: (c <= WALL) & (c >= WALL - 5))
+    out = _finish(g, geo, UV, X, T, act, flags, corners, info, (a, b))
+    out.info["truncated"] = fm.info["truncated"]
+    return out
 
 
 def _constraint(geo: "_FaceGeom", code: int, x: np.ndarray):
@@ -614,9 +713,11 @@ def _project_curve(geo, x, code, iters: int = 8):
     return x
 
 
-def _refine_rim(geo, V, T, active, r):
-    """Split every rim edge whose two ends share one constraint into r pieces on the exact
-    curve; its triangle becomes a fan from the opposite vertex."""
+def _refine_rim(geo, UV, V, T, active, flags, r, pred):
+    """Split every rim edge whose two ends share one constraint code (selected by `pred`)
+    into r pieces on the exact curve; its triangle becomes a fan from the opposite vertex."""
+    if not len(T):
+        return UV, V, T, active, flags
     ed = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
     key = np.sort(ed, 1)
     ue, inv, ce = np.unique(key, axis=0, return_inverse=True, return_counts=True)
@@ -626,34 +727,35 @@ def _refine_rim(geo, V, T, active, r):
     tri = np.arange(3 * nT) % nT
     loc = np.arange(3 * nT) // nT                         # edge k of the triangle: (k, k+1)
     p, q = ed[:, 0], ed[:, 1]
-    same = (active[p] == active[q]) & (active[p] > NONE + 1)
+    same = (active[p] == active[q]) & pred(active[p])
     sel = np.flatnonzero(is_rim & same)
-    # one refined edge per triangle at most
-    _, first = np.unique(tri[sel], return_index=True)
+    _, first = np.unique(tri[sel], return_index=True)     # one refined edge per triangle
     sel = sel[first]
     if not len(sel):
-        return V, T, active
-    newV, newA = [V], [active]
+        return UV, V, T, active, flags
+    newV, newA, newUV = [V], [active], [UV]
     nxt = len(V)
     out_t = np.ones(nT, bool)
     fans = []
     for code in np.unique(active[p[sel]]):
         ss = sel[active[p[sel]] == code]
         P0, Q0 = V[p[ss]], V[q[ss]]
-        fr = (np.arange(1, r) / r)
+        fr = np.arange(1, r) / r
         X = P0[:, None, :] + fr[None, :, None] * (Q0 - P0)[:, None, :]
-        X = _project_curve(geo, X.reshape(-1, 3), int(code)).reshape(len(ss), r - 1, 3)
+        X = _project_curve(geo, X.reshape(-1, 3), int(code))
         ids = nxt + np.arange(len(ss) * (r - 1)).reshape(len(ss), r - 1)
         nxt += ids.size
-        newV.append(X.reshape(-1, 3))
+        newV.append(X)
+        newUV.append(geo.uv_of(X))
         newA.append(np.full(ids.size, code))
         opp = T[tri[ss], (loc[ss] + 2) % 3]
         chain = np.concatenate([p[ss][:, None], ids, q[ss][:, None]], 1)
         for k in range(r):
             fans.append(np.stack([chain[:, k], chain[:, k + 1], opp], 1))
         out_t[tri[ss]] = False
-    return (np.concatenate(newV), np.concatenate([T[out_t]] + fans),
-            np.concatenate(newA))
+    nnew = nxt - len(V)
+    return (np.concatenate(newUV), np.concatenate(newV), np.concatenate([T[out_t]] + fans),
+            np.concatenate(newA), np.concatenate([flags, np.zeros(nnew, bool)]))
 
 
 # ===================================================================== exact face fields
@@ -689,20 +791,74 @@ class Snapshot:
     info: dict
 
 
-def copy_faces(g: GBPD, t: float, spacing: float = 2.0) -> dict:
-    """Copy pairs (a, b) with owner(a) < owner(b) that share a face in the box, with their
-    support points, grouped by grain pair."""
+def copy_faces(g: GBPD, t: float, spacing: float = 2.0, margin: float = 8.0) -> dict:
+    """Periodic faces seen on a copy-label grid, grouped by grain pair (i, j), i < j. A
+    periodic face is seen as pieces cut by the walls; the pieces are moved back to one
+    frame (support of the whole face). Each entry is (support, translates): the support
+    in the frame where copy a has shift tau = 0, and every translate (a, b, tau) with
+    owner(a) + 1 = i whose support box (grown by `margin` um) meets the box."""
     clab = g.label_grid(t, spacing, copies=True)
     sup = pair_support(clab, g.grid(spacing))
     o = g.owner
-    out = {}
+    index = {tuple(int(x) for x in c): k for k, c in enumerate(g.copies)}
+    whole = {}
     for (a1, b1), (P, c) in sup.items():
         a, b = a1 - 1, b1 - 1
         if o[a] == o[b]:
             continue
         if o[a] > o[b]:
             a, b = b, a
-        out.setdefault((int(o[a]) + 1, int(o[b]) + 1), []).append(((a, b), P))
+        ka, kb = g.copies[a, 1:], g.copies[b, 1:]
+        key = (int(o[a]), int(o[b]), *(int(x) for x in kb - ka))
+        whole.setdefault(key, []).append(P - ka * g.period)
+    shifts = np.stack(np.meshgrid(*[np.arange(-1, 2)] * 3, indexing="ij"), -1).reshape(-1, 3)
+    out = {}
+    for key in sorted(whole):
+        oa, ob, rel = key[0], key[1], np.array(key[2:])
+        P0 = np.concatenate(whole[key])
+        tr = []
+        for tau in shifts:
+            ca = index.get((oa, *(int(x) for x in tau)))
+            cb = index.get((ob, *(int(x) for x in tau + rel)))
+            if ca is None or cb is None:
+                continue
+            Q = P0 + tau * g.period
+            if np.all(Q.max(0) >= g.lo - margin) and np.all(Q.min(0) <= g.hi + margin):
+                tr.append((ca, cb, tau))
+        out.setdefault((oa + 1, ob + 1), []).append((P0, tr))
+    return out
+
+
+def face_meshes(g: GBPD, t: float, support: np.ndarray, translates: list, *,
+                edge: float) -> list:
+    """Meshes of the in-box pieces of one periodic face: pass 1 once on the whole face
+    (translate nearest the box centre, competitors from the full copy set within one cell
+    step), then each translate moved and clipped by the walls."""
+    gf = g.full()
+    findex = {tuple(int(x) for x in c): k for k, c in enumerate(gf.copies)}
+    index = {tuple(int(x) for x in c): k for k, c in enumerate(g.copies)}
+    centre = 0.5 * (g.lo + g.hi)
+    c0 = support.mean(0)
+    a0, b0, tau0 = min(translates, key=lambda x: np.linalg.norm(c0 + x[2] * g.period - centre))
+    fa = findex[tuple(int(x) for x in g.copies[a0])]
+    fb = findex[tuple(int(x) for x in g.copies[b0])]
+    reach = 1.2 * float(g.period.max()) / 2
+    fm = None
+    for margin in (4.0, 12.0, 30.0):              # grow the lattice if the face reaches it
+        fm = mesh_face(gf, fa, fb, t, support + tau0 * g.period, edge=edge, margin=margin,
+                       walls=False, reach=reach)
+        if not fm.info["truncated"]:
+            break
+    out = []
+    for a, b, tau in translates:
+        d = tau - tau0
+
+        def cmap(k, d=d):
+            c = gf.copies[k]
+            return index.get((int(c[0]), *(int(x) for x in c[1:] + d)), UNKNOWN)
+        m = clip_to_box(g, fm, a, b, t, d * g.period, cmap, edge=edge)
+        if len(m.T):
+            out.append(m)
     return out
 
 
@@ -715,30 +871,26 @@ def snapshot(g: GBPD, t: float, *, edge: float = 1.0, support_spacing: float = 2
     pairs = [tuple(int(x) for x in p) for p in pairs]
     F = len(pairs)
     meshes, mface, fields = [], [], []
-    area, flux, kap, vstd = (np.zeros(F) for _ in range(4))
+    area, flux, kap = (np.zeros(F) for _ in range(3))
     pl = np.zeros((F, 3))
     vsum2 = np.zeros(F)
     missing = [p for p in pairs if p not in cf]
     for f, p in enumerate(pairs):
-        for (a, b), P in cf.get(p, []):
-            for margin in (4.0, 12.0, 30.0):         # grow the lattice if the face reaches it
-                m = mesh_face(g, a, b, t, P, edge=edge, margin=margin)
-                if not m.info["truncated"]:
-                    break
-            if not len(m.T):
-                continue
-            fv = vertex_fields(g, a, b, t, m.V)
-            av = tri_area_vec(m.V, m.T)
-            ar = np.linalg.norm(av, axis=1)
-            vt = fv["v"][m.T].mean(1)
-            area[f] += ar.sum()
-            flux[f] += (ar * vt).sum()
-            vsum2[f] += (ar * vt * vt).sum()
-            kap[f] += (ar * fv["kappa"][m.T].mean(1)).sum()
-            pl[f] += av.sum(0)
-            meshes.append(m)
-            mface.append(f)
-            fields.append(fv)
+        for P0, tr in cf.get(p, []):
+            for m in face_meshes(g, t, P0, tr, edge=edge):
+                a, b = m.cpair
+                fv = vertex_fields(g, a, b, t, m.V)
+                av = tri_area_vec(m.V, m.T)
+                ar = np.linalg.norm(av, axis=1)
+                vt = fv["v"][m.T].mean(1)
+                area[f] += ar.sum()
+                flux[f] += (ar * vt).sum()
+                vsum2[f] += (ar * vt * vt).sum()
+                kap[f] += (ar * fv["kappa"][m.T].mean(1)).sum()
+                pl[f] += av.sum(0)
+                meshes.append(m)
+                mface.append(f)
+                fields.append(fv)
     with np.errstate(invalid="ignore", divide="ignore"):
         kap = kap / area
         vm = flux / area
@@ -746,7 +898,7 @@ def snapshot(g: GBPD, t: float, *, edge: float = 1.0, support_spacing: float = 2
         pl = pl / np.linalg.norm(pl, axis=1, keepdims=True)
     info = dict(missing=missing, n_copy_faces=len(meshes),
                 truncated=int(sum(m.info["truncated"] for m in meshes)),
-                unliftable=int(sum(m.info["unliftable"] for m in meshes)),
+                unliftable=int(sum(m.info.get("unliftable", 0) for m in meshes)),
                 min_cos_graph=float(min(m.info["min_cos_graph"] for m in meshes)),
                 n_tri=int(sum(len(m.T) for m in meshes)))
     return Snapshot(t=t, pairs=np.asarray(pairs, np.int64).reshape(-1, 2), meshes=meshes,
@@ -755,23 +907,27 @@ def snapshot(g: GBPD, t: float, *, edge: float = 1.0, support_spacing: float = 2
 
 
 def interval_integrals(g: GBPD, t0: float, t1: float, pairs, *, n_sub: int = 4,
-                       order: int = 3, edge: float = 2.0) -> dict:
+                       order: int = 3, edge: float = 2.0,
+                       support_spacing: float = 2.0) -> dict:
     """Composite Gauss-Legendre integrals over [t0, t1] per face: displacement
     D = int (flux / area) dt (as the T1 tracker accumulates it), swept volume
-    V = int flux dt and the time-mean area."""
+    V = int flux dt and the time-mean area; `ft_max` is the largest |dF/dt| met on the
+    faces (um^2 per interval), which bounds how fast a label can change."""
     xg, wg = np.polynomial.legendre.leggauss(order)
     F = len(pairs)
     D, V, Abar = np.zeros(F), np.zeros(F), np.zeros(F)
+    ft = 0.0
     h = (t1 - t0) / n_sub
     for k in range(n_sub):
         for x, w in zip(xg, wg):
             tq = t0 + k * h + 0.5 * h * (x + 1)
-            sn = snapshot(g, tq, edge=edge, pairs=pairs)
+            sn = snapshot(g, tq, edge=edge, pairs=pairs, support_spacing=support_spacing)
             ww = 0.5 * h * w
             V += ww * sn.flux
             D += ww * sn.flux / np.maximum(sn.area, 1e-300)
             Abar += ww * sn.area / (t1 - t0)
-    return dict(D=D, V=V, Abar=Abar)
+            ft = max(ft, max(float(np.abs(f["v"] * f["gnorm"]).max()) for f in sn.fields))
+    return dict(D=D, V=V, Abar=Abar, ft_max=ft)
 
 
 # ===================================================================== junctions
@@ -944,3 +1100,100 @@ def exact_experiment_class():
             t = float(state.time)
             return lambda p: g.labels(np.asarray(p) / MM, t)
     return GBPDExperiment
+
+
+# ===================================================================== checks
+def exchange_volumes(g: GBPD, t0: float, t1: float, gap_bound: float, *, n_sub: int = 8,
+                     spacing: float = 0.8, lab1: np.ndarray | None = None) -> dict:
+    """Net volume each grain pair exchanges over [t0, t1], counted on the voxel-centre grid
+    at n_sub + 1 equally spaced times: a voxel whose label goes from j to i adds its volume
+    to face (i, j) (i < j, positive when i grows), from i to j subtracts it. Labels after
+    t0 are evaluated only where the gap between the two smallest phi of different grains
+    is below `gap_bound` (um^2); with `lab1` (labels at t1) the voxels outside that band
+    that change label are counted (should be 0). A voxel that passes through a third
+    grain within one sub-step is charged to the wrong face: that error falls as 1/n_sub."""
+    cz, cy, cx = g.grid(spacing)
+    yy, xx = np.meshgrid(cy, cx, indexing="ij")
+    taus = np.linspace(t0, t1, n_sub + 1)
+    o = g.owner
+    base = g.n_grains + 1
+    acc = np.zeros(base * base)
+    s0, s1 = g.params(t0)[0][:, 0], g.params(t1)[0][:, 0]
+    n_band = n_out = 0
+    for k, z in enumerate(cz):
+        pts = np.stack([np.full(yy.size, z), yy.ravel(), xx.ravel()], 1)
+        use = np.union1d(g.slab_copies(s0, z), g.slab_copies(s1, z))
+        ou = o[use]
+        ph = g.phi(pts, t0, use)
+        am = ph.argmin(1)
+        L0 = ou[am]
+        best = ph[np.arange(len(am)), am]
+        ph[ou[None, :] == L0[:, None]] = np.inf
+        band = ph.min(1) - best < gap_bound
+        n_band += int(band.sum())
+        P, prev = pts[band], L0[band]
+        for tau in taus[1:]:
+            cur = ou[g.phi(P, tau, use).argmin(1)]
+            ch = cur != prev
+            a_, b_ = prev[ch], cur[ch]
+            lo_, hi_ = np.minimum(a_, b_), np.maximum(a_, b_)
+            np.add.at(acc, lo_ * base + hi_, np.where(b_ == lo_, 1.0, -1.0))
+            prev = cur
+        if lab1 is not None:
+            L1 = L0.copy()
+            L1[band] = prev
+            n_out += int((lab1[k].ravel() - 1 != L1)[~band].sum())
+    nz = np.flatnonzero(acc)
+    vol = {(int(c // base) + 1, int(c % base) + 1): float(acc[c]) * spacing ** 3 for c in nz}
+    return dict(volume=vol, band_fraction=n_band / (len(cz) * yy.size),
+                outside_band_changes=n_out if lab1 is not None else None)
+
+
+def rate_basis(g: GBPD, t: float, X: np.ndarray, c: int) -> np.ndarray:
+    """d phi_c / dt at points X as a linear function of the owner's 10 rates
+    (ds (3), dw, dA entries in SYM order): returns (P, 10)."""
+    s, w, A, *_ = g.params(t)
+    d = X - s[c]
+    B = np.empty((len(X), 10))
+    B[:, :3] = -2 * d @ A[c]
+    B[:, 3] = -1.0
+    for k, (i, j) in enumerate(SYM):
+        B[:, 4 + k] = d[:, i] * d[:, j] * (1.0 if i == j else 2.0)
+    return B
+
+
+def grain_rates(g: GBPD, t: float) -> np.ndarray:
+    """True per-grain rates (N, 10) in the order of `rate_basis`."""
+    _, _, _, ds, dw, dA = g.grain_params(t)
+    return np.concatenate([ds, dw[:, None], np.stack([dA[:, i, j] for i, j in SYM], 1)], 1)
+
+
+def rate_design(g: GBPD, sn: Snapshot, n_patch: int = 30, seed: int = 0) -> dict:
+    """Linear map from the per-grain rates (10 N) to (a) the area-weighted mean normal
+    velocity of every face (rows of M) and (b) the normal velocity at `n_patch` random
+    vertices per face (rows of Mp), on the snapshot's meshes."""
+    N, F = g.n_grains, len(sn.pairs)
+    M = np.zeros((F, 10 * N))
+    rng = np.random.default_rng(seed)
+    prow, pval, pface = [], [], []
+    o = g.owner
+    per_face = {}
+    for f, m, fv in zip(sn.mface, sn.meshes, sn.fields):
+        a, b = m.cpair
+        Ba, Bb = rate_basis(g, sn.t, m.V, a), rate_basis(g, sn.t, m.V, b)
+        R = np.zeros((len(m.V), 10 * N))
+        R[:, 10 * o[a]:10 * o[a] + 10] -= Ba / fv["gnorm"][:, None]
+        R[:, 10 * o[b]:10 * o[b] + 10] += Bb / fv["gnorm"][:, None]
+        ar = np.linalg.norm(tri_area_vec(m.V, m.T), axis=1)
+        M[f] += (ar[:, None] * R[m.T].mean(1)).sum(0)
+        per_face.setdefault(f, []).append((R, fv["v"]))
+    M /= sn.area[:, None]
+    for f in range(F):
+        R = np.concatenate([r for r, _ in per_face[f]])
+        v = np.concatenate([x for _, x in per_face[f]])
+        pick = rng.choice(len(R), size=min(n_patch, len(R)), replace=False)
+        prow.append(R[pick])
+        pval.append(v[pick])
+        pface.append(np.full(len(pick), f))
+    return dict(M=M, rates=grain_rates(g, sn.t).ravel(), Mp=np.concatenate(prow),
+                vp=np.concatenate(pval), pface=np.concatenate(pface))
