@@ -198,3 +198,65 @@ decisions", https://claude.ai/artifact/QAGM9NGTZ7Q5FmtMaA8QNH) left open onto v2
 | Q5 use the published 2021 archive for a cross-dataset run | after E1 | open (Frankie) |
 | Q6 code location | python/ggm/motion/, scripts/boundary_motion/ | done |
 | design facts: faces as unit; d = -(signed distance to the same boundary in the next state), the same sign as D-N23; mixture of modes plus broad background plus outlier component by EM; noise budget mesh 1.29 um from voxel boundary against about 3 um per interval; the 2021 study used whole-voxel translation, no rotation, unsigned velocity; tests: isotropy, network coupling against a shuffle null, raw-image fit; never rank a method by a velocity-curvature statistic | M1 model, R4, E0/E1 tests; the ranking rule is a standing rule of v2 | recorded |
+
+## R1: mesh baseline and head-to-head
+
+**Goal.** The reconstruction baseline: the production mesher on virtual-experiment voxels of
+the T0 and T1 beds, face displacement by mesh-to-mesh signed distance, curvature by the
+Monge-patch (jet fitting) estimator ported from the original analysis code, scored by the
+evaluator; then the head-to-head with D1 and D3 deferred to R1 by D-N38.
+**Deliverables** (new `python/ggm/motion/recon_r1.py`, scripts `scripts/boundary_motion/r1/`):
+1. Mesh each measured state with the production arm (D-N4; binary
+   `/Users/sfli/Research/GrainGrowth/build/mesher/xdm_mesh`, read-only; see the repo's mesh
+   loop scripts for how inputs are written) or, if the mesher cannot run on small synthetic
+   boxes in minutes, a documented stand-in (marching cubes on the labels) with the reason logged.
+2. Per-face and per-patch signed normal displacement between consecutive meshes, signs per
+   D-N23 (old design fact: d = -(signed distance to the same boundary in the next state)).
+3. Monge-patch curvature ported from `XDM_Monge.h` / `GrainCurvatureEst.h` (originals in
+   /Users/sfli/Research/IceNine/XDM++/mesh/XDM_Mesh/, read-only) to Python (CGAL's
+   Monge_via_jet_fitting logic: local quadric or cubic fit in a principal frame).
+4. Error maps over R/h and v dt / h on T0 flows and shapes and T1 geometries (including the T1v
+   driven Voronoi cluster) at h = 4 and 2 um, and the head-to-head table against D1 (l1local,
+   l1face, smooth arms) and D3 (off arm, r = 2-3 h) on the same beds, seeds and lags.
+**Judging rule.** Baseline numbers fixed (face displacement RMS/bias, face curvature RMS/bias,
+surface distance mean/p95, with intervals) on every bed; the head-to-head names the better
+family per regime for displacement and for curvature; the plan's two early hypotheses (D1 with
+D2 beats mesh differencing for face-mean velocity at v dt near one voxel; D3 beats Monge-patch
+curvature at R/h under 8) are each confirmed or refuted with intervals. Whole study under an
+hour. **Budget** 2 hours of runs; implementer Opus.
+
+## D4: Eulerian level-set estimators
+
+**Goal.** kappa and v on the grid without a mesh: per grain a smoothed indicator or signed
+distance phi, kappa = div(grad phi/|grad phi|) (sign per D-N23), v = -(d phi/dt)/|grad phi| in a
+narrow band, averaged per face. **Deliverables** (new `python/ggm/motion/direct_d4.py`,
+scripts `scripts/boundary_motion/d4/`): the estimator with an explicit smoothing scale, an error
+study over the T0 and T1 beds at h = 4 and 2 um sweeping the scale, compared with D1 and D3 at
+their recommended settings. **Judging rule.** Scored by the evaluator with intervals over R/h,
+v dt / h and smoothing scale; best scale named; measured error scaling compared with the
+error-model expectation; behaviour at triple junctions reported; under 30 minutes.
+**Budget** 2 hours of runs; implementer Opus.
+
+## T2: intermediate simulator (threshold dynamics)
+
+**Goal.** 100 to 500 grains with per-pair mobility and energy drawn from a property model,
+topology changes allowed, groundtruth in the I0 format (D-N10: multiphase threshold dynamics,
+FFT first, local real-space kernel if FFT is not needed or too slow, level set as fallback).
+**Deliverables** (new `python/ggm/motion/t2/`, scripts `scripts/boundary_motion/t2/`, tests):
+1. Multiphase threshold dynamics (Esedoglu-Otto style for arbitrary surface tensions and
+   mobilities) on a grid 4 to 8 times finer than h, 128^3 at the measurement scale target;
+   seeds from Voronoi or Laguerre, orientations from a texture, M and gamma from
+   `ggm.motion.properties` (classes over misorientation).
+2. Groundtruth per snapshot: fine labels, per-face area, mean normal velocity and curvature
+   (from the fine fields, with their error measured by a refinement study), grain volumes and
+   rates, events (faces and grains that vanish), property model in the header.
+3. Snapshots at intervals giving v dt / h near 1 at h = 4 um.
+**Judging rule (G-sim for T2).** At 100 to 500 grains: MacPherson-Srolovitz per grain within a
+stated tolerance; equal-energy junction angles near 120 degrees (stated tolerance at the grid
+resolution); convergence of face velocity and curvature groundtruth under grid refinement with
+a stated error; volume conservation; parabolic growth (mean R^2 linear in t) and a stable size
+distribution over the run for the isotropic case; each run at most 30 minutes, never hours;
+unequal mobilities shown to change face velocities as assigned. **Budget** 3 hours of runs;
+implementer Fable 5.2 (complex step). **Stop rule.** If threshold dynamics cannot meet the
+junction or refinement clauses in budget, report the measured errors and propose the level-set
+fallback rather than continuing.
