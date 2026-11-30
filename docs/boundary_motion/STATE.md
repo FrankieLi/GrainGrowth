@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N80, N64-N68 reserved for T2, N72-N79 for R2, R3) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N85, N64-N68 reserved for T2, N72-N75 for R2, N82-N84 for D5) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -19,7 +19,10 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Position (2026-11-30, 09:00 UTC)
 
-- Merged and pushed: I0, T0, T1, O1, T1v, D1, D3, D4, R1.
+- Merged and pushed: I0, T0, T1, O1, T1v, D1, D3, D4, R1, R3.
+- R3: mesh-smooth (local-linear fit of mesher feature edges) best for triple-line position on
+  networks; the 120-degree wedge is biased about 0.16 h where energies differ; the D3/D4 network
+  curvature floor is mostly coverage (interior vs whole face), not removed by extrapolation.
 - R1: D3 beats Monge curvature on every curved bin; closest-point mesh differencing is 4% short
   (D1 beats it at h 4); the post-hoc ray arm ties D1 at h 4 and wins at h 2. Mesher drops small
   enclosed grains with --init image; centroid fallback (N70).
@@ -37,13 +40,13 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- T2 (gg-bm-t2), R2 (gg-bm-r2), R3 (gg-bm-r3). Subagents return findings text; the loop
+- T2 (gg-bm-t2), R2 (gg-bm-r2), D5 (gg-bm-d5). Subagents return findings text; the loop
   commits it.
 
 ## Next action
 
-1. Review and merge T2, R2, R3 as they report.
-2. Then D5 (band fit), S1 (phase-2 synthesis); after T2: M1, D6, R4.
+1. Review and merge T2, R2, D5 as they report.
+2. Then S1 (phase-2 synthesis); after T2: M1, D6, R4.
 
 ## Waiting on the owner
 

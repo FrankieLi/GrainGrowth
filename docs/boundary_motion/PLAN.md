@@ -298,3 +298,18 @@ tricrystal, four-grain, Voronoi and driven Voronoi cases at h = 4 and 2 um, plus
 energy tricrystal for A3b's bias; best arm named per case; the junction-aware face mean's effect
 on the network floor reported for D3, D4 and the mesh; under an hour of compute. **Budget**
 2 hours of runs; implementer Opus.
+
+## D5: parametric band fit per face
+
+**Goal.** Per face, fit a low-order surface plus a displacement (and curvature) directly to the
+voxel labels in a band around the face, with an error bar from the fit itself.
+**Deliverables** (new `python/ggm/motion/direct_d5.py`, scripts `scripts/boundary_motion/d5/`):
+per face a local frame (from the labels), a quadric (or constant-curvature) height model whose
+sub-voxel offset and curvature are fitted to the two-label occupancy of the voxels in a band
+(likelihood of the partial-volume or centre-point labels given the surface), jointly over two
+states for displacement; calibrated per-face uncertainties; junction-aware handling (mask or
+truncate the band near third grains, per R3). **Judging rule.** Scored by the evaluator like the
+other arms on the T0 and T1 beds at h = 4 and 2 um (same beds, seeds and lags as D1, D3, D4,
+compared on equal coverage); per-face error bars calibrated (coverage of nominal 68% and 95%
+intervals within 5 points, z-score spread near 1); cost reported; under an hour of compute.
+**Budget** 2 hours of runs; implementer Opus.
