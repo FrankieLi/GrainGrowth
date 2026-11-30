@@ -310,7 +310,8 @@ class Run:
                         self.kept.append(st)
                     if log:
                         log(f"state {summ['index']} t={summ['time']:.4g} steps={summ['steps']} "
-                            f"grains={len(summ['grains'].grain_id)} faces={len(summ['faces'].pair)}")
+                            f"grains={len(summ['grains'].grain_id)} "
+                            f"faces={len(summ['faces'].pair)}")
                     self.prev, self.pending = self.pending, None
                     index += 1
                     if index >= cfg.n_states:

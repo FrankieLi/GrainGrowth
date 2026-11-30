@@ -102,7 +102,8 @@ class ThresholdDynamics:
         m = np.array(m_tab, float)
         m_lo = float(m[off].min()) if m_lo is None else float(m_lo)
         m_hi = float(m[off].max()) if m_hi is None else float(m_hi)
-        self.n_clipped = int(((m[off] < m_lo * (1 - 1e-12)) | (m[off] > m_hi * (1 + 1e-12))).sum() // 2)
+        out = (m[off] < m_lo * (1 - 1e-12)) | (m[off] > m_hi * (1 + 1e-12))
+        self.n_clipped = int(out.sum() // 2)
         m = np.clip(m, m_lo, m_hi)
         self.m_tab = m
         self.gamma_tab = np.array(gamma_tab, float)
