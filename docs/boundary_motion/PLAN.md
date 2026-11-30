@@ -172,3 +172,29 @@ r/h; the measured scaling of the error with r and h compared with the analytic e
 (bias ~ r^2 terms, noise ~ h^2 / r^3 or as derived); best r per R/h named; under 30 minutes.
 The head-to-head with mesh Monge-patch curvature is R1's job (D-N38). **Budget** 2 hours of
 runs; implementer Opus.
+
+## Carried over from the v1 plan and its working doc (2026-11-30)
+
+The branch `boundary-motion-plan` is already contained in this track (4ed2f71, 0f1e878), so
+nothing is merged; this section maps what its working doc ("Boundary motion: plan and
+decisions", https://claude.ai/artifact/QAGM9NGTZ7Q5FmtMaA8QNH) left open onto v2 steps
+(decision D-20261130-N54).
+
+| v1 item | v2 home | status |
+|---|---|---|
+| gap 1: registration by model residual, joint fit of transform and modes (doc 10.2-10.3) | R4 gains arm "joint fit" (transform and mixture fitted together), scored after M1 like the other arms | added to R4 |
+| gap 2: end checks, no rigid motion left in the residuals; triple-line Frechet near the largest normal displacement | G-reg gains "residual rigid motion zero within its error"; the Frechet check goes to R3 (junctions) and E1 | added to R4, R3, E1 |
+| gap 3: lag analysis to separate scatter from noise and steady from diffusive motion (doc 7) | assumption A4 (long-time smoothness, lag analysis) and the simulator's short-time fluctuation knob | already in v2 |
+| gap 4: pooled intervals assume constant velocity; fit each interval and compare | M1 and E1 report per-interval fits beside the pooled fit | added to M1, E1 |
+| gap 5: censoring, vanished boundaries bias toward slow velocities without a survival term (doc 8) | M1 survival term, fed by groundtruth events (T2) and flagged events in the data | already in M1; T2 must record vanish events |
+| gap 6: "end to end" means two things | "joint fit" = registration and modes fitted together on meshes or voxels; "direct fit to raw images" = topic 2 | naming fixed here |
+| B0 approve v1 plan | superseded by D-N8 (v2 approved) | closed |
+| B1 unit of analysis: faces | v2 makes faces against patches an experiment (M1); faces stay the working unit until M1 decides | open until M1 |
+| B2 rotation anchor: lattice orientations of matched grains | R4 arm "lattice anchor" beside the shape-only arms; recommended in v1 | added to R4 |
+| Q0 Anneal1-5 source | D-N20, at E1 | open (Frankie) |
+| Q1 same scans as Bhattacharya 2021? (layer spacing says yes; 5.6 um triangles vs 2.3 um voxels and grain counts differ) | decides whether the replication at the end compares data or only methods | open (Frankie) |
+| Q2, Q3 cylinder exterior inside (radius about 497 um, edge wanders +-40 um, centre drift under 0.1 um per layer, layers 22-45 about 15 um narrower and noisier); no fiducial or end face, axial shift from the grains | inputs to T3 (Anneal0-seeded simulator) and R4 (6-DOF registration: the cylinder fixes 4, the grains the rest) | recorded |
+| Q4 reanalysis only or new scans | P0 | open (Frankie), not needed before P0 |
+| Q5 use the published 2021 archive for a cross-dataset run | after E1 | open (Frankie) |
+| Q6 code location | python/ggm/motion/, scripts/boundary_motion/ | done |
+| design facts: faces as unit; d = -(signed distance to the same boundary in the next state), the same sign as D-N23; mixture of modes plus broad background plus outlier component by EM; noise budget mesh 1.29 um from voxel boundary against about 3 um per interval; the 2021 study used whole-voxel translation, no rotation, unsigned velocity; tests: isotropy, network coupling against a shuffle null, raw-image fit; never rank a method by a velocity-curvature statistic | M1 model, R4, E0/E1 tests; the ranking rule is a standing rule of v2 | recorded |
