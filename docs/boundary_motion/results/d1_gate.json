@@ -1,0 +1,45 @@
+{
+ "every_arm_scored": true,
+ "beds": [
+  "cylinder_shrink",
+  "plane_slow",
+  "plane_static",
+  "plane_translate",
+  "sphere_shrink",
+  "t1_cylinder",
+  "t1_four_grains",
+  "t1_sphere",
+  "t1_tricrystal",
+  "t1_voronoi"
+ ],
+ "spacings_um": [
+  2.0,
+  4.0
+ ],
+ "best_arm_overall_lag1": {
+  "2.0": "l1local",
+  "4.0": "l1local"
+ },
+ "best_arm_planes_lag1": {
+  "2.0": "l1face",
+  "4.0": "l1face"
+ },
+ "gbias_lag1_plane_best_arm": {
+  "plane_slow h2": true,
+  "plane_slow h4": true,
+  "plane_static h2": true,
+  "plane_static h4": true,
+  "plane_translate h2": true,
+  "plane_translate h4": true
+ },
+ "gbias_lag1_overall_best_arm": {
+  "plane_slow h2": false,
+  "plane_slow h4": false,
+  "plane_static h2": true,
+  "plane_static h4": true,
+  "plane_translate h2": false,
+  "plane_translate h4": false
+ },
+ "gbias_plane_best_arm_all_lags_pass": false,
+ "runtime_under_30_min": true
+}
