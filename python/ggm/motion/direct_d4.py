@@ -51,6 +51,10 @@ from .evaluate import EstimatorOutput
 
 ARMS = ("ind", "sd")
 SAT = 1.0 - 1e-6          # |phi| above this is saturated (ind arm)
+# Gaussian kernels are cut at TRUNCATE sigma. At 4 sigma (scipy's default) the truncated
+# second-derivative kernels bend the level set of a plane: kappa -2.5e-4 per um at h = 2 um
+# (ind arm), as large as the curvature of an 80 um sphere times 1%; at 6 sigma it is gone.
+TRUNCATE = 6.0
 
 
 # ------------------------------------------------------------------------ fields
@@ -84,12 +88,12 @@ class GrainFields:
 
     @property
     def shape(self):
-        return self.f.shape[1:]
+        return self.edt.shape[1:]
 
 
 def grain_fields(labels: np.ndarray, spacing, origin, sigma_vox: float, arm: str = "sd",
                  *, edt: np.ndarray | None = None, grains=None,
-                 truncate: float = 4.0) -> GrainFields:
+                 truncate: float = TRUNCATE) -> GrainFields:
     """Smoothed field per grain (label > 0). Pass `edt` (G, ...) from an earlier call on the
     same labels to skip the distance transforms."""
     if arm not in ARMS:
@@ -104,8 +108,8 @@ def grain_fields(labels: np.ndarray, spacing, origin, sigma_vox: float, arm: str
     grains = np.asarray(grains)
     G = len(grains)
     f = np.empty((G,) + labels.shape, np.float32)
-    E = np.empty_like(f) if edt is None else edt
-    clip = float(4 * truncate * sigma_vox + 8)
+    E = np.empty_like(f) if edt is None else np.asarray(edt, np.float32)
+    clip = float(truncate * sigma_vox + 12)       # beyond the band plus the kernel support
     src = []
     for k, g in enumerate(grains):
         chi = labels == g
@@ -188,7 +192,7 @@ _DERIVS = ((0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1), (2, 0, 0), (0, 2, 0), (0,
            (1, 1, 0), (1, 0, 1), (0, 1, 1))
 
 
-def _derivatives(src: np.ndarray, sigma: float, truncate: float = 4.0) -> dict:
+def _derivatives(src: np.ndarray, sigma: float, truncate: float = TRUNCATE) -> dict:
     """All derivatives of order <= 2 of G_sigma * src, by separable 1D Gaussian derivative
     passes with shared intermediates (19 passes instead of 30). Keys (oz, oy, ox)."""
     kw = dict(sigma=sigma, mode="nearest", truncate=truncate)
@@ -207,7 +211,23 @@ def _derivatives(src: np.ndarray, sigma: float, truncate: float = 4.0) -> dict:
     return out
 
 
-def smoothing_correction(kappa, kk2, t_heat, offset=0.0, n_iter: int = 4):
+def _principal(kappa, kk2):
+    """Principal curvatures from their sum and the sum of their squares."""
+    disc = np.sqrt(np.clip(2 * kk2 - kappa ** 2, 0, None))
+    return (kappa + disc) / 2, (kappa - disc) / 2
+
+
+def transport(kappa, kk2, offset):
+    """Curvatures of the level set through a point carried `offset` (mm along the normal
+    i -> j, the point's position relative to the zero level) back to the zero level: a
+    parallel surface at offset s has k_i(s) = k_i / (1 - k_i s). Returns (kappa, kk2)."""
+    k1, k2 = _principal(np.asarray(kappa, float), np.asarray(kk2, float))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        k1, k2 = k1 / (1 + k1 * offset), k2 / (1 + k2 * offset)
+    return k1 + k2, k1 ** 2 + k2 ** 2
+
+
+def smoothing_correction(kappa, kk2, t_heat, n_iter: int = 4):
     """Undo the level-set shift of Gaussian smoothing.
 
     Smoothing by a Gaussian of variance sigma^2 moves the zero level along the normal by
@@ -215,22 +235,36 @@ def smoothing_correction(kappa, kk2, t_heat, offset=0.0, n_iter: int = 4):
     times; the same for the indicator and for the signed distance). The measured level set
     is then the parallel surface at offset t, whose principal curvatures are
     k'_i = k_i / (1 - k_i t). Given the measured kappa' = k'_1 + k'_2 and k'_1^2 + k'_2^2,
-    solve k_i = k'_i / (1 + k'_i t), kappa = k_1 + k_2, t = t_heat kappa by fixed point.
-    `offset` (mm along the normal i -> j) is where the point sits relative to the measured
-    zero level; its level set's curvatures are first carried to the zero level by the same
-    parallel-surface rule."""
+    solve k_i = k'_i / (1 + k'_i t), kappa = k_1 + k_2, t = t_heat kappa by fixed point."""
     kappa = np.asarray(kappa, float)
-    K = (kappa ** 2 - kk2) / 2                       # Gaussian curvature k'_1 k'_2
-    disc = np.sqrt(np.clip(kappa ** 2 - 4 * K, 0, None))
-    k1, k2 = (kappa + disc) / 2, (kappa - disc) / 2
-    with np.errstate(invalid="ignore", divide="ignore"):
-        k1, k2 = k1 / (1 + k1 * offset), k2 / (1 + k2 * offset)
-    kappa = k1 + k2
+    k1, k2 = _principal(kappa, np.asarray(kk2, float))
     out = kappa.copy()
     for _ in range(n_iter):
         t = t_heat * out
         with np.errstate(invalid="ignore", divide="ignore"):
             out = k1 / (1 + k1 * t) + k2 / (1 + k2 * t)
+    return out
+
+
+def face_kk2(pair, w, kappa0, kk2, use):
+    """Per point, its face's sum of squared principal curvatures with the noise removed:
+    per-voxel noise adds its variance to kk2 (independent noise of equal variance v in k1 and
+    k2 adds 2 v to kk2 and to var(kappa)), so kk2_face = mean(kk2) - var(kappa), bounded
+    below by mean(kappa)^2 / 2. Means are band-weighted over the points `use`."""
+    out = np.full(len(kappa0), np.nan)
+    ok = use & np.isfinite(kappa0) & np.isfinite(kk2) & (w > 0)
+    if not ok.any():
+        return out
+    key = pair[:, 0] * 1_000_003 + pair[:, 1]
+    u, inv = np.unique(key[ok], return_inverse=True)
+    W = np.bincount(inv, weights=w[ok], minlength=len(u))
+    mk = np.bincount(inv, weights=w[ok] * kappa0[ok], minlength=len(u)) / W
+    mk2 = np.bincount(inv, weights=w[ok] * kappa0[ok] ** 2, minlength=len(u)) / W
+    mkk = np.bincount(inv, weights=w[ok] * kk2[ok], minlength=len(u)) / W
+    face = np.maximum(mkk - (mk2 - mk ** 2), mk ** 2 / 2)
+    pos = np.searchsorted(u, key)
+    hit = (pos < len(u)) & (u[np.minimum(pos, len(u) - 1)] == key)
+    out[hit] = face[pos[hit]]
     return out
 
 
@@ -243,7 +277,8 @@ class BandPoints:
     x: np.ndarray             # (N,) voxels, positive in i
     w: np.ndarray             # (N,) band weight
     kappa: np.ndarray         # (N,) 1/mm, D-N23
-    kappa_c: np.ndarray       # (N,) 1/mm, with the smoothing shift undone
+    kappa_c: np.ndarray       # (N,) 1/mm, at the zero level with the smoothing shift undone
+                              # (face_kk2 per face, smoothing_correction per point)
     normal: np.ndarray        # (N, 3) unit, i -> j
     dist_j: np.ndarray        # (N,) voxels to the nearest third grain
     dist_wall: np.ndarray     # (N,) voxels to the grid edge
@@ -287,7 +322,7 @@ def local_derivatives(gf: GrainFields, pf: PairField, idx: np.ndarray, hessian: 
             D = {}
             for key in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
                 D[key] = ndimage.gaussian_filter(gf.src[k], gf.sigma_vox, order=key,
-                                                 mode="nearest", truncate=4.0)
+                                                 mode="nearest", truncate=TRUNCATE)
         for a, key in enumerate(((1, 0, 0), (0, 1, 0), (0, 0, 1))):
             gvec[sel, a] += s * D[key].ravel()[ii] / h
         if hessian:
@@ -301,10 +336,10 @@ def local_derivatives(gf: GrainFields, pf: PairField, idx: np.ndarray, hessian: 
     return gvec, Hm
 
 
-def curvature_from_derivatives(gvec, Hm, t_heat, offset=0.0):
-    """(kappa, kappa_c, normal i -> j) from grad phi and Hess phi (phi positive in i);
-    kappa is the curvature of the level set through the point, kappa_c that of the true
-    surface (carried over `offset` mm to the zero level, then the smoothing shift undone)."""
+def curvature_from_derivatives(gvec, Hm, offset=0.0):
+    """From grad phi and Hess phi (phi positive in i): (kappa, kappa0, kk2_0, normal i -> j),
+    kappa the curvature of the level set through the point, kappa0 and kk2_0 its curvature
+    and squared principal curvatures carried `offset` mm to the zero level (transport)."""
     g2 = (gvec ** 2).sum(1)
     gn = np.sqrt(g2)
     trH = np.trace(Hm, axis1=1, axis2=2)
@@ -317,7 +352,8 @@ def curvature_from_derivatives(gvec, Hm, t_heat, offset=0.0):
         P = np.eye(3)[None] - nn[:, :, None] * nn[:, None, :]
         S = P @ Hm @ P / gn[:, None, None]
         kk2 = (S ** 2).sum((1, 2))
-    return kappa, smoothing_correction(kappa, kk2, t_heat, offset), normal
+    k0, kk0 = transport(kappa, kk2, offset)
+    return kappa, k0, kk0, normal
 
 
 def grad_x_from_phi(gf: GrainFields, pf: PairField, idx: np.ndarray, gvec: np.ndarray):
@@ -341,16 +377,20 @@ def curvature_points(gf: GrainFields, pf: PairField, band: np.ndarray, gvec, Hm,
     """BandPoints at `band` from derivatives already gathered there."""
     h = gf.h
     x = pf.x[band].astype(float)
-    kappa, kappa_c, normal = curvature_from_derivatives(gvec, Hm, (gf.sigma_vox * h) ** 2 / 2,
-                                                        offset=-x * h)
+    kappa, k0, kk0, normal = curvature_from_derivatives(gvec, Hm, offset=-x * h)
     zyx = np.stack(np.unravel_index(band, gf.shape), 1)
-    return BandPoints(idx=band, points=gf.origin + h * zyx,
-                      pair=np.stack([gf.grains[pf.p[band]], gf.grains[pf.q[band]]],
-                                    1).astype(np.int64),
-                      x=x, w=window(x, B), kappa=kappa, kappa_c=kappa_c, normal=normal,
-                      dist_j=pf.dist_j[band].astype(float),
-                      dist_wall=wall_distance(gf.shape, band),
-                      h=h, sigma_vox=gf.sigma_vox, B=B, arm=gf.arm)
+    bp = BandPoints(idx=band, points=gf.origin + h * zyx,
+                    pair=np.stack([gf.grains[pf.p[band]], gf.grains[pf.q[band]]],
+                                  1).astype(np.int64),
+                    x=x, w=window(x, B), kappa=kappa, kappa_c=np.full(len(band), np.nan),
+                    normal=normal, dist_j=pf.dist_j[band].astype(float),
+                    dist_wall=wall_distance(gf.shape, band),
+                    h=h, sigma_vox=gf.sigma_vox, B=B, arm=gf.arm)
+    use = bp.mask()
+    kkf = face_kk2(bp.pair, bp.w, k0, kk0, use)
+    kkf = np.where(np.isfinite(kkf), kkf, face_kk2(bp.pair, bp.w, k0, kk0, np.isfinite(k0)))
+    bp.kappa_c = smoothing_correction(k0, kkf, (gf.sigma_vox * h) ** 2 / 2)
+    return bp
 
 
 def band_curvature(gf: GrainFields, B: float = 1.5, pf: PairField | None = None) -> BandPoints:
@@ -411,7 +451,8 @@ def displacement_points(g0: GrainFields, pf0: PairField, gv0, H0, g1: GrainField
       true distance most at the surface itself);
     - d_corr = d - t_heat (kappa_1 - kappa_0): each state's level set sits t_heat kappa off
       the true surface (smoothing_correction), so a face whose curvature changes picks up the
-      difference; kappa of the true surface from each state (curvature_from_derivatives)."""
+      difference; kappa of each state's zero level from curvature_from_derivatives (the
+      correction is linear in kappa, so per-voxel noise averages out in the face mean)."""
     h = g0.h
     x0, x1 = pf0.x[band].astype(float), pf1.x[band].astype(float)
     xm = (x0 + x1) / 2
@@ -421,9 +462,9 @@ def displacement_points(g0: GrainFields, pf0: PairField, gv0, H0, g1: GrainField
     dn = raw / np.where(gm > 0, gm, np.nan)
     dc = np.full(len(band), np.nan)
     if H0 is not None and H1 is not None:
-        th = (g0.sigma_vox * h) ** 2 / 2
-        k0 = curvature_from_derivatives(gv0, H0, th, offset=-x0 * h)[1]
-        k1 = curvature_from_derivatives(gv1, H1, th, offset=-x1 * h)[1]
+        th = (g0.sigma_vox * h) ** 2 / 2       # linear in kappa: noise averages out
+        k0 = curvature_from_derivatives(gv0, H0, offset=-x0 * h)[1]
+        k1 = curvature_from_derivatives(gv1, H1, offset=-x1 * h)[1]
         dc = dn * h - th * (k1 - k0)
     sat = 0
     if g0.arm == "ind":              # one state within the band, the other saturated
