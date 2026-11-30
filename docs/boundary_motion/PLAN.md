@@ -331,3 +331,26 @@ D3/D4).
 merged step or from S1's own runs; regimes where no arm is clearly better are named as ties; no
 selection on data the recommendation is then scored on without saying so; a decision entry names
 the arms taken forward. Under an hour of compute. **Budget** 1 hour; implementer Opus.
+
+## R4: registration arms
+
+**Goal.** Recover an imposed rigid motion between two states from the voxel labels (and lattice
+orientations), well enough that registration error does not dominate face displacement.
+**Deliverables** (new `python/ggm/motion/register.py`, scripts `scripts/boundary_motion/r4/`):
+arms from the v1 plan (PLAN_v1_data_first.md, BM2) plus the carried-over ones:
+R0 the 2021 method (whole-voxel translation minimizing mean voxel disorientation or label
+mismatch), R1 R0 with sub-voxel refinement, R2 R1 plus rotation, R3 cylinder exterior for four
+freedoms and label mismatch for the axial rotation psi and shift h, R4 R3 then least squares on
+face displacements (2 x 2 solve), R5 R4 with the rotation fixed by lattice orientations of
+matched grains (v1 B2), and the residual-rigid-motion check (v1 gap 2: after registration the
+face displacements carry no rigid component within its error). The joint fit of transform and
+modes (v1 gap 1) waits for M1 and is not part of R4.
+Beds: T1 and T1v geometries and a T0 shape, plus a cylinder-bounded bed resembling Anneal0
+(radius about 497 um scaled to the box, no fiducial, curvature-driven or driven motion inside),
+with imposed rigid motions (translations up to +-4 voxels, rotations up to a few degrees about
+the axis and small tilts) through `vexp` (rigid_rotvec_deg, rigid_shift), at h = 4 um cubic and
+4 x 2.3 x 2.3 um; grain orientations from `properties` for R5.
+**Judging rule (G-reg).** The best arm recovers the imposed rigid motion within 1 um and 0.05
+degrees on every bed; the residual-rigid-motion check detects a deliberately left residual of
+0.5 um and passes at zero; face-displacement error after registration within 10% of the error
+with exact registration; under an hour of compute. **Budget** 2 hours of runs; implementer Opus.
