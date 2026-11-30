@@ -313,3 +313,21 @@ other arms on the T0 and T1 beds at h = 4 and 2 um (same beds, seeds and lags as
 compared on equal coverage); per-face error bars calibrated (coverage of nominal 68% and 95%
 intervals within 5 points, z-score spread near 1); cost reported; under an hour of compute.
 **Budget** 2 hours of runs; implementer Opus.
+
+## S1: synthesis of phase 2
+
+**Goal.** Name the estimator arms carried forward to M1, T3 and E0/E1, per regime of R/h,
+v dt / h, noise and voxel shape, from the phase-2 results (D1, D3, D4, D5 negative, R1, R2, R3),
+and state what is unresolved.
+**Deliverables** (`scripts/boundary_motion/s1/`, `docs/boundary_motion/findings_s1.md` via the
+loop, results `results/s1_*`): one regime table for face displacement, one for face curvature,
+one for junctions, built from the committed CSVs on equal beds, seeds, lags and coverage where
+the steps allow, and new paired runs only where two candidate arms were never compared on the
+same faces (keep these small); a recommended default pipeline for Anneal0-like data (R/h near 7,
+v dt / h near 1, 4 um cubic and 4 x 2.3 x 2.3 um voxels, label noise as measured by E0 later);
+the open items that M1 inherits (junction-aware face means, label noise robustness, anisotropic
+D3/D4).
+**Judging rule.** Every recommended arm is backed by a paired comparison with intervals from a
+merged step or from S1's own runs; regimes where no arm is clearly better are named as ties; no
+selection on data the recommendation is then scored on without saying so; a decision entry names
+the arms taken forward. Under an hour of compute. **Budget** 1 hour; implementer Opus.
