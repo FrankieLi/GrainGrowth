@@ -1,10 +1,10 @@
 # T1v findings: verification of the T1 front tracker
 
-Branch `feature/boundary-motion-t1v`. Gate: items 1 to 5 pass except one clause of item 1,
-first-order convergence in the time step, which holds on the junction and flow-map cases
-(orders 0.97 to 2.0) but not on the sphere (0.74) and the cylinder (0.54), where halving the
-step changes the radius by 1.5e-5 and 1e-6 of its value. No geometry is dropped from the bed.
-The loop accepts that clause as met in substance (D-20261130-N53, yours to overrule).
+Branch `feature/boundary-motion-t1v`. Gate: items 1 to 5 pass. After review, the time-step
+study uses four step sizes (factors 1, 0.5, 0.25, 0.125) and takes the order from the last two
+halvings: every case is first order or better (0.95 to 2.02). The first version measured the
+sphere (0.74) and cylinder (0.54) before the asymptotic range; D-N53 is superseded by D-N55.
+No geometry is dropped from the bed.
 
 ![convergence in mesh size and time step](results/t1v_convergence.png)
 
@@ -24,7 +24,7 @@ triangles. Right: tracker volume rate per grain and state against
 The cluster under v = M gamma kappa + c_ij with independent random c_ij (item 4): labels,
 face displacement against c, the per-grain-law test of N37, and mesh quality.
 
-Reproduce (about 4 minutes on 3 cores for the script, 75 tests in 15 s):
+Reproduce (about 4 minutes on 3 cores for the script, 92 tests on the track branch):
 
 ```bash
 uv run --group dev python -W ignore scripts/boundary_motion/t1v/run_t1v.py --out runs/t1v
@@ -45,7 +45,7 @@ Slim results go to `docs/boundary_motion/results` (`--results <folder>` to write
 | 1 | 120 degrees within 2 degrees under curvature flow | pass; worst line mean 0.86, worst RMS 0.32 degrees (Voronoi, 4 um) |
 | 1 | volume drift under 0.1% | pass; grain volumes sum to the box to 2e-15; labels vs mesh at most 1.0e-4 |
 | 1 | first order or better in mesh size | pass; orders 1.4 to 2.7, or round-off |
-| 1 | first order or better in time step | **partly**: 0.97 to 2.0 on four cases, 0.74 sphere, 0.54 cylinder |
+| 1 | first order or better in time step | pass; 0.95 to 2.02 over the last two of three halvings |
 | 2 | MacPherson-Srolovitz per grain, tolerance 1% of 2 pi M gamma max(L, E/6) | pass; worst 0.05% (rate), 0.13% (per interval) |
 | 3 | unequal M and gamma, Herring balance | pass; angles within 0.011 degrees, position 3.0e-4 |
 | 4 | independent speeds on curved faces, 5 intervals without folding | succeeds; 0 chain breaks, can join the bed |
@@ -59,31 +59,34 @@ travelled (tricrystal 20 um, quadruple point 27 um) or the RMS face displacement
 
 | geometry | quantity | error (um) at mesh edges, coarse to fine | rel at finest | mesh order | time-step order |
 |---|---|---|---|---|---|
-| sphere | radius | 0.022, 0.0038, 0.00054 (24, 12, 6 um) | 9.6e-6 | 2.7 | 0.74 |
-| cylinder, kappa + c | radius | 0.0033, 0.00039, 1e-8 (14, 6.8, 3.4 um) | 1.2e-10 | above 3 | 0.54 |
-| tricrystal | triple-line position | 0.016, 0.0039, 0.00098 (11, 5.6, 2.8 um) | 4.9e-5 | 2.0 | 0.98 |
+| sphere | radius | 0.022, 0.0038, 0.00054 (24, 12, 6 um) | 9.6e-6 | 2.7 (mostly time-step error, see below) | 0.97 |
+| cylinder, kappa + c | radius | 0.0033, 0.00039, 1e-8 (14, 6.8, 3.4 um) | 1.2e-10 | not quoted (mesh error 1.3e-4 um at 6.8 um, 1e-8 um or less at 3.4 um) | 0.95 |
+| tricrystal | triple-line position | 0.016, 0.0039, 0.00098 (11, 5.6, 2.8 um) | 4.9e-5 | 2.0 | 1.00 |
 | four grains, flow map | surface RMS | 0.0089, 0.0035, 0.0012 (16, 8, 4 um) | 2.9e-4 | 1.4 | |
 | four grains, flow map | surface max (reported) | 0.070, 0.041, 0.026 | 6.0e-3 | 0.7 | |
-| four grains, flow map | quadruple point | 2.8e-5, 1.8e-5, 3.3e-6 | 1.2e-7 | 1.5 | 2.0 |
+| four grains, flow map | quadruple point | 2.8e-5, 1.8e-5, 3.3e-6 | 1.2e-7 | 1.5 | 2.02 |
 | Voronoi, power diagram | vertex to exact plane, max | 2.5e-12, 1.5e-12 (17, 8 um) | 7e-14 | round-off | round-off |
-| four grains, curvature | face displacement vs next mesh, RMS | 0.016, 0.0026 (16, 8 um) | 5.2e-4 | 2.6 | 0.97 |
-| Voronoi, curvature | face displacement vs next mesh, RMS | 0.13, 0.034 (17, 8 um) | 3.3e-3 | 1.9 | 0.97 |
+| four grains, curvature | face displacement vs next mesh, RMS | 0.016, 0.0026 (16, 8 um) | 5.2e-4 | 2.6 | 0.99 |
+| Voronoi, curvature | face displacement vs next mesh, RMS | 0.13, 0.034 (17, 8 um) | 3.3e-3 | 1.9 | 0.98 |
 | tricrystal, unequal energies | triple-line position | 0.024, 0.0061 (11, 5.6 um) | 3.0e-4 | 2.0 | |
 
 - **Mesh size: second order where there is curvature, exact where faces are planar.** The
   max-norm surface error of the four-grain flow map falls more slowly (0.7); it is 0.026 um
   at 4 um edges and is reported, not gated (D-N39).
-- **Time step: the one clause that does not pass as written.** The time-step error is far
-  below the mesh error everywhere (changes on halving the step: 3e-5 to 1.4e-3 um). The
-  order is measured from two halvings. It is first order or better on the tricrystal, both
-  four-grain cases and the Voronoi cluster. On the sphere and the cylinder the change falls
-  by 1.7 and 1.4 per halving instead of 2: 1.45e-3 then 8.7e-4 um (sphere, 12 um mesh), and
-  1.07e-4 then 7.4e-5 um (cylinder). The likely cause is the tangential relaxation, an
-  explicit tangential flow whose rate times the step is near 1 at these steps, so it is not
-  yet in its asymptotic range; the midpoint rule itself is second order (quadruple point,
-  2.0). This cause was not isolated by a separate run. With relaxation at full strength on
-  every step (the T1 behaviour) the sphere showed 2.5 but the Voronoi cluster 0.69 and the
-  cylinder 0.23, with smaller changes (4e-7 um on the cylinder).
+- **Time step: first order once in the asymptotic range.** Changes on halving the step, from
+  factor 1 to 0.125: sphere 1.45e-3, 8.67e-4, 4.42e-4 um (order 0.97); cylinder 1.07e-4,
+  7.38e-5, 3.83e-5 um (0.95); tricrystal 5.53e-5, 2.79e-5, 1.40e-5 um (1.00); four-grain
+  curvature 4.02e-4, 2.05e-4, 1.04e-4 um (0.99); Voronoi curvature 6.61e-4, 3.38e-4,
+  1.71e-4 um (0.98); the quadruple point's error against the exact flow map is second order
+  (2.02). The first halving is pre-asymptotic because the explicit tangential relaxation has a
+  rate times step near 1 there. On the sphere the time-step error is not small against the mesh
+  error: at 12 um edges the default-step error of 3.82e-3 um is about 3.20e-3 um time step
+  (84%) and 6.2e-4 um mesh (16%), so its "mesh order 2.7" is mostly a time-step effect (the
+  step scales with the edge squared); it is still 6e-5 of the radius. On the cylinder the
+  mesh error is 1.3e-4 um at 6.8 um edges and 1e-8 um or less at 3.4 um (a separate study at
+  3.4 um is second order in the step), so no mesh order is quoted. The relaxation strength is
+  now computed after the final-step clamp of each interval (reviewer fix; sphere, cylinder and
+  tricrystal unchanged).
 - **Junction angles.** Worst over states 1 to 5:
 
 | case | mesh (um) | lines / points | worst line mean (deg) | RMS over points | max over points | first row of triangles, RMS |
@@ -200,8 +203,8 @@ and the rule replaced (D-N40).
 
 ## Open
 
-- Time-step order on the sphere and cylinder (above). An implicit or sub-stepped relaxation
-  is the candidate fix; the errors involved are 1.5e-5 of the radius or less.
+- The explicit relaxation makes the first step halving pre-asymptotic; an implicit or
+  sub-stepped relaxation would remove that, but the errors are 6e-5 of the radius or less.
 - The lift removes only part of the off-surface error of a large tangential shift (about
   40% in the unit test); the rest is probably the tilt of the vertex normal, untested.
 - Remeshing (flips or collapses at snapshot boundaries) for longer runs and for faces that

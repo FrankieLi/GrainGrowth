@@ -8,7 +8,8 @@ Top row: mid-z slice of the fine labels at the last state, over the boundaries o
 state in black. Bottom row: tracker (circles) against the exact solution of each geometry
 (lines), as change since t = 0.
 
-Reproduce (about 60 s on the Mac for the script, 69 tests in 12 s):
+Reproduce (about 60 s on the Mac for the script; 92 tests on the track branch after T1v).
+Numbers below are from the bed as regenerated in T1v (tracker relaxation changes, D-N40):
 
 ```bash
 uv run --group dev python -W ignore scripts/boundary_motion/t1/run_t1.py --out runs/t1
@@ -26,12 +27,12 @@ the gate clauses are in `results/t1_gate.json`.
 
 | geometry | law | grains / faces / triple lines / quad points | triangles (edge um) | face displacement per interval, rms and max (um) | labels vs mesh volume, max rel | tracker vs exact, max rel | fine labels vs exact labels |
 |---|---|---|---|---|---|---|---|
-| sphere | M gamma kappa | 2 / 1 / 0 / 0 | 5120 (6.0) | 4.70, 5.39 | 1.6e-4 | 1.3e-5 (radius) | |
+| sphere | M gamma kappa | 2 / 1 / 0 / 0 | 5120 (6.0) | 4.70, 5.39 | 1.6e-4 | 9.6e-6 (radius) | |
 | cylinder | M gamma kappa + c | 2 / 1 / 0 / 0 | 21420 (3.4) | 4.39, 4.65 | 7.4e-4 | 2.0e-10 (radius) | |
 | tricrystal | M gamma kappa | 3 / 3 / 1 / 0 | 8364 (5.7) | 3.11, 3.81 | 2.0e-4 | 2.9e-5 (triple line, wall contact) | |
 | four grains | spatially varying | 4 / 6 / 4 / 1 | 20243 (4.0) | 0.85, 1.72 | 5.2e-5 | 2.0e-8 (quadruple point) | 1.0e-5 mismatch |
-| Voronoi cluster | constant per face | 9 / 25 / 28 / 11 | 30797 (4.1) | 1.68, 4.00 | 4.9e-5 | 3.1e-15 (grain volumes) | 0 mismatch |
-| Voronoi, independent speeds (extra, not gated) | constant per face | 9 / 25 / 28 / 11 | 7523 (8.2) | 2.39, 3.87 | 3.3e-3 | no exact solution | 3696 chain breaks |
+| Voronoi cluster | constant per face | 9 / 25 / 28 / 11 | 30797 (4.1) | 1.68, 4.00 | 4.9e-5 | 6.4e-15 (grain volumes) | 0 mismatch |
+| Voronoi, independent speeds (extra, not gated) | constant per face | 9 / 25 / 28 / 11 | 7523 (8.2) | 2.39, 3.87 | 3.3e-3 | no exact solution | 3613 chain breaks |
 
 Gate, clause by clause:
 
@@ -54,7 +55,7 @@ Gate, clause by clause:
 - **No topology change, by construction.** The connectivity is fixed; all 28 triple lines
   and 11 quadruple points of the cluster keep their grains for the whole run.
 - **Triangle quality drops where faces grow or shrink at junctions.** Worst triangle
-  quality (1 = equilateral) goes from 0.59 to 0.32 in the cluster and from 0.58 to 0.24 in
+  quality (1 = equilateral) goes from 0.59 to 0.32 in the cluster and from 0.58 to 0.238 in
   the four-grain case over the 5 intervals; the curvature-flow cases stay above 0.82.
   Tangential relaxation spreads the stretch but cannot add or remove triangles.
 - **The cluster's 25 face speeds follow an 8-number law (D-20261130-N37).** The compatible
