@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N97, N64-N68 reserved for T2, N93-N96 for R4) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N98, N64-N68 reserved for T2) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -19,7 +19,9 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Position (2026-11-30, 09:00 UTC)
 
-- Merged and pushed: I0, T0, T1, O1, T1v, D1, D3, D4, R1, R3, R2, D5 (negative, N86), S1.
+- Merged and pushed: I0, T0, T1, O1, T1v, D1, D3, D4, R1, R3, R2, D5 (negative, N86), S1, R4.
+- R4: R5 registration (lattice rotation, exterior axis, axial least squares) is the default;
+  G-reg restated by Frankie for now (N97), what was tried listed in findings_r4.md.
 - Phase 2 closed by S1: default pipeline = production mesher (--init centroid) + mesh lap ray
   displacement (s 0.5 h), D1 l1local cross-check, D3 off r 2 h curvature (mesh interior
   companion), mesh-smooth triple lines; anisotropic voxels: mesh arms only (N89-N91).
@@ -46,7 +48,7 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- T2 (gg-bm-t2), R4 (gg-bm-r4). Subagents return findings text; the loop
+- T2 (gg-bm-t2). Subagents return findings text; the loop
   commits it.
 
 ## Next action
