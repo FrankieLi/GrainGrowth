@@ -53,14 +53,35 @@ def cubic_symmetry_quats() -> np.ndarray:
 
 
 def _mat_to_quat(m: np.ndarray) -> np.ndarray:
-    w = np.sqrt(max(0.0, 1 + m[0, 0] + m[1, 1] + m[2, 2])) / 2
-    x = np.sqrt(max(0.0, 1 + m[0, 0] - m[1, 1] - m[2, 2])) / 2
-    y = np.sqrt(max(0.0, 1 - m[0, 0] + m[1, 1] - m[2, 2])) / 2
-    z = np.sqrt(max(0.0, 1 - m[0, 0] - m[1, 1] + m[2, 2])) / 2
-    x = np.copysign(x, m[2, 1] - m[1, 2])
-    y = np.copysign(y, m[0, 2] - m[2, 0])
-    z = np.copysign(z, m[1, 0] - m[0, 1])
-    q = np.array([w, x, y, z])
+    """Rotation matrix -> unit quaternion (w, x, y, z), w >= 0 where possible.
+
+    Shepperd's method: take the square root of the largest of the four diagonal combinations
+    and get the other components from off-diagonal sums and differences. The earlier version
+    took every magnitude from the diagonal and its sign from copysign of an off-diagonal
+    difference, which is zero for 180-degree rotations, so three <110> rotations of the cubic
+    group came out wrong (decision D-20261130-N22).
+    """
+    m = np.asarray(m, float)
+    t = np.array([m[0, 0] + m[1, 1] + m[2, 2], m[0, 0], m[1, 1], m[2, 2]])
+    k = int(np.argmax(t))
+    if k == 0:
+        r = np.sqrt(1 + t[0]) * 2
+        q = np.array([r / 4, (m[2, 1] - m[1, 2]) / r, (m[0, 2] - m[2, 0]) / r,
+                      (m[1, 0] - m[0, 1]) / r])
+    elif k == 1:
+        r = np.sqrt(1 + m[0, 0] - m[1, 1] - m[2, 2]) * 2
+        q = np.array([(m[2, 1] - m[1, 2]) / r, r / 4, (m[0, 1] + m[1, 0]) / r,
+                      (m[0, 2] + m[2, 0]) / r])
+    elif k == 2:
+        r = np.sqrt(1 - m[0, 0] + m[1, 1] - m[2, 2]) * 2
+        q = np.array([(m[0, 2] - m[2, 0]) / r, (m[0, 1] + m[1, 0]) / r, r / 4,
+                      (m[1, 2] + m[2, 1]) / r])
+    else:
+        r = np.sqrt(1 - m[0, 0] - m[1, 1] + m[2, 2]) * 2
+        q = np.array([(m[1, 0] - m[0, 1]) / r, (m[0, 2] + m[2, 0]) / r,
+                      (m[1, 2] + m[2, 1]) / r, r / 4])
+    if q[0] < 0:
+        q = -q
     return q / np.linalg.norm(q)
 
 
