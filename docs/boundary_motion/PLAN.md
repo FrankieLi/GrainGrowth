@@ -122,3 +122,53 @@ misorientations never exceed 62.8 degrees; Anneal0 re-voxelized with the fix is 
 `data/anneal0_4um.npz` (grain count, split and merged grains, changed and boundary voxels).
 Identical labels: merge. Any change: rerun the MR4 and MR6 gates on the new volume and report
 to the owner before merging.
+
+## T1v: verification of T1
+
+**Goal.** Establish that the T1 front tracker is accurate enough to be groundtruth.
+**Deliverables** (`scripts/boundary_motion/t1v/`, tests, `findings_t1v.md` with convergence plots
+before tables; tracker fixes in `python/ggm/motion/fronttrack/` if needed):
+1. G-sim on every T1 geometry: closed forms (sphere, cylinder, tricrystal travelling wave,
+   quadruple-point flow map, power diagram) within 1% in radius or position; 120-degree
+   junction angles within 2 degrees under equal-energy curvature flow (tricrystal, and the
+   four-grain and Voronoi cases run under curvature flow); volume drift under 0.1% where volume
+   is conserved; first-order convergence or better in time step and in mesh size.
+2. MacPherson-Srolovitz per grain under curvature flow (dV/dt = -2 pi M gamma (L - E/6)) on the
+   four-grain and Voronoi cases within a stated tolerance, L and E measured on the mesh.
+3. Unequal M or gamma per face exercised once (Herring balance at a junction).
+4. N37 follow-up (accepted by the coordinator): independent per-face speeds on curved faces,
+   for example a Voronoi cluster under M gamma kappa + c_ij with random c_ij, run for at least
+   5 states without folding; report whether it can join the bed.
+5. Triangle quality: report the minimum and fix it if it limits accuracy.
+**Judging rule.** Items 1-3 pass on every gated geometry; item 4 succeeds or is logged with its
+failure; every run stays under a few minutes. **Budget** 2 hours of runs; implementer Fable 5.2.
+**Stop rule.** If a geometry cannot meet G-sim, drop it from the bed and log it.
+
+## D1: swept volume per face with area estimators
+
+**Goal.** Face-mean normal displacement from voxel labels alone (D1) with face-area
+estimators (D2), scored on the T0 flows and T1 geometries.
+**Deliverables** (new `python/ggm/motion/direct_d1.py`; leave `estimators.py` as the I0
+reference; scripts `scripts/boundary_motion/d1/`): net and gross swept volume per face; area
+arms: naive voxel-face count, isotropic Crofton factor, per-face orientation-corrected count
+(L1 factor from a fitted face normal), intercept/marching-cubes style area, smoothed indicator;
+an error study at h = 4 and 2 um over the beds, with error against R/h and v dt / h.
+**Judging rule.** Every arm scored by the I0 evaluator with bootstrap intervals over faces and
+seeds (random sub-voxel placements); the best arm named per regime; G-bias on the zero-motion
+and translating-plane beds (mean signed face displacement within two standard errors of the
+groundtruth) for the best arm; whole study under 30 minutes. The head-to-head with mesh
+differencing is R1's job (D-N38). **Budget** 2 hours of runs; implementer Opus.
+
+## D3: integral-invariant curvature
+
+**Goal.** Face-mean curvature from voxel labels by the integral invariant
+V(r) = (2 pi/3) r^3 - (pi/8) kappa r^4 + O(r^5) (kappa = k1 + k2, D-N23).
+**Deliverables** (new `python/ggm/motion/direct_d3.py`; scripts `scripts/boundary_motion/d3/`):
+kappa per boundary voxel and per face at ball radius r (sub-voxel ball weights or
+supersampled counts), with the next-order correction where it helps; an error study over
+T0 shapes and T1 geometries at h = 4 and 2 um, sweeping r/h and R/h.
+**Judging rule.** Face curvature error (bias, RMS, relative, intervals) reported over R/h and
+r/h; the measured scaling of the error with r and h compared with the analytic expectation
+(bias ~ r^2 terms, noise ~ h^2 / r^3 or as derived); best r per R/h named; under 30 minutes.
+The head-to-head with mesh Monge-patch curvature is R1's job (D-N38). **Budget** 2 hours of
+runs; implementer Opus.

@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N38) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N51, N39-N50 reserved for T1v, D1, D3) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -33,7 +33,7 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- Nothing.
+- T1v, D1, D3 in parallel (worktrees gg-bm-t1v, gg-bm-d1, gg-bm-d3).
 
 ## Next action
 
@@ -46,6 +46,6 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 ## Waiting on the owner
 
 - CLAUDE.md worktree line (D-N15).
-- N37: the T1 Voronoi bed's face speeds follow an 8-number per-grain law (planar faces force
-  it); keep it, or ask T1v for independent speeds on curved faces.
+- N37 (accepted by the coordinator; Frankie may overrule): Voronoi bed kept, T1v tries
+  independent speeds on curved faces.
 - Overrule or keep any loop decision N21-N37.
