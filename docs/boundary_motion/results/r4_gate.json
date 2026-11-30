@@ -1,0 +1,60 @@
+{
+ "best_arm": "R5",
+ "arm_order": [
+  "R5",
+  "R3",
+  "R1",
+  "R0",
+  "R2",
+  "R4"
+ ],
+ "arm_cells_passed": {
+  "R0": 0,
+  "R1": 0,
+  "R2": 0,
+  "R3": 0,
+  "R4": 0,
+  "R5": 2
+ },
+ "n_cells": 10,
+ "clause1_recovery": {
+  "rot_tol_deg": 0.05,
+  "centre_tol_um": 1.0,
+  "failing_cells": [
+   "t0_saddle/c4",
+   "t0_saddle/a4",
+   "t1_four_grains/c4",
+   "t1_four_grains/a4",
+   "t1_voronoi/c4",
+   "t1_voronoi/a4",
+   "t1v_voronoi_driven/c4",
+   "t1v_voronoi_driven/a4"
+  ],
+  "passed": false
+ },
+ "clause2_check": {
+  "detect_0p5um_fraction": 0.8,
+  "flag_at_zero_fraction": 0.65,
+  "detects": false,
+  "passes_at_zero": false,
+  "passed": false
+ },
+ "clause3_facedisp": {
+  "ratio_tol": 1.1,
+  "failing_cells": [
+   "t1_four_grains/c4",
+   "t1_four_grains/a4",
+   "t1_voronoi/c4",
+   "t1_voronoi/a4",
+   "t1v_voronoi_driven/c4",
+   "t1v_voronoi_driven/a4"
+  ],
+  "pooled": {
+   "c4": 2.6541598323862923,
+   "a4": 2.467419115835461
+  },
+  "passed": false
+ },
+ "clause4_compute": "under an hour (stated in findings; no wall-clock in results)",
+ "gate_pass": false
+}
