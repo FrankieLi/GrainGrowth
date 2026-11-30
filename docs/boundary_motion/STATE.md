@@ -17,35 +17,33 @@ Track branch `feature/boundary-motion` (local, not pushed), worktree
 `/Users/sfli/Research/Worktree/gg-bm` (`data`, `deps` symlinked from the main checkout).
 Python: `uv run --group dev ...` from the worktree root; tests `uv run --group dev pytest -q tests`.
 
-## Position (2026-11-30)
+## Position (2026-11-30, 09:00 UTC)
 
-- Phase 0 done (I0). Phase 1: T0 and T1 merged; T1v is next. Side task O1 merged.
-- T0 (8bc8711): analytic bed, 5 shapes (sphere, cylinder, plane, torus, saddle) and 3 flows
-  (shrinking sphere, shrinking cylinder, translating plane), 23 states; G1-G6 plus record
-  checks pass; `scripts/boundary_motion/t0/run_bed.py`, about 40 s; findings_t0.md.
-- T1 (ab33c02): front tracker `python/ggm/motion/fronttrack/`, five geometries in 3-12 s
-  each, fine labels 0.8 um int16 (exact at 4 um centre sampling); gate passes;
-  `scripts/boundary_motion/t1/run_t1.py`, about 60 s; findings_t1.md.
-- O1 (2820f93): ggm.orient cubic group fixed; Anneal0 labels bit-identical, so MR4/MR6 stand.
-- 69 tests pass on the track branch. Track branch is local, not pushed.
-- `.shmem/project` (graingrowth) is committed on the track branch; the main checkout has the
-  same file untracked, so a later merge into main must remove that copy first.
+- Merged and pushed: I0, T0, T1, O1, T1v, D1, D3 (track head 92758e7 before this batch).
+- T1v: tracker verified (closed forms 2.9e-4, angles 0.9 deg, MacPherson-Srolovitz 0.13%,
+  first order in time and mesh); driven Voronoi cluster (independent speeds) runs clean.
+- D1: swept volume, l1local area best pooled (0.07 um RMS at h 4, 0.035 at h 2); l1face best
+  on planes; smoothed indicator the only arm robust to label noise.
+- D3: integral-invariant curvature, two-radius off arm 0.04-0.4% of kappa for R/h 10-40
+  (valid for 2 r <= R, N52); junction faces floor at 2e-4 to 4e-4 per um.
+- v1 plan items folded in (PLAN.md "Carried over", N54).
+- Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
+  never main, never force.
 
 ## Running
 
-- T1v, D1, D3 in parallel (worktrees gg-bm-t1v, gg-bm-d1, gg-bm-d3).
+- R1 (mesh baseline, head-to-head with D1/D3), D4 (level set), T2 (threshold dynamics) in
+  worktrees gg-bm-r1, gg-bm-d4, gg-bm-t2. Subagents cannot write .md files here: they return
+  findings text and the loop commits it.
 
 ## Next action
 
-1. T1v: verify T1 (G-sim: convergence in time step and mesh size, volume conservation,
-   120-degree junction angles under equal energies, MacPherson-Srolovitz per grain), plus
-   the open items: triangle quality 0.24-0.32 in the junction cases; unequal M or gamma
-   untested; the independent-speed Voronoi variant folds after 3 states at 8 um edges.
-2. Then R1, D1, D3 per the plan (beds from T0 and T1v).
+1. Review and merge R1, D4, T2 as they report.
+2. Then R2 (trade-off sweep), R3 (junctions), D5 (band fit); after T2: M1, D6, R4.
 
 ## Waiting on the owner
 
 - CLAUDE.md worktree line (D-N15).
-- N37 (accepted by the coordinator; Frankie may overrule): Voronoi bed kept, T1v tries
-  independent speeds on curved faces.
+- N37 (accepted by the coordinator), N51 (D1 gate reading): Frankie to rule.
+- Q0, Q1, Q4, Q5 from the v1 plan (N54); none needed before P0.
 - Overrule or keep any loop decision N21-N37.
