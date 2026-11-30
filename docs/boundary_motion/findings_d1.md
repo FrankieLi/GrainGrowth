@@ -2,7 +2,8 @@
 
 Date 2026-11-30. Branch `feature/boundary-motion-d1`. Gate: every clause passes except G-bias
 for the arm that is best when all beds are pooled (l1local); G-bias passes for the best arm on
-planes (l1face) at lag 1. Decisions D-20261130-N43 to N46.
+planes (l1face) at lag 1. Decisions D-20261130-N43 to N46 and N51 (gate reading, owner to
+rule).
 
 ![D1 study](results/d1_study.png)
 
@@ -32,7 +33,7 @@ The study writes `results/d1_summary.csv` (one row per bed, h, lag, arm), `d1_re
 | every arm scored by the I0 evaluator, intervals over faces and seeds | 6 arms x 10 beds x h 4, 2 um; 95% bootstrap over runs (seed, state pair), then faces; T0 16 placements, T1 8 |
 | best arm named per regime | below; l1local pooled over all beds at lag 1, both h |
 | G-bias, best arm on planes (l1face), lag 1 | pass on plane_slow, plane_translate, plane_static at h 4 and 2 (abs z at most 1.8) |
-| G-bias, best pooled arm (l1local), lag 1 | zero-motion pass; planes fail, bias -0.27% (h 4) to +0.15% (h 2), abs z 3.8 to 14 |
+| G-bias, best pooled arm (l1local), lag 1 | zero-motion pass (trivial on clean labels, see below); planes fail, bias -0.27% (h 4) to +0.15% (h 2), abs z 3.8 to 14 |
 | whole study under 30 minutes | about 2 minutes |
 
 ## What the area arms measure
@@ -145,6 +146,13 @@ From `results/d1_gbias.csv` (mean of per-seed area-weighted signed errors, SE ov
 | plane_translate | 2 | 4 | +0.0008 | 0.0006 | yes | +0.0059 | 0.0006 | no |
 | plane_static | 4, 2 | 0 | 0 | 0 | yes | 0 | 0 | yes |
 
+The clean zero-motion pass is exact by construction (the static plane is labelled identically
+in both states); the real zero-motion test is the corrupted static plane, where every arm keeps
+a zero mean within its interval. At lag 4, l1face also fails once on plane_slow at h 2
+(z = 2.14; `gbias_plane_best_arm_all_lags_pass` is false in `d1_gate.json`), most likely the
+same interval-area effect plus multiple testing over lags. The plane-best arm is chosen and
+tested on the same data; its z-values are small, so this selection effect is minor.
+
 The test is sharp: the SE of a plane is 0.005% to 0.04% of d, so l1local's 0.1% to 0.3%
 normal-noise bias fails it although it is the best arm on curved and network beds. At lag 3 to
 4 on plane_translate every arm fails with a positive bias that grows as lag squared: the clipped
@@ -164,6 +172,13 @@ area non-linearly within one interval carry this bias in D1 whatever the area ar
 No shared module was changed; `estimators.py` stays the I0 reference.
 
 ## Open items for R1
+
+- Error against R/h is not analysed per shape (the plan asks for R/h and v dt / h); only two
+  spacings per shape enter. R1 or R2 should add the R/h axis.
+- Intervals in `d1_summary.csv` come from the evaluator bootstrap, which treats each
+  (seed, state pair) as independent although pairs within a seed share the placement and
+  lags of 2 or more overlap, so they are slightly narrow; `d1_best.csv` resamples by
+  (bed, seed) and is the one to trust for ties.
 
 - Head-to-head with mesh differencing (D-N38) on the same beds, seeds and lags: use
   `d1_direct(..., arms=("l1local", "l1face", "smooth"))`; at |d|/h near 1 the D1 bar is
