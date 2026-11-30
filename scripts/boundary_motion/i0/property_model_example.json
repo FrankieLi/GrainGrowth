@@ -1,0 +1,20 @@
+{
+  "format": "ggm-property-model",
+  "version": 1,
+  "name": "example-ni-3class",
+  "notes": "Illustrative only. General-boundary M*gamma chosen so v ~ 0.1 um/min at kappa ~ 0.07/um (Ni, 800 C); twin and low-angle classes slower.",
+  "units": {"M_gamma": "mm^2/min", "gamma": "J/m^2"},
+  "classes": [
+    {"name": "twin",
+     "criterion": {"type": "axis_angle", "axis": [1, 1, 1], "angle_deg": 60.0, "tol_deg": 8.66},
+     "M_gamma": {"mean": 1.4e-7, "scatter": 0.2, "dist": "lognormal"},
+     "gamma": {"mean": 0.06, "scatter": 0.1}},
+    {"name": "low_angle",
+     "criterion": {"type": "angle_below", "angle_deg": 15.0},
+     "M_gamma": {"mean": 4.0e-7, "scatter": 0.3, "dist": "lognormal"},
+     "gamma": {"mean": 0.5, "scatter": 0.2}}
+  ],
+  "background": {"name": "general",
+                 "M_gamma": {"mean": 1.4e-6, "scatter": 0.3, "dist": "lognormal"},
+                 "gamma": {"mean": 0.9, "scatter": 0.1}}
+}
