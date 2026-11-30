@@ -1,0 +1,26 @@
+{
+ "literal_clause_naive_rms_h2_lt_h4": false,
+ "naive_rms_um": [
+  1.32898,
+  1.33941
+ ],
+ "naive_rel_bias": [
+  0.33219,
+  0.33485
+ ],
+ "naive_rel_bias_expected": 0.3333333333333333,
+ "naive_spread_um": [
+  0.0245,
+  0.0052
+ ],
+ "amended_a_naive_bias_matches_analytic": true,
+ "amended_b_naive_spread_falls": true,
+ "amended_c_crofton_rms_h2_lt_h4_ci_disjoint": true,
+ "crofton_rms_um": [
+  0.03739,
+  0.01198
+ ],
+ "runtime_s": 2.3,
+ "runtime_under_120s": true,
+ "amended_gate_pass": true
+}
