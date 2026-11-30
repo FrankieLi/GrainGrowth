@@ -7,11 +7,13 @@ Branch `feature/boundary-motion-r2`. Every clause of the PLAN.md R2 judging rule
 - **H is refuted as the predicted exponents.** The measured laws are not h^(2/3) kappa^(-1/3) and
   h^(2/5) kappa^(-3/5).
 - **Mesh displacement.** Measured along the smoothed normal (`ray`) on meshes smoothed by
-  0.5 to 1.4 h, it beats D1 l1local on held-out seeds at all three spacings.
+  0.5 to 1.4 h, it ties D1 l1local at one interval (lag 1) at every spacing and beats it at
+  lags 2 and 3 on held-out seeds, so it wins pooled over lags 1 to 3. The pairs are 88% network
+  faces.
 - **Face-mean curvature.** It wants little smoothing, and the mesh still loses to D3 and D4 there.
 - **Anisotropic voxels.** The 4 x 2.3 x 2.3 um voxels add almost no bias.
 
-Decisions D-20261130-N72 to N75. `recon_r1.py` is unchanged.
+Decisions D-20261130-N72 to N75 and N85 (review fixes). `recon_r1.py` is unchanged.
 
 ![R2 static spheres](results/r2_static.png)
 
@@ -35,7 +37,7 @@ Decisions D-20261130-N72 to N75. `recon_r1.py` is unchanged.
 |---|---|
 | error maps over R/h and v dt / h for each arm | static: s, h (2, 2.83, 4 and anisotropic) and R/h 2.5 to 40 (`r2_static_curves.csv`, `r2_sstar.csv`); flow: 6 abs(d)/h bins and R/h bins per spacing (`r2_flow_maps.csv`); per bed and lag (`r2_flow_disp.csv`, `r2_flow_curv.csv`) |
 | Pareto front, surface error against curvature error | `r2_pareto.csv` per (h, R): every front point is a `taubin` setting (67 of 67); `lap` and `jet` are dominated |
-| measured optimal s for position and for curvature, with intervals, compared with the predicted exponents; H settled | `r2_sstar.csv`, `r2_exponents.csv`, `r2_twoscales.csv`: H confirmed as two scales (ratio 3.06 [3.01, 3.14]); predicted exponents refuted for position, matched for curvature only after adding the read-out ball (post hoc) |
+| measured optimal s for position and for curvature, with intervals, compared with the predicted exponents; H settled | `r2_sstar.csv`, `r2_exponents.csv`, `r2_twoscales.csv`: H confirmed as two scales (ratio 3.06 [3.01, 3.14]); predicted exponents refuted for position; for curvature, after adding the read-out ball (post hoc), the h exponent matches and the kappa exponent does not |
 | anisotropic extra bias measured | `r2_aniso.csv` (static), `r2_flow_aniso.csv` (flows): extra displacement bias +0.002 [-0.013, 0.016] um (mesh ray) |
 | under 2 hours, no run over 30 minutes | about 63 min on 3 cores in all (pilots and one discarded flow pass included). Final runs: static 10.8 min; flows 13.1 min (c4, a4) and 15.4 min (c2) |
 
@@ -114,9 +116,10 @@ interior minimum (kappa = 2/R). Intervals come from the bootstrap replicates.
 | jet | curvature | 12 (9) | 0.38 [0.31, 0.49] | -0.65 [-0.74, -0.58] | 0.40, -0.60 | yes |
 
 **The ratio of the two scales.** For `lap`, s*_kappa / s*_x pools (geometric mean over interior
-cells, every noise-free spacing including anisotropic) to 3.06 [3.01, 3.14]. Every one of the 28
+cells, every noise-free spacing including anisotropic) to 3.06 [3.02, 3.12] (position and
+curvature resampled with shared bootstrap weights). Every one of the 28
 cells has its lower bound above 1. Per cell it runs from 1.46 (R 10 um at a4, edge) to 4.22
-(R 80 um at h 2), and it grows with R/h. For `taubin` the pooled ratio is 1.71 [1.69, 1.76].
+(R 80 um at h 2), and it grows with R/h. For `taubin` the pooled ratio is 1.71 [1.69, 1.75].
 
 **Reading H.**
 - Two scales are needed: position at about 0.5 to 1.1 h, pointwise curvature at about 1.3 to
@@ -124,11 +127,14 @@ cells has its lower bound above 1. Per cell it runs from 1.46 (R 10 um at a4, ed
 - The position law is less steep in h and steeper in kappa than predicted.
 - Measured as the smoothing applied, the curvature law has almost no h dependence. That is
   because the read-out itself smooths over a 2 h ball. Counting that ball in quadrature (s_eff)
-  brings the curvature exponents to the prediction within 0.03.
+  brings the h exponent to the prediction (0.38 [0.36, 0.41] against 0.40); the kappa exponent,
+  -0.63 [-0.63, -0.62], still excludes -0.60.
 - The s_eff variant was added after a one-seed pilot (seed 0, which is also in the full run), so
   it is exploratory.
-- The jet arm (Monge radius tied to s) matches the prediction, but 9 of its 21 cells sit at the
-  edge of its grid (r up to 8 h).
+- The jet arm (Monge radius tied to s) is consistent with the prediction, but 9 of its 21 cells
+  sit at the edge of its grid (r up to 8 h) and are dropped, so the fit is censored.
+- The 2.5 s kernel cutoff makes each smoothing pass's effective s about 0.9 of nominal; this
+  changes prefactors, not the exponents or the ratio.
 
 **Face means are different.** For the face mean on a closed sphere, the pointwise noise averages
 out and only the shrinkage bias remains. The face-mean curvature optimum is therefore 0.35 to
@@ -141,7 +147,8 @@ out and only the shrinkage bias remains. The face-mean curvature optimum is ther
 
 ## Flow beds: settings, error maps, references
 
-**Selected s on seed 0** (`r2_flow_select.csv`).
+**Selected s on seed 0** (`r2_flow_select.csv`). The face-curvature s is chosen by an
+unnormalised quadratic mean over regimes, which curved faces dominate.
 
 | quantity | family | c4 | c2 | a4 | c4, noise 0.2 |
 |---|---|---|---|---|---|
@@ -172,8 +179,9 @@ out and only the shrinkage bias remains. The face-mean curvature optimum is ther
 | T1v driven Voronoi | 2 | 1.16 | +0.009 / 0.039 | +0.007 / 0.046 | +0.007 / 0.045 | -0.028 / 0.243 |
 
 Mesh arms are at the selected s: lap 0.5 h at h 4 and 1 h at h 2; taubin 0.5 h at h 4 and
-1.41 h at h 2. D4 here ran without its junction masks (open item), which inflates its network
-and small-sphere rows.
+1.41 h at h 2. D4 ran with its default 3 sigma + B junction and wall mask; its large rows are
+sphR20 at h 4 (R/h 5, at D4's floor, D-N69) and the driven Voronoi, where D4's own findings
+show the mask hurts.
 
 **Pooled paired comparison** (`r2_flow_assume.csv`, "reference"). Every lag and bed, seeds 1 and 2.
 
@@ -183,7 +191,36 @@ and small-sphere rows.
 | c2 | 0.117 | 0.060 | +0.057 [0.029, 0.082] |
 | a4 | 0.136 | 0.105 | +0.031 [0.004, 0.056] |
 
-The mesh's s was chosen on seed 0, not on these seeds; D1 has no tuned setting.
+The mesh's s was chosen on seed 0, not on these seeds; D1 has no tuned setting. Per lag
+(`r2_flow_assume.csv`, "reference per lag"; D1 minus lap ray, 95% intervals; 87-89% of the
+pairs are network faces):
+
+| spacing | lag | D1 | lap ray | taubin ray | D1 minus lap [95%] | n |
+|---|---|---|---|---|---|---|
+| c4 | 1 | 0.061 | 0.062 | 0.062 | -0.001 [-0.011, 0.013] | 344 |
+| c4 | 2 | 0.124 | 0.090 | 0.092 | +0.034 [0.009, 0.063] | 228 |
+| c4 | 3 | 0.274 | 0.153 | 0.159 | +0.121 [0.041, 0.188] | 112 |
+| c2 | 1 | 0.034 | 0.030 | 0.029 | +0.005 [-0.004, 0.017] | 344 |
+| c2 | 2 | 0.100 | 0.054 | 0.054 | +0.046 [0.022, 0.071] | 228 |
+| c2 | 3 | 0.250 | 0.118 | 0.122 | +0.132 [0.062, 0.198] | 112 |
+| a4 | 1 | 0.062 | 0.070 | 0.071 | -0.008 [-0.019, 0.004] | 344 |
+| a4 | 2 | 0.123 | 0.105 | 0.106 | +0.018 [-0.006, 0.046] | 228 |
+| a4 | 3 | 0.272 | 0.178 | 0.175 | +0.095 [0.021, 0.168] | 112 |
+
+So at one snapshot interval D1 and the mesh tie at every spacing, as in R1 at h 4; the mesh's
+pooled win comes from the longer steps, where D1's error grows with the step (A4 below).
+
+**D4 against the mesh on beds without junctions** (sphR20, sphR80, plane_translate,
+cylinder_shrink, T1 sphere; D4 minus lap ray):
+
+| spacing | beds | lag | n | D4 / mesh (um) | D4 minus mesh [95%] |
+|---|---|---|---|---|---|
+| c4 | all 5 | 1 | 26 | 0.063 / 0.058 | +0.005 [-0.001, 0.017], tie |
+| c4 | all 5 | pooled | 48 | 0.073 / 0.071 | +0.002 [-0.007, 0.020], tie |
+| c4 | without sphR20 | pooled | 42 | 0.067 / 0.070 | -0.003 [-0.009, 0.001], tie |
+| c4 | sphR20 only (below D4's floor) | pooled | 6 | 0.376 / 0.160 | +0.216 [0.109, 0.383] |
+| c2 | all 5 | 1 | 26 | 0.024 / 0.026 | -0.002 [-0.007, 0.002], tie |
+| c2 | all 5 | pooled | 48 | 0.023 / 0.027 | -0.005 [-0.008, -0.001], D4 better |
 
 **By abs(d)/h bin** (`r2_flow_maps.csv`):
 - Up to 0.5 voxels, D1 and the mesh tie within their intervals. At h 2 and 0 to 0.25 voxels, for
@@ -323,9 +360,9 @@ uv run --group dev pytest -q tests
 
 - **Anisotropic D3 and D4.** Both assume cubic voxels. Their extra bias on 4 x 2.3 x 2.3 um is
   unmeasured.
-- **D4 junction masks.** D4 ran with its default masks (none). Its displacement RMS on the driven
-  Voronoi (0.24 to 0.37 um) and on sphR20 at h 4 dominates its pooled numbers. Rerun with the
-  D4 junction masks before ranking D4.
+- **D4 settings.** D4 ran with its default junction mask, which D4's findings show hurts on the
+  driven Voronoi (0.24 to 0.37 um here); its sphR20 row at h 4 is below its R/h floor. Rank D4
+  with the mask off on networks, or with a junction-aware face mean (R3), before S1.
 - **Exponents.** The curvature match uses a post-hoc s_eff. A prespecified test needs a read-out
   ball that does not scale with h (or a jet radius tied to s, the `jet` arm, whose grid should
   extend past r = 8 h).
@@ -337,6 +374,8 @@ uv run --group dev pytest -q tests
   network curvature.
 - **Intervals.** Static intervals bootstrap over (seed, octant), but octants of one sphere share a
   mesh, so with 4 seeds they are probably narrow. Flow lags of 2 and more overlap within a seed.
+  The `*_incl_sel_seed` columns of `r2_flow_disp.csv` and `r2_flow_curv.csv` include the
+  selection seed and are not scored results.
 - **Selection.** Flow settings are chosen on seed 0 and scored on seeds 1 and 2. The static s*
   is the estimand itself, not a selection. Bed choice (8 of R1's 20) and state count (4) are
   fixed by D-N72.
