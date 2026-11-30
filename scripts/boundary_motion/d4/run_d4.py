@@ -498,7 +498,7 @@ def scaling(A, Bf):
                                                                                     model)))))))
                 if bed != "plane":
                     qb = [x for x in q if x["sigma_over_R"] <= 0.2]
-                    out.append(dict(quantity="kappa", term="face bias (raw, matched)", arm=arm,
+                    out.append(dict(quantity="kappa", term="face bias (raw; matched)", arm=arm,
                                     bed=bed, scale_um=R, against="sigma", fixed=f"h={h_um:g}um",
                                     slope=slope([x["sigma_over_h"] * h_um for x in qb],
                                                 [x["matched_bias_per_um"] for x in qb]),
@@ -536,11 +536,11 @@ def scaling(A, Bf):
                                         slope=slope([x["h_um"] for x in q],
                                                     [x["point_sd_um"] for x in q]),
                                         expected=2.0))
-            q = sel(Bf, bed="sphere_shrink", h_um=2.0, arm=arm, variant="norm", lag=1)
-            out.append(dict(quantity="displacement", term="face bias (norm)", arm=arm,
-                            bed="sphere_shrink", scale_um="", against="sigma", fixed="h=2um",
-                            slope=slope([x["sigma_over_h"] * 2 for x in q],
-                                        [x["bias_um"] for x in q]), expected=2.0))
+        q = sel(Bf, bed="sphere_shrink", h_um=2.0, arm=arm, variant="norm", lag=1)
+        out.append(dict(quantity="displacement", term="face bias (norm)", arm=arm,
+                        bed="sphere_shrink", scale_um="", against="sigma", fixed="h=2um",
+                        slope=slope([x["sigma_over_h"] * 2 for x in q],
+                                    [x["bias_um"] for x in q]), expected=2.0))
     return out
 
 
