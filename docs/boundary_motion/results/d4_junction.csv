@@ -1,0 +1,1025 @@
+geometry,h_um,sigma_over_h,arm,quantity,bin_lo,bin_hi,n_points,bias,rms
+sphere,4.0,1.0,ind,kappa,6.0,,132865,7.42023e-05,0.0270426
+sphere,4.0,1.0,ind,displacement,6.0,,112918,-0.0128312,0.39272
+sphere,4.0,1.5,ind,kappa,6.0,,133569,4.12705e-05,0.00765366
+sphere,4.0,1.5,ind,displacement,6.0,,111931,-0.0385544,0.261759
+sphere,4.0,2.0,ind,kappa,6.0,,133144,1.59504e-05,0.00313272
+sphere,4.0,2.0,ind,displacement,6.0,,111096,-0.0679441,0.205703
+sphere,4.0,3.0,ind,kappa,6.0,,129674,-1.76494e-05,0.000854578
+sphere,4.0,3.0,ind,displacement,6.0,,107949,-0.153945,0.206962
+sphere,4.0,1.0,sd,kappa,6.0,,148359,-5.98289e-05,0.0218087
+sphere,4.0,1.0,sd,displacement,6.0,,123991,-0.0114208,0.368874
+sphere,4.0,1.5,sd,kappa,6.0,,146435,-9.97924e-07,0.0065965
+sphere,4.0,1.5,sd,displacement,6.0,,122396,-0.0354281,0.247668
+sphere,4.0,2.0,sd,kappa,6.0,,144512,-1.2732e-05,0.00279481
+sphere,4.0,2.0,sd,displacement,6.0,,120796,-0.0681582,0.196507
+sphere,4.0,3.0,sd,kappa,6.0,,140634,-5.57646e-05,0.00081574
+sphere,4.0,3.0,sd,displacement,6.0,,116858,-0.162586,0.210137
+sphere,2.0,1.0,ind,kappa,6.0,,265044,9.71424e-05,0.0632056
+sphere,2.0,1.0,ind,displacement,6.0,,223924,0.00233021,0.219316
+sphere,2.0,1.5,ind,kappa,6.0,,268756,3.55217e-05,0.0184638
+sphere,2.0,1.5,ind,displacement,6.0,,225120,-0.0124902,0.145274
+sphere,2.0,2.0,ind,kappa,6.0,,269480,8.55483e-06,0.00756534
+sphere,2.0,2.0,ind,displacement,6.0,,224664,-0.0210186,0.110987
+sphere,2.0,3.0,ind,kappa,6.0,,268540,-7.73589e-06,0.00220285
+sphere,2.0,3.0,ind,displacement,6.0,,223256,-0.0415942,0.0854034
+sphere,2.0,1.0,sd,kappa,6.0,,299988,-7.67435e-05,0.0509785
+sphere,2.0,1.0,sd,displacement,6.0,,248308,0.0293401,0.208177
+sphere,2.0,1.5,sd,kappa,6.0,,297004,-4.761e-06,0.0157843
+sphere,2.0,1.5,sd,displacement,6.0,,245900,0.0138482,0.137638
+sphere,2.0,2.0,sd,kappa,6.0,,293876,-6.61765e-06,0.00668612
+sphere,2.0,2.0,sd,displacement,6.0,,243568,-0.00287643,0.103511
+sphere,2.0,3.0,sd,kappa,6.0,,288972,-1.73046e-05,0.00201357
+sphere,2.0,3.0,sd,displacement,6.0,,239492,-0.0338593,0.0778367
+cylinder,4.0,1.0,ind,kappa,6.0,,203672,8.46896e-05,0.032
+cylinder,4.0,1.0,ind,displacement,6.0,,184464,-0.015496,0.728322
+cylinder,4.0,1.5,ind,kappa,6.0,,197548,3.43125e-05,0.0111263
+cylinder,4.0,1.5,ind,displacement,6.0,,173264,0.00276735,0.593097
+cylinder,4.0,2.0,ind,kappa,6.0,,196300,9.87014e-06,0.00545755
+cylinder,4.0,2.0,ind,displacement,6.0,,166000,0.0174173,0.507542
+cylinder,4.0,3.0,ind,kappa,6.0,,175076,-4.24396e-06,0.00195679
+cylinder,4.0,3.0,ind,displacement,6.0,,146256,0.0552238,0.407179
+cylinder,4.0,1.0,sd,kappa,6.0,,237384,-3.21779e-05,0.0261317
+cylinder,4.0,1.0,sd,displacement,6.0,,202272,-0.0185154,0.696797
+cylinder,4.0,1.5,sd,kappa,6.0,,220740,-5.86827e-06,0.0097202
+cylinder,4.0,1.5,sd,displacement,6.0,,183664,0.000189465,0.571731
+cylinder,4.0,2.0,sd,kappa,6.0,,206150,-1.11699e-05,0.00488358
+cylinder,4.0,2.0,sd,displacement,6.0,,176450,0.0171878,0.489704
+cylinder,4.0,3.0,sd,kappa,6.0,,183656,-1.8612e-05,0.00183654
+cylinder,4.0,3.0,sd,displacement,6.0,,153692,0.060174,0.391745
+cylinder,2.0,1.0,ind,kappa,6.0,,438480,0.00012617,0.0706287
+cylinder,2.0,1.0,ind,displacement,6.0,,387120,-0.013195,0.381509
+cylinder,2.0,1.5,ind,kappa,6.0,,436624,5.76013e-05,0.0261749
+cylinder,2.0,1.5,ind,displacement,6.0,,382104,0.00467981,0.31532
+cylinder,2.0,2.0,ind,kappa,6.0,,442548,2.15746e-05,0.0121231
+cylinder,2.0,2.0,ind,displacement,6.0,,378594,0.0116371,0.275978
+cylinder,2.0,3.0,ind,kappa,6.0,,431892,2.92435e-06,0.00416457
+cylinder,2.0,3.0,ind,displacement,6.0,,359640,0.022179,0.229741
+cylinder,2.0,1.0,sd,kappa,6.0,,515760,-3.55079e-05,0.0585888
+cylinder,2.0,1.0,sd,displacement,6.0,,430680,-0.0379733,0.364877
+cylinder,2.0,1.5,sd,kappa,6.0,,498684,9.25651e-06,0.0226811
+cylinder,2.0,1.5,sd,displacement,6.0,,415744,-0.0144836,0.305125
+cylinder,2.0,2.0,sd,kappa,6.0,,482676,5.16273e-06,0.0107637
+cylinder,2.0,2.0,sd,displacement,6.0,,403446,-0.00050415,0.268888
+cylinder,2.0,3.0,sd,kappa,6.0,,448092,-1.7993e-06,0.00383821
+cylinder,2.0,3.0,sd,displacement,6.0,,375192,0.0174794,0.224433
+tricrystal,4.0,1.0,ind,kappa,0.0,1.0,3024,0.00778955,0.0435424
+tricrystal,4.0,1.0,ind,kappa,1.0,2.0,5376,-0.0113441,0.0222932
+tricrystal,4.0,1.0,ind,kappa,2.0,3.0,4368,-0.00551113,0.018319
+tricrystal,4.0,1.0,ind,kappa,3.0,4.0,6384,0.00123319,0.0131869
+tricrystal,4.0,1.0,ind,kappa,4.0,6.0,9408,0.00280307,0.011116
+tricrystal,4.0,1.0,ind,kappa,6.0,,119952,-0.000521566,0.032456
+tricrystal,4.0,1.0,ind,displacement,0.0,1.0,2520,-0.121156,0.26286
+tricrystal,4.0,1.0,ind,displacement,1.0,2.0,3920,0.0653941,0.182697
+tricrystal,4.0,1.0,ind,displacement,2.0,3.0,4200,0.00629184,0.0674899
+tricrystal,4.0,1.0,ind,displacement,3.0,4.0,5040,-0.00392592,0.0222442
+tricrystal,4.0,1.0,ind,displacement,4.0,6.0,7840,0.018509,0.0359535
+tricrystal,4.0,1.0,ind,displacement,6.0,,100520,0.0240968,0.101151
+tricrystal,4.0,1.5,ind,kappa,0.0,1.0,2808,0.00622976,0.0193967
+tricrystal,4.0,1.5,ind,kappa,1.0,2.0,10296,-0.00333337,0.0111182
+tricrystal,4.0,1.5,ind,kappa,2.0,3.0,5928,-0.000525971,0.00308674
+tricrystal,4.0,1.5,ind,kappa,3.0,4.0,8736,0.00108426,0.00261243
+tricrystal,4.0,1.5,ind,kappa,4.0,6.0,14664,-0.00116601,0.00529653
+tricrystal,4.0,1.5,ind,kappa,6.0,,91104,0.000529617,0.0116375
+tricrystal,4.0,1.5,ind,displacement,0.0,1.0,2340,-0.102274,0.222339
+tricrystal,4.0,1.5,ind,displacement,1.0,2.0,8580,0.0224839,0.105793
+tricrystal,4.0,1.5,ind,displacement,2.0,3.0,4680,0.00365343,0.0197952
+tricrystal,4.0,1.5,ind,displacement,3.0,4.0,7280,0.0124607,0.0221757
+tricrystal,4.0,1.5,ind,displacement,4.0,6.0,12220,0.0113945,0.0597208
+tricrystal,4.0,1.5,ind,displacement,6.0,,72800,0.00804405,0.0402089
+tricrystal,4.0,2.0,ind,kappa,0.0,1.0,8400,0.00105646,0.0110577
+tricrystal,4.0,2.0,ind,kappa,1.0,2.0,12600,-0.000588971,0.00405978
+tricrystal,4.0,2.0,ind,kappa,2.0,3.0,8400,5.67762e-05,0.0025293
+tricrystal,4.0,2.0,ind,kappa,3.0,4.0,8100,-0.000512975,0.0022288
+tricrystal,4.0,2.0,ind,kappa,4.0,6.0,19200,0.000248215,0.00348916
+tricrystal,4.0,2.0,ind,kappa,6.0,,69900,0.000139745,0.00507897
+tricrystal,4.0,2.0,ind,displacement,0.0,1.0,7000,-0.017206,0.152713
+tricrystal,4.0,2.0,ind,displacement,1.0,2.0,9750,0.00937346,0.0489903
+tricrystal,4.0,2.0,ind,displacement,2.0,3.0,7000,0.00888625,0.0232833
+tricrystal,4.0,2.0,ind,displacement,3.0,4.0,7250,0.0133899,0.0432361
+tricrystal,4.0,2.0,ind,displacement,4.0,6.0,16250,0.00658199,0.0302785
+tricrystal,4.0,2.0,ind,displacement,6.0,,56000,0.00366831,0.0189214
+tricrystal,4.0,3.0,ind,kappa,0.0,1.0,12672,0.000734221,0.00554846
+tricrystal,4.0,3.0,ind,kappa,1.0,2.0,16632,5.46935e-06,0.00201987
+tricrystal,4.0,3.0,ind,kappa,2.0,3.0,13464,-0.000227545,0.000719316
+tricrystal,4.0,3.0,ind,kappa,3.0,4.0,11616,1.03243e-05,0.000958291
+tricrystal,4.0,3.0,ind,kappa,4.0,6.0,26400,-6.81387e-05,0.00080925
+tricrystal,4.0,3.0,ind,kappa,6.0,,22440,3.09321e-05,0.000932248
+tricrystal,4.0,3.0,ind,displacement,0.0,1.0,10560,-0.00331949,0.112317
+tricrystal,4.0,3.0,ind,displacement,1.0,2.0,13420,0.00604967,0.0337823
+tricrystal,4.0,3.0,ind,displacement,2.0,3.0,11000,0.00930766,0.0262681
+tricrystal,4.0,3.0,ind,displacement,3.0,4.0,9680,0.00627533,0.012873
+tricrystal,4.0,3.0,ind,displacement,4.0,6.0,21780,0.00384941,0.0121115
+tricrystal,4.0,3.0,ind,displacement,6.0,,17820,0.00176126,0.00921123
+tricrystal,4.0,1.0,sd,kappa,0.0,1.0,3024,0.000474974,0.02666
+tricrystal,4.0,1.0,sd,kappa,1.0,2.0,6384,-0.00954701,0.0160187
+tricrystal,4.0,1.0,sd,kappa,2.0,3.0,6720,-0.00549272,0.0142157
+tricrystal,4.0,1.0,sd,kappa,3.0,4.0,9744,0.00089968,0.00826768
+tricrystal,4.0,1.0,sd,kappa,4.0,6.0,14784,0.00243983,0.00650712
+tricrystal,4.0,1.0,sd,kappa,6.0,,134064,-0.000455947,0.026431
+tricrystal,4.0,1.0,sd,displacement,0.0,1.0,2520,-0.0838695,0.227092
+tricrystal,4.0,1.0,sd,displacement,1.0,2.0,5320,0.0667395,0.1873
+tricrystal,4.0,1.0,sd,displacement,2.0,3.0,5880,0.0112814,0.0710542
+tricrystal,4.0,1.0,sd,displacement,3.0,4.0,7840,0.0010097,0.01421
+tricrystal,4.0,1.0,sd,displacement,4.0,6.0,12320,0.0214971,0.033086
+tricrystal,4.0,1.0,sd,displacement,6.0,,114520,0.0222726,0.0895139
+tricrystal,4.0,1.5,sd,kappa,0.0,1.0,2808,0.000160859,0.00902027
+tricrystal,4.0,1.5,sd,kappa,1.0,2.0,12480,-0.0036215,0.00723909
+tricrystal,4.0,1.5,sd,kappa,2.0,3.0,9048,-0.000342109,0.00366974
+tricrystal,4.0,1.5,sd,kappa,3.0,4.0,13728,0.000978083,0.0027505
+tricrystal,4.0,1.5,sd,kappa,4.0,6.0,20904,-0.00104809,0.00470743
+tricrystal,4.0,1.5,sd,kappa,6.0,,97344,0.000447179,0.00985463
+tricrystal,4.0,1.5,sd,displacement,0.0,1.0,2340,-0.0686788,0.185058
+tricrystal,4.0,1.5,sd,displacement,1.0,2.0,10400,0.0277448,0.118578
+tricrystal,4.0,1.5,sd,displacement,2.0,3.0,7280,0.00636727,0.0284537
+tricrystal,4.0,1.5,sd,displacement,3.0,4.0,11440,0.0145918,0.024864
+tricrystal,4.0,1.5,sd,displacement,4.0,6.0,17160,0.0138574,0.0579921
+tricrystal,4.0,1.5,sd,displacement,6.0,,81380,0.00922633,0.0365126
+tricrystal,4.0,2.0,sd,kappa,0.0,1.0,8700,-0.00108752,0.00451903
+tricrystal,4.0,2.0,sd,kappa,1.0,2.0,14700,-0.000969031,0.00357506
+tricrystal,4.0,2.0,sd,kappa,2.0,3.0,13200,0.000123914,0.0027491
+tricrystal,4.0,2.0,sd,kappa,3.0,4.0,12000,-0.000473025,0.00199458
+tricrystal,4.0,2.0,sd,kappa,4.0,6.0,25800,0.000210371,0.00317013
+tricrystal,4.0,2.0,sd,kappa,6.0,,74700,0.000114512,0.00432995
+tricrystal,4.0,2.0,sd,displacement,0.0,1.0,7000,-0.00547798,0.13709
+tricrystal,4.0,2.0,sd,displacement,1.0,2.0,12250,0.0140699,0.0655745
+tricrystal,4.0,2.0,sd,displacement,2.0,3.0,11000,0.0105106,0.0268296
+tricrystal,4.0,2.0,sd,displacement,3.0,4.0,10000,0.0142053,0.0425935
+tricrystal,4.0,2.0,sd,displacement,4.0,6.0,20750,0.00855036,0.029142
+tricrystal,4.0,2.0,sd,displacement,6.0,,61250,0.00485391,0.0180529
+tricrystal,4.0,3.0,sd,kappa,0.0,1.0,13200,-0.000323244,0.00193054
+tricrystal,4.0,3.0,sd,kappa,1.0,2.0,19008,-0.000178501,0.00180455
+tricrystal,4.0,3.0,sd,kappa,2.0,3.0,17160,-0.000185951,0.000796816
+tricrystal,4.0,3.0,sd,kappa,3.0,4.0,15048,-2.84989e-05,0.000899113
+tricrystal,4.0,3.0,sd,kappa,4.0,6.0,33792,-7.49807e-05,0.00075546
+tricrystal,4.0,3.0,sd,kappa,6.0,,23496,3.75338e-05,0.00086298
+tricrystal,4.0,3.0,sd,displacement,0.0,1.0,10780,0.00431029,0.0927761
+tricrystal,4.0,3.0,sd,displacement,1.0,2.0,15400,0.00859003,0.0448685
+tricrystal,4.0,3.0,sd,displacement,2.0,3.0,14080,0.0104213,0.0272057
+tricrystal,4.0,3.0,sd,displacement,3.0,4.0,12540,0.00712109,0.0135454
+tricrystal,4.0,3.0,sd,displacement,4.0,6.0,27940,0.00450051,0.0122553
+tricrystal,4.0,3.0,sd,displacement,6.0,,18260,0.00221286,0.00911785
+tricrystal,2.0,1.0,ind,kappa,0.0,1.0,2880,0.023549,0.067239
+tricrystal,2.0,1.0,ind,kappa,1.0,2.0,5760,-0.0359705,0.0584824
+tricrystal,2.0,1.0,ind,kappa,2.0,3.0,4320,-0.00250788,0.0151725
+tricrystal,2.0,1.0,ind,kappa,3.0,4.0,7200,0.00209181,0.0269145
+tricrystal,2.0,1.0,ind,kappa,4.0,6.0,10080,0.0104339,0.0217261
+tricrystal,2.0,1.0,ind,kappa,6.0,,299520,-0.000245056,0.0571585
+tricrystal,2.0,1.0,ind,displacement,0.0,1.0,2400,-0.0179838,0.170454
+tricrystal,2.0,1.0,ind,displacement,1.0,2.0,3600,-0.0306299,0.0516569
+tricrystal,2.0,1.0,ind,displacement,2.0,3.0,3600,-0.0426729,0.0545274
+tricrystal,2.0,1.0,ind,displacement,3.0,4.0,6000,-0.039948,0.0513029
+tricrystal,2.0,1.0,ind,displacement,4.0,6.0,8400,-0.0154694,0.0258978
+tricrystal,2.0,1.0,ind,displacement,6.0,,247200,0.0164809,0.0993666
+tricrystal,2.0,1.5,ind,kappa,0.0,1.0,2784,0.0100963,0.0358092
+tricrystal,2.0,1.5,ind,kappa,1.0,2.0,11136,-0.00698652,0.0243004
+tricrystal,2.0,1.5,ind,kappa,2.0,3.0,6960,-0.000438178,0.00212314
+tricrystal,2.0,1.5,ind,kappa,3.0,4.0,9744,0.0020142,0.00259366
+tricrystal,2.0,1.5,ind,kappa,4.0,6.0,15312,0.00244294,0.00295983
+tricrystal,2.0,1.5,ind,kappa,6.0,,274224,-0.000332539,0.0243503
+tricrystal,2.0,1.5,ind,displacement,0.0,1.0,2320,-0.036282,0.196502
+tricrystal,2.0,1.5,ind,displacement,1.0,2.0,9280,-0.0229022,0.0443126
+tricrystal,2.0,1.5,ind,displacement,2.0,3.0,5800,-0.0381019,0.0455804
+tricrystal,2.0,1.5,ind,displacement,3.0,4.0,8120,-0.018731,0.0236509
+tricrystal,2.0,1.5,ind,displacement,4.0,6.0,12760,-0.000678845,0.0101242
+tricrystal,2.0,1.5,ind,displacement,6.0,,226200,0.00823685,0.0564371
+tricrystal,2.0,2.0,ind,kappa,0.0,1.0,9576,-0.00109122,0.0227983
+tricrystal,2.0,2.0,ind,kappa,1.0,2.0,15048,-0.00107275,0.00796051
+tricrystal,2.0,2.0,ind,kappa,2.0,3.0,9576,0.0012578,0.00191162
+tricrystal,2.0,2.0,ind,kappa,3.0,4.0,8208,0.00228322,0.00279372
+tricrystal,2.0,2.0,ind,kappa,4.0,6.0,20520,0.00218441,0.00275597
+tricrystal,2.0,2.0,ind,kappa,6.0,,253080,-0.000541694,0.0116622
+tricrystal,2.0,2.0,ind,displacement,0.0,1.0,6840,-0.0292083,0.121237
+tricrystal,2.0,2.0,ind,displacement,1.0,2.0,11400,-0.0225763,0.0380072
+tricrystal,2.0,2.0,ind,displacement,2.0,3.0,7980,-0.0167557,0.0212489
+tricrystal,2.0,2.0,ind,displacement,3.0,4.0,7980,-0.00463157,0.0115335
+tricrystal,2.0,2.0,ind,displacement,4.0,6.0,15960,0.0163048,0.0232701
+tricrystal,2.0,2.0,ind,displacement,6.0,,208620,0.00360037,0.0340872
+tricrystal,2.0,3.0,ind,kappa,0.0,1.0,15552,-0.00033787,0.0114223
+tricrystal,2.0,3.0,ind,kappa,1.0,2.0,19440,0.000252223,0.00340848
+tricrystal,2.0,3.0,ind,kappa,2.0,3.0,14256,0.00166589,0.00211086
+tricrystal,2.0,3.0,ind,kappa,3.0,4.0,12960,0.00129846,0.00205998
+tricrystal,2.0,3.0,ind,kappa,4.0,6.0,32400,-0.000947339,0.00282225
+tricrystal,2.0,3.0,ind,kappa,6.0,,198936,-0.000464525,0.00384221
+tricrystal,2.0,3.0,ind,displacement,0.0,1.0,11880,-0.0164344,0.0957363
+tricrystal,2.0,3.0,ind,displacement,1.0,2.0,17280,-0.0126874,0.0272154
+tricrystal,2.0,3.0,ind,displacement,2.0,3.0,11880,0.000298962,0.00902416
+tricrystal,2.0,3.0,ind,displacement,3.0,4.0,10800,0.0155992,0.023005
+tricrystal,2.0,3.0,ind,displacement,4.0,6.0,27000,0.0130156,0.0321794
+tricrystal,2.0,3.0,ind,displacement,6.0,,163620,0.000640329,0.0143516
+tricrystal,2.0,1.0,sd,kappa,0.0,1.0,2880,0.00331995,0.0111831
+tricrystal,2.0,1.0,sd,kappa,1.0,2.0,7200,-0.0271127,0.040258
+tricrystal,2.0,1.0,sd,kappa,2.0,3.0,7200,-0.00264644,0.00860569
+tricrystal,2.0,1.0,sd,kappa,3.0,4.0,10080,0.0023542,0.0154245
+tricrystal,2.0,1.0,sd,kappa,4.0,6.0,15840,0.00654666,0.0124681
+tricrystal,2.0,1.0,sd,kappa,6.0,,348480,-0.000178449,0.0478965
+tricrystal,2.0,1.0,sd,displacement,0.0,1.0,2400,-0.021465,0.162587
+tricrystal,2.0,1.0,sd,displacement,1.0,2.0,4800,-0.0199483,0.0565513
+tricrystal,2.0,1.0,sd,displacement,2.0,3.0,7200,-0.0247446,0.0333548
+tricrystal,2.0,1.0,sd,displacement,3.0,4.0,7200,-0.0233853,0.0294292
+tricrystal,2.0,1.0,sd,displacement,4.0,6.0,13200,0.000695349,0.0111778
+tricrystal,2.0,1.0,sd,displacement,6.0,,288000,0.0258566,0.101273
+tricrystal,2.0,1.5,sd,kappa,0.0,1.0,2784,-0.0022356,0.00677093
+tricrystal,2.0,1.5,sd,kappa,1.0,2.0,13920,-0.00650312,0.0141977
+tricrystal,2.0,1.5,sd,kappa,2.0,3.0,9744,-6.68559e-05,0.00447465
+tricrystal,2.0,1.5,sd,kappa,3.0,4.0,15312,0.00214069,0.00299384
+tricrystal,2.0,1.5,sd,kappa,4.0,6.0,23664,0.00245641,0.00297723
+tricrystal,2.0,1.5,sd,kappa,6.0,,311808,-0.000343336,0.0212261
+tricrystal,2.0,1.5,sd,displacement,0.0,1.0,2320,-0.0342433,0.168239
+tricrystal,2.0,1.5,sd,displacement,1.0,2.0,11600,-0.0135269,0.0606715
+tricrystal,2.0,1.5,sd,displacement,2.0,3.0,6960,-0.0294555,0.0376748
+tricrystal,2.0,1.5,sd,displacement,3.0,4.0,12760,-0.00790596,0.0110971
+tricrystal,2.0,1.5,sd,displacement,4.0,6.0,20880,0.010601,0.0166557
+tricrystal,2.0,1.5,sd,displacement,6.0,,256360,0.0152477,0.0565789
+tricrystal,2.0,2.0,sd,kappa,0.0,1.0,9576,-0.00387733,0.00836357
+tricrystal,2.0,2.0,sd,kappa,1.0,2.0,16416,-0.00167966,0.00631158
+tricrystal,2.0,2.0,sd,kappa,2.0,3.0,15048,0.00145906,0.00302895
+tricrystal,2.0,2.0,sd,kappa,3.0,4.0,13680,0.00222193,0.0027691
+tricrystal,2.0,2.0,sd,kappa,4.0,6.0,31464,0.00214668,0.00272395
+tricrystal,2.0,2.0,sd,kappa,6.0,,283176,-0.00054206,0.0102401
+tricrystal,2.0,2.0,sd,displacement,0.0,1.0,6840,-0.0218254,0.109965
+tricrystal,2.0,2.0,sd,displacement,1.0,2.0,13680,-0.0169154,0.0498543
+tricrystal,2.0,2.0,sd,displacement,2.0,3.0,12540,-0.0102286,0.0157843
+tricrystal,2.0,2.0,sd,displacement,3.0,4.0,12540,0.00148232,0.0105935
+tricrystal,2.0,2.0,sd,displacement,4.0,6.0,25080,0.0232707,0.0307524
+tricrystal,2.0,2.0,sd,displacement,6.0,,233130,0.00837779,0.0339494
+tricrystal,2.0,3.0,sd,kappa,0.0,1.0,15552,-0.00232,0.00438461
+tricrystal,2.0,3.0,sd,kappa,1.0,2.0,23328,0.000182117,0.00290602
+tricrystal,2.0,3.0,sd,kappa,2.0,3.0,22032,0.00166758,0.00229329
+tricrystal,2.0,3.0,sd,kappa,3.0,4.0,20088,0.00121939,0.0019839
+tricrystal,2.0,3.0,sd,kappa,4.0,6.0,42120,-0.000933489,0.00272752
+tricrystal,2.0,3.0,sd,kappa,6.0,,212544,-0.000440768,0.00355584
+tricrystal,2.0,3.0,sd,displacement,0.0,1.0,12960,-0.0127039,0.0708811
+tricrystal,2.0,3.0,sd,displacement,1.0,2.0,18360,-0.0102368,0.0379664
+tricrystal,2.0,3.0,sd,displacement,2.0,3.0,19440,0.00273678,0.0126892
+tricrystal,2.0,3.0,sd,displacement,3.0,4.0,15660,0.0181501,0.0257954
+tricrystal,2.0,3.0,sd,displacement,4.0,6.0,35100,0.0158109,0.0334088
+tricrystal,2.0,3.0,sd,displacement,6.0,,173880,0.00285467,0.0142886
+four_grains,4.0,1.0,ind,kappa,0.0,1.0,7313,-0.00122968,0.0407973
+four_grains,4.0,1.0,ind,kappa,1.0,2.0,15241,-9.12219e-05,0.0281058
+four_grains,4.0,1.0,ind,kappa,2.0,3.0,12001,1.53619e-05,0.024047
+four_grains,4.0,1.0,ind,kappa,3.0,4.0,13976,-0.000133788,0.0244264
+four_grains,4.0,1.0,ind,kappa,4.0,6.0,25377,0.000213171,0.024596
+four_grains,4.0,1.0,ind,kappa,6.0,,159062,-7.84463e-05,0.0222651
+four_grains,4.0,1.0,ind,displacement,0.0,1.0,5753,0.00366455,0.566405
+four_grains,4.0,1.0,ind,displacement,1.0,2.0,12110,-0.011393,0.568695
+four_grains,4.0,1.0,ind,displacement,2.0,3.0,9942,-0.0168954,0.581765
+four_grains,4.0,1.0,ind,displacement,3.0,4.0,11621,-0.00970576,0.562473
+four_grains,4.0,1.0,ind,displacement,4.0,6.0,20965,0.000784109,0.529426
+four_grains,4.0,1.0,ind,displacement,6.0,,129753,0.00567984,0.367649
+four_grains,4.0,1.5,ind,kappa,0.0,1.0,9024,0.000480399,0.0193911
+four_grains,4.0,1.5,ind,kappa,1.0,2.0,24610,-0.000734918,0.0125543
+four_grains,4.0,1.5,ind,kappa,2.0,3.0,16500,-4.5749e-05,0.00763691
+four_grains,4.0,1.5,ind,kappa,3.0,4.0,20130,0.000144925,0.00779617
+four_grains,4.0,1.5,ind,kappa,4.0,6.0,32081,0.000103093,0.00744288
+four_grains,4.0,1.5,ind,kappa,6.0,,100803,-8.98072e-05,0.00692525
+four_grains,4.0,1.5,ind,displacement,0.0,1.0,7152,-0.00577863,0.465798
+four_grains,4.0,1.5,ind,displacement,1.0,2.0,19697,-0.0185844,0.483923
+four_grains,4.0,1.5,ind,displacement,2.0,3.0,13764,-0.00851848,0.448749
+four_grains,4.0,1.5,ind,displacement,3.0,4.0,16669,0.000251383,0.467785
+four_grains,4.0,1.5,ind,displacement,4.0,6.0,26560,0.0028125,0.410823
+four_grains,4.0,1.5,ind,displacement,6.0,,82291,0.00736567,0.264443
+four_grains,4.0,2.0,ind,kappa,0.0,1.0,21303,-0.000184304,0.0116711
+four_grains,4.0,2.0,ind,kappa,1.0,2.0,24983,-0.000328589,0.00547233
+four_grains,4.0,2.0,ind,kappa,2.0,3.0,22798,1.92045e-05,0.00372494
+four_grains,4.0,2.0,ind,kappa,3.0,4.0,19994,7.92352e-05,0.00362023
+four_grains,4.0,2.0,ind,kappa,4.0,6.0,36824,-2.68707e-05,0.00383217
+four_grains,4.0,2.0,ind,kappa,6.0,,64343,-0.000134392,0.00349482
+four_grains,4.0,2.0,ind,displacement,0.0,1.0,16818,-0.0201282,0.418771
+four_grains,4.0,2.0,ind,displacement,1.0,2.0,20369,-0.01335,0.423397
+four_grains,4.0,2.0,ind,displacement,2.0,3.0,18888,-0.0018432,0.39701
+four_grains,4.0,2.0,ind,displacement,3.0,4.0,16587,0.00135955,0.365155
+four_grains,4.0,2.0,ind,displacement,4.0,6.0,30452,0.00259269,0.313591
+four_grains,4.0,2.0,ind,displacement,6.0,,52303,0.010843,0.187044
+four_grains,4.0,3.0,ind,kappa,0.0,1.0,30006,-0.000235725,0.00618271
+four_grains,4.0,3.0,ind,kappa,1.0,2.0,32718,-0.000185516,0.00245366
+four_grains,4.0,3.0,ind,kappa,2.0,3.0,26533,-7.75835e-05,0.00142314
+four_grains,4.0,3.0,ind,kappa,3.0,4.0,21502,-8.07738e-05,0.00149445
+four_grains,4.0,3.0,ind,kappa,4.0,6.0,29482,-0.000216534,0.00159353
+four_grains,4.0,3.0,ind,kappa,6.0,,10656,-0.000149198,0.000805377
+four_grains,4.0,3.0,ind,displacement,0.0,1.0,23895,-0.0315949,0.371105
+four_grains,4.0,3.0,ind,displacement,1.0,2.0,26685,-0.00990768,0.350171
+four_grains,4.0,3.0,ind,displacement,2.0,3.0,21919,0.00281433,0.312091
+four_grains,4.0,3.0,ind,displacement,3.0,4.0,17685,0.00333185,0.255057
+four_grains,4.0,3.0,ind,displacement,4.0,6.0,24009,0.00863777,0.169434
+four_grains,4.0,3.0,ind,displacement,6.0,,8399,0.0188944,0.121768
+four_grains,4.0,1.0,sd,kappa,0.0,1.0,7313,-0.000702963,0.024204
+four_grains,4.0,1.0,sd,kappa,1.0,2.0,17197,-0.000138823,0.0219891
+four_grains,4.0,1.0,sd,kappa,2.0,3.0,14539,-0.000263638,0.0194797
+four_grains,4.0,1.0,sd,kappa,3.0,4.0,16386,-0.000106083,0.0194326
+four_grains,4.0,1.0,sd,kappa,4.0,6.0,29887,0.000183764,0.0195936
+four_grains,4.0,1.0,sd,kappa,6.0,,179312,-7.75015e-05,0.0177771
+four_grains,4.0,1.0,sd,displacement,0.0,1.0,5765,0.000919703,0.537985
+four_grains,4.0,1.0,sd,displacement,1.0,2.0,13623,-0.0141655,0.544299
+four_grains,4.0,1.0,sd,displacement,2.0,3.0,11848,-0.0180218,0.55437
+four_grains,4.0,1.0,sd,displacement,3.0,4.0,13448,-0.0107246,0.539442
+four_grains,4.0,1.0,sd,displacement,4.0,6.0,24437,-0.00133229,0.507474
+four_grains,4.0,1.0,sd,displacement,6.0,,147333,0.00493233,0.350745
+four_grains,4.0,1.5,sd,kappa,0.0,1.0,8965,-8.2092e-06,0.00911702
+four_grains,4.0,1.5,sd,kappa,1.0,2.0,27714,-0.000466814,0.00932797
+four_grains,4.0,1.5,sd,kappa,2.0,3.0,19278,-5.22251e-05,0.00694659
+four_grains,4.0,1.5,sd,kappa,3.0,4.0,23263,9.76035e-05,0.00677133
+four_grains,4.0,1.5,sd,kappa,4.0,6.0,36788,9.51171e-05,0.00655762
+four_grains,4.0,1.5,sd,kappa,6.0,,112759,-9.25966e-05,0.00619703
+four_grains,4.0,1.5,sd,displacement,0.0,1.0,7138,-0.00647224,0.44395
+four_grains,4.0,1.5,sd,displacement,1.0,2.0,22145,-0.0211547,0.467187
+four_grains,4.0,1.5,sd,displacement,2.0,3.0,15781,-0.00993202,0.433098
+four_grains,4.0,1.5,sd,displacement,3.0,4.0,19000,-0.0016535,0.451174
+four_grains,4.0,1.5,sd,displacement,4.0,6.0,30133,0.00152872,0.39602
+four_grains,4.0,1.5,sd,displacement,6.0,,92175,0.00707148,0.253714
+four_grains,4.0,2.0,sd,kappa,0.0,1.0,22106,-0.000269095,0.00555294
+four_grains,4.0,2.0,sd,kappa,1.0,2.0,28301,-0.000270291,0.00484288
+four_grains,4.0,2.0,sd,kappa,2.0,3.0,26096,3.49978e-06,0.00348077
+four_grains,4.0,2.0,sd,kappa,3.0,4.0,22639,7.08832e-05,0.00322901
+four_grains,4.0,2.0,sd,kappa,4.0,6.0,41358,-3.25215e-05,0.00342699
+four_grains,4.0,2.0,sd,kappa,6.0,,71059,-0.00013926,0.00317128
+four_grains,4.0,2.0,sd,displacement,0.0,1.0,17554,-0.0217676,0.404118
+four_grains,4.0,2.0,sd,displacement,1.0,2.0,22993,-0.0155487,0.409797
+four_grains,4.0,2.0,sd,displacement,2.0,3.0,21307,-0.00345242,0.3838
+four_grains,4.0,2.0,sd,displacement,3.0,4.0,18491,0.000349821,0.35295
+four_grains,4.0,2.0,sd,displacement,4.0,6.0,33844,0.00211867,0.30176
+four_grains,4.0,2.0,sd,displacement,6.0,,57758,0.0107926,0.180647
+four_grains,4.0,3.0,sd,kappa,0.0,1.0,31842,-0.000259913,0.00292235
+four_grains,4.0,3.0,sd,kappa,1.0,2.0,36200,-0.000162627,0.00222589
+four_grains,4.0,3.0,sd,kappa,2.0,3.0,29113,-8.10567e-05,0.00138868
+four_grains,4.0,3.0,sd,kappa,3.0,4.0,23457,-9.16097e-05,0.00133991
+four_grains,4.0,3.0,sd,kappa,4.0,6.0,32168,-0.000210141,0.00144215
+four_grains,4.0,3.0,sd,kappa,6.0,,11446,-0.000146343,0.000750059
+four_grains,4.0,3.0,sd,displacement,0.0,1.0,25457,-0.0315849,0.361235
+four_grains,4.0,3.0,sd,displacement,1.0,2.0,29531,-0.0124511,0.341111
+four_grains,4.0,3.0,sd,displacement,2.0,3.0,23771,0.00166038,0.302769
+four_grains,4.0,3.0,sd,displacement,3.0,4.0,19049,0.00334306,0.247689
+four_grains,4.0,3.0,sd,displacement,4.0,6.0,25969,0.00868256,0.165032
+four_grains,4.0,3.0,sd,displacement,6.0,,9033,0.0190171,0.119732
+four_grains,2.0,1.0,ind,kappa,0.0,1.0,7864,-0.00321823,0.0856195
+four_grains,2.0,1.0,ind,kappa,1.0,2.0,16510,0.000535758,0.0625778
+four_grains,2.0,1.0,ind,kappa,2.0,3.0,13010,0.00035749,0.0568267
+four_grains,2.0,1.0,ind,kappa,3.0,4.0,15450,-3.15126e-05,0.0576795
+four_grains,2.0,1.0,ind,kappa,4.0,6.0,28441,-0.000385419,0.0578648
+four_grains,2.0,1.0,ind,kappa,6.0,,454196,-1.02125e-05,0.0562077
+four_grains,2.0,1.0,ind,displacement,0.0,1.0,5756,0.00240445,0.315199
+four_grains,2.0,1.0,ind,displacement,1.0,2.0,12591,-0.00404173,0.329244
+four_grains,2.0,1.0,ind,displacement,2.0,3.0,11021,-0.014571,0.337696
+four_grains,2.0,1.0,ind,displacement,3.0,4.0,13132,-0.0102055,0.335764
+four_grains,2.0,1.0,ind,displacement,4.0,6.0,23961,-0.00692483,0.331078
+four_grains,2.0,1.0,ind,displacement,6.0,,377244,-0.00628445,0.246825
+four_grains,2.0,1.5,ind,kappa,0.0,1.0,10106,0.000158261,0.0388689
+four_grains,2.0,1.5,ind,kappa,1.0,2.0,27891,-0.00116524,0.0263695
+four_grains,2.0,1.5,ind,kappa,2.0,3.0,19043,-9.47089e-05,0.0177765
+four_grains,2.0,1.5,ind,kappa,3.0,4.0,23780,-0.000292288,0.0180132
+four_grains,2.0,1.5,ind,kappa,4.0,6.0,39674,-9.35961e-05,0.0179459
+four_grains,2.0,1.5,ind,kappa,6.0,,384878,1.58267e-05,0.016627
+four_grains,2.0,1.5,ind,displacement,0.0,1.0,7302,0.000168162,0.258952
+four_grains,2.0,1.5,ind,displacement,1.0,2.0,22087,-0.0102532,0.277964
+four_grains,2.0,1.5,ind,displacement,2.0,3.0,16055,-0.0088544,0.268048
+four_grains,2.0,1.5,ind,displacement,3.0,4.0,20007,-0.00885894,0.290849
+four_grains,2.0,1.5,ind,displacement,4.0,6.0,33457,-0.00917966,0.275642
+four_grains,2.0,1.5,ind,displacement,6.0,,319495,-0.00695972,0.198726
+four_grains,2.0,2.0,ind,kappa,0.0,1.0,24441,-0.000514565,0.0229793
+four_grains,2.0,2.0,ind,kappa,1.0,2.0,29461,-0.000500256,0.0114158
+four_grains,2.0,2.0,ind,kappa,2.0,3.0,27505,-0.00022808,0.00845107
+four_grains,2.0,2.0,ind,kappa,3.0,4.0,25042,-0.000158986,0.00824893
+four_grains,2.0,2.0,ind,kappa,4.0,6.0,51038,0.000118756,0.00809235
+four_grains,2.0,2.0,ind,kappa,6.0,,335448,2.67943e-05,0.0077967
+four_grains,2.0,2.0,ind,displacement,0.0,1.0,18268,-0.00739933,0.236525
+four_grains,2.0,2.0,ind,displacement,1.0,2.0,24208,-0.0113474,0.247039
+four_grains,2.0,2.0,ind,displacement,2.0,3.0,22936,-0.00958878,0.249501
+four_grains,2.0,2.0,ind,displacement,3.0,4.0,21036,-0.00947505,0.245664
+four_grains,2.0,2.0,ind,displacement,4.0,6.0,42659,-0.00879637,0.23195
+four_grains,2.0,2.0,ind,displacement,6.0,,277732,-0.00707414,0.167738
+four_grains,2.0,3.0,ind,kappa,0.0,1.0,37397,-0.000450811,0.0116359
+four_grains,2.0,3.0,ind,kappa,1.0,2.0,42903,-0.000333804,0.00489425
+four_grains,2.0,3.0,ind,kappa,2.0,3.0,37562,-8.40662e-05,0.00316681
+four_grains,2.0,3.0,ind,kappa,3.0,4.0,35099,9.92664e-05,0.00302519
+four_grains,2.0,3.0,ind,kappa,4.0,6.0,67205,-1.5452e-05,0.00310125
+four_grains,2.0,3.0,ind,kappa,6.0,,230278,1.5233e-05,0.00329338
+four_grains,2.0,3.0,ind,displacement,0.0,1.0,28717,-0.0157074,0.210157
+four_grains,2.0,3.0,ind,displacement,1.0,2.0,35219,-0.012846,0.212921
+four_grains,2.0,3.0,ind,displacement,2.0,3.0,31354,-0.0111031,0.210736
+four_grains,2.0,3.0,ind,displacement,3.0,4.0,29167,-0.0101189,0.195822
+four_grains,2.0,3.0,ind,displacement,4.0,6.0,56051,-0.0118771,0.17613
+four_grains,2.0,3.0,ind,displacement,6.0,,189481,-0.00585771,0.12708
+four_grains,2.0,1.0,sd,kappa,0.0,1.0,7866,-0.0021785,0.0536829
+four_grains,2.0,1.0,sd,kappa,1.0,2.0,18614,0.000283614,0.0495878
+four_grains,2.0,1.0,sd,kappa,2.0,3.0,16128,-0.000116328,0.0462145
+four_grains,2.0,1.0,sd,kappa,3.0,4.0,18421,6.94696e-05,0.0462971
+four_grains,2.0,1.0,sd,kappa,4.0,6.0,34059,-0.000372852,0.0467171
+four_grains,2.0,1.0,sd,kappa,6.0,,514376,-4.63983e-06,0.0453197
+four_grains,2.0,1.0,sd,displacement,0.0,1.0,5816,0.000960004,0.29918
+four_grains,2.0,1.0,sd,displacement,1.0,2.0,14062,-0.00423456,0.314615
+four_grains,2.0,1.0,sd,displacement,2.0,3.0,12981,-0.0136588,0.324391
+four_grains,2.0,1.0,sd,displacement,3.0,4.0,15157,-0.0107885,0.323086
+four_grains,2.0,1.0,sd,displacement,4.0,6.0,27846,-0.008965,0.318142
+four_grains,2.0,1.0,sd,displacement,6.0,,425753,-0.00782672,0.236912
+four_grains,2.0,1.5,sd,kappa,0.0,1.0,10035,-0.000635131,0.019625
+four_grains,2.0,1.5,sd,kappa,1.0,2.0,31621,-0.000722547,0.0200426
+four_grains,2.0,1.5,sd,kappa,2.0,3.0,22528,-7.50637e-05,0.0158889
+four_grains,2.0,1.5,sd,kappa,3.0,4.0,27931,-0.000321125,0.0155991
+four_grains,2.0,1.5,sd,kappa,4.0,6.0,46097,-0.00010073,0.0155795
+four_grains,2.0,1.5,sd,kappa,6.0,,432844,2.02482e-05,0.0145446
+four_grains,2.0,1.5,sd,displacement,0.0,1.0,7363,-0.0014124,0.246026
+four_grains,2.0,1.5,sd,displacement,1.0,2.0,24730,-0.0132135,0.270168
+four_grains,2.0,1.5,sd,displacement,2.0,3.0,18424,-0.0106797,0.25979
+four_grains,2.0,1.5,sd,displacement,3.0,4.0,22903,-0.011611,0.282271
+four_grains,2.0,1.5,sd,displacement,4.0,6.0,37902,-0.0121193,0.267628
+four_grains,2.0,1.5,sd,displacement,6.0,,356992,-0.00830202,0.192493
+four_grains,2.0,2.0,sd,kappa,0.0,1.0,25478,-0.000712678,0.011377
+four_grains,2.0,2.0,sd,kappa,1.0,2.0,33542,-0.000414,0.0100898
+four_grains,2.0,2.0,sd,kappa,2.0,3.0,32007,-0.000209096,0.00780531
+four_grains,2.0,2.0,sd,kappa,3.0,4.0,28722,-0.000148862,0.00734422
+four_grains,2.0,2.0,sd,kappa,4.0,6.0,58081,0.000104738,0.00721447
+four_grains,2.0,2.0,sd,kappa,6.0,,373785,2.54189e-05,0.00706366
+four_grains,2.0,2.0,sd,displacement,0.0,1.0,19135,-0.0109813,0.229077
+four_grains,2.0,2.0,sd,displacement,1.0,2.0,27216,-0.0134984,0.241475
+four_grains,2.0,2.0,sd,displacement,2.0,3.0,26128,-0.0116058,0.242808
+four_grains,2.0,2.0,sd,displacement,3.0,4.0,23585,-0.0118517,0.239521
+four_grains,2.0,2.0,sd,displacement,4.0,6.0,47628,-0.0110504,0.226093
+four_grains,2.0,2.0,sd,displacement,6.0,,307425,-0.00787097,0.162436
+four_grains,2.0,3.0,sd,kappa,0.0,1.0,39742,-0.000565324,0.00537523
+four_grains,2.0,3.0,sd,kappa,1.0,2.0,47687,-0.000293685,0.00438829
+four_grains,2.0,3.0,sd,kappa,2.0,3.0,41931,-7.71597e-05,0.00304744
+four_grains,2.0,3.0,sd,kappa,3.0,4.0,38742,8.26958e-05,0.0027637
+four_grains,2.0,3.0,sd,kappa,4.0,6.0,73730,-1.54882e-05,0.00285307
+four_grains,2.0,3.0,sd,kappa,6.0,,250102,1.31112e-05,0.00303606
+four_grains,2.0,3.0,sd,displacement,0.0,1.0,30651,-0.0192695,0.205316
+four_grains,2.0,3.0,sd,displacement,1.0,2.0,38944,-0.0146039,0.209288
+four_grains,2.0,3.0,sd,displacement,2.0,3.0,34449,-0.0124023,0.206007
+four_grains,2.0,3.0,sd,displacement,3.0,4.0,31752,-0.0113868,0.191627
+four_grains,2.0,3.0,sd,displacement,4.0,6.0,60619,-0.0128351,0.171705
+four_grains,2.0,3.0,sd,displacement,6.0,,205001,-0.00601801,0.12257
+voronoi,4.0,1.0,ind,kappa,0.0,1.0,25425,0.00480263,0.0466889
+voronoi,4.0,1.0,ind,kappa,1.0,2.0,49875,0.00314511,0.0337712
+voronoi,4.0,1.0,ind,kappa,2.0,3.0,36911,0.000582521,0.0264062
+voronoi,4.0,1.0,ind,kappa,3.0,4.0,38329,0.000182489,0.0266728
+voronoi,4.0,1.0,ind,kappa,4.0,6.0,59647,-5.61716e-05,0.0267493
+voronoi,4.0,1.0,ind,kappa,6.0,,138165,2.25654e-05,0.0276308
+voronoi,4.0,1.0,ind,displacement,0.0,1.0,19879,0.0129072,0.455267
+voronoi,4.0,1.0,ind,displacement,1.0,2.0,39834,0.00376516,0.359947
+voronoi,4.0,1.0,ind,displacement,2.0,3.0,30077,0.00228374,0.34744
+voronoi,4.0,1.0,ind,displacement,3.0,4.0,31357,0.00333881,0.343755
+voronoi,4.0,1.0,ind,displacement,4.0,6.0,48192,-0.000264946,0.356811
+voronoi,4.0,1.0,ind,displacement,6.0,,112339,0.00126151,0.37419
+voronoi,4.0,1.5,ind,kappa,0.0,1.0,33038,0.00405703,0.0266007
+voronoi,4.0,1.5,ind,kappa,1.0,2.0,72912,0.0022338,0.0177046
+voronoi,4.0,1.5,ind,kappa,2.0,3.0,46108,0.000521692,0.00680947
+voronoi,4.0,1.5,ind,kappa,3.0,4.0,43137,6.21117e-05,0.00601563
+voronoi,4.0,1.5,ind,kappa,4.0,6.0,49908,-4.60213e-05,0.00588334
+voronoi,4.0,1.5,ind,kappa,6.0,,57316,-5.52298e-05,0.00595902
+voronoi,4.0,1.5,ind,displacement,0.0,1.0,26038,0.0193595,0.356836
+voronoi,4.0,1.5,ind,displacement,1.0,2.0,58454,0.00165067,0.23718
+voronoi,4.0,1.5,ind,displacement,2.0,3.0,37298,0.00134705,0.196672
+voronoi,4.0,1.5,ind,displacement,3.0,4.0,34478,-0.00165012,0.218252
+voronoi,4.0,1.5,ind,displacement,4.0,6.0,39819,-3.85776e-05,0.231298
+voronoi,4.0,1.5,ind,displacement,6.0,,45796,-0.0010007,0.226378
+voronoi,4.0,2.0,ind,kappa,0.0,1.0,68917,0.00300635,0.018624
+voronoi,4.0,2.0,ind,kappa,1.0,2.0,68427,0.0016718,0.0107665
+voronoi,4.0,2.0,ind,kappa,2.0,3.0,50825,0.000370291,0.00329636
+voronoi,4.0,2.0,ind,kappa,3.0,4.0,31730,1.5774e-06,0.00188153
+voronoi,4.0,2.0,ind,kappa,4.0,6.0,39840,-0.000115896,0.00190144
+voronoi,4.0,2.0,ind,kappa,6.0,,21040,1.31279e-05,0.00163394
+voronoi,4.0,2.0,ind,displacement,0.0,1.0,54560,0.015633,0.317447
+voronoi,4.0,2.0,ind,displacement,1.0,2.0,55352,0.00419242,0.189614
+voronoi,4.0,2.0,ind,displacement,2.0,3.0,40536,-0.00119221,0.175124
+voronoi,4.0,2.0,ind,displacement,3.0,4.0,25024,-0.000640146,0.197465
+voronoi,4.0,2.0,ind,displacement,4.0,6.0,31927,-0.000886871,0.20808
+voronoi,4.0,2.0,ind,displacement,6.0,,16351,-0.00051131,0.144321
+voronoi,4.0,3.0,ind,kappa,0.0,1.0,92237,0.0023958,0.012762
+voronoi,4.0,3.0,ind,kappa,1.0,2.0,72401,0.00121571,0.00783706
+voronoi,4.0,3.0,ind,kappa,2.0,3.0,32407,0.000177875,0.00194648
+voronoi,4.0,3.0,ind,kappa,3.0,4.0,14358,-7.65945e-05,0.000734008
+voronoi,4.0,3.0,ind,kappa,4.0,6.0,8161,-8.81193e-06,0.00043206
+voronoi,4.0,3.0,ind,kappa,6.0,,409,-4.05597e-05,0.000211122
+voronoi,4.0,3.0,ind,displacement,0.0,1.0,73213,0.0245262,0.338961
+voronoi,4.0,3.0,ind,displacement,1.0,2.0,57506,0.00678022,0.182989
+voronoi,4.0,3.0,ind,displacement,2.0,3.0,25269,-0.00147086,0.154553
+voronoi,4.0,3.0,ind,displacement,3.0,4.0,11183,0.00116741,0.13089
+voronoi,4.0,3.0,ind,displacement,4.0,6.0,6251,-0.000398113,0.0373541
+voronoi,4.0,3.0,ind,displacement,6.0,,293,0.0115374,0.0150971
+voronoi,4.0,1.0,sd,kappa,0.0,1.0,25453,0.00475837,0.0326938
+voronoi,4.0,1.0,sd,kappa,1.0,2.0,55451,0.00266166,0.0263329
+voronoi,4.0,1.0,sd,kappa,2.0,3.0,42349,0.000823496,0.0216806
+voronoi,4.0,1.0,sd,kappa,3.0,4.0,43258,0.000318968,0.0210886
+voronoi,4.0,1.0,sd,kappa,4.0,6.0,67390,-3.73512e-06,0.0212701
+voronoi,4.0,1.0,sd,kappa,6.0,,156922,9.18625e-06,0.021964
+voronoi,4.0,1.0,sd,displacement,0.0,1.0,19908,0.0111173,0.413928
+voronoi,4.0,1.0,sd,displacement,1.0,2.0,44130,0.00187595,0.337545
+voronoi,4.0,1.0,sd,displacement,2.0,3.0,34218,0.00129005,0.317698
+voronoi,4.0,1.0,sd,displacement,3.0,4.0,35092,0.00273019,0.309778
+voronoi,4.0,1.0,sd,displacement,4.0,6.0,53790,-0.000656132,0.322235
+voronoi,4.0,1.0,sd,displacement,6.0,,125105,0.000608746,0.338507
+voronoi,4.0,1.5,sd,kappa,0.0,1.0,33182,0.00372395,0.0178139
+voronoi,4.0,1.5,sd,kappa,1.0,2.0,83008,0.00182869,0.0129488
+voronoi,4.0,1.5,sd,kappa,2.0,3.0,51840,0.00063575,0.00678138
+voronoi,4.0,1.5,sd,kappa,3.0,4.0,48032,0.00016143,0.00512319
+voronoi,4.0,1.5,sd,kappa,4.0,6.0,55454,-4.3331e-05,0.00481944
+voronoi,4.0,1.5,sd,kappa,6.0,,63782,-5.21744e-05,0.00487155
+voronoi,4.0,1.5,sd,displacement,0.0,1.0,26176,0.0143637,0.318219
+voronoi,4.0,1.5,sd,displacement,1.0,2.0,66491,0.00164282,0.23518
+voronoi,4.0,1.5,sd,displacement,2.0,3.0,41876,0.00180752,0.192979
+voronoi,4.0,1.5,sd,displacement,3.0,4.0,38353,-0.00148843,0.21065
+voronoi,4.0,1.5,sd,displacement,4.0,6.0,44117,0.000112705,0.22375
+voronoi,4.0,1.5,sd,displacement,6.0,,50799,-0.000692094,0.218685
+voronoi,4.0,2.0,sd,kappa,0.0,1.0,73057,0.0026258,0.0126842
+voronoi,4.0,2.0,sd,kappa,1.0,2.0,78824,0.00130172,0.00820045
+voronoi,4.0,2.0,sd,kappa,2.0,3.0,56829,0.000448856,0.00372793
+voronoi,4.0,2.0,sd,kappa,3.0,4.0,35045,5.16451e-05,0.00187367
+voronoi,4.0,2.0,sd,kappa,4.0,6.0,44022,-0.000107656,0.00174829
+voronoi,4.0,2.0,sd,kappa,6.0,,23146,9.74976e-06,0.00147684
+voronoi,4.0,2.0,sd,displacement,0.0,1.0,57949,0.0107221,0.28277
+voronoi,4.0,2.0,sd,displacement,1.0,2.0,63581,0.00399236,0.194354
+voronoi,4.0,2.0,sd,displacement,2.0,3.0,45190,-0.00139862,0.174951
+voronoi,4.0,2.0,sd,displacement,3.0,4.0,27601,-0.000840701,0.193981
+voronoi,4.0,2.0,sd,displacement,4.0,6.0,35319,-0.000668806,0.204255
+voronoi,4.0,2.0,sd,displacement,6.0,,18106,-0.000293991,0.141248
+voronoi,4.0,3.0,sd,kappa,0.0,1.0,99855,0.0019952,0.00913507
+voronoi,4.0,3.0,sd,kappa,1.0,2.0,82336,0.000855983,0.00566771
+voronoi,4.0,3.0,sd,kappa,2.0,3.0,35613,0.000223628,0.00215379
+voronoi,4.0,3.0,sd,kappa,3.0,4.0,15503,-2.2106e-06,0.000826742
+voronoi,4.0,3.0,sd,kappa,4.0,6.0,8732,1.09025e-05,0.000418642
+voronoi,4.0,3.0,sd,kappa,6.0,,433,-5.89199e-05,0.000207914
+voronoi,4.0,3.0,sd,displacement,0.0,1.0,79624,0.015113,0.290955
+voronoi,4.0,3.0,sd,displacement,1.0,2.0,65207,0.00425813,0.186216
+voronoi,4.0,3.0,sd,displacement,2.0,3.0,27548,-0.00278908,0.154058
+voronoi,4.0,3.0,sd,displacement,3.0,4.0,12095,0.000733258,0.128283
+voronoi,4.0,3.0,sd,displacement,4.0,6.0,6723,-0.000398244,0.0364877
+voronoi,4.0,3.0,sd,displacement,6.0,,315,0.011283,0.01482
+voronoi,2.0,1.0,ind,kappa,0.0,1.0,27959,0.00897885,0.0961628
+voronoi,2.0,1.0,ind,kappa,1.0,2.0,56665,0.00662404,0.0732356
+voronoi,2.0,1.0,ind,kappa,2.0,3.0,44003,0.00214679,0.0616972
+voronoi,2.0,1.0,ind,kappa,3.0,4.0,49136,0.000325081,0.0623729
+voronoi,2.0,1.0,ind,kappa,4.0,6.0,88709,-0.000600412,0.061757
+voronoi,2.0,1.0,ind,kappa,6.0,,557434,-3.11667e-05,0.0640163
+voronoi,2.0,1.0,ind,displacement,0.0,1.0,20644,0.00508338,0.299603
+voronoi,2.0,1.0,ind,displacement,1.0,2.0,44330,0.000951271,0.239818
+voronoi,2.0,1.0,ind,displacement,2.0,3.0,36484,0.0019412,0.226876
+voronoi,2.0,1.0,ind,displacement,3.0,4.0,40913,0.00112594,0.228761
+voronoi,2.0,1.0,ind,displacement,4.0,6.0,73968,0.000170954,0.231786
+voronoi,2.0,1.0,ind,displacement,6.0,,458902,0.00119105,0.236857
+voronoi,2.0,1.5,ind,kappa,0.0,1.0,37585,0.0075452,0.0513296
+voronoi,2.0,1.5,ind,kappa,1.0,2.0,89456,0.00461507,0.0358159
+voronoi,2.0,1.5,ind,kappa,2.0,3.0,63559,0.000962485,0.0181079
+voronoi,2.0,1.5,ind,kappa,3.0,4.0,70897,-8.42972e-05,0.0174774
+voronoi,2.0,1.5,ind,kappa,4.0,6.0,112023,0.00011946,0.0172336
+voronoi,2.0,1.5,ind,kappa,6.0,,404939,-7.38393e-06,0.018147
+voronoi,2.0,1.5,ind,displacement,0.0,1.0,27915,0.0125434,0.266025
+voronoi,2.0,1.5,ind,displacement,1.0,2.0,71295,-0.00192002,0.165188
+voronoi,2.0,1.5,ind,displacement,2.0,3.0,52072,-0.000413109,0.134577
+voronoi,2.0,1.5,ind,displacement,3.0,4.0,58734,-0.000800818,0.140624
+voronoi,2.0,1.5,ind,displacement,4.0,6.0,91406,-0.000535828,0.1355
+voronoi,2.0,1.5,ind,displacement,6.0,,327919,-0.000315969,0.138669
+voronoi,2.0,2.0,ind,kappa,0.0,1.0,82434,0.00547008,0.0348521
+voronoi,2.0,2.0,ind,kappa,1.0,2.0,92228,0.0030834,0.0204742
+voronoi,2.0,2.0,ind,kappa,2.0,3.0,84986,0.000706006,0.00823649
+voronoi,2.0,2.0,ind,kappa,3.0,4.0,71805,0.000120623,0.00674926
+voronoi,2.0,2.0,ind,kappa,4.0,6.0,122418,-7.64067e-05,0.00679949
+voronoi,2.0,2.0,ind,kappa,6.0,,301024,3.06737e-06,0.00687034
+voronoi,2.0,2.0,ind,displacement,0.0,1.0,62697,0.00904046,0.241632
+voronoi,2.0,2.0,ind,displacement,1.0,2.0,74969,-4.23391e-06,0.119361
+voronoi,2.0,2.0,ind,displacement,2.0,3.0,69961,-0.000900618,0.0943168
+voronoi,2.0,2.0,ind,displacement,3.0,4.0,58519,-0.000830813,0.0922566
+voronoi,2.0,2.0,ind,displacement,4.0,6.0,98819,-0.00036167,0.0927043
+voronoi,2.0,2.0,ind,displacement,6.0,,242678,-0.000500181,0.0922003
+voronoi,2.0,3.0,ind,kappa,0.0,1.0,122246,0.00398031,0.0221011
+voronoi,2.0,3.0,ind,kappa,1.0,2.0,128683,0.00219587,0.0130453
+voronoi,2.0,3.0,ind,kappa,2.0,3.0,102932,0.000441812,0.00359405
+voronoi,2.0,3.0,ind,kappa,3.0,4.0,78048,-2.25456e-05,0.00162436
+voronoi,2.0,3.0,ind,kappa,4.0,6.0,108761,1.06078e-05,0.001559
+voronoi,2.0,3.0,ind,kappa,6.0,,140820,1.88477e-05,0.00147596
+voronoi,2.0,3.0,ind,displacement,0.0,1.0,94987,0.0120765,0.253681
+voronoi,2.0,3.0,ind,displacement,1.0,2.0,105076,0.00191906,0.105685
+voronoi,2.0,3.0,ind,displacement,2.0,3.0,83535,-0.000743406,0.0603113
+voronoi,2.0,3.0,ind,displacement,3.0,4.0,62549,-0.000843364,0.0603143
+voronoi,2.0,3.0,ind,displacement,4.0,6.0,87067,-0.0013343,0.0626967
+voronoi,2.0,3.0,ind,displacement,6.0,,113045,-0.000106068,0.0576273
+voronoi,2.0,1.0,sd,kappa,0.0,1.0,27996,0.00889377,0.0692155
+voronoi,2.0,1.0,sd,kappa,1.0,2.0,63210,0.00573028,0.0579099
+voronoi,2.0,1.0,sd,kappa,2.0,3.0,51099,0.00253645,0.0504624
+voronoi,2.0,1.0,sd,kappa,3.0,4.0,55772,0.000602609,0.0500141
+voronoi,2.0,1.0,sd,kappa,4.0,6.0,100335,-0.000472162,0.0497641
+voronoi,2.0,1.0,sd,kappa,6.0,,630547,-2.46108e-05,0.0519369
+voronoi,2.0,1.0,sd,displacement,0.0,1.0,20809,0.0075189,0.278508
+voronoi,2.0,1.0,sd,displacement,1.0,2.0,48644,0.00025321,0.22927
+voronoi,2.0,1.0,sd,displacement,2.0,3.0,41623,0.00160049,0.209596
+voronoi,2.0,1.0,sd,displacement,3.0,4.0,45837,0.00155717,0.209312
+voronoi,2.0,1.0,sd,displacement,4.0,6.0,82560,0.000876727,0.211895
+voronoi,2.0,1.0,sd,displacement,6.0,,511299,0.00151533,0.216224
+voronoi,2.0,1.5,sd,kappa,0.0,1.0,37716,0.00708771,0.0352244
+voronoi,2.0,1.5,sd,kappa,1.0,2.0,101930,0.00383251,0.0267954
+voronoi,2.0,1.5,sd,kappa,2.0,3.0,71693,0.00121549,0.0168245
+voronoi,2.0,1.5,sd,kappa,3.0,4.0,79102,0.000162258,0.0151439
+voronoi,2.0,1.5,sd,kappa,4.0,6.0,124385,0.000122161,0.0148061
+voronoi,2.0,1.5,sd,kappa,6.0,,449399,-1.15328e-05,0.0155801
+voronoi,2.0,1.5,sd,displacement,0.0,1.0,28320,0.0125487,0.239299
+voronoi,2.0,1.5,sd,displacement,1.0,2.0,80476,-0.000598532,0.164556
+voronoi,2.0,1.5,sd,displacement,2.0,3.0,58314,0.000542252,0.129071
+voronoi,2.0,1.5,sd,displacement,3.0,4.0,64926,0.000185158,0.131918
+voronoi,2.0,1.5,sd,displacement,4.0,6.0,100675,0.000528402,0.126939
+voronoi,2.0,1.5,sd,displacement,6.0,,360199,0.000402616,0.129597
+voronoi,2.0,2.0,sd,kappa,0.0,1.0,87346,0.0048446,0.0240102
+voronoi,2.0,2.0,sd,kappa,1.0,2.0,105553,0.00245782,0.0156335
+voronoi,2.0,2.0,sd,kappa,2.0,3.0,94774,0.00089115,0.00832562
+voronoi,2.0,2.0,sd,kappa,3.0,4.0,78989,0.000245707,0.00618912
+voronoi,2.0,2.0,sd,kappa,4.0,6.0,134329,-5.77767e-05,0.00606863
+voronoi,2.0,2.0,sd,kappa,6.0,,329684,3.80755e-06,0.0061408
+voronoi,2.0,2.0,sd,displacement,0.0,1.0,66797,0.00757267,0.213378
+voronoi,2.0,2.0,sd,displacement,1.0,2.0,85538,0.00100975,0.123711
+voronoi,2.0,2.0,sd,displacement,2.0,3.0,77298,9.70647e-06,0.0933705
+voronoi,2.0,2.0,sd,displacement,3.0,4.0,63915,-6.26923e-05,0.0884671
+voronoi,2.0,2.0,sd,displacement,4.0,6.0,107587,0.000304691,0.0886271
+voronoi,2.0,2.0,sd,displacement,6.0,,264029,-1.52055e-05,0.0879754
+voronoi,2.0,3.0,sd,kappa,0.0,1.0,132290,0.00343387,0.0159805
+voronoi,2.0,3.0,sd,kappa,1.0,2.0,145087,0.00170037,0.00944189
+voronoi,2.0,3.0,sd,kappa,2.0,3.0,112476,0.000558442,0.0039919
+voronoi,2.0,3.0,sd,kappa,3.0,4.0,84137,5.38988e-05,0.00180022
+voronoi,2.0,3.0,sd,kappa,4.0,6.0,116881,1.39996e-05,0.0014451
+voronoi,2.0,3.0,sd,kappa,6.0,,151632,1.78111e-05,0.00136299
+voronoi,2.0,3.0,sd,displacement,0.0,1.0,103234,0.00869137,0.215348
+voronoi,2.0,3.0,sd,displacement,1.0,2.0,117579,0.00228858,0.108496
+voronoi,2.0,3.0,sd,displacement,2.0,3.0,90773,-0.000123242,0.0641174
+voronoi,2.0,3.0,sd,displacement,3.0,4.0,67096,-0.000724955,0.0596306
+voronoi,2.0,3.0,sd,displacement,4.0,6.0,93344,-0.00115899,0.0616465
+voronoi,2.0,3.0,sd,displacement,6.0,,121169,0.00014033,0.0565482
+voronoi_driven,4.0,1.0,ind,kappa,0.0,1.0,24762,0.000625603,0.0431067
+voronoi_driven,4.0,1.0,ind,kappa,1.0,2.0,48478,0.000970544,0.0306931
+voronoi_driven,4.0,1.0,ind,kappa,2.0,3.0,35946,0.000218632,0.0269469
+voronoi_driven,4.0,1.0,ind,kappa,3.0,4.0,39270,-9.13624e-05,0.0273709
+voronoi_driven,4.0,1.0,ind,kappa,4.0,6.0,62746,-0.000116153,0.0271557
+voronoi_driven,4.0,1.0,ind,kappa,6.0,,130485,1.53407e-05,0.0284899
+voronoi_driven,4.0,1.0,ind,displacement,0.0,1.0,19365,-0.019732,0.51597
+voronoi_driven,4.0,1.0,ind,displacement,1.0,2.0,38011,-0.0149322,0.445485
+voronoi_driven,4.0,1.0,ind,displacement,2.0,3.0,29417,-0.0113315,0.41413
+voronoi_driven,4.0,1.0,ind,displacement,3.0,4.0,32046,-0.00887205,0.399507
+voronoi_driven,4.0,1.0,ind,displacement,4.0,6.0,50994,-0.00294136,0.386074
+voronoi_driven,4.0,1.0,ind,displacement,6.0,,105443,0.00607492,0.370497
+voronoi_driven,4.0,1.5,ind,kappa,0.0,1.0,31990,0.000407609,0.0230275
+voronoi_driven,4.0,1.5,ind,kappa,1.0,2.0,72670,0.000441456,0.013899
+voronoi_driven,4.0,1.5,ind,kappa,2.0,3.0,46975,9.61317e-05,0.00699145
+voronoi_driven,4.0,1.5,ind,kappa,3.0,4.0,46482,9.60726e-05,0.00712113
+voronoi_driven,4.0,1.5,ind,kappa,4.0,6.0,50844,5.15936e-05,0.0072907
+voronoi_driven,4.0,1.5,ind,kappa,6.0,,50386,4.36871e-05,0.00734501
+voronoi_driven,4.0,1.5,ind,displacement,0.0,1.0,25248,-0.0347803,0.388274
+voronoi_driven,4.0,1.5,ind,displacement,1.0,2.0,57722,-0.0125471,0.294067
+voronoi_driven,4.0,1.5,ind,displacement,2.0,3.0,37907,-0.00338572,0.250044
+voronoi_driven,4.0,1.5,ind,displacement,3.0,4.0,37552,0.00369432,0.242817
+voronoi_driven,4.0,1.5,ind,displacement,4.0,6.0,40089,0.00853169,0.2326
+voronoi_driven,4.0,1.5,ind,displacement,6.0,,39977,0.00154001,0.185078
+voronoi_driven,4.0,2.0,ind,kappa,0.0,1.0,68841,0.000147183,0.0157739
+voronoi_driven,4.0,2.0,ind,kappa,1.0,2.0,69160,0.000365791,0.0068263
+voronoi_driven,4.0,2.0,ind,kappa,2.0,3.0,54042,0.000218911,0.00299022
+voronoi_driven,4.0,2.0,ind,kappa,3.0,4.0,33657,0.000117387,0.0027331
+voronoi_driven,4.0,2.0,ind,kappa,4.0,6.0,35534,9.81465e-05,0.00280145
+voronoi_driven,4.0,2.0,ind,kappa,6.0,,18076,-6.67371e-05,0.00248577
+voronoi_driven,4.0,2.0,ind,displacement,0.0,1.0,54369,-0.0371542,0.327238
+voronoi_driven,4.0,2.0,ind,displacement,1.0,2.0,55669,-0.00244286,0.229871
+voronoi_driven,4.0,2.0,ind,displacement,2.0,3.0,43391,0.00975129,0.196495
+voronoi_driven,4.0,2.0,ind,displacement,3.0,4.0,26373,0.0142692,0.173813
+voronoi_driven,4.0,2.0,ind,displacement,4.0,6.0,28296,0.00825582,0.156346
+voronoi_driven,4.0,2.0,ind,displacement,6.0,,13841,-0.00911512,0.103218
+voronoi_driven,4.0,3.0,ind,kappa,0.0,1.0,92734,-0.000100556,0.011537
+voronoi_driven,4.0,3.0,ind,kappa,1.0,2.0,75826,0.000466855,0.00461029
+voronoi_driven,4.0,3.0,ind,kappa,2.0,3.0,33058,0.000339848,0.00184578
+voronoi_driven,4.0,3.0,ind,kappa,3.0,4.0,12398,0.000130243,0.00107799
+voronoi_driven,4.0,3.0,ind,kappa,4.0,6.0,6610,-9.66844e-05,0.000658559
+voronoi_driven,4.0,3.0,ind,kappa,6.0,,34,-0.000322165,0.000444882
+voronoi_driven,4.0,3.0,ind,displacement,0.0,1.0,73923,-0.0495597,0.340029
+voronoi_driven,4.0,3.0,ind,displacement,1.0,2.0,60442,0.0179735,0.245443
+voronoi_driven,4.0,3.0,ind,displacement,2.0,3.0,25494,0.0309961,0.17422
+voronoi_driven,4.0,3.0,ind,displacement,3.0,4.0,9649,0.0109015,0.115857
+voronoi_driven,4.0,3.0,ind,displacement,4.0,6.0,4946,-0.0128705,0.0758382
+voronoi_driven,4.0,3.0,ind,displacement,6.0,,12,-0.065154,0.0803856
+voronoi_driven,4.0,1.0,sd,kappa,0.0,1.0,24772,0.000662535,0.027017
+voronoi_driven,4.0,1.0,sd,kappa,1.0,2.0,53705,0.000693791,0.0241932
+voronoi_driven,4.0,1.0,sd,kappa,2.0,3.0,41418,0.000261303,0.0218124
+voronoi_driven,4.0,1.0,sd,kappa,3.0,4.0,44144,4.95354e-06,0.0216675
+voronoi_driven,4.0,1.0,sd,kappa,4.0,6.0,70394,-7.38698e-05,0.021687
+voronoi_driven,4.0,1.0,sd,kappa,6.0,,147880,1.35934e-05,0.0227329
+voronoi_driven,4.0,1.0,sd,displacement,0.0,1.0,19356,-0.0227496,0.489955
+voronoi_driven,4.0,1.0,sd,displacement,1.0,2.0,41915,-0.0160056,0.421332
+voronoi_driven,4.0,1.0,sd,displacement,2.0,3.0,33385,-0.0105611,0.386149
+voronoi_driven,4.0,1.0,sd,displacement,3.0,4.0,35805,-0.00859965,0.368726
+voronoi_driven,4.0,1.0,sd,displacement,4.0,6.0,56769,-0.00337258,0.355236
+voronoi_driven,4.0,1.0,sd,displacement,6.0,,117805,0.00533256,0.336816
+voronoi_driven,4.0,1.5,sd,kappa,0.0,1.0,31979,0.000368341,0.0133211
+voronoi_driven,4.0,1.5,sd,kappa,1.0,2.0,82187,0.000237162,0.0105037
+voronoi_driven,4.0,1.5,sd,kappa,2.0,3.0,52631,0.000171519,0.00651325
+voronoi_driven,4.0,1.5,sd,kappa,3.0,4.0,51563,0.000145312,0.00607346
+voronoi_driven,4.0,1.5,sd,kappa,4.0,6.0,56349,6.31103e-05,0.00617947
+voronoi_driven,4.0,1.5,sd,kappa,6.0,,56162,3.49788e-05,0.00622734
+voronoi_driven,4.0,1.5,sd,displacement,0.0,1.0,25343,-0.0394932,0.378573
+voronoi_driven,4.0,1.5,sd,displacement,1.0,2.0,64977,-0.0144849,0.287341
+voronoi_driven,4.0,1.5,sd,displacement,2.0,3.0,42350,-0.00318906,0.239537
+voronoi_driven,4.0,1.5,sd,displacement,3.0,4.0,41467,0.00396324,0.231028
+voronoi_driven,4.0,1.5,sd,displacement,4.0,6.0,44312,0.00849819,0.219653
+voronoi_driven,4.0,1.5,sd,displacement,6.0,,44242,0.00129463,0.174642
+voronoi_driven,4.0,2.0,sd,kappa,0.0,1.0,72284,2.59793e-05,0.0102125
+voronoi_driven,4.0,2.0,sd,kappa,1.0,2.0,79143,0.000168089,0.00596155
+voronoi_driven,4.0,2.0,sd,kappa,2.0,3.0,59962,0.000271471,0.00317531
+voronoi_driven,4.0,2.0,sd,kappa,3.0,4.0,37019,0.000175363,0.00255833
+voronoi_driven,4.0,2.0,sd,kappa,4.0,6.0,39216,0.000107635,0.00252078
+voronoi_driven,4.0,2.0,sd,kappa,6.0,,19828,-7.89393e-05,0.0022005
+voronoi_driven,4.0,2.0,sd,displacement,0.0,1.0,57128,-0.0404214,0.321167
+voronoi_driven,4.0,2.0,sd,displacement,1.0,2.0,63383,-0.00468184,0.227088
+voronoi_driven,4.0,2.0,sd,displacement,2.0,3.0,47952,0.0101008,0.191956
+voronoi_driven,4.0,2.0,sd,displacement,3.0,4.0,28886,0.0149683,0.169155
+voronoi_driven,4.0,2.0,sd,displacement,4.0,6.0,31091,0.00868421,0.151114
+voronoi_driven,4.0,2.0,sd,displacement,6.0,,15123,-0.0099185,0.100791
+voronoi_driven,4.0,3.0,sd,kappa,0.0,1.0,99565,-0.000240923,0.0090849
+voronoi_driven,4.0,3.0,sd,kappa,1.0,2.0,85777,0.00024949,0.00406756
+voronoi_driven,4.0,3.0,sd,kappa,2.0,3.0,36184,0.000357779,0.00210053
+voronoi_driven,4.0,3.0,sd,kappa,3.0,4.0,13427,0.000192803,0.00116334
+voronoi_driven,4.0,3.0,sd,kappa,4.0,6.0,7060,-8.36389e-05,0.000653453
+voronoi_driven,4.0,3.0,sd,kappa,6.0,,35,-0.00036621,0.000488845
+voronoi_driven,4.0,3.0,sd,displacement,0.0,1.0,79297,-0.0513294,0.32689
+voronoi_driven,4.0,3.0,sd,displacement,1.0,2.0,68124,0.0145079,0.245096
+voronoi_driven,4.0,3.0,sd,displacement,2.0,3.0,27781,0.0327166,0.170809
+voronoi_driven,4.0,3.0,sd,displacement,3.0,4.0,10395,0.0118479,0.114897
+voronoi_driven,4.0,3.0,sd,displacement,4.0,6.0,5282,-0.0134708,0.0757901
+voronoi_driven,4.0,3.0,sd,displacement,6.0,,14,-0.0688585,0.0852449
+voronoi_driven,2.0,1.0,ind,kappa,0.0,1.0,26900,0.001599,0.0888025
+voronoi_driven,2.0,1.0,ind,kappa,1.0,2.0,54327,0.00167447,0.066576
+voronoi_driven,2.0,1.0,ind,kappa,2.0,3.0,41916,0.00101695,0.0616511
+voronoi_driven,2.0,1.0,ind,kappa,3.0,4.0,48776,-0.000358328,0.0627015
+voronoi_driven,2.0,1.0,ind,kappa,4.0,6.0,86850,-0.000738007,0.0625467
+voronoi_driven,2.0,1.0,ind,kappa,6.0,,539812,9.64144e-05,0.0661783
+voronoi_driven,2.0,1.0,ind,displacement,0.0,1.0,19280,-0.0109335,0.398286
+voronoi_driven,2.0,1.0,ind,displacement,1.0,2.0,40506,-0.0142963,0.371434
+voronoi_driven,2.0,1.0,ind,displacement,2.0,3.0,35158,-0.0145772,0.331403
+voronoi_driven,2.0,1.0,ind,displacement,3.0,4.0,40554,-0.0101366,0.302021
+voronoi_driven,2.0,1.0,ind,displacement,4.0,6.0,72396,-0.00851997,0.269426
+voronoi_driven,2.0,1.0,ind,displacement,6.0,,441310,0.00098288,0.264478
+voronoi_driven,2.0,1.5,ind,kappa,0.0,1.0,35563,0.00145532,0.0426497
+voronoi_driven,2.0,1.5,ind,kappa,1.0,2.0,88014,0.000982941,0.0280633
+voronoi_driven,2.0,1.5,ind,kappa,2.0,3.0,61996,-0.000149763,0.0180971
+voronoi_driven,2.0,1.5,ind,kappa,3.0,4.0,71204,-0.000229239,0.0181969
+voronoi_driven,2.0,1.5,ind,kappa,4.0,6.0,111805,0.000272351,0.0179625
+voronoi_driven,2.0,1.5,ind,kappa,6.0,,392524,-1.21558e-05,0.0196893
+voronoi_driven,2.0,1.5,ind,displacement,0.0,1.0,25641,-0.0159925,0.329844
+voronoi_driven,2.0,1.5,ind,displacement,1.0,2.0,68483,-0.0148296,0.280752
+voronoi_driven,2.0,1.5,ind,displacement,2.0,3.0,50754,-0.00934373,0.218299
+voronoi_driven,2.0,1.5,ind,displacement,3.0,4.0,58820,-0.00601131,0.190719
+voronoi_driven,2.0,1.5,ind,displacement,4.0,6.0,91410,-0.0061198,0.165019
+voronoi_driven,2.0,1.5,ind,displacement,6.0,,315278,0.00234064,0.159334
+voronoi_driven,2.0,2.0,ind,kappa,0.0,1.0,81151,0.000832894,0.0269185
+voronoi_driven,2.0,2.0,ind,kappa,1.0,2.0,90828,0.000488806,0.0133439
+voronoi_driven,2.0,2.0,ind,kappa,2.0,3.0,84149,9.50792e-05,0.00778768
+voronoi_driven,2.0,2.0,ind,kappa,3.0,4.0,71634,0.000163722,0.00735109
+voronoi_driven,2.0,2.0,ind,kappa,4.0,6.0,127495,-3.29352e-05,0.00736957
+voronoi_driven,2.0,2.0,ind,kappa,6.0,,285451,2.86642e-05,0.00789971
+voronoi_driven,2.0,2.0,ind,displacement,0.0,1.0,59714,-0.0208679,0.291802
+voronoi_driven,2.0,2.0,ind,displacement,1.0,2.0,73854,-0.0116199,0.20748
+voronoi_driven,2.0,2.0,ind,displacement,2.0,3.0,69053,-0.00548651,0.157897
+voronoi_driven,2.0,2.0,ind,displacement,3.0,4.0,58513,-0.00419787,0.131829
+voronoi_driven,2.0,2.0,ind,displacement,4.0,6.0,103277,-0.00299774,0.117281
+voronoi_driven,2.0,2.0,ind,displacement,6.0,,227198,0.00428009,0.11018
+voronoi_driven,2.0,3.0,ind,kappa,0.0,1.0,121871,0.000305119,0.0163151
+voronoi_driven,2.0,3.0,ind,kappa,1.0,2.0,128274,0.000430163,0.00715582
+voronoi_driven,2.0,3.0,ind,kappa,2.0,3.0,103701,0.000167048,0.00243759
+voronoi_driven,2.0,3.0,ind,kappa,3.0,4.0,82510,5.88864e-05,0.00198674
+voronoi_driven,2.0,3.0,ind,kappa,4.0,6.0,111480,9.16392e-05,0.00204789
+voronoi_driven,2.0,3.0,ind,kappa,6.0,,125068,-2.47852e-05,0.00191437
+voronoi_driven,2.0,3.0,ind,displacement,0.0,1.0,93243,-0.030564,0.267143
+voronoi_driven,2.0,3.0,ind,displacement,1.0,2.0,104164,-0.00603478,0.149423
+voronoi_driven,2.0,3.0,ind,displacement,2.0,3.0,84095,0.00147165,0.113777
+voronoi_driven,2.0,3.0,ind,displacement,3.0,4.0,66602,0.00362615,0.0903494
+voronoi_driven,2.0,3.0,ind,displacement,4.0,6.0,88047,0.00713127,0.0790948
+voronoi_driven,2.0,3.0,ind,displacement,6.0,,98934,0.00185261,0.0642596
+voronoi_driven,2.0,1.0,sd,kappa,0.0,1.0,26914,0.00161404,0.0579157
+voronoi_driven,2.0,1.0,sd,kappa,1.0,2.0,60608,0.00133483,0.0526665
+voronoi_driven,2.0,1.0,sd,kappa,2.0,3.0,49187,0.000949857,0.0496727
+voronoi_driven,2.0,1.0,sd,kappa,3.0,4.0,55549,-0.000252319,0.0501007
+voronoi_driven,2.0,1.0,sd,kappa,4.0,6.0,98421,-0.000623974,0.0502938
+voronoi_driven,2.0,1.0,sd,kappa,6.0,,611360,8.63099e-05,0.053538
+voronoi_driven,2.0,1.0,sd,displacement,0.0,1.0,19569,-0.0114974,0.387168
+voronoi_driven,2.0,1.0,sd,displacement,1.0,2.0,44321,-0.0154786,0.357667
+voronoi_driven,2.0,1.0,sd,displacement,2.0,3.0,39768,-0.0154597,0.317108
+voronoi_driven,2.0,1.0,sd,displacement,3.0,4.0,45440,-0.0118817,0.286574
+voronoi_driven,2.0,1.0,sd,displacement,4.0,6.0,80600,-0.0107519,0.253904
+voronoi_driven,2.0,1.0,sd,displacement,6.0,,490965,-0.000330211,0.24635
+voronoi_driven,2.0,1.5,sd,kappa,0.0,1.0,35532,0.00139216,0.0239051
+voronoi_driven,2.0,1.5,sd,kappa,1.0,2.0,99668,0.000720937,0.021273
+voronoi_driven,2.0,1.5,sd,kappa,2.0,3.0,69847,-3.51878e-05,0.0161844
+voronoi_driven,2.0,1.5,sd,kappa,3.0,4.0,79223,-0.000116395,0.0156076
+voronoi_driven,2.0,1.5,sd,kappa,4.0,6.0,123906,0.000251961,0.0154075
+voronoi_driven,2.0,1.5,sd,kappa,6.0,,435134,-1.11253e-05,0.0168714
+voronoi_driven,2.0,1.5,sd,displacement,0.0,1.0,26115,-0.0204889,0.327485
+voronoi_driven,2.0,1.5,sd,displacement,1.0,2.0,76263,-0.017694,0.276524
+voronoi_driven,2.0,1.5,sd,displacement,2.0,3.0,56546,-0.0113259,0.210577
+voronoi_driven,2.0,1.5,sd,displacement,3.0,4.0,64867,-0.00816531,0.183438
+voronoi_driven,2.0,1.5,sd,displacement,4.0,6.0,100457,-0.00846516,0.158051
+voronoi_driven,2.0,1.5,sd,displacement,6.0,,346142,0.00134258,0.1513
+voronoi_driven,2.0,2.0,sd,kappa,0.0,1.0,85303,0.000686398,0.0155396
+voronoi_driven,2.0,2.0,sd,kappa,1.0,2.0,103768,0.000244053,0.0113369
+voronoi_driven,2.0,2.0,sd,kappa,2.0,3.0,93232,0.000182962,0.00739828
+voronoi_driven,2.0,2.0,sd,kappa,3.0,4.0,78415,0.000217182,0.00653914
+voronoi_driven,2.0,2.0,sd,kappa,4.0,6.0,139212,-2.73085e-05,0.0065296
+voronoi_driven,2.0,2.0,sd,kappa,6.0,,312276,2.71322e-05,0.00699523
+voronoi_driven,2.0,2.0,sd,displacement,0.0,1.0,62992,-0.0253609,0.295048
+voronoi_driven,2.0,2.0,sd,displacement,1.0,2.0,83248,-0.014238,0.205473
+voronoi_driven,2.0,2.0,sd,displacement,2.0,3.0,75940,-0.00674339,0.153089
+voronoi_driven,2.0,2.0,sd,displacement,3.0,4.0,63697,-0.00551464,0.128828
+voronoi_driven,2.0,2.0,sd,displacement,4.0,6.0,112449,-0.00446771,0.114064
+voronoi_driven,2.0,2.0,sd,displacement,6.0,,247092,0.00383613,0.106241
+voronoi_driven,2.0,3.0,sd,kappa,0.0,1.0,130796,0.000149076,0.0108721
+voronoi_driven,2.0,3.0,sd,kappa,1.0,2.0,143613,0.000196113,0.00599076
+voronoi_driven,2.0,3.0,sd,kappa,2.0,3.0,112794,0.000223114,0.00264612
+voronoi_driven,2.0,3.0,sd,kappa,3.0,4.0,88768,0.000107681,0.00191974
+voronoi_driven,2.0,3.0,sd,kappa,4.0,6.0,119703,9.90375e-05,0.00189515
+voronoi_driven,2.0,3.0,sd,kappa,6.0,,134371,-2.54304e-05,0.00177298
+voronoi_driven,2.0,3.0,sd,displacement,0.0,1.0,100132,-0.0344179,0.273341
+voronoi_driven,2.0,3.0,sd,displacement,1.0,2.0,115934,-0.00830297,0.15003
+voronoi_driven,2.0,3.0,sd,displacement,2.0,3.0,91185,0.00121357,0.111725
+voronoi_driven,2.0,3.0,sd,displacement,3.0,4.0,71555,0.00340308,0.0903507
+voronoi_driven,2.0,3.0,sd,displacement,4.0,6.0,94452,0.00675374,0.0789874
+voronoi_driven,2.0,3.0,sd,displacement,6.0,,106143,0.00193323,0.0636899
+network (pooled),2.0,1.0,ind,displacement,0.0,1.0,48080,-0.00281151,0.339847
+network (pooled),2.0,1.0,ind,displacement,1.0,2.0,101027,-0.00690976,0.30685
+network (pooled),2.0,1.0,ind,displacement,2.0,3.0,86263,-0.00876263,0.285001
+network (pooled),2.0,1.0,ind,displacement,3.0,4.0,100599,-0.00734322,0.270052
+network (pooled),2.0,1.0,ind,displacement,4.0,6.0,178725,-0.00503586,0.257616
+network (pooled),2.0,1.0,ind,displacement,6.0,,1524656,0.00176015,0.231964
+network (pooled),2.0,1.0,ind,kappa,0.0,1.0,65603,0.00513034,0.0908396
+network (pooled),2.0,1.0,ind,kappa,1.0,2.0,133262,0.00201089,0.0687063
+network (pooled),2.0,1.0,ind,kappa,2.0,3.0,103249,0.00126789,0.0598487
+network (pooled),2.0,1.0,ind,kappa,3.0,4.0,120562,0.000108406,0.0603798
+network (pooled),2.0,1.0,ind,kappa,4.0,6.0,214080,-0.000108118,0.0602872
+network (pooled),2.0,1.0,ind,kappa,6.0,,1850962,-2.34286e-05,0.0617685
+network (pooled),2.0,1.0,sd,displacement,0.0,1.0,48594,-0.00235551,0.32496
+network (pooled),2.0,1.0,sd,displacement,1.0,2.0,111827,-0.00741332,0.293515
+network (pooled),2.0,1.0,sd,displacement,2.0,3.0,101572,-0.00889666,0.266271
+network (pooled),2.0,1.0,sd,displacement,3.0,4.0,113634,-0.00704389,0.25395
+network (pooled),2.0,1.0,sd,displacement,4.0,6.0,204206,-0.00506687,0.239599
+network (pooled),2.0,1.0,sd,displacement,6.0,,1716017,0.0027547,0.216657
+network (pooled),2.0,1.0,sd,kappa,0.0,1.0,65656,0.00433861,0.0613885
+network (pooled),2.0,1.0,sd,kappa,1.0,2.0,149632,0.00169202,0.0540744
+network (pooled),2.0,1.0,sd,kappa,2.0,3.0,123614,0.00125714,0.0481394
+network (pooled),2.0,1.0,sd,kappa,3.0,4.0,139822,0.000318996,0.0479011
+network (pooled),2.0,1.0,sd,kappa,4.0,6.0,248655,-7.15301e-05,0.0480554
+network (pooled),2.0,1.0,sd,kappa,6.0,,2104763,-1.29822e-05,0.0502238
+network (pooled),2.0,1.5,ind,displacement,0.0,1.0,63178,-0.00226126,0.290849
+network (pooled),2.0,1.5,ind,displacement,1.0,2.0,171145,-0.00929888,0.230185
+network (pooled),2.0,1.5,ind,displacement,2.0,3.0,124681,-0.00688871,0.190555
+network (pooled),2.0,1.5,ind,displacement,3.0,4.0,145681,-0.00501065,0.185224
+network (pooled),2.0,1.5,ind,displacement,4.0,6.0,229033,-0.00403512,0.171174
+network (pooled),2.0,1.5,ind,displacement,6.0,,1188892,0.000230399,0.152496
+network (pooled),2.0,1.5,ind,kappa,0.0,1.0,86038,0.00424289,0.0460627
+network (pooled),2.0,1.5,ind,kappa,1.0,2.0,216497,0.00179705,0.0311475
+network (pooled),2.0,1.5,ind,kappa,2.0,3.0,151558,0.000310354,0.0176462
+network (pooled),2.0,1.5,ind,kappa,3.0,4.0,175625,-5.47952e-05,0.0173743
+network (pooled),2.0,1.5,ind,kappa,4.0,6.0,278814,0.000278055,0.0171761
+network (pooled),2.0,1.5,ind,kappa,6.0,,1456565,-6.3753e-05,0.0195116
+network (pooled),2.0,1.5,sd,displacement,0.0,1.0,64118,-0.00420367,0.277396
+network (pooled),2.0,1.5,sd,displacement,1.0,2.0,193069,-0.00974389,0.225968
+network (pooled),2.0,1.5,sd,displacement,2.0,3.0,140244,-0.0072059,0.183692
+network (pooled),2.0,1.5,sd,displacement,3.0,4.0,165456,-0.0053455,0.176238
+network (pooled),2.0,1.5,sd,displacement,4.0,6.0,259914,-0.0039828,0.162367
+network (pooled),2.0,1.5,sd,displacement,6.0,,1319693,0.00117822,0.145718
+network (pooled),2.0,1.5,sd,kappa,0.0,1.0,86067,0.00353433,0.0287407
+network (pooled),2.0,1.5,sd,kappa,1.0,2.0,247139,0.00141269,0.0232677
+network (pooled),2.0,1.5,sd,kappa,2.0,3.0,173812,0.000473743,0.0159956
+network (pooled),2.0,1.5,sd,kappa,3.0,4.0,201568,0.000136047,0.0148371
+network (pooled),2.0,1.5,sd,kappa,4.0,6.0,318052,0.000314099,0.0146306
+network (pooled),2.0,1.5,sd,kappa,6.0,,1629185,-6.64837e-05,0.0168943
+network (pooled),2.0,2.0,ind,displacement,0.0,1.0,147519,-0.00687539,0.258633
+network (pooled),2.0,2.0,ind,displacement,1.0,2.0,184431,-0.00753973,0.176435
+network (pooled),2.0,2.0,ind,displacement,2.0,3.0,169930,-0.00468138,0.149054
+network (pooled),2.0,2.0,ind,displacement,3.0,4.0,146048,-0.00363254,0.138105
+network (pooled),2.0,2.0,ind,displacement,4.0,6.0,260715,-0.00176575,0.132448
+network (pooled),2.0,2.0,ind,displacement,6.0,,956228,-0.000379159,0.116049
+network (pooled),2.0,2.0,ind,kappa,0.0,1.0,197602,0.00250749,0.0299133
+network (pooled),2.0,2.0,ind,kappa,1.0,2.0,227565,0.00130904,0.0161871
+network (pooled),2.0,2.0,ind,kappa,2.0,3.0,206216,0.000357745,0.0078995
+network (pooled),2.0,2.0,ind,kappa,3.0,4.0,176689,0.00019893,0.00710121
+network (pooled),2.0,2.0,ind,kappa,4.0,6.0,321471,0.00011613,0.00707297
+network (pooled),2.0,2.0,ind,kappa,6.0,,1175003,-0.000101275,0.00859659
+network (pooled),2.0,2.0,sd,displacement,0.0,1.0,155764,-0.00931613,0.24841
+network (pooled),2.0,2.0,sd,displacement,1.0,2.0,209682,-0.0080965,0.175316
+network (pooled),2.0,2.0,sd,displacement,2.0,3.0,191906,-0.00491306,0.144322
+network (pooled),2.0,2.0,sd,displacement,3.0,4.0,163737,-0.00376339,0.133356
+network (pooled),2.0,2.0,sd,displacement,4.0,6.0,292744,-0.00140836,0.127601
+network (pooled),2.0,2.0,sd,displacement,6.0,,1051676,0.000453794,0.112087
+network (pooled),2.0,2.0,sd,kappa,0.0,1.0,207703,0.00205303,0.0189924
+network (pooled),2.0,2.0,sd,kappa,1.0,2.0,259279,0.000938355,0.0129085
+network (pooled),2.0,2.0,sd,kappa,2.0,3.0,235061,0.000496804,0.00765112
+network (pooled),2.0,2.0,sd,kappa,3.0,4.0,199806,0.000313098,0.0063406
+network (pooled),2.0,2.0,sd,kappa,4.0,6.0,363086,0.000170934,0.00624029
+network (pooled),2.0,2.0,sd,kappa,6.0,,1298921,-0.00010337,0.00765205
+network (pooled),2.0,3.0,ind,displacement,0.0,1.0,228827,-0.0102657,0.248621
+network (pooled),2.0,3.0,ind,displacement,1.0,2.0,261739,-0.0041974,0.139709
+network (pooled),2.0,3.0,ind,displacement,2.0,3.0,210864,-0.0013417,0.114942
+network (pooled),2.0,3.0,ind,displacement,3.0,4.0,169118,0.000367146,0.105865
+network (pooled),2.0,3.0,ind,displacement,4.0,6.0,258165,0.000764677,0.101503
+network (pooled),2.0,3.0,ind,displacement,6.0,,565080,-0.00147565,0.082838
+network (pooled),2.0,3.0,ind,kappa,0.0,1.0,297066,0.00168868,0.0182779
+network (pooled),2.0,3.0,ind,kappa,1.0,2.0,319300,0.00102829,0.00964793
+network (pooled),2.0,3.0,ind,kappa,2.0,3.0,258451,0.000322656,0.0030384
+network (pooled),2.0,3.0,ind,kappa,3.0,4.0,208617,0.000112221,0.00208606
+network (pooled),2.0,3.0,ind,kappa,4.0,6.0,319846,-6.36637e-05,0.00226184
+network (pooled),2.0,3.0,ind,kappa,6.0,,695102,-0.00012854,0.00298647
+network (pooled),2.0,3.0,sd,displacement,0.0,1.0,246977,-0.0133792,0.234886
+network (pooled),2.0,3.0,sd,displacement,1.0,2.0,290817,-0.00498661,0.140318
+network (pooled),2.0,3.0,sd,displacement,2.0,3.0,235847,-0.0011642,0.112341
+network (pooled),2.0,3.0,sd,displacement,3.0,4.0,186063,0.000631739,0.103654
+network (pooled),2.0,3.0,sd,displacement,4.0,6.0,283515,0.00108154,0.0988515
+network (pooled),2.0,3.0,sd,displacement,6.0,,606193,-0.000849769,0.0805519
+network (pooled),2.0,3.0,sd,kappa,0.0,1.0,318380,0.00130416,0.0126181
+network (pooled),2.0,3.0,sd,kappa,1.0,2.0,359715,0.000736999,0.0073066
+network (pooled),2.0,3.0,sd,kappa,2.0,3.0,289233,0.000420015,0.00326717
+network (pooled),2.0,3.0,sd,kappa,3.0,4.0,231735,0.000180346,0.00205097
+network (pooled),2.0,3.0,sd,kappa,4.0,6.0,352434,-7.65224e-05,0.00212237
+network (pooled),2.0,3.0,sd,kappa,6.0,,748649,-0.000121712,0.00275853
+network (pooled),4.0,1.0,ind,displacement,0.0,1.0,47517,-0.00862341,0.48756
+network (pooled),4.0,1.0,ind,displacement,1.0,2.0,93875,-0.00318753,0.422432
+network (pooled),4.0,1.0,ind,displacement,2.0,3.0,73636,-0.00551632,0.404693
+network (pooled),4.0,1.0,ind,displacement,3.0,4.0,80064,-0.00389933,0.395114
+network (pooled),4.0,1.0,ind,displacement,4.0,6.0,127991,-9.45742e-06,0.391553
+network (pooled),4.0,1.0,ind,displacement,6.0,,448055,0.00879681,0.329922
+network (pooled),4.0,1.0,ind,kappa,0.0,1.0,60524,0.00251406,0.0444048
+network (pooled),4.0,1.0,ind,kappa,1.0,2.0,118970,0.00118968,0.0313951
+network (pooled),4.0,1.0,ind,kappa,2.0,3.0,89226,6.13288e-05,0.0259845
+network (pooled),4.0,1.0,ind,kappa,3.0,4.0,97959,9.60575e-05,0.0259837
+network (pooled),4.0,1.0,ind,kappa,4.0,6.0,157178,0.000134512,0.0259034
+network (pooled),4.0,1.0,ind,kappa,6.0,,547664,-0.000127672,0.0275806
+network (pooled),4.0,1.0,sd,displacement,0.0,1.0,47549,-0.00893957,0.455281
+network (pooled),4.0,1.0,sd,displacement,1.0,2.0,104988,-0.0040577,0.398728
+network (pooled),4.0,1.0,sd,displacement,2.0,3.0,85331,-0.00533952,0.376606
+network (pooled),4.0,1.0,sd,displacement,3.0,4.0,92185,-0.00377947,0.363049
+network (pooled),4.0,1.0,sd,displacement,4.0,6.0,147316,3.75784e-05,0.359658
+network (pooled),4.0,1.0,sd,displacement,6.0,,504763,0.00788829,0.304307
+network (pooled),4.0,1.0,sd,kappa,0.0,1.0,60562,0.00220968,0.0292237
+network (pooled),4.0,1.0,sd,kappa,1.0,2.0,132737,0.000915466,0.024525
+network (pooled),4.0,1.0,sd,kappa,2.0,3.0,105026,4.71575e-05,0.0210386
+network (pooled),4.0,1.0,sd,kappa,3.0,4.0,113532,0.000185365,0.0203068
+network (pooled),4.0,1.0,sd,kappa,4.0,6.0,182455,0.000197916,0.0203685
+network (pooled),4.0,1.0,sd,kappa,6.0,,618178,-0.000115778,0.0221191
+network (pooled),4.0,1.5,ind,displacement,0.0,1.0,60778,-0.010772,0.380278
+network (pooled),4.0,1.5,ind,displacement,1.0,2.0,144453,-0.00554437,0.299859
+network (pooled),4.0,1.5,ind,displacement,2.0,3.0,93649,-0.00190339,0.265197
+network (pooled),4.0,1.5,ind,displacement,3.0,4.0,95979,0.00184144,0.27968
+network (pooled),4.0,1.5,ind,displacement,4.0,6.0,118688,0.00467134,0.272687
+network (pooled),4.0,1.5,ind,displacement,6.0,,240864,0.00501309,0.199522
+network (pooled),4.0,1.5,ind,kappa,0.0,1.0,76860,0.00219755,0.0241403
+network (pooled),4.0,1.5,ind,kappa,1.0,2.0,180488,0.000789773,0.0152627
+network (pooled),4.0,1.5,ind,kappa,2.0,3.0,115511,0.000213808,0.00687074
+network (pooled),4.0,1.5,ind,kappa,3.0,4.0,118485,0.000164868,0.00662558
+network (pooled),4.0,1.5,ind,kappa,4.0,6.0,147497,-9.12877e-05,0.00669873
+network (pooled),4.0,1.5,ind,kappa,6.0,,299609,0.00012761,0.00855473
+network (pooled),4.0,1.5,sd,displacement,0.0,1.0,60997,-0.0136367,0.356902
+network (pooled),4.0,1.5,sd,displacement,1.0,2.0,164013,-0.00616951,0.292393
+network (pooled),4.0,1.5,sd,displacement,2.0,3.0,107287,-0.00158219,0.254618
+network (pooled),4.0,1.5,sd,displacement,3.0,4.0,110260,0.00220181,0.2658
+network (pooled),4.0,1.5,sd,displacement,4.0,6.0,135722,0.00490268,0.259366
+network (pooled),4.0,1.5,sd,displacement,6.0,,268596,0.00530452,0.191214
+network (pooled),4.0,1.5,sd,kappa,0.0,1.0,76934,0.00176418,0.0149427
+network (pooled),4.0,1.5,sd,kappa,1.0,2.0,205389,0.000550927,0.0112622
+network (pooled),4.0,1.5,sd,kappa,2.0,3.0,132797,0.000285265,0.0065336
+network (pooled),4.0,1.5,sd,kappa,3.0,4.0,136586,0.000226555,0.00563249
+network (pooled),4.0,1.5,sd,kappa,4.0,6.0,169495,-0.000101813,0.00568864
+network (pooled),4.0,1.5,sd,kappa,6.0,,330047,9.6125e-05,0.00727654
+network (pooled),4.0,2.0,ind,displacement,0.0,1.0,132747,-0.0122493,0.329734
+network (pooled),4.0,2.0,ind,displacement,1.0,2.0,141140,-0.000598469,0.246939
+network (pooled),4.0,2.0,ind,displacement,2.0,3.0,109815,0.00366234,0.231778
+network (pooled),4.0,2.0,ind,displacement,3.0,4.0,75234,0.00637918,0.230515
+network (pooled),4.0,2.0,ind,displacement,4.0,6.0,106925,0.00365865,0.218044
+network (pooled),4.0,2.0,ind,displacement,6.0,,138495,0.00460683,0.129927
+network (pooled),4.0,2.0,ind,kappa,0.0,1.0,167461,0.00132729,0.0163857
+network (pooled),4.0,2.0,ind,kappa,1.0,2.0,175170,0.000708252,0.00831479
+network (pooled),4.0,2.0,ind,kappa,2.0,3.0,136065,0.000231986,0.00321402
+network (pooled),4.0,2.0,ind,kappa,3.0,4.0,93481,1.52979e-05,0.00266921
+network (pooled),4.0,2.0,ind,kappa,4.0,6.0,131398,2.0141e-05,0.00301879
+network (pooled),4.0,2.0,ind,kappa,6.0,,173359,1.10092e-06,0.00398781
+network (pooled),4.0,2.0,sd,displacement,0.0,1.0,139631,-0.0150992,0.311222
+network (pooled),4.0,2.0,sd,displacement,1.0,2.0,162207,-0.00140602,0.243077
+network (pooled),4.0,2.0,sd,displacement,2.0,3.0,125449,0.0036924,0.224036
+network (pooled),4.0,2.0,sd,displacement,3.0,4.0,84978,0.00656277,0.221965
+network (pooled),4.0,2.0,sd,displacement,4.0,6.0,121004,0.00409493,0.208947
+network (pooled),4.0,2.0,sd,displacement,6.0,,152237,0.0050273,0.126072
+network (pooled),4.0,2.0,sd,kappa,0.0,1.0,176147,0.00101223,0.010696
+network (pooled),4.0,2.0,sd,kappa,1.0,2.0,200968,0.000467812,0.00667904
+network (pooled),4.0,2.0,sd,kappa,2.0,3.0,156087,0.000278774,0.00340557
+network (pooled),4.0,2.0,sd,kappa,3.0,4.0,106703,3.96435e-05,0.00246644
+network (pooled),4.0,2.0,sd,kappa,4.0,6.0,150396,2.36997e-05,0.00273956
+network (pooled),4.0,2.0,sd,kappa,6.0,,188733,-1.42062e-05,0.0034617
+network (pooled),4.0,3.0,ind,displacement,0.0,1.0,181591,-0.0146372,0.33503
+network (pooled),4.0,3.0,ind,displacement,1.0,2.0,158053,0.00818117,0.236686
+network (pooled),4.0,3.0,ind,displacement,2.0,3.0,83682,0.0109596,0.205093
+network (pooled),4.0,3.0,ind,displacement,3.0,4.0,48197,0.00493626,0.174831
+network (pooled),4.0,3.0,ind,displacement,4.0,6.0,56986,0.00394971,0.113152
+network (pooled),4.0,3.0,ind,displacement,6.0,,26524,0.0072643,0.0689759
+network (pooled),4.0,3.0,ind,kappa,0.0,1.0,227649,0.000939549,0.0112677
+network (pooled),4.0,3.0,ind,kappa,1.0,2.0,197577,0.000594401,0.00565724
+network (pooled),4.0,3.0,ind,kappa,2.0,3.0,105462,0.000112618,0.00167564
+network (pooled),4.0,3.0,ind,kappa,3.0,4.0,59874,-1.8403e-05,0.00116191
+network (pooled),4.0,3.0,ind,kappa,4.0,6.0,70653,-0.000125879,0.00116896
+network (pooled),4.0,3.0,ind,kappa,6.0,,33539,-2.75285e-05,0.000887867
+network (pooled),4.0,3.0,sd,displacement,0.0,1.0,195158,-0.0185721,0.308957
+network (pooled),4.0,3.0,sd,displacement,1.0,2.0,178262,0.00578132,0.234715
+network (pooled),4.0,3.0,sd,displacement,2.0,3.0,93180,0.0109279,0.198022
+network (pooled),4.0,3.0,sd,displacement,3.0,4.0,54079,0.00527021,0.166945
+network (pooled),4.0,3.0,sd,displacement,4.0,6.0,65914,0.00420838,0.106725
+network (pooled),4.0,3.0,sd,displacement,6.0,,27622,0.00777563,0.068915
+network (pooled),4.0,3.0,sd,kappa,0.0,1.0,244462,0.000665545,0.00830754
+network (pooled),4.0,3.0,sd,kappa,1.0,2.0,223321,0.000369865,0.00439074
+network (pooled),4.0,3.0,sd,kappa,2.0,3.0,118070,0.000130086,0.00182185
+network (pooled),4.0,3.0,sd,kappa,3.0,4.0,67435,-3.44716e-07,0.00110973
+network (pooled),4.0,3.0,sd,kappa,4.0,6.0,81752,-0.000119738,0.0010535
+network (pooled),4.0,3.0,sd,kappa,6.0,,35410,-2.34815e-05,0.000822666

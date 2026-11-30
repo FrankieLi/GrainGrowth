@@ -1,0 +1,57 @@
+{
+ "step": "D4",
+ "spacings_um": [
+  4.0,
+  2.0
+ ],
+ "sigma_over_h_curvature": [
+  1.0,
+  1.5,
+  2.0,
+  3.0,
+  4.0
+ ],
+ "sigma_over_h_displacement": [
+  1.0,
+  1.5,
+  2.0,
+  3.0
+ ],
+ "band_half_width_vox": 1.5,
+ "placements": 4,
+ "flow_seeds": {
+  "4.0": 8,
+  "2.0": 4
+ },
+ "t1_placements": {
+  "4.0": 2,
+  "2.0": 1
+ },
+ "n_boot": 500,
+ "rows": {
+  "analytic": 400,
+  "flows": 480,
+  "t1": 960,
+  "junction": 1024,
+  "scaling": 58,
+  "best": 40,
+  "ranking": 32,
+  "compare": 46
+ },
+ "recommended_curvature": {
+  "arm": "ind",
+  "variant": "corr",
+  "sigma_over_h": 1.5
+ },
+ "recommended_displacement": {
+  "arm": "ind",
+  "variant": "norm",
+  "sigma_over_h": 1.0
+ },
+ "scored_over": [
+  "R/h",
+  "v dt/h (lag, bed)",
+  "sigma/h"
+ ],
+ "under_30_min": true
+}
