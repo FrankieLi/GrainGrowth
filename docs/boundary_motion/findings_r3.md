@@ -1,7 +1,8 @@
 # R3 findings: junction estimators and junction-aware face means
 
 Branch `feature/boundary-motion-r3`. Every clause of the PLAN.md R3 judging rule has numbers, and
-the gate reads as passed. Decisions D-20261130-N76 to N79.
+the gate reads as passed. Decisions D-20261130-N76 to N79 and N80 (review fixes, which
+qualify N77 to N79).
 
 ![R3 study](results/r3_study.png)
 
@@ -166,7 +167,7 @@ runner-up contains 0.
 | tricrystal | 4 | wedge120-mesh (best, vs wedge120-vox by 0.14 [0.07, 0.22]) | not meaningful (see below) |
 | tricrystal | 2 | mesh-smooth (tie with mesh-raw) | not meaningful |
 | herring | 4 | wedge120-vox (tie with wedge120-mesh) | not meaningful |
-| herring | 2 | mesh-smooth | not meaningful |
+| herring | 2 | mesh-smooth (tie with mesh-raw) | not meaningful |
 | four grains | 4 | wedge120-vox (tie with wedge120-mesh) | wedge120-vox (best, by 0.026 [0.012, 0.039]) |
 | four grains | 2 | wedge120-mesh (best, by 0.007 [0.001, 0.014]) | wedge120-vox (best, by 0.021 [0.014, 0.028]) |
 | Voronoi | 4 | mesh-smooth (best, vs vox-smooth by 0.12 [0.11, 0.13]) | wedge120-mesh (best, by 0.010 [0.002, 0.018]) |
@@ -175,31 +176,39 @@ runner-up contains 0.
 | driven | 2 | mesh-smooth (tie with wedge120-mesh) | mesh-smooth (tie with wedge120-mesh) |
 
 The "best" arm is chosen on the scored data. The paired test against the runner-up says how
-firm each choice is.
+firm each choice is; a difference below max(1e-3 um, 1% of the runner-up) counts as a tie. The
+intervals resample (placement, state) pairs as if independent, although the six states of one
+placement share its staircase, so they understate placement scatter (with 2 placements at h 2,
+Voronoi position reads 0.40 [0.40, 0.40]). Wins of 0.007 to 0.010 um (four grains h 2 position,
+Voronoi velocity) are marginal.
 
 **What the junction tables show.**
 
-- **Smoothing always pays.** Raw points are 1.5 to 2.5 times worse in velocity and 1.5 to 1.7
-  times worse in position than their smoothed versions. The mesh's feature vertices beat the
+- **Smoothing pays on the network beds.** Raw points are 1.5 to 2.5 times worse in velocity
+  and 1.4 to 1.7 times worse in position than their smoothed versions; on the axis-aligned
+  tricrystal beds smoothed and raw are equal. The mesh's feature vertices beat the
   voxel squares, both raw and smoothed: they sit closer to the line before smoothing (CGAL
   places them on the detected polyline, inside the 2 x 2 squares).
 - **The 120-degree constraint helps only where it holds or where its offset cancels.**
   - On the Voronoi cluster (power diagram, angles not 120 degrees) wedge120 is biased in
-    position: 1.54 against 0.90 um at h 4. Its velocity is still the best, because a
-    constant offset cancels between states.
-  - On the driven cluster (120 degrees) wedge120 ties with mesh-smooth. Its intervals are
+    position: 1.54 against 0.90 um at h 4. Its velocity is still the best, by a marginal
+    0.010 um; that a constant offset cancels between states is a hypothesis, not tested.
+  - On the driven cluster (120 degrees, the only curvature-flow network) wedge120 ties with
+    mesh-smooth, which is nominally better (velocity 0.72 against 0.76 at h 4, 0.39 against
+    0.41 at h 2); wedge120 wins velocity only on the prescribed-flow beds. Its intervals are
     wide (0.59 to 0.93 at h 4) because a few stations fail in some states.
   - On the four grains wedge120 wins both position and velocity.
 - **Free wedges never win.** With free angles and a shared apex the fit is poorly
   conditioned, and wedgefree is worse than plain smoothing everywhere. On one h 2 tricrystal
   placement, wedgefree-vox lost the line (coverage 0.50).
-- **The tricrystal and herring are axis-aligned beds.** The line runs along z and the face
-  1-2 is the plane x = constant.
+- **The tricrystal and herring are axis-aligned beds.** The line runs along x at z = 128 and
+  moves in y.
   - Each placement gives one fixed staircase, so positions depend strongly on placement
     (1.8 um at h 4 with an interval of 1.5 to 2.0 over 4 placements).
   - The line moves exactly 4 um per interval, a whole number of voxels at both h, so every
-    label-based velocity is exact to 0.001 um. Those velocity scores are an artefact and are
-    left out of the velocity tables.
+    label-based velocity is exact to 0.001 um. Those velocity scores are an artefact: they are
+    left out of the velocity tables, flagged in `r3_best.csv` and `r3_junctions.csv`, and left
+    out of the gate.
   - Mesh-based wedge velocities on these beds (0.06 to 0.14 um) measure the mesher's lack of
     translation invariance.
 - **Coverage.** Every line of every case is found. Coverage (share of truth length within h of
@@ -244,7 +253,10 @@ carry about 0.15 h of bias.
 ## Junction-aware face means
 
 Face RMS, area-weighted, on faces where every variant is defined. Curvature in 1/um,
-displacement in um. Changes are paired against `interior`, with 95% intervals.
+displacement in um. Changes are paired against `interior`, with 95% intervals. The
+"restricted truth" column is not an estimator: it scores the interior mean against a different
+target, the truth over the interior the estimator sees, and shows how much of the error is
+coverage. Bold marks it only to show that gap.
 
 **Curvature.**
 
@@ -293,7 +305,7 @@ displacement in um. Changes are paired against `interior`, with 95% intervals.
     estimator noise from the faces' few interior points: 3.4e-4 (D3) and 4.0e-4 (D4) per um
     at h 2.
 - **Linear extrapolation does not recover the whole face.** It changes D3 and the mesh by 0 to
-  9% (D3 driven h 4: -3.7e-5 [-7.9e-5, -6e-7]). It makes D4 worse, up to 14 times on
+  9% (not "under 5%" as first logged in N78) (D3 driven h 4: -3.7e-5 [-7.9e-5, -6e-7]). It makes D4 worse, up to 14 times on
   small-coverage faces, because the per-voxel D4 field gives an unstable gradient. The
   junction regions bend more than a linear trend in the interior predicts.
 - **The boundary-only mesh curvature is worse than the masked mesh mean.** On networks it is
@@ -311,7 +323,8 @@ displacement in um. Changes are paired against `interior`, with 95% intervals.
   truth on the driven cluster (0.31 against 0.071 restricted at h 4). That matches D4's open
   item: the interior is not the face where motion varies along it.
 
-**Floor summary** (`r3_floor.csv`; range over four grains, Voronoi and driven, curvature per um):
+**Floor summary** (`r3_floor.csv`; range over four grains, Voronoi and driven, curvature per um;
+"restricted truth" is the interior-truth target, not an estimator):
 
 | h | estimator | interior | restricted truth | extrap |
 |---|---|---|---|---|
