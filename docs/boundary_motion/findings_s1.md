@@ -1,8 +1,8 @@
 # S1 findings: synthesis of phase 2
 
 Branch `feature/boundary-motion-s1`. Every clause of the PLAN.md S1 judging rule is met.
-Decisions D-20261130-N88 (paired design, fixed before scoring), N89 (arms taken forward) and
-N90 (default pipeline). The paired runs took about 6 minutes on 2 cores, the beds 3 minutes and
+Decisions D-20261130-N88 (paired design, fixed before scoring), N89 (arms taken forward), N90
+(default pipeline) and N91 (review corrections to N89 and N90). The paired runs took about 6 minutes on 2 cores, the beds 3 minutes and
 the analysis 4 s.
 
 ## Recommended pipeline for Anneal0-like data
@@ -12,12 +12,12 @@ Anneal0-like means R/h about 7, v dt / h about 1, and 4 um cubic or 4 x 2.3 x 2.
 | step | arm and settings | backing (paired, 95% interval) |
 |---|---|---|
 | meshing | production mesher, `--init centroid`, sizes x (largest voxel side / 4 um), optimizers off | R1 N57/N70, R2 N72 (no grain lost) |
-| face displacement | mesh `lap` smoothing at s = 0.5 h (1 h under label noise), `ray` differencing, mean over all triangles of the face | ties D1 at lag 1 (S1, R2); ahead at lags 2-3 (R2); ahead on flat network faces (S1); noise-robust (R2 A6) |
+| face displacement | mesh `lap` smoothing at s = 0.5 h (1 h under label noise), `ray` differencing, mean over all triangles of the face | ties D1 at lag 1 (S1, R2); ahead at lags 2-3 (R2); ahead on flat network faces (S1); better than the counting arms under label noise 0.2 (R2 A6, one level, 3 beds, s chosen under noise; no paired interval against D4 under noise) |
 | displacement check | D1 l1local per interval, as a paired cross-check; D1 l1face only on planar faces below 2 voxels per step | S1, R1, D1 N46/N51 |
-| face curvature | D3 off, r = 2 h (2 r = 4 h, inside its valid range at R/h about 7) | ahead of D4 on curved network faces, tie with the mesh interior mean (S1) |
+| face curvature | D3 off, r = 2 h (2 r = 4 h, inside its valid range at R/h about 7) | ahead of D4 on curved network faces, tie with the mesh interior mean (S1). R/h 7 lies between beds: at R/h 5 (sphR20) D3 r 2 h and D4 tie; at R/h >= 8 D4 beats D3 r 2 h on single faces |
 | curvature companion | mesh `taubin` jet (2 h read-out) at s = 0 (h 4) / 2 h (h 2), mean over vertices at least 2 h from the face rim | S1, R3 N78 |
 | triple lines | mesh-smooth (mesher feature edges, local-linear smoothing over 2 h) | R3 N79/N80 |
-| anisotropic voxels | mesh arms only: lap ray displacement and mesh interior curvature | R2 N75: extra bias +0.002 [-0.013, 0.016] um; D3 and D4 need cubic voxels |
+| anisotropic voxels | mesh arms only, by elimination: lap ray displacement (tested on 4 x 2.3 x 2.3) and mesh interior curvature (not run on anisotropic voxels) | R2 N75: extra bias +0.002 [-0.013, 0.016] um; D3 and D4 need cubic voxels |
 
 Not carried forward:
 - D4 displacement on networks.
@@ -34,8 +34,9 @@ Every number here comes from noise-free synthetic beds unless a label-noise row 
 **Beds.** R2's eight flow beds (sphR20, sphR80, plane_translate, cylinder_shrink, T1 sphere,
 tricrystal, Voronoi, driven Voronoi) plus the T1 four grains.
 
-**Sampling.** Cubic h = 4 and 2 um, 4 states (3 on sphR*), placements from seeds 3 and 4. No
-earlier step used these seeds: R2 selected its mesh scales on seed 0 and scored seeds 1-2.
+**Sampling.** Cubic h = 4 and 2 um, 4 states (3 on sphR*), placements from seeds 3 and 4 of R2's
+random stream. No earlier step used these placements (D1, R1 and R3 used seed indices 3-4 with
+their own streams): R2 selected its mesh scales on seed 0 and scored seeds 1-2.
 
 **Arms.** Every setting comes from an earlier step.
 - Displacement at lag 1:
@@ -58,7 +59,8 @@ single faces (weight 1) and per um elsewhere.
   floor is 1e-3 um, 1e-4 relative and 1e-6 per um.
 
 **Caveat.** Plane and Voronoi regimes have only 2 groups, so their intervals understate
-placement scatter.
+placement scatter; the flat-network and plane verdicts rest on them. The R1 rows at R/h 0-4 in
+`s1_regime_curv.csv` use D3 balls outside 2 r <= R (N52) and are not flagged in the CSV.
 
 ## Regime table: face displacement
 
@@ -67,8 +69,8 @@ RMS in um. "Paired" means the same faces, seeds and lags. Source files are under
 
 | regime | h | arms taken forward | evidence | verdict |
 |---|---|---|---|---|
-| lag 1, all beds (88% network faces) | 4 | mesh ray = D1 l1local | S1: 0.069 vs 0.067, mesh - D1 +0.003 [-0.007, 0.012]; R2 seeds 1-2: -0.001 [-0.011, 0.013] | tie |
-| lag 1, all beds | 2 | mesh ray = D1 l1local | S1: 0.035 vs 0.032, D1 - mesh +0.004 [-0.004, 0.015]; R2: +0.005 [-0.004, 0.017] | tie |
+| lag 1, all beds (88% network faces) | 4 | mesh ray = D1 l1local | S1: 0.069 vs 0.067, mesh - D1 +0.003 [-0.007, 0.012]; R2 seeds 1-2, D1 - mesh: -0.001 [-0.011, 0.013] | tie |
+| lag 1, all beds | 2 | mesh ray = D1 l1local | S1: mesh 0.032 vs D1 0.035, D1 - mesh +0.004 [-0.004, 0.015]; R2: +0.005 [-0.004, 0.017] | tie |
 | lag 1, anisotropic 4 x 2.3 x 2.3 | 4 | mesh ray = D1 l1local | R2: D1 - mesh -0.008 [-0.019, 0.004]; D1 planes +0.041 [0.031, 0.054] extra bias | tie (mesh preferred: no plane bias) |
 | lags 2-3 (2 to 12 voxels) | 4, 2 | mesh ray | R2: D1 - mesh +0.034 [0.009, 0.063] to +0.132 [0.062, 0.198]; R1: mesh wins from 4 voxels at h 4 and from 1 voxel at h 2 | mesh |
 | sub-voxel (abs(d)/h < 0.5) | 4 | D1 l1face | R1: l1face ahead of mesh by 0.007 [0.002, 0.014] (0-0.25) and 0.013 [0.0003, 0.024] (0.25-0.5); best arm per family chosen on the scored data | D1 |
@@ -78,7 +80,7 @@ RMS in um. "Paired" means the same faces, seeds and lags. Source files are under
 | confined (box-axis cylinder, tricrystal) | 4, 2 | all of D1 l1local, mesh, D4 norm 1 h | S1: ties | tie |
 | planes | 4 | D4 ind norm 1 h, then D1 l1face | S1: D4 0.0004, l1face 0.0018, mesh 0.0066, l1local 0.0094; D4 - mesh -0.0062 [-0.0087, -0.0032] | D4 |
 | planes | 2 | all | S1: ties | tie |
-| network, flat faces (Voronoi) | 4 | mesh ray = D4 norm 1 h without junction mask | S1: mesh - D1 -0.020 [-0.028, -0.011]; D4 nojm - mesh -0.0002 [-0.004, 0.004] | mesh |
+| network, flat faces (Voronoi) | 4 | mesh ray = D4 norm 1 h without junction mask | S1: mesh - D1 -0.020 [-0.028, -0.011]; D4 nojm - mesh -0.0002 [-0.004, 0.004]; for D4 the mask off is better than on here | mesh |
 | network, flat faces | 2 | mesh ray = D4 norm 1 h | S1: mesh - D1 -0.022 [-0.028, -0.015] | mesh |
 | network, bending faces (driven Voronoi, four grains) | 4 | D1 l1local = mesh ray | S1: 0.081 vs 0.089, +0.008 [-0.004, 0.018]; D4 norm 1 h 0.29 (- mesh +0.21 [0.05, 0.30]); D4 without mask 0.30 | tie; D4 out |
 | network, bending faces | 2 | D1 l1local = mesh ray | S1: 0.040 vs 0.045, +0.006 [-0.001, 0.013]; D4 0.19 (+0.15 [0.03, 0.20]); without mask 0.16 | tie; D4 out |
@@ -133,8 +135,9 @@ The default is mesh-smooth:
   at h 4, 0.31 um at h 2).
 - Its velocity wins come only on prescribed-flow beds (N80).
 
-Quadruple points: wedge120-mesh is best on the four grains and the driven cluster (1.0 to
-1.1 um at h 4, 0.5 to 0.6 um at h 2).
+Quadruple points: wedge120-mesh is lowest on the four grains and the driven cluster (position
+1.0 to 1.1 um at h 4, 0.5 to 0.6 um at h 2; driven velocity 1.40 um at h 4), but the four-grain
+h 4 results are ties.
 
 ## Ties and open items for M1
 
