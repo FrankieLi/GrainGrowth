@@ -112,3 +112,32 @@ def test_mesh_volume_end_to_end():
     assert abs(r.mean() - 40 * UM) < 0.5 * UM
     k = R.monge_curvature(S)["orig"].face_curvature[0]
     assert k == pytest.approx(2 / (40 * UM), rel=0.1)
+
+
+def test_with_init_replaces_seeding_mode():
+    a = R.prod_args()
+    assert R.with_init(a, "centroid")[-2:] == ["--init", "centroid"]
+    b = R.with_init(R.with_init(a, "image"), "centroid")
+    assert b.count("--init") == 1 and b[-1] == "centroid"
+    assert b[:len(a)] == a
+
+
+@pytest.mark.skipif(not R.MESHER.exists(), reason="production mesher not built")
+def test_mesh_volume_centroid_fallback_keeps_enclosed_grain():
+    # a small enclosed sphere: `--init image` drops it in some placements (D-20261130-N57)
+    box = 64 * UM
+    dom = {"lo": [0.0] * 3, "hi": [box] * 3}
+    c = np.array([32.3, 31.6, 32.1]) * UM
+    st = shape_state("s0", {"type": "sphere", "center": c.tolist(), "radius": 10 * UM,
+                            "inside": 2, "outside": 1}, 0.0, domain=dom, edge=2 * UM)
+    used = 0
+    for s in (0, 1, 3):
+        sh = tuple(np.random.default_rng(s).uniform(0, 4 * UM, 3))
+        vol = VirtualExperiment.covering(dom["lo"], dom["hi"], 4 * UM, sampling="centre",
+                                         rigid_shift=sh, seed=s).run(st)
+        S = R.mesh_volume(vol)
+        assert S.stats["n_grains"] == S.stats["n_labels"] == 2
+        assert S.stats["centroid_fallback"] == (S.stats["n_grains_first"] < 2)
+        assert S.face_pairs().tolist() == [[1, 2]]
+        used += S.stats["centroid_fallback"]
+    assert used >= 1

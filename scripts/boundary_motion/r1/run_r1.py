@@ -67,6 +67,7 @@ RH_BINS = (0.0, 4.0, 8.0, 16.0, 32.0, 1e9)
 H1_MESH, H1_D1 = "mesh-prod-sym", "D1-l1local"
 H1_MESH_RAY = "mesh-prod-ray"         # added after the pilot (one seed), see findings_r1.md
 H2_MESH, H2_D3 = "monge-prod-orig", "D3-off-r2h"
+H2_MESH_H = "monge-prodh-orig"        # sizes scaled to h (h < 4 um only), reported alongside
 
 
 # ---------------------------------------------------------------------- beds
@@ -158,7 +159,7 @@ def task(args):
     bed, kind, payload, h_um, n_seed, lags, n_boot, mesh_arms = args
     h = h_um * UM
     rng = np.random.default_rng(2000 + int(h_um * 10) + 97 * sorted(CLASS).index(bed))
-    disp_rows, curv_rows, summ_d, summ_c, surf = [], [], [], [], []
+    disp_rows, curv_rows, summ_d, summ_c, surf, mesh_rows = [], [], [], [], [], []
     druns, cruns = {}, {}
     for s in range(n_seed):
         shift = tuple(rng.uniform(0, h, 3))
@@ -193,6 +194,9 @@ def task(args):
             for k, vol in enumerate(meas):
                 S = R.mesh_volume(vol, args=margs, seed=0)
                 meshes[(marm, k)] = S
+                mesh_rows.append((bed, h_um, marm, s, k, S.stats["n_labels"],
+                                  S.stats["n_grains_first"], int(S.stats["centroid_fallback"]),
+                                  S.stats["n_grains"], int((S.pair[:, 0] > 0).sum())))
                 for carm, o in R.monge_curvature(S, name=marm).items():
                     # the measured volume sees the sample shifted by shift_v: shift back
                     o.surface_points = R.surface_points(S) - back
@@ -284,7 +288,7 @@ def task(args):
                              mesh_arm=name.split("-")[1], n_points=res["surface"]["n"],
                              mean_um=res["surface"]["mean_um"],
                              p95_um=res["surface"]["p95_um"]))
-    return summ_d, summ_c, surf, disp_rows, curv_rows
+    return summ_d, summ_c, surf, disp_rows, curv_rows, mesh_rows
 
 
 # ---------------------------------------------------------------------- pooling
@@ -384,9 +388,15 @@ def curv_regimes(C, n_boot, seed=0):
     return out
 
 
-def mesh_coverage(C):
+def mesh_coverage(C, M=None):
     """Per (bed, h, mesh arm): truth faces over all states and seeds, and those without a Monge
-    `orig` estimate (face missing from the mesh, or fewer than 16 fit points)."""
+    `orig` estimate (face missing from the mesh, or fewer than 16 fit points). From the mesh
+    state records `M` (`mesh_states.csv.gz`): states whose `--init image` mesh lost a grain
+    (`states_lost_image`), states re-meshed with `--init centroid` (`states_centroid_fallback`,
+    the same states) and states still short of a grain afterwards (`states_lost_after`). A
+    (bed, h, arm) without records keeps those cells empty, except when no state has a missing
+    face: no grain was lost there, so the fallback never ran and the three counts are 0
+    (`state_counts` says "recorded" or "no missing face")."""
     rows = []
     for est in sorted({e for e in C["estimator"].tolist() if e.endswith("-orig")}):
         for bed in sorted(set(C["bed"].tolist())):
@@ -397,9 +407,27 @@ def mesh_coverage(C):
                 miss = m & ~np.isfinite(C["k_est_per_um"])
                 st = {(a, b) for a, b in zip(C["seed"][m], C["state"][m])}
                 st_miss = {(a, b) for a, b in zip(C["seed"][miss], C["state"][miss])}
-                rows.append(dict(bed=bed, h_um=h, mesh_arm=est.split("-")[1],
-                                 faces=int(m.sum()), faces_without_estimate=int(miss.sum()),
-                                 states=len(st), states_with_a_missing_face=len(st_miss)))
+                arm = est.split("-")[1]
+                row = dict(bed=bed, h_um=h, mesh_arm=arm,
+                           faces=int(m.sum()), faces_without_estimate=int(miss.sum()),
+                           states=len(st), states_with_a_missing_face=len(st_miss))
+                mm = None
+                if M is not None:
+                    mm = (M["bed"] == bed) & (M["h_um"] == h) & (M["mesh_arm"] == arm)
+                if mm is not None and mm.any():
+                    row.update(states_lost_image=int((M["n_grains_first"][mm]
+                                                      < M["n_labels"][mm]).sum()),
+                               states_centroid_fallback=int(M["centroid_fallback"][mm].sum()),
+                               states_lost_after=int((M["n_grains"][mm]
+                                                      < M["n_labels"][mm]).sum()),
+                               state_counts="recorded")
+                elif not st_miss:
+                    row.update(states_lost_image=0, states_centroid_fallback=0,
+                               states_lost_after=0, state_counts="no missing face")
+                else:
+                    row.update(states_lost_image="", states_centroid_fallback="",
+                               states_lost_after="", state_counts="")
+                rows.append(row)
     return rows
 
 
@@ -542,6 +570,10 @@ def hypothesis_tests(F, C, n_boot, seed=2):
             m &= C["h_um"] == h
         out[f"H2 h{h}"] = _pair_test(C, m, H2_MESH, H2_D3, ("bed", "h_um", "seed", "state",
                                                             "i", "j"), "k", rng, n_boot)
+        if h != "both" and (m & (C["estimator"] == H2_MESH_H)).any():
+            out[f"H2 prodh arm h{h}"] = _pair_test(
+                C, m, H2_MESH_H, H2_D3, ("bed", "h_um", "seed", "state", "i", "j"), "k",
+                np.random.default_rng(seed + 100), n_boot)
         m2 = np.isfinite(rh) & (rh < 8) & (rh >= 4)
         if h != "both":
             m2 &= C["h_um"] == h
@@ -716,30 +748,55 @@ def main() -> None:
         return (L / t[3]) ** 3 * (len(st) if t[1] == "flow" else 1) * t[4]
     tasks.sort(key=lambda t: -cost(t))
     os.environ.setdefault("OMP_NUM_THREADS", "1")
-    summ_d, summ_c, surf, drows, crows = [], [], [], [], []
+    summ_d, summ_c, surf, drows, crows, mrows = [], [], [], [], [], []
     with Pool(args.jobs) as pool:
-        for sd, sc, sf, dr, cr in pool.imap_unordered(task, tasks):
-            summ_d += sd; summ_c += sc; surf += sf; drows += dr; crows += cr
+        for sd, sc, sf, dr, cr, mr in pool.imap_unordered(task, tasks):
+            summ_d += sd; summ_c += sc; surf += sf; drows += dr; crows += cr; mrows += mr
             b = (sd or sc)[0]
             print(f"{b['bed']:18s} h {b['h_um']:g} done at {time.perf_counter() - t_start:6.1f} s",
                   flush=True)
-    summ_d.sort(key=lambda r: (r["bed"], r["h_um"], r["lag"], r["estimator"]))
-    summ_c.sort(key=lambda r: (r["bed"], r["h_um"], r["estimator"]))
-    surf.sort(key=lambda r: (r["bed"], r["h_um"], r["mesh_arm"]))
-    drows.sort(key=lambda r: r[:8]); crows.sort(key=lambda r: r[:7])
     dn = ("bed", "h_um", "estimator", "lag", "seed", "state", "i", "j", "area_um2",
           "d_true_um", "d_est_um")
     cn = ("bed", "h_um", "estimator", "seed", "state", "i", "j", "area_um2", "k_true_per_um",
           "k_est_per_um", "scale_um")
-    for fname, names, rows in (("disp_faces.csv.gz", dn, drows), ("curv_faces.csv.gz", cn, crows)):
+    mn = ("bed", "h_um", "mesh_arm", "seed", "state", "n_labels", "n_grains_first",
+          "centroid_fallback", "n_grains", "n_face_triangles")
+    # with --only, the (bed, h) runs made now replace theirs in the existing outputs
+    done = {(t[0], float(t[3])) for t in tasks} if args.only else None
+    files = (("disp_faces.csv.gz", dn, drows, (str, float, str, int, int, int, int, int)),
+             ("curv_faces.csv.gz", cn, crows, (str, float, str, int, int, int, int)),
+             ("mesh_states.csv.gz", mn, mrows, (str, float, str, int, int)))
+    for fname, names, rows, typ in files:
+        lines = [",".join(str(x) for x in r) for r in rows]
+        if done is not None and (out / fname).exists():
+            with gzip.open(out / fname, "rt") as fh:
+                old = fh.read().splitlines()[1:]
+            lines += [ln for ln in old
+                      if (ln.split(",")[0], float(ln.split(",")[1])) not in done]
+        lines.sort(key=lambda ln: tuple(f(x) for f, x in zip(typ, ln.split(","))))
         with gzip.open(out / fname, "wt") as fh:
             fh.write(",".join(names) + "\n")
-            for r in rows:
-                fh.write(",".join(str(x) for x in r) + "\n")
-    write_csv(res_dir / "r1_disp_summary.csv", summ_d)
-    write_csv(res_dir / "r1_curv_summary.csv", summ_c)
-    write_csv(res_dir / "r1_surface.csv", surf)
+            for ln in lines:
+                fh.write(ln + "\n")
+    for fname, rows, key in (
+            ("r1_disp_summary.csv", summ_d, lambda r: (r["bed"], float(r["h_um"]),
+                                                       int(float(r["lag"])), r["estimator"])),
+            ("r1_curv_summary.csv", summ_c, lambda r: (r["bed"], float(r["h_um"]),
+                                                       r["estimator"])),
+            ("r1_surface.csv", surf, lambda r: (r["bed"], float(r["h_um"]), r["mesh_arm"]))):
+        write_csv(res_dir / fname, _merge_rows(res_dir / fname, rows, done, key))
     analyse(out, res_dir, args.n_boot, time.perf_counter() - t_start)
+
+
+def _merge_rows(path, rows, done, key):
+    """`rows` (new runs) plus, when `done` is a set of (bed, h), the rows of `path` outside
+    it, sorted by `key`. Old rows are read as text and written back unchanged (`_fmt` leaves
+    strings alone)."""
+    rows = list(rows)
+    if done is not None and path.exists():
+        rows += [r for r in csv.DictReader(open(path))
+                 if (r["bed"], float(r["h_um"])) not in done]
+    return sorted(rows, key=key)
 
 
 def _read_faces(path):
@@ -785,7 +842,9 @@ def analyse(out, res_dir, n_boot, runtime_s):
     write_csv(res_dir / "r1_curv_regimes.csv", creg)
     h2h = head_to_head(F, C, n_boot)
     write_csv(res_dir / "r1_h2h.csv", h2h)
-    write_csv(res_dir / "r1_mesh_coverage.csv", mesh_coverage(C))
+    M = (_read_faces(out / "mesh_states.csv.gz") if (out / "mesh_states.csv.gz").exists()
+         else None)
+    write_csv(res_dir / "r1_mesh_coverage.csv", mesh_coverage(C, M))
     hyp = hypothesis_tests(F, C, n_boot)
     plot(dreg, creg, summ_c, surf, res_dir / "r1_study.png")
     beds_d = sorted({r["bed"] for r in summ_d})
@@ -803,6 +862,10 @@ def analyse(out, res_dir, n_boot, runtime_s):
         baseline_fixed_every_bed=dict(
             displacement=all(any(r["bed"] == b and r["estimator"] == H1_MESH for r in summ_d)
                              for b in beds_d),
+            displacement_lag1_every_bed_and_h=all(
+                any(r["bed"] == b and float(r["h_um"]) == h and int(float(r["lag"])) == 1
+                    and r["estimator"] == H1_MESH for r in summ_d)
+                for b in beds_d for h in {float(r["h_um"]) for r in summ_d if r["bed"] == b}),
             curvature=all(any(r["bed"] == b and r["estimator"] == H2_MESH for r in summ_c)
                           for b in beds_c),
             surface=all(any(r["bed"] == b for r in surf) for b in beds_c)),

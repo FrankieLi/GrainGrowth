@@ -152,9 +152,35 @@ def _orient(verts, tets, tet_label, tris, tri_pair):
     return out, ok
 
 
+def with_init(args: list[str], init: str) -> list[str]:
+    """`args` with the mesher's seeding mode set to `init` (replacing any `--init`)."""
+    a = list(args)
+    if "--init" in a:
+        k = a.index("--init")
+        del a[k:k + 2]
+    return a + ["--init", init]
+
+
+def _run_mesher(lab_inr: Path, out: Path, mesher, seed, args, timeout):
+    t0 = time.perf_counter()
+    r = subprocess.run([str(mesher), "--input", str(lab_inr), "--out", str(out), "--no-medit",
+                        "--no-binary", "--seed", str(seed), *args],
+                       capture_output=True, text=True, timeout=timeout)
+    if r.returncode != 0:
+        raise RuntimeError(f"xdm_mesh failed: {(r.stderr or r.stdout)[-400:]}")
+    return read_xmesh(out.with_suffix(".xmesh")), time.perf_counter() - t0
+
+
 def mesh_volume(vol, *, args: list[str] | None = None, workdir: str | Path | None = None,
-                mesher: str | Path = MESHER, seed: int = 0, timeout: int = 900) -> SurfMesh:
-    """Mesh a MeasuredVolume with xdm_mesh; returns its oriented boundary triangles."""
+                mesher: str | Path = MESHER, seed: int = 0, timeout: int = 900,
+                centroid_fallback: bool = True) -> SurfMesh:
+    """Mesh a MeasuredVolume with xdm_mesh; returns its oriented boundary triangles.
+
+    The production seeding (`--init image`, the mesher's default) can drop a fully enclosed
+    grain (D-20261130-N57). With `centroid_fallback`, a mesh holding fewer grains (labels of
+    its tetrahedra) than the volume has labels is redone with `--init centroid`, and the run
+    with more grains is kept. `stats` records `n_labels`, `n_grains_first` (first run),
+    `centroid_fallback` (whether the second run was made) and `n_grains` (the kept mesh)."""
     args = prod_args() if args is None else args
     lab = np.asarray(vol.labels)
     u = np.unique(lab)
@@ -167,17 +193,24 @@ def mesh_volume(vol, *, args: list[str] | None = None, workdir: str | Path | Non
         workdir = tmp.name
     wd = Path(workdir)
     wd.mkdir(parents=True, exist_ok=True)
+
+    def n_grains(m):
+        t = np.unique(m.tet_label)
+        return int((t > 0).sum())
+
     try:
         write_inr(wd / "in.inr", remap[lab].astype(np.uint16),
                   tuple(float(x) for x in vol.spacing), tuple(float(x) for x in vol.origin))
-        t0 = time.perf_counter()
-        r = subprocess.run([str(mesher), "--input", str(wd / "in.inr"), "--out",
-                            str(wd / "mesh"), "--no-medit", "--no-binary", "--seed", str(seed),
-                            *args], capture_output=True, text=True, timeout=timeout)
-        if r.returncode != 0:
-            raise RuntimeError(f"xdm_mesh failed: {(r.stderr or r.stdout)[-400:]}")
-        wall = time.perf_counter() - t0
-        m = read_xmesh(wd / "mesh.xmesh").relabel(u)
+        m, wall = _run_mesher(wd / "in.inr", wd / "mesh", mesher, seed, args, timeout)
+        g_first = g = n_grains(m)
+        fallback = centroid_fallback and g < len(u)
+        if fallback:
+            m2, w2 = _run_mesher(wd / "in.inr", wd / "mesh_c", mesher, seed,
+                                 with_init(args, "centroid"), timeout)
+            wall += w2
+            if n_grains(m2) > g:
+                m, g = m2, n_grains(m2)
+        m = m.relabel(u)
     finally:
         if tmp is not None:
             tmp.cleanup()
@@ -188,7 +221,9 @@ def mesh_volume(vol, *, args: list[str] | None = None, workdir: str | Path | Non
     return SurfMesh(vertices=verts, triangles=tris[ok], pair=pair[keep][ok],
                     h=float(np.asarray(vol.spacing, float).max()),
                     stats=dict(n_tets=int(len(m.tets)), n_tris=int(ok.sum()),
-                               n_dropped=int((~ok).sum()), mesher_s=wall))
+                               n_dropped=int((~ok).sum()), mesher_s=wall,
+                               n_labels=int(len(u)), n_grains_first=g_first,
+                               centroid_fallback=bool(fallback), n_grains=g))
 
 
 # ---------------------------------------------------------------------- closest points
