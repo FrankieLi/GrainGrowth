@@ -46,7 +46,7 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- T2 (gg-bm-t2). Subagents return findings text; the loop
+- T2 (gg-bm-t2), R4 (gg-bm-r4). Subagents return findings text; the loop
   commits it.
 
 ## Next action
