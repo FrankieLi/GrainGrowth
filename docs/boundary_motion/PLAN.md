@@ -355,3 +355,32 @@ roughly isotropic beds; small box networks reported, not gated).** The best arm 
 imposed rigid motion within 1 um and 0.05 degrees on every gated bed; the residual-rigid-motion check detects a deliberately left residual of
 0.5 um and passes at zero; face-displacement error after registration within 10% of the error
 with exact registration; under an hour of compute. **Budget** 2 hours of runs; implementer Opus.
+
+## T1g: generalized balanced power diagram bed (N37 revisited)
+
+**Goal.** A network bed with many more degrees of freedom than the 8-number power-diagram law of
+N33/N37, exact at every time, with curved faces, junctions consistent by construction and
+non-uniform motion along each face, as Frankie asked on 2026-11-30.
+**Method (from the literature).** Generalized balanced power diagram (GBPD, also called the
+anisotropic power diagram): grain i owns x where (x - s_i)^T A_i (x - s_i) - w_i is smallest,
+with seed s_i (3), weight w_i (1) and a symmetric positive-definite matrix A_i (6), 10 parameters
+per grain; faces are quadric patches and cells may be non-convex; it reduces to Laguerre (power)
+cells for A_i = I and to Voronoi for equal weights. It is used to model curved polycrystal
+boundaries (Petrich et al., Front. Mater. 2021, fitted to 3DXRD data; Jung and Redenbach 2023;
+Ballani 2026) and as a dynamic grain model with time-varying parameters (Alpers, Fiedler,
+Gritzmann, Klemm, Phil. Mag. 2023). Dynamic Laguerre models with moving seeds and weights go
+back to Telley, Liebling and Mocellin (1992-1996) and Weisz-Patrault et al. (2020).
+**Deliverables** (new `python/ggm/motion/gbpd.py`, scripts `scripts/boundary_motion/t1g/`):
+prescribed smooth trajectories s_i(t), w_i(t), A_i(t) (random, seeded, with a short-time
+fluctuation knob per the plan's A4); exact labels at any point; groundtruth per state in the I0
+format: per-face displacement and velocity from the implicit-function derivative
+v_n = -(dphi_ij/dt)/|grad phi_ij| integrated over each face, face curvature from the quadric,
+patch values on a fine mesh of each face, triple lines and quadruple points with velocities,
+grain volumes, events; 9 to 30 grains in the 256 um box with v dt / h near 1.
+**Judging rule.** Exactness checks: labels from the formula against a fine-mesh inside test
+(volume within 0.1%), face displacement from the velocity integral against swept volume between
+states (within 1%), curvature against the cotangent operator on the fine mesh (within 1%);
+degrees of freedom shown in use: a per-grain law with 10 parameters fitted to all but one face
+fails to predict the held-out face speed by more than the T1v driven cluster's margin, and faces
+show along-face speed variation; runs in minutes; D1, D3 and the mesh pipeline run on it through
+the evaluator. **Budget** 2 hours; implementer Opus.

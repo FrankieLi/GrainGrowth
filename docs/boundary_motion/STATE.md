@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N98, N64-N68 reserved for T2) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N104, N100-N103 reserved for T1g) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -48,7 +48,7 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- T2 (gg-bm-t2). Subagents return findings text; the loop
+- T1g (gg-bm-t1g); T2 paused for Frankie. Subagents return findings text; the loop
   commits it.
 
 ## Next action
@@ -59,6 +59,7 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 ## Waiting on the owner
 
 - CLAUDE.md worktree line (D-N15).
-- N37 (accepted by the coordinator), N51 (D1 gate reading): Frankie to rule.
+- T2: incomplete and over budget; Frankie to choose finish (1), level-set fallback (2) or stop (3).
+- N51 accepted by Frankie (N98); N37 revisited as step T1g (N99).
 - Q0, Q1, Q4, Q5 from the v1 plan (N54); none needed before P0.
 - Overrule or keep any loop decision N21-N37.
