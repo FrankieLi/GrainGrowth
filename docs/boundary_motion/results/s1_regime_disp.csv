@@ -1,0 +1,185 @@
+table,regime,h_um,arm_a,arm_b,value_a,value_b,diff,diff_lo,diff_hi,verdict,unit,paired,source,note
+disp,R1 all |d|/h 0.0-0.25,2.0,mesh-prodh-ray,D1-smooth,0.015715,0.013374,0.0023411,-0.0031353,0.0076378,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 0.25-0.5,2.0,mesh-prod-sym,D1-l1local,0.02262,0.02178,0.00084008,-0.0040926,0.0070109,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 0.5-1.0,2.0,mesh-prodh-ray,D1-smooth,0.032521,0.035643,-0.0031222,-0.010002,0.0050734,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 1.0-2.0,2.0,mesh-prodh-ray,D1-l1local,0.043602,0.064389,-0.020787,-0.030016,-0.010918,mesh-prodh-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 2.0-4.0,2.0,mesh-prod-ray,D1-l1local,0.042952,0.065304,-0.022353,-0.039945,-0.0055008,mesh-prod-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 4.0-inf,2.0,mesh-prodh-ray,D1-l1local,0.052585,0.13594,-0.083359,-0.1206,-0.046731,mesh-prodh-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 confined |d|/h 0.0-0.25,2.0,mesh-prodh-sym,D1-l1face,6.5403e-06,1.719e-15,6.5403e-06,4.1052e-06,8.7617e-06,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 confined |d|/h 1.0-2.0,2.0,mesh-prod-ray,D1-l1local,0.020111,0.029505,-0.0093935,-0.019711,0.003582,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 confined |d|/h 2.0-4.0,2.0,mesh-prod-ray,D1-smooth,0.045266,0.05609,-0.010824,-0.028304,-6.9843e-05,mesh-prod-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 confined |d|/h 4.0-inf,2.0,mesh-prodh-ray,D1-smooth,0.058012,0.098015,-0.040003,-0.094142,-0.0045627,mesh-prodh-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 isotropic |d|/h 1.0-2.0,2.0,mesh-prodh-ray,D1-l1local,0.034192,0.037828,-0.0036359,-0.014851,0.0061324,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 isotropic |d|/h 2.0-4.0,2.0,mesh-prodh-ray,D1-smooth,0.01374,0.018485,-0.0047451,-0.0096383,-0.00094828,mesh-prodh-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 isotropic |d|/h 4.0-inf,2.0,mesh-prodh-ray,D1-smooth,0.012421,0.027428,-0.015007,-0.019132,-0.011431,mesh-prodh-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 0.0-0.25,2.0,mesh-prodh-ray,D1-smooth,0.020855,0.017748,0.0031068,-0.0032713,0.010409,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 0.25-0.5,2.0,mesh-prod-sym,D1-l1local,0.02262,0.02178,0.00084008,-0.0042621,0.0069173,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 0.5-1.0,2.0,mesh-prodh-ray,D1-smooth,0.035196,0.038578,-0.0033826,-0.010886,0.0050405,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 1.0-2.0,2.0,mesh-prodh-ray,D1-l1local,0.051272,0.077258,-0.025986,-0.035801,-0.016459,mesh-prodh-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 2.0-4.0,2.0,mesh-prod-ray,D1-l1local,0.058679,0.10064,-0.041965,-0.095846,-0.0080579,mesh-prod-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 4.0-inf,2.0,mesh-prod-ray,D1-l1local,0.12707,0.35636,-0.22929,-0.33411,-0.17078,mesh-prod-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 0.0-0.25,2.0,mesh-prod-ray,D1-l1face,0.0,0.0,0.0,0.0,0.0,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 0.5-1.0,2.0,mesh-prodh-ray,D1-l1local,0.0043792,0.0040245,0.00035469,5.1941e-05,0.0011066,D1-l1local,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 1.0-2.0,2.0,mesh-prodh-ray,D1-l1face,0.0054648,0.004957,0.00050779,3.722e-06,0.002208,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 2.0-4.0,2.0,mesh-prodh-ray,D1-l1face,0.0077518,0.0066469,0.0011049,-0.00012085,0.0026362,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 4.0-inf,2.0,mesh-prodh-ray,D1-l1face,0.014256,0.034183,-0.019928,-0.029065,-0.012439,mesh-prodh-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 0.0-0.25,4.0,mesh-prod-sym,D1-l1face,0.049997,0.042924,0.0070739,0.0020841,0.013951,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 0.25-0.5,4.0,mesh-prod-ray,D1-l1face,0.06753,0.054735,0.012794,0.00032888,0.024168,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 0.5-1.0,4.0,mesh-prod-ray,D1-l1local,0.076443,0.081368,-0.0049253,-0.017442,0.0071979,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 1.0-2.0,4.0,mesh-prod-ray,D1-l1local,0.13606,0.14572,-0.0096568,-0.029599,0.0014698,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 2.0-4.0,4.0,mesh-prod-ray,D1-l1local,0.18761,0.20765,-0.020045,-0.063912,0.010046,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 all |d|/h 4.0-inf,4.0,mesh-prod-ray,D1-l1local,0.15619,0.34966,-0.19347,-0.27072,-0.12303,mesh-prod-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 confined |d|/h 0.0-0.25,4.0,mesh-prod-fwd,D1-l1face,1.9734e-05,1.719e-15,1.9734e-05,8.2897e-06,2.7872e-05,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 confined |d|/h 0.5-1.0,4.0,mesh-prod-ray,D1-l1local,0.0532,0.073092,-0.019892,-0.034219,-0.0015814,mesh-prod-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 confined |d|/h 1.0-2.0,4.0,mesh-prod-ray,D1-l1local,0.18718,0.19258,-0.0053995,-0.037488,0.0055829,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 confined |d|/h 2.0-4.0,4.0,mesh-prod-ray,D1-l1local,0.25829,0.25254,0.0057513,-0.028537,0.033043,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 confined |d|/h 4.0-inf,4.0,mesh-prod-ray,D1-l1local,0.15221,0.38358,-0.23137,-0.3317,-0.16042,mesh-prod-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 isotropic |d|/h 0.5-1.0,4.0,mesh-prod-ray,D1-l1local,0.078635,0.061997,0.016638,-0.0065921,0.044705,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 isotropic |d|/h 1.0-2.0,4.0,mesh-prod-ray,D1-l1local,0.047428,0.046835,0.00059217,-0.0050403,0.010135,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 isotropic |d|/h 2.0-4.0,4.0,mesh-prod-ray,D1-l1local,0.068626,0.07521,-0.0065845,-0.016147,0.0078659,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 isotropic |d|/h 4.0-inf,4.0,mesh-prod-ray,D1-l1local,0.17147,0.14398,0.027494,0.0023266,0.091206,D1-l1local,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 0.0-0.25,4.0,mesh-prod-sym,D1-l1face,0.058193,0.049959,0.0082334,0.0029874,0.016634,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 0.25-0.5,4.0,mesh-prod-ray,D1-l1face,0.073085,0.059311,0.013774,0.0011322,0.026408,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 0.5-1.0,4.0,mesh-prod-ray,D1-l1local,0.088709,0.091739,-0.0030304,-0.020717,0.012737,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 1.0-2.0,4.0,mesh-prod-ray,D1-l1local,0.11433,0.14169,-0.027358,-0.085846,0.0018686,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 network |d|/h 2.0-4.0,4.0,mesh-prod-ray,D1-l1local,0.20426,0.44969,-0.24542,-0.403,-0.1561,mesh-prod-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 0.0-0.25,4.0,mesh-prod-ray,D1-l1face,0.0,0.0,0.0,0.0,0.0,tie,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 0.25-0.5,4.0,mesh-prod-ray,D1-l1face,0.0090181,0.0020438,0.0069744,0.0045669,0.0088716,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 0.5-1.0,4.0,mesh-prod-ray,D1-l1face,0.0091039,0.0027665,0.0063374,0.0030105,0.0095177,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 1.0-2.0,4.0,mesh-prod-ray,D1-l1face,0.009199,0.0048858,0.0043132,0.001081,0.0076971,D1-l1face,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R1 plane |d|/h 2.0-4.0,4.0,mesh-prod-ray,D1-l1local,0.0082198,0.017976,-0.0097563,-0.017383,-0.0036439,mesh-prod-ray,um,yes,r1_h2h.csv,best arm per family chosen on scored data
+disp,R2 all beds lag 1,c4,D1-l1local,mesh-lap-ray@0.5,0.060627,0.06157,-0.00094274,-0.011175,0.013357,tie,um,yes,r2_flow_assume.csv,seeds 1-2; mesh s selected on seed 0; 87-89% network faces
+disp,R2 all beds lag 2,c4,D1-l1local,mesh-lap-ray@0.5,0.12396,0.090082,0.033877,0.0090808,0.063349,b better,um,yes,r2_flow_assume.csv,seeds 1-2; mesh s selected on seed 0; 87-89% network faces
+disp,R2 all beds lag 3,c4,D1-l1local,mesh-lap-ray@0.5,0.27442,0.15312,0.12131,0.041288,0.18753,b better,um,yes,r2_flow_assume.csv,seeds 1-2; mesh s selected on seed 0; 87-89% network faces
+disp,R2 all beds lag 1,c2,D1-l1local,mesh-lap-ray@1,0.034247,0.029558,0.0046892,-0.0035666,0.016491,tie,um,yes,r2_flow_assume.csv,seeds 1-2; mesh s selected on seed 0; 87-89% network faces
+disp,R2 all beds lag 2,c2,D1-l1local,mesh-lap-ray@1,0.099951,0.053881,0.04607,0.021673,0.070886,b better,um,yes,r2_flow_assume.csv,seeds 1-2; mesh s selected on seed 0; 87-89% network faces
+disp,R2 all beds lag 3,c2,D1-l1local,mesh-lap-ray@1,0.25009,0.11819,0.1319,0.062295,0.19795,b better,um,yes,r2_flow_assume.csv,seeds 1-2; mesh s selected on seed 0; 87-89% network faces
+disp,R2 all beds lag 1,a4,D1-l1local,mesh-lap-ray@0.5,0.061498,0.069854,-0.0083555,-0.01846,0.0037088,tie,um,yes,r2_flow_assume.csv,seeds 1-2; mesh s selected on seed 0; 87-89% network faces
+disp,R2 all beds lag 2,a4,D1-l1local,mesh-lap-ray@0.5,0.12245,0.10471,0.01774,-0.0061949,0.045479,tie,um,yes,r2_flow_assume.csv,seeds 1-2; mesh s selected on seed 0; 87-89% network faces
+disp,R2 all beds lag 3,a4,D1-l1local,mesh-lap-ray@0.5,0.27224,0.17756,0.094671,0.021165,0.16779,b better,um,yes,r2_flow_assume.csv,seeds 1-2; mesh s selected on seed 0; 87-89% network faces
+disp,S1 all lag 1,4.0,mesh-lap-ray,D1-l1local,0.069406,0.066846,0.0025605,-0.0074398,0.011573,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,4.0,D4-ind-norm-1h,mesh-lap-ray,0.19771,0.069329,0.12838,0.012605,0.20723,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,4.0,D4-ind-norm-1h,D1-l1local,0.19771,0.066854,0.13085,0.016882,0.2081,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,4.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.1964,0.19771,-0.0013095,-0.04119,0.054288,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,4.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.1964,0.069406,0.12699,0.036895,0.18382,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,4.0,D4-ind-corr-1.5h,mesh-lap-ray,0.24928,0.069257,0.18002,0.046677,0.26882,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,4.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.24928,0.19263,0.056651,0.025751,0.080276,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,4.0,D1-l1face,mesh-lap-ray,0.30361,0.069406,0.2342,0.075879,0.3951,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,4.0,D1-l1face,D1-l1local,0.30361,0.066846,0.23676,0.073371,0.41605,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,4.0,mesh-lap-ray,D1-l1local,0.037708,0.036837,0.00087062,-0.010904,0.019942,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,4.0,D4-ind-norm-1h,mesh-lap-ray,0.057974,0.037708,0.020266,-0.003736,0.054829,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,4.0,D4-ind-norm-1h,D1-l1local,0.057974,0.036837,0.021137,-0.013803,0.07572,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,4.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.057974,0.057974,0.0,0.0,0.0,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,4.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.057974,0.037708,0.020266,-0.004116,0.055234,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,4.0,D4-ind-corr-1.5h,mesh-lap-ray,0.034776,0.037708,-0.002932,-0.019153,0.012627,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,4.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.034776,0.057974,-0.023198,-0.069157,0.0095252,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,4.0,D1-l1face,mesh-lap-ray,0.67776,0.037708,0.64005,0.1663,0.92658,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,4.0,D1-l1face,D1-l1local,0.67776,0.036837,0.64093,0.18033,0.92737,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,4.0,mesh-lap-ray,D1-l1local,0.081392,0.073819,0.0075726,-0.0084404,0.026496,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,4.0,D4-ind-norm-1h,mesh-lap-ray,0.076387,0.081392,-0.0050047,-0.025693,0.0012632,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,4.0,D4-ind-norm-1h,D1-l1local,0.076387,0.073819,0.0025679,-0.012282,0.0189,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,4.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.083151,0.076387,0.0067637,0.0,0.029941,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,4.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.083151,0.081392,0.001759,-0.0014643,0.006892,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,4.0,D4-ind-corr-1.5h,mesh-lap-ray,0.080069,0.081392,-0.0013221,-0.032073,0.016222,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,4.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.080069,0.076387,0.0036826,-0.014816,0.018049,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,4.0,D1-l1face,mesh-lap-ray,0.41905,0.081392,0.33766,0.0089669,0.72427,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,4.0,D1-l1face,D1-l1local,0.41905,0.073819,0.34524,0.033,0.70706,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,4.0,mesh-lap-ray,D1-l1local,0.0065641,0.0093838,-0.0028196,-0.0058314,-0.0006579,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,4.0,D4-ind-norm-1h,mesh-lap-ray,0.00038802,0.0065641,-0.0061761,-0.0086893,-0.0031816,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,4.0,D4-ind-norm-1h,D1-l1local,0.00038802,0.0093838,-0.0089957,-0.0096211,-0.0078499,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,4.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.00038802,0.00038802,0.0,0.0,0.0,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,4.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.00038802,0.0065641,-0.0061761,-0.0084627,-0.0034081,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,4.0,D4-ind-corr-1.5h,mesh-lap-ray,0.0018896,0.0065641,-0.0046745,-0.0069885,-0.0020597,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,4.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.0018896,0.00038802,0.0015016,4.4679e-05,0.0029199,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,4.0,D1-l1face,mesh-lap-ray,0.0018239,0.0065641,-0.0047403,-0.0069958,-0.0021014,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,4.0,D1-l1face,D1-l1local,0.0018239,0.0093838,-0.0075599,-0.0086557,-0.0063574,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,4.0,mesh-lap-ray,D1-l1local,0.072965,0.071358,0.0016063,-0.011509,0.01268,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,4.0,D4-ind-norm-1h,mesh-lap-ray,0.23691,0.072858,0.16405,0.030177,0.2509,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,4.0,D4-ind-norm-1h,D1-l1local,0.23691,0.071373,0.16553,0.023545,0.25447,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,4.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.23474,0.23691,-0.0021675,-0.05236,0.068446,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,4.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.23471,0.072965,0.16175,0.082159,0.22529,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,4.0,D4-ind-corr-1.5h,mesh-lap-ray,0.30252,0.072853,0.22966,0.082859,0.34056,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,4.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.30252,0.23158,0.070938,0.048376,0.096381,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,4.0,D1-l1face,mesh-lap-ray,0.075705,0.072965,0.0027406,-0.0097288,0.020253,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,4.0,D1-l1face,D1-l1local,0.075705,0.071358,0.0043469,-0.0036136,0.013369,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,4.0,mesh-lap-ray,D1-l1local,0.089022,0.080594,0.0084277,-0.0039744,0.017737,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,4.0,D4-ind-norm-1h,mesh-lap-ray,0.29889,0.089022,0.20987,0.052703,0.29792,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,4.0,D4-ind-norm-1h,D1-l1local,0.29889,0.080594,0.21829,0.064584,0.30137,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,4.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.29733,0.29889,-0.0015599,-0.060304,0.10658,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,4.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.29733,0.089022,0.20831,0.15045,0.25028,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,4.0,D4-ind-corr-1.5h,mesh-lap-ray,0.37389,0.089042,0.28484,0.11989,0.39071,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,4.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.37389,0.29057,0.083314,0.060184,0.11119,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,4.0,D1-l1face,mesh-lap-ray,0.088745,0.089022,-0.00027656,-0.015749,0.017769,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,4.0,D1-l1face,D1-l1local,0.088745,0.080594,0.0081511,-0.0012502,0.017745,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,4.0,mesh-lap-ray,D1-l1local,0.033288,0.053079,-0.019791,-0.028185,-0.010844,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,4.0,D4-ind-norm-1h,mesh-lap-ray,0.04675,0.032534,0.014216,0.0044741,0.026344,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,4.0,D4-ind-norm-1h,D1-l1local,0.04675,0.053085,-0.0063347,-0.019855,0.0093095,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,4.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.031834,0.04675,-0.014916,-0.02526,-0.0052576,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,4.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.033102,0.033288,-0.00018578,-0.0038939,0.0037075,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,4.0,D4-ind-corr-1.5h,mesh-lap-ray,0.10199,0.030062,0.07193,0.039301,0.11164,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,4.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.10199,0.043255,0.058737,0.020775,0.10853,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,4.0,D1-l1face,mesh-lap-ray,0.047493,0.033288,0.014205,0.0055442,0.02338,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,4.0,D1-l1face,D1-l1local,0.047493,0.053079,-0.0055862,-0.011443,-0.00051478,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,2.0,mesh-lap-ray,D1-l1local,0.031519,0.035247,-0.0037282,-0.015071,0.0037305,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,2.0,D4-ind-norm-1h,mesh-lap-ray,0.12548,0.031519,0.093957,0.0061576,0.14128,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,2.0,D4-ind-norm-1h,D1-l1local,0.12548,0.035247,0.090229,-0.007771,0.14455,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,2.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.1067,0.12548,-0.018773,-0.042756,0.020193,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,2.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.1067,0.031519,0.075185,0.016759,0.11038,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,2.0,D4-ind-corr-1.5h,mesh-lap-ray,0.16172,0.031519,0.13021,0.015905,0.19735,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,2.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.16172,0.12548,0.036248,0.0085772,0.052036,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,2.0,D1-l1face,mesh-lap-ray,0.24742,0.031519,0.2159,0.050776,0.40035,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 all lag 1,2.0,D1-l1face,D1-l1local,0.24742,0.035247,0.21218,0.049511,0.37787,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,2.0,mesh-lap-ray,D1-l1local,0.013298,0.02917,-0.015872,-0.022539,-0.0024442,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,2.0,D4-ind-norm-1h,mesh-lap-ray,0.011132,0.013298,-0.0021664,-0.0047389,8.7301e-06,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,2.0,D4-ind-norm-1h,D1-l1local,0.011132,0.02917,-0.018038,-0.025242,-0.0073374,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,2.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.011132,0.011132,0.0,0.0,0.0,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,2.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.011132,0.013298,-0.0021664,-0.0045314,0.00027219,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,2.0,D4-ind-corr-1.5h,mesh-lap-ray,0.0062003,0.013298,-0.0070978,-0.01997,0.00025941,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,2.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.0062003,0.011132,-0.0049314,-0.014944,0.00090631,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,2.0,D1-l1face,mesh-lap-ray,0.60951,0.013298,0.59621,0.16404,0.94688,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 isotropic lag 1,2.0,D1-l1face,D1-l1local,0.60951,0.02917,0.58034,0.16667,0.97161,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,2.0,mesh-lap-ray,D1-l1local,0.022764,0.035682,-0.012918,-0.030644,0.0081379,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,2.0,D4-ind-norm-1h,mesh-lap-ray,0.020802,0.022764,-0.0019618,-0.0064735,0.0046367,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,2.0,D4-ind-norm-1h,D1-l1local,0.020802,0.035682,-0.01488,-0.028645,0.0057461,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,2.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.02562,0.020802,0.0048178,0.0,0.0097189,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,2.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.02562,0.022764,0.002856,-0.0053658,0.0091869,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,2.0,D4-ind-corr-1.5h,mesh-lap-ray,0.021899,0.022764,-0.00086488,-0.0089858,0.010602,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,2.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.021899,0.020802,0.001097,-0.0033748,0.007922,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,2.0,D1-l1face,mesh-lap-ray,0.26136,0.022764,0.2386,0.036119,0.55324,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 confined lag 1,2.0,D1-l1face,D1-l1local,0.26136,0.035682,0.22568,0.023594,0.55114,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,2.0,mesh-lap-ray,D1-l1local,0.0079211,0.0082164,-0.00029528,-0.0039324,0.0021615,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,2.0,D4-ind-norm-1h,mesh-lap-ray,0.007766,0.0079211,-0.00015506,-0.0052917,0.0014421,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,2.0,D4-ind-norm-1h,D1-l1local,0.007766,0.0082164,-0.00045034,-0.0067102,0.0028621,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,2.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.007766,0.007766,0.0,0.0,0.0,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,2.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.007766,0.0079211,-0.00015506,-0.0053711,0.0014421,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,2.0,D4-ind-corr-1.5h,mesh-lap-ray,0.0081029,0.0079211,0.00018183,-0.0054589,0.0020298,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,2.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.0081029,0.007766,0.0003369,-8.2563e-05,0.00065164,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,2.0,D1-l1face,mesh-lap-ray,0.0078274,0.0079211,-9.3682e-05,-0.0048741,0.0012761,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 plane lag 1,2.0,D1-l1face,D1-l1local,0.0078274,0.0082164,-0.00038896,-0.0052838,0.0026346,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,2.0,mesh-lap-ray,D1-l1local,0.036297,0.037115,-0.00081771,-0.012956,0.0078879,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,2.0,D4-ind-norm-1h,mesh-lap-ray,0.15261,0.036297,0.11631,0.016043,0.17252,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,2.0,D4-ind-norm-1h,D1-l1local,0.15261,0.037115,0.1155,0.0037105,0.1826,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,2.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.12944,0.15261,-0.023174,-0.055312,0.023709,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,2.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.12944,0.036297,0.09314,0.029366,0.13348,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,2.0,D4-ind-corr-1.5h,mesh-lap-ray,0.19693,0.036297,0.16063,0.03284,0.22771,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,2.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.19693,0.15261,0.044318,0.01672,0.062172,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,2.0,D1-l1face,mesh-lap-ray,0.046608,0.036297,0.010311,-0.0011938,0.019641,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network lag 1,2.0,D1-l1face,D1-l1local,0.046608,0.037115,0.0094933,-0.0038447,0.0196,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,2.0,mesh-lap-ray,D1-l1local,0.045377,0.039703,0.0056745,-0.0010591,0.012931,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,2.0,D4-ind-norm-1h,mesh-lap-ray,0.1939,0.045377,0.14853,0.030672,0.20436,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,2.0,D4-ind-norm-1h,D1-l1local,0.1939,0.039703,0.1542,0.034504,0.21147,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,2.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.16437,0.1939,-0.029536,-0.066047,0.037272,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,2.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.16437,0.045377,0.11899,0.061942,0.15137,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,2.0,D4-ind-corr-1.5h,mesh-lap-ray,0.25017,0.045377,0.20479,0.061674,0.27045,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,2.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.25017,0.1939,0.056264,0.028637,0.069783,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,2.0,D1-l1face,mesh-lap-ray,0.054953,0.045377,0.0095755,-0.0051352,0.021434,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-bending lag 1,2.0,D1-l1face,D1-l1local,0.054953,0.039703,0.01525,-0.001846,0.025105,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,2.0,mesh-lap-ray,D1-l1local,0.010748,0.032486,-0.021738,-0.028358,-0.015124,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,2.0,D4-ind-norm-1h,mesh-lap-ray,0.0099061,0.010748,-0.00084166,-0.0026292,0.0011703,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,2.0,D4-ind-norm-1h,D1-l1local,0.0099061,0.032486,-0.02258,-0.029761,-0.015709,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,2.0,D4-ind-norm-1h-nojm,D4-ind-norm-1h,0.010935,0.0099061,0.0010292,-0.00064999,0.0027379,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,2.0,D4-ind-norm-1h-nojm,mesh-lap-ray,0.010935,0.010748,0.00018749,-0.00078514,0.0011879,tie,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,2.0,D4-ind-corr-1.5h,mesh-lap-ray,0.014172,0.010748,0.0034241,0.00049793,0.0061612,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,2.0,D4-ind-corr-1.5h,D4-ind-norm-1h,0.014172,0.0099061,0.0042657,0.0023411,0.0064263,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,2.0,D1-l1face,mesh-lap-ray,0.028262,0.010748,0.017514,0.0093182,0.024082,b better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"
+disp,S1 network-flat lag 1,2.0,D1-l1face,D1-l1local,0.028262,0.032486,-0.0042239,-0.0074357,-0.0019259,a better,um,yes,s1_paired_tests.csv,"seeds 3-4, out of sample for every setting"

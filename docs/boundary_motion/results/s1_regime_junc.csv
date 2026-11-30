@@ -1,0 +1,33 @@
+table,regime,h_um,arm_a,arm_b,value_a,value_b,diff,diff_lo,diff_hi,verdict,unit,paired,source,note
+junc,R3 tricrystal tl_position,4.0,wedge120-mesh,wedge120-vox,0.9564,1.1,0.1436,0.06995,0.2171,best,um,yes,r3_best.csv,
+junc,R3 tricrystal tl_velocity,4.0,vox-smooth,mesh-smooth,0.0007758,0.0007758,9.863e-09,1.346e-09,2.087e-08,tie,um,yes,r3_best.csv,whole-voxel motion
+junc,R3 tricrystal tl_position,2.0,mesh-smooth,mesh-raw,0.6748,0.6748,1.336e-11,-2.701e-11,5.38e-11,tie,um,yes,r3_best.csv,
+junc,R3 tricrystal tl_velocity,2.0,mesh-raw,mesh-smooth,0.0007759,0.000776,5.498e-09,2.909e-11,1.479e-08,tie,um,yes,r3_best.csv,whole-voxel motion
+junc,R3 herring tl_position,4.0,wedge120-vox,wedge120-mesh,0.5975,0.6648,0.06702,-0.01443,0.1498,tie,um,yes,r3_best.csv,
+junc,R3 herring tl_velocity,4.0,mesh-smooth,vox-raw,0.001213,0.001213,-2.416e-08,-5.385e-08,-4.626e-09,tie,um,yes,r3_best.csv,whole-voxel motion
+junc,R3 herring tl_position,2.0,mesh-smooth,mesh-raw,0.7605,0.7605,2.461e-15,4.069e-16,4.265e-15,tie,um,yes,r3_best.csv,
+junc,R3 herring tl_velocity,2.0,mesh-raw,mesh-smooth,0.001213,0.001213,4.107e-16,-4.125e-15,5.12e-15,tie,um,yes,r3_best.csv,whole-voxel motion
+junc,R3 four_grains tl_position,4.0,wedge120-vox,wedge120-mesh,0.5617,0.567,0.005283,-0.01015,0.02039,tie,um,yes,r3_best.csv,
+junc,R3 four_grains tl_velocity,4.0,wedge120-vox,wedge120-mesh,0.516,0.542,0.02575,0.01236,0.03902,best,um,yes,r3_best.csv,
+junc,R3 four_grains qp_position,4.0,wedge120-mesh,wedge120-vox,1.007,1.066,0.0585,-0.02653,0.1469,tie,um,yes,r3_best.csv,
+junc,R3 four_grains qp_velocity,4.0,wedge120-mesh,wedge120-vox,1.048,1.161,0.1125,-0.03997,0.2655,tie,um,yes,r3_best.csv,
+junc,R3 four_grains tl_position,2.0,wedge120-mesh,wedge120-vox,0.312,0.3192,0.007185,0.0008125,0.01372,best,um,yes,r3_best.csv,
+junc,R3 four_grains tl_velocity,2.0,wedge120-vox,wedge120-mesh,0.2815,0.3031,0.02142,0.01424,0.02831,best,um,yes,r3_best.csv,
+junc,R3 four_grains qp_position,2.0,wedge120-mesh,wedge120-vox,0.5135,0.5935,0.07996,0.03773,0.1251,best,um,yes,r3_best.csv,
+junc,R3 four_grains qp_velocity,2.0,wedge120-mesh,wedge120-vox,0.6064,0.6611,0.05474,-0.04331,0.146,tie,um,yes,r3_best.csv,
+junc,R3 voronoi tl_position,4.0,mesh-smooth,vox-smooth,0.7715,0.895,0.1235,0.113,0.1339,best,um,yes,r3_best.csv,
+junc,R3 voronoi tl_velocity,4.0,wedge120-mesh,wedge120-vox,0.5412,0.5515,0.01036,0.001694,0.01843,best,um,yes,r3_best.csv,
+junc,R3 voronoi qp_position,4.0,vox-smooth,mesh-smooth,1.388,1.476,0.08788,0.03852,0.1353,best,um,yes,r3_best.csv,
+junc,R3 voronoi qp_velocity,4.0,wedge120-mesh,wedge120-vox,0.968,1.091,0.1233,0.0813,0.1635,best,um,yes,r3_best.csv,
+junc,R3 voronoi tl_position,2.0,mesh-smooth,vox-smooth,0.4,0.4603,0.06035,0.0558,0.06443,best,um,yes,r3_best.csv,
+junc,R3 voronoi tl_velocity,2.0,wedge120-vox,wedge120-mesh,0.3049,0.3145,0.009607,0.006324,0.01283,best,um,yes,r3_best.csv,
+junc,R3 voronoi qp_position,2.0,vox-smooth,mesh-smooth,0.7747,0.8,0.02537,0.001766,0.05328,best,um,yes,r3_best.csv,
+junc,R3 voronoi qp_velocity,2.0,wedge120-mesh,wedge120-vox,0.6487,0.6833,0.03469,0.005722,0.06424,best,um,yes,r3_best.csv,
+junc,R3 voronoi_driven tl_position,4.0,mesh-smooth,wedge120-mesh,0.6624,0.7425,0.07731,-0.03092,0.2148,tie,um,yes,r3_best.csv,
+junc,R3 voronoi_driven tl_velocity,4.0,mesh-smooth,wedge120-mesh,0.7233,0.7622,0.03831,-0.07791,0.1825,tie,um,yes,r3_best.csv,
+junc,R3 voronoi_driven qp_position,4.0,wedge120-mesh,wedge120-vox,1.091,1.166,0.07466,0.03716,0.1074,best,um,yes,r3_best.csv,
+junc,R3 voronoi_driven qp_velocity,4.0,wedge120-mesh,wedge120-vox,1.396,1.468,0.07234,0.01951,0.1273,best,um,yes,r3_best.csv,
+junc,R3 voronoi_driven tl_position,2.0,mesh-smooth,wedge120-mesh,0.3521,0.384,0.02993,-0.03223,0.1188,tie,um,yes,r3_best.csv,
+junc,R3 voronoi_driven tl_velocity,2.0,mesh-smooth,wedge120-mesh,0.3867,0.4108,0.02365,-0.03534,0.1068,tie,um,yes,r3_best.csv,
+junc,R3 voronoi_driven qp_position,2.0,wedge120-mesh,wedge120-vox,0.5718,0.605,0.03322,-0.002765,0.05761,tie,um,yes,r3_best.csv,
+junc,R3 voronoi_driven qp_velocity,2.0,wedge120-mesh,wedge120-vox,0.6454,0.7308,0.08536,0.0548,0.1242,best,um,yes,r3_best.csv,
