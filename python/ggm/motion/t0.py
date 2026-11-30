@@ -11,11 +11,21 @@ Checks:
 - G1 `mesh_checks`: fine-mesh area (and enclosed volume for closed shapes) against the
   closed form.
 - G2 `mesh_checks`: cotangent mean curvature at interior mesh vertices against the recorded
-  per-triangle kappa averaged to the vertex (area weights).
+  per-triangle kappa averaged to the vertex (area weights); also reported with the mesh's
+  own vertex normal in place of the analytic one.
 - G3 `kinematic_check`: stored mesh vertices moved by v n delta (stored velocity, analytic
   face normal) against the exact surface of the flow at t + delta.
 - G4, G5 `voxel_volume_check`: voxel volume of the inside grain from the virtual experiment
   (centre sampling) against the closed form, and the radius it implies.
+- REC `record_checks`: stored face displacement against the radius (or plane offset) change
+  between the stored specs of consecutive states and against R(t) - R(t - dt) (c dt for
+  planes), on the face and every triangle; inside-grain volume rate against area * v and
+  against the time derivative of the closed-form volume; face-mean kappa against the
+  area-weighted mean of the per-triangle kappa on the fine mesh.
+
+Per-triangle kappa is exact at a surface point near the centroid (the centroid itself is off
+the surface): sphere, cylinder and plane have constant kappa; the torus is evaluated at the
+closest surface point of the centroid, the saddle at its vertical projection (along e3).
 """
 from __future__ import annotations
 
@@ -69,6 +79,8 @@ def shape_state(state_id: str, spec: dict, time: float, *, domain: dict = DOMAIN
     nt = len(F)
     mesh = PatchMesh(vertices=V, triangles=F, tri_face=np.zeros(nt, np.int32),
                      tri_velocity=np.full(nt, s * v_geo),
+                     # exact at the centroid's closest surface point (torus) or vertical
+                     # projection (saddle); constant on sphere, cylinder and plane
                      tri_curvature=s * sh.kappa(mg.tri_centroids(V, F)),
                      tri_displacement=np.full(nt, faces.displacement[0]))
     lo, hi = np.asarray(domain["lo"]), np.asarray(domain["hi"])
@@ -237,35 +249,43 @@ def mesh_checks(state: GroundTruthState, *, keep_samples: int = 0, seed: int = 0
     out["face_area_rel_err"] = float(state.faces.area[0] / sh.area() - 1)
     if sh.closed:
         out["volume_rel_err"] = float(s * mg.mesh_volume(V, F) / sh.volume() - 1)
-    # G2
-    kd, av = mg.discrete_kappa(V, F, s * sh.normal(V))
+    # G2, with the analytic face normal and (as a cross-check) the mesh's own vertex normal
     kr = mg.vertex_mean(F, state.mesh.tri_curvature, mg.tri_areas(V, F), len(V))
     ok = ~mg.boundary_vertices(F, len(V))
-    kd, kr, av = kd[ok], kr[ok], av[ok]
-    err = kd - kr
+    lap, av = mg.cotan_laplacian(V, F)
+    kr, lap, av = kr[ok], lap[ok], av[ok]
+    kd = np.einsum("ij,ij->i", lap, s * sh.normal(V[ok]))
+    km = np.einsum("ij,ij->i", lap, mg.vertex_normals(V, F)[ok])
     scale = float(np.abs(kr).max())
     out["kappa_scale_per_um"] = scale * UM
-    out["kappa_abs_rms_per_um"] = float(np.sqrt((av * err ** 2).sum() / av.sum()) * UM)
-    if scale == 0:                       # plane: judged on the absolute value
-        out["kappa_metric"] = "max |kappa_d| (1/um)"
-        out["kappa_rel_rms"] = None
-        out["kappa_max_abs_per_um"] = float(np.abs(kd).max() * UM)
-        out["kappa_sign_mismatch"] = 0
-    else:
-        if out["type"] == "saddle":
-            out["kappa_metric"] = "rms / max |kappa|"
-            rel = np.sqrt((av * err ** 2).sum() / av.sum()) / scale
-        else:
-            out["kappa_metric"] = "relative rms"
-            rel = np.sqrt((av * (err / kr) ** 2).sum() / av.sum())
-        out["kappa_rel_rms"] = float(rel)
-        big = np.abs(kr) > 0.05 * scale
-        out["kappa_sign_mismatch"] = int((np.sign(kd[big]) != np.sign(kr[big])).sum())
-        out["kappa_n_signed"] = int(big.sum())
+    out.update(_g2_metrics(kd, kr, av, scale, out["type"]))
+    mesh_n = _g2_metrics(km, kr, av, scale, out["type"])
+    out.update({k + "_meshnormal": v for k, v in mesh_n.items() if k != "kappa_metric"})
     if keep_samples:
         idx = np.random.default_rng(seed).choice(len(kd), min(keep_samples, len(kd)),
                                                  replace=False)
         out["samples"] = {"kappa_recorded": kr[idx], "kappa_discrete": kd[idx]}
+    return out
+
+
+def _g2_metrics(kd, kr, av, scale, typ) -> dict:
+    """G2 numbers for discrete kappa kd against recorded kappa kr (vertex areas av)."""
+    err = kd - kr
+    out = {"kappa_abs_rms_per_um": float(np.sqrt((av * err ** 2).sum() / av.sum()) * UM)}
+    if scale == 0:                       # plane: judged on the absolute value
+        out.update(kappa_metric="max |kappa_d| (1/um)", kappa_rel_rms=None,
+                   kappa_max_abs_per_um=float(np.abs(kd).max() * UM), kappa_sign_mismatch=0)
+        return out
+    if typ == "saddle":
+        out["kappa_metric"] = "rms / max |kappa|"
+        rel = np.sqrt((av * err ** 2).sum() / av.sum()) / scale
+    else:
+        out["kappa_metric"] = "relative rms"
+        rel = np.sqrt((av * (err / kr) ** 2).sum() / av.sum())
+    big = np.abs(kr) > 0.05 * scale
+    out.update(kappa_rel_rms=float(rel),
+               kappa_sign_mismatch=int((np.sign(kd[big]) != np.sign(kr[big])).sum()),
+               kappa_n_signed=int(big.sum()))
     return out
 
 
@@ -316,6 +336,76 @@ def g3_pass(k: dict) -> bool:
     if k["exact"]:
         return True
     return k["slope"] >= 1.0 and k["rel_at_1_100"] < 0.01
+
+
+# ====================================================================== REC
+def _offset(spec: dict) -> float:
+    """Position of a flow surface from its stored spec: radius, or plane offset along n."""
+    if spec["type"] == "plane":
+        return float(np.asarray(spec["point"]) @ (np.asarray(spec["normal"])
+                                                  / np.linalg.norm(spec["normal"])))
+    return float(spec["radius"])
+
+
+def record_checks(state: GroundTruthState, prev: GroundTruthState | None = None,
+                  flow=None, eps: float = 1e-4) -> dict:
+    """Stored face displacement, inside-grain volume rate and face-mean kappa of one state
+    against independent routes (module docstring, REC). `prev` and `flow` are given for flow
+    states; static shapes are checked for zero rate and for kappa only."""
+    sh = shape_from_spec(state.analytic, state.domain)
+    s = sh.face_sign
+    V, F = state.mesh.vertices, state.mesh.triangles.astype(np.int64)
+    fc = state.faces
+    out = {"state": state.state_id}
+    # face-mean kappa against the area-weighted mean of the per-triangle kappa
+    ta = mg.tri_areas(V, F)
+    tk = state.mesh.tri_curvature
+    km, kf = float((tk * ta).sum() / ta.sum()), float(fc.curvature[0])
+    scale = float(np.abs(tk).max())
+    if scale == 0:
+        out["kappa_mean_metric"], out["kappa_mean_err"] = "abs (1/um)", abs(kf - km) * UM
+    elif state.analytic["type"] == "saddle":
+        out["kappa_mean_metric"], out["kappa_mean_err"] = "abs / max |kappa|", abs(kf - km) / scale
+    else:
+        out["kappa_mean_metric"], out["kappa_mean_err"] = "relative", abs(kf / km - 1)
+    # volume rate of the inside grain
+    gi = list(state.grains.grain_id)
+    rate = float(state.grains.volume_rate[gi.index(sh.lab_in)])
+    rate_out = float(state.grains.volume_rate[gi.index(sh.lab_out)])
+    av = s * float(fc.velocity[0]) * float(fc.area[0])
+    if flow is None:
+        dvdt = 0.0
+    else:
+        vol = [shape_from_spec(flow.spec(state.time + e), state.domain).volume()
+               for e in (eps, -eps)]
+        dvdt = (vol[0] - vol[1]) / (2 * eps)
+
+    def rel(a, b):          # zero expected rate: relative to area * h per interval
+        return abs(a - b) / (abs(b) if b != 0 else float(fc.area[0]) * H)
+    out["volume_rate_vs_area_v"] = rel(rate, av)
+    out["volume_rate_vs_dVdt"] = rel(rate, dvdt)
+    out["volume_rate_sum"] = abs(rate + rate_out)
+    # displacement
+    if flow is not None:
+        d_face, d_tri = float(fc.displacement[0]), state.mesh.tri_displacement
+        if prev is None:
+            out["displacement_err_um"] = 0.0 if (np.isnan(d_face) and np.isnan(d_tri).all()) \
+                else float("inf")
+        else:
+            d_specs = _offset(state.analytic) - _offset(prev.analytic)
+            d_closed = float(flow.position(state.time) - flow.position(state.time - state.dt))
+            errs = [abs(d_face - s * d_specs), abs(d_face - s * d_closed),
+                    float(np.abs(d_tri - d_face).max())]
+            out["displacement_err_um"] = max(errs) / UM
+            out["displacement_um"] = d_face / UM
+    return out
+
+
+def rec_pass(r: dict, tol: float = 1e-6, kappa_tol: float = 1e-3) -> bool:
+    ok = r["kappa_mean_err"] <= (1e-9 if r["kappa_mean_metric"].startswith("abs (") else kappa_tol)
+    ok &= r["volume_rate_vs_area_v"] <= tol and r["volume_rate_vs_dVdt"] <= tol
+    ok &= r["volume_rate_sum"] == 0
+    return bool(ok and r.get("displacement_err_um", 0.0) <= 1e-9)
 
 
 # ====================================================================== G4, G5

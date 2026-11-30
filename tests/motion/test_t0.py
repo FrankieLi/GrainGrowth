@@ -124,3 +124,31 @@ def test_voxel_volume_recovers_radius():
         vol = t0.voxel_volume(spec, 4 * UM)
         r_est, r_true = t0.implied_radius(spec, vol)
         assert abs(r_est / r_true - 1) < 0.01, name
+
+
+@pytest.mark.parametrize("name", ["sphere_shrink", "cylinder_shrink", "plane_translate",
+                                  "plane_static"])
+def test_record_checks_on_every_flow_state(name):
+    flow, n = t0.flows()[name]
+    states = t0.flow_states(flow, n, edge=4 * UM)
+    for k, st in enumerate(states):
+        r = t0.record_checks(st, states[k - 1] if k else None, flow)
+        assert t0.rec_pass(r), (st.state_id, r)
+    # a wrong stored displacement, volume rate or face kappa is caught
+    st, prev = states[2], states[1]
+    bad = st.faces.displacement.copy()
+    st.faces.displacement[:] = bad + 0.01 * UM
+    assert not t0.rec_pass(t0.record_checks(st, prev, flow))
+    st.faces.displacement[:] = bad
+    st.grains.volume_rate[0] += 1e-3 * st.faces.area[0] * t0.H
+    assert not t0.rec_pass(t0.record_checks(st, prev, flow))
+
+
+def test_record_checks_static_and_mesh_normal_g2():
+    st = t0.shape_state("s0", SPECS["torus"], 0.0, edge=1 * UM)
+    r = t0.record_checks(st)
+    assert t0.rec_pass(r) and "displacement_err_um" not in r
+    st.faces.curvature[0] *= 1.01
+    assert not t0.rec_pass(t0.record_checks(st))
+    m = t0.mesh_checks(st)
+    assert m["kappa_rel_rms_meshnormal"] < 1e-3 and m["kappa_sign_mismatch_meshnormal"] == 0

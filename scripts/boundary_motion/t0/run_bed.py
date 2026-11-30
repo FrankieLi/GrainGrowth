@@ -4,7 +4,8 @@
 
 Writes the bed under <out>/gt/<shape or flow>/s<k>.{json,npz} (manifest <out>/gt/bed.json),
 the evaluator's JSON lines and per-face CSVs under <out>/, and the slim, reproducible
-summary in docs/boundary_motion/results/: t0_checks.csv (G1 to G5, one row per quantity),
+summary in docs/boundary_motion/results/: t0_checks.csv (G1 to G5 and REC, the recorded
+displacement, volume rate and face-mean kappa; one row per quantity and state),
 t0_d1.csv (D1 per flow and estimator), t0_gate.json and t0_bed.png. Wall time is printed,
 not written (G6 is judged on the printed number and recorded as a boolean).
 """
@@ -46,7 +47,7 @@ def main() -> None:
     fl = t0.flows()
     checks, plot = [], {}
 
-    # G1, G2 on every stored mesh
+    # G1, G2, REC on every stored state
     for name, states in bed.items():
         for st in states:
             keep = 4000 if (name in ("torus", "saddle")) else 0
@@ -70,6 +71,30 @@ def main() -> None:
                     m["kappa_rel_rms"], "<= 0.01", m["kappa_rel_rms"] <= 0.01)
                 add("G2", "kappa_sign_mismatch", m["kappa_sign_mismatch"], "== 0",
                     m["kappa_sign_mismatch"] == 0)
+            # the same with the mesh's own vertex normal in place of the analytic normal
+            if m["kappa_rel_rms_meshnormal"] is None:
+                v = m["kappa_max_abs_per_um_meshnormal"]
+                add("G2", "kappa_max_abs_per_um_meshnormal", v, "<= 1e-9", v <= 1e-9)
+            else:
+                v = m["kappa_rel_rms_meshnormal"]
+                add("G2", "kappa_rel_rms" + ("_over_max" if m["type"] == "saddle" else "")
+                    + "_meshnormal", v, "<= 0.01", v <= 0.01)
+                add("G2", "kappa_sign_mismatch_meshnormal", m["kappa_sign_mismatch_meshnormal"],
+                    "== 0", m["kappa_sign_mismatch_meshnormal"] == 0)
+            # REC: stored displacement, volume rate and face-mean kappa
+            flow = fl[name][0] if name in fl else None
+            k = states.index(st)
+            r = t0.record_checks(st, states[k - 1] if (flow and k) else None, flow)
+            kt = 1e-9 if r["kappa_mean_metric"].startswith("abs (") else 1e-3
+            qk = {"relative": "kappa_mean_rel_err", "abs (1/um)": "kappa_mean_abs_err_per_um",
+                  "abs / max |kappa|": "kappa_mean_err_over_max"}[r["kappa_mean_metric"]]
+            add("REC", qk, r["kappa_mean_err"], f"<= {kt:g}", r["kappa_mean_err"] <= kt)
+            for q in ("volume_rate_vs_area_v", "volume_rate_vs_dVdt"):
+                add("REC", q + "_rel_err", r[q], "<= 1e-6", r[q] <= 1e-6)
+            add("REC", "volume_rate_sum", r["volume_rate_sum"], "== 0", r["volume_rate_sum"] == 0)
+            if "displacement_err_um" in r:
+                add("REC", "displacement_err_um" if k else "displacement_nan_at_s0_err",
+                    r["displacement_err_um"], "<= 1e-9", r["displacement_err_um"] <= 1e-9)
 
     # G3 on every flow state
     g3 = {}
@@ -195,13 +220,13 @@ def _write_csv(path, rows):
 
 def _gate(checks, runtime):
     g = {}
-    for cl in ("G1", "G2", "G3", "G4", "G5"):
+    for cl in ("G1", "G2", "G3", "G4", "G5", "REC"):
         rows = [c for c in checks if c["clause"] == cl and c["threshold"] != "info"]
         g[cl] = {"pass": all(c["passed"] for c in rows), "n_checks": len(rows),
                  "failed": [f"{c['bed']}/{c['state']}/{c['quantity']}" for c in rows
                             if not c["passed"]]}
     g["G6"] = {"pass": runtime < 60, "runtime_under_60s": runtime < 60}
-    g["gate_pass"] = all(g[k]["pass"] for k in ("G1", "G2", "G3", "G4", "G5", "G6"))
+    g["gate_pass"] = all(g[k]["pass"] for k in ("G1", "G2", "G3", "G4", "G5", "G6", "REC"))
     return g
 
 

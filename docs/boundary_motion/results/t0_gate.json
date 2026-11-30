@@ -6,7 +6,7 @@
  },
  "G2": {
   "pass": true,
-  "n_checks": 37,
+  "n_checks": 74,
   "failed": []
  },
  "G3": {
@@ -22,6 +22,11 @@
  "G5": {
   "pass": true,
   "n_checks": 3,
+  "failed": []
+ },
+ "REC": {
+  "pass": true,
+  "n_checks": 110,
   "failed": []
  },
  "G6": {

@@ -28,6 +28,17 @@ def tri_areas(V: np.ndarray, F: np.ndarray) -> np.ndarray:
     return 0.5 * np.linalg.norm(tri_vectors(V, F), axis=1)
 
 
+def vertex_normals(V: np.ndarray, F: np.ndarray) -> np.ndarray:
+    """Unit vertex normals from the mesh alone: area-weighted sum of the incident triangle
+    normals, oriented by the triangle winding."""
+    nv = tri_vectors(V, F)
+    n = np.zeros((len(V), 3))
+    for k in range(3):
+        np.add.at(n, F[:, k], nv)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return n / np.linalg.norm(n, axis=1, keepdims=True)
+
+
 def tri_centroids(V: np.ndarray, F: np.ndarray) -> np.ndarray:
     return V[F].mean(axis=1)
 
