@@ -136,6 +136,7 @@ def run(net: Network, times, *, cfl_curv: float = 0.2, cfl_adv: float = 0.1,
             umax = float(np.sqrt((U1 ** 2).sum(1).max()))
             if umax > 0:
                 dt = min(dt, cfl_adv * a / umax)
+            dt = min(dt, t_end - t)       # clamp first: a short last step relaxes less
             th = 1.0
             if relax_ref is not None:
                 ref = (t_end - t0) / relax_ref[2]
@@ -144,7 +145,6 @@ def run(net: Network, times, *, cfl_curv: float = 0.2, cfl_adv: float = 0.1,
                 if umax > 0:
                     ref = min(ref, relax_ref[1] * a / umax)
                 th = min(1.0, dt / ref)
-            dt = min(dt, t_end - t)
             Xm = X + 0.5 * dt * U1
             gm = net.geometry(Xm)
             U2 = net.velocity(Xm, t + 0.5 * dt, gm)

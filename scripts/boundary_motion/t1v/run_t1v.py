@@ -42,7 +42,10 @@ MG_FOUR = 400 * UM * UM        # M gamma, um^2 per interval
 MG_VOR = 200 * UM * UM
 MG_DRIVEN = 100 * UM * UM
 C_DRIVEN = 4 * UM
-DT_FACTORS = (1.0, 0.5, 0.25)
+# Four step sizes (three halvings): the first halving from the default step is not yet in
+# the asymptotic range (sphere and cylinder ratios ~1.7 there, ~2.0 after), so time-step
+# orders are taken from the last two halvings only (see orders()).
+DT_FACTORS = (1.0, 0.5, 0.25, 0.125)
 ANGLE_TOL, MS_TOL, POS_TOL, VOL_TOL, ORDER_MIN = 2.0, 0.01, 0.01, 1e-3, 0.9
 
 
@@ -483,8 +486,18 @@ def _call(args):
 
 # ---------------------------------------------------------------- orders and gate
 def orders(conv):
-    """Observed order per (geometry, study, quantity): least-squares slope of log error
-    against log mesh edge (or step factor). `exact` marks errors at round-off."""
+    """Observed order per (geometry, study, quantity). `exact` marks errors at round-off.
+
+    Mesh study: least-squares slope of log error against log mesh edge.
+    Time-step study (step factors 1, 1/2, 1/4, 1/8): order from the LAST TWO HALVINGS only,
+    p = log2(d_{n-1} / d_n), so that it is measured in the asymptotic range (the first
+    halving from the default step is pre-asymptotic). d_k is
+      - the change of the value on the k-th halving, when the run records a scalar value
+        (the time-step error sits on top of a fixed mesh error, which cancels);
+      - the difference to the half-step run, when that is the recorded error
+        (reference "half the step");
+      - otherwise the error against the exact solution (flow map quad point, whose
+        time-step error dominates its mesh error at that mesh)."""
     out = []
     keys = sorted({(r["geometry"], r["study"], r["quantity"]) for r in conv})
     for g, st, q in keys:
@@ -493,7 +506,7 @@ def orders(conv):
             base = [r for r in conv if (r["geometry"], r["quantity"]) == (g, q)
                     and r["study"] == "mesh" and r["edge_um"] == rr[0]["edge_um"]
                     and r["reference"] == "exact"]
-            rr = base + rr
+            rr = sorted(base + rr, key=lambda r: -r["dt_factor"])
         x = np.array([r["edge_um"] if st == "mesh" else r["dt_factor"] for r in rr])
         e = np.array([r["error_um"] for r in rr])
         rel = np.array([r["rel_error"] for r in rr])
@@ -501,16 +514,19 @@ def orders(conv):
                    n=len(rr), error_um_coarsest=e[np.argmax(x)], error_um_finest=e[np.argmin(x)],
                    rel_error_finest=rel[np.argmin(x)], order="", note="")
         v = np.array([r.get("value_um", np.nan) for r in rr])
-        if st == "dt" and len(rr) >= 3 and np.isfinite(v).all():
-            # time-step error on top of a fixed mesh error: order from successive differences
-            d1, d2 = abs(v[0] - v[1]), abs(v[1] - v[2])
-            if d2 > 1e-9:
-                row["order"] = round(float(np.log2(d1 / d2)), 2)
-                row["note"] = f"change of the value on halving the step: {d1:.2e}, {d2:.2e} um"
-            else:
-                row["note"] = f"halving the step changes the value by {d1:.1e}, {d2:.1e} um"
-        elif e.max() < 1e-6:
+        if e.max() < 1e-6:
             row["note"] = "error below 1e-6 um at every resolution"
+        elif st == "dt":
+            if np.isfinite(v).all() and len(v) >= 3:
+                d = np.abs(np.diff(v))
+                what = "change of the value on halving the step"
+            else:
+                d = e
+                what = ("difference to the half-step run" if rr[0]["reference"] ==
+                        "half the step" else "error against the exact solution")
+            row["note"] = f"{what}: " + ", ".join(f"{a:.2e}" for a in d) + " um"
+            if len(d) >= 2 and d[-1] > 1e-9:
+                row["order"] = round(float(np.log2(d[-2] / d[-1])), 2)
         elif len(rr) >= 2:
             row["order"] = round(float(np.polyfit(np.log(x), np.log(e), 1)[0]), 2)
         out.append(row)
@@ -647,7 +663,7 @@ def plots(R, ords, res, out):
         rr = [r for r in conv if r["geometry"] == g and r["study"] == "dt"]
         ax[1].loglog([r["dt_factor"] for r in rr], [r["error_um"] for r in rr], "^-",
                      label=lab + ", face disp. (change on halving)")
-    x = np.array([0.5, 1.0])
+    x = np.array([0.125, 1.0])
     ax[1].loglog(x, 1e-5 * x, "k:", lw=1, label="first order")
     ax[1].loglog(x, 1e-6 * x ** 2, "k--", lw=1, label="second order")
     ax[1].set_xlabel("time step relative to the default")

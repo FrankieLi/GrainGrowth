@@ -1,40 +1,46 @@
 geometry,study,edge_um,dt_factor,steps,quantity,reference,error_um,scale_um,rel_error,min_quality,value_um
 sphere,mesh,23.947,1.0,100,radius,exact,0.021935,56.5685,0.0003878,0.977,56.54660772014836
-sphere,mesh,12.058,1.0,115,radius,exact,0.0038227,56.5685,6.758e-05,0.975,56.5647197638278
-sphere,mesh,6.04,1.0,575,radius,exact,0.00054207,56.5685,9.582e-06,0.974,56.56800042832616
-sphere,dt,12.058,0.5,230,radius,exact,0.0023731,56.5685,4.195e-05,0.975,56.566169416326765
-sphere,dt,12.058,0.25,462,radius,exact,0.0015062,56.5685,2.663e-05,0.975,56.5670362804818
+sphere,mesh,12.058,1.0,115,radius,exact,0.0038212,56.5685,6.755e-05,0.975,56.56472125166134
+sphere,mesh,6.04,1.0,575,radius,exact,0.00054203,56.5685,9.582e-06,0.974,56.56800046951099
+sphere,dt,12.058,0.5,230,radius,exact,0.0023728,56.5685,4.195e-05,0.975,56.56616964984685
+sphere,dt,12.058,0.25,462,radius,exact,0.0015059,56.5685,2.662e-05,0.975,56.567036553872335
+sphere,dt,12.058,0.125,927,radius,exact,0.0010639,56.5685,1.881e-05,0.975,56.56747859991582
 cylinder,mesh,13.614,1.0,100,radius,exact,0.0033236,81.9202,4.057e-05,0.771,81.9168757295373
-cylinder,mesh,6.754,1.0,244,radius,exact,0.00038969,81.9202,4.757e-06,0.774,81.91980962495374
-cylinder,mesh,3.377,1.0,777,radius,exact,9.615e-09,81.9202,1.174e-10,0.826,81.92019930430652
-cylinder,dt,6.754,0.5,489,radius,exact,0.00028261,81.9202,3.45e-06,0.774,81.91991670775768
-cylinder,dt,6.754,0.25,975,radius,exact,0.00020881,81.9202,2.549e-06,0.774,81.91999050063501
-tricrystal,mesh,11.405,1.0,541,triple_line_y,exact,0.016438,20.0,0.0008219,0.854,135.14722841692787
-tricrystal,mesh,5.63,1.0,2157,triple_line_y,exact,0.0038778,20.0,0.0001939,0.854,135.1597884964448
-tricrystal,mesh,2.816,1.0,8627,triple_line_y,exact,0.00097652,20.0,4.883e-05,0.854,135.16268981122573
-tricrystal,dt,11.405,0.5,1080,triple_line_y,exact,0.016493,20.0,0.0008247,0.853,135.14717318946663
-tricrystal,dt,11.405,0.25,2159,triple_line_y,exact,0.016521,20.0,0.0008261,0.853,135.14714523803926
+cylinder,mesh,6.754,1.0,244,radius,exact,0.00038971,81.9202,4.757e-06,0.774,81.91980959969759
+cylinder,mesh,3.377,1.0,777,radius,exact,9.615e-09,81.9202,1.174e-10,0.826,81.92019930430651
+cylinder,dt,6.754,0.5,489,radius,exact,0.00028265,81.9202,3.45e-06,0.774,81.9199166628227
+cylinder,dt,6.754,0.25,975,radius,exact,0.00020885,81.9202,2.549e-06,0.774,81.91999046630941
+cylinder,dt,6.754,0.125,1950,radius,exact,0.00017053,81.9202,2.082e-06,0.774,81.92002878268961
+tricrystal,mesh,11.405,1.0,541,triple_line_y,exact,0.016438,20.0,0.0008219,0.853,135.14722833984783
+tricrystal,mesh,5.63,1.0,2157,triple_line_y,exact,0.0038778,20.0,0.0001939,0.853,135.15978849594745
+tricrystal,mesh,2.816,1.0,8627,triple_line_y,exact,0.00097652,20.0,4.883e-05,0.854,135.1626898113926
+tricrystal,dt,11.405,0.5,1080,triple_line_y,exact,0.016493,20.0,0.0008247,0.853,135.14717307369833
+tricrystal,dt,11.405,0.25,2159,triple_line_y,exact,0.016521,20.0,0.0008261,0.853,135.1471451645552
+tricrystal,dt,11.405,0.125,4319,triple_line_y,exact,0.016535,20.0,0.0008268,0.853,135.14713117553163
 four_grains_flow,mesh,16.488,1.0,100,surface_rms,exact,0.0088907,4.2448,0.002094,0.573,
 four_grains_flow,mesh,16.488,1.0,100,surface_max,exact,0.069623,4.2448,0.0164,0.573,
 four_grains_flow,mesh,16.488,1.0,100,quad_point,exact,2.7788e-05,27.0289,1.028e-06,0.573,
-four_grains_flow,mesh,8.103,1.0,131,surface_rms,exact,0.003528,4.2511,0.0008299,0.378,
-four_grains_flow,mesh,8.103,1.0,131,surface_max,exact,0.040669,4.2511,0.009567,0.378,
-four_grains_flow,mesh,8.103,1.0,131,quad_point,exact,1.7814e-05,27.0289,6.591e-07,0.378,
-four_grains_flow,mesh,4.032,1.0,319,surface_rms,exact,0.0012454,4.2529,0.0002928,0.244,
-four_grains_flow,mesh,4.032,1.0,319,surface_max,exact,0.02564,4.2529,0.006029,0.244,
-four_grains_flow,mesh,4.032,1.0,319,quad_point,exact,3.3275e-06,27.0289,1.231e-07,0.244,
-four_grains_flow,dt,8.103,0.5,265,quad_point,exact,4.2912e-06,27.0289,1.588e-07,0.373,
-four_grains_flow,dt,8.103,0.25,532,quad_point,exact,1.049e-06,27.0289,3.881e-08,0.365,
-voronoi_power,mesh,17.008,1.0,100,surface_max,exact,2.4718e-12,20.0,1.236e-13,0.356,
-voronoi_power,mesh,8.242,1.0,124,surface_max,exact,1.4676e-12,20.0,7.338e-14,0.355,
-voronoi_power,dt,17.008,0.5,200,surface_max,exact,4.9557e-12,20.0,2.478e-13,0.355,
-four_grains_curvature,mesh,16.488,1.0,334,face_disp_rms,next finer mesh,0.01585,4.9675,0.003191,0.504,
-four_grains_curvature,mesh,8.103,1.0,1289,face_disp_rms,next finer mesh,0.0025839,4.9675,0.0005202,0.391,
-four_grains_curvature,dt,8.103,1.0,1289,face_disp_rms,half the step,0.00040165,4.9675,8.086e-05,0.391,
+four_grains_flow,mesh,8.103,1.0,131,surface_rms,exact,0.0035073,4.2511,0.000825,0.368,
+four_grains_flow,mesh,8.103,1.0,131,surface_max,exact,0.0407,4.2511,0.009574,0.368,
+four_grains_flow,mesh,8.103,1.0,131,quad_point,exact,1.777e-05,27.0289,6.575e-07,0.368,
+four_grains_flow,mesh,4.032,1.0,319,surface_rms,exact,0.0012432,4.2529,0.0002923,0.238,
+four_grains_flow,mesh,4.032,1.0,319,surface_max,exact,0.025619,4.2529,0.006024,0.238,
+four_grains_flow,mesh,4.032,1.0,319,quad_point,exact,3.3215e-06,27.0289,1.229e-07,0.238,
+four_grains_flow,dt,8.103,0.5,266,quad_point,exact,4.2792e-06,27.0289,1.583e-07,0.366,
+four_grains_flow,dt,8.103,0.25,533,quad_point,exact,1.0469e-06,27.0289,3.873e-08,0.364,
+four_grains_flow,dt,8.103,0.125,1068,quad_point,exact,2.5893e-07,27.0289,9.58e-09,0.364,
+voronoi_power,mesh,17.008,1.0,100,surface_max,exact,2.476e-12,20.0,1.238e-13,0.356,
+voronoi_power,mesh,8.242,1.0,124,surface_max,exact,1.3899e-12,20.0,6.95e-14,0.352,
+voronoi_power,dt,17.008,0.5,200,surface_max,exact,4.9475e-12,20.0,2.474e-13,0.355,
+four_grains_curvature,mesh,16.488,1.0,334,face_disp_rms,next finer mesh,0.015849,4.9675,0.003191,0.504,
+four_grains_curvature,mesh,8.103,1.0,1289,face_disp_rms,next finer mesh,0.0025838,4.9675,0.0005201,0.391,
+four_grains_curvature,dt,8.103,1.0,1289,face_disp_rms,half the step,0.00040177,4.9675,8.088e-05,0.391,
 four_grains_curvature,dt,8.103,0.5,2576,face_disp_rms,half the step,0.00020537,4.9675,4.134e-05,0.391,
-voronoi_curvature,mesh,17.008,1.0,207,face_disp_rms,next finer mesh,0.13018,10.2279,0.01273,0.369,
+four_grains_curvature,dt,8.103,0.25,5150,face_disp_rms,half the step,0.00010374,4.9675,2.088e-05,0.391,
+voronoi_curvature,mesh,17.008,1.0,207,face_disp_rms,next finer mesh,0.13022,10.2279,0.01273,0.368,
 voronoi_curvature,mesh,8.242,1.0,908,face_disp_rms,next finer mesh,0.033955,10.2279,0.00332,0.321,
-voronoi_curvature,dt,8.242,1.0,908,face_disp_rms,half the step,0.00066105,10.2279,6.463e-05,0.321,
-voronoi_curvature,dt,8.242,0.5,1823,face_disp_rms,half the step,0.00033773,10.2279,3.302e-05,0.321,
-tricrystal_herring,mesh,11.226,1.0,441,triple_line_y,exact,0.023979,20.0,0.001199,0.852,144.36191875715593
-tricrystal_herring,mesh,5.616,1.0,1761,triple_line_y,exact,0.0060577,20.0,0.0003029,0.852,144.37984030699175
+voronoi_curvature,dt,8.242,1.0,908,face_disp_rms,half the step,0.00066106,10.2279,6.463e-05,0.321,
+voronoi_curvature,dt,8.242,0.5,1823,face_disp_rms,half the step,0.00033769,10.2279,3.302e-05,0.321,
+voronoi_curvature,dt,8.242,0.25,3651,face_disp_rms,half the step,0.00017086,10.2279,1.671e-05,0.321,
+tricrystal_herring,mesh,11.226,1.0,441,triple_line_y,exact,0.02398,20.0,0.001199,0.852,144.36191816918813
+tricrystal_herring,mesh,5.616,1.0,1761,triple_line_y,exact,0.0060577,20.0,0.0003029,0.852,144.37984028174284
