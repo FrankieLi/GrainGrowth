@@ -9,7 +9,13 @@
   },
   "best arm named per case": {
    "passed": true,
-   "rows": 32
+   "rows": 32,
+   "min_effect_um": 0.001,
+   "min_effect_rel": 0.01,
+   "velocity_excluded": [
+    "tricrystal",
+    "herring"
+   ]
   },
   "A3b bias on the unequal-energy tricrystal": {
    "h4": {

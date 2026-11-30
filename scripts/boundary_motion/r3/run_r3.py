@@ -25,7 +25,9 @@ the truth restricted to the region it sees (`junctions.restricted_truth`, radius
 
 Writes runs/r3/tasks/*.npz (per-point errors, not committed) and in --results:
 r3_junctions.csv, r3_best.csv, r3_lines.csv, r3_facemeans.csv, r3_floor.csv, r3_gate.json,
-r3_study.png. No wall-clock times in them. `--reanalyse` redoes the tables from runs/r3/tasks.
+r3_study.png. No wall-clock times in them. r3_best verdicts need a minimum effect size
+(MIN_EFFECT_UM, MIN_EFFECT_REL); tricrystal and herring velocity rows carry an artefact flag
+(whole-voxel motion makes label-based velocity exact) and are left out of the velocity gate. `--reanalyse` redoes the tables from runs/r3/tasks.
 """
 from __future__ import annotations
 
@@ -65,6 +67,14 @@ STEP = 0.25               # h: resampling of estimated lines for scoring
 MESH_JUNCTION_MASK = 2.0  # h: mesh "interior" leaves out triangles this close to a junction
 FM = (("D3", "curvature"), ("D4", "curvature"), ("mesh", "curvature"),
       ("D4", "displacement"), ("mesh", "displacement"))
+# a "best" verdict needs the paired interval to exclude 0 AND an effect of at least
+# MIN_EFFECT_UM and MIN_EFFECT_REL of the runner-up; smaller differences are ties
+MIN_EFFECT_UM = 1e-3
+MIN_EFFECT_REL = 0.01
+# On the axis-aligned tricrystal and herring the grain boundaries move by whole voxels, so the
+# label-based velocity of every arm is exact up to rounding: these rows are artefacts and are
+# left out of every gate statement about velocity.
+VELOCITY_ARTEFACT_CASES = ("tricrystal", "herring")
 VARIANTS = ("interior", "whole", "extrap", "restricted", "boundary")
 
 
@@ -281,6 +291,11 @@ def hboot(groups, stat, n_boot, rng):
     return np.percentile(vals, [2.5, 97.5], axis=0)
 
 
+def _artefact(case, kname):
+    return ("whole-voxel motion" if case in VELOCITY_ARTEFACT_CASES
+            and kname.endswith("_velocity") else "")
+
+
 def junction_tables(T, n_boot):
     """T: {(case, h, seed): (points, meta)} -> rows of r3_junctions.csv and r3_best.csv."""
     rows, best = [], []
@@ -292,7 +307,8 @@ def junction_tables(T, n_boot):
                 continue
             per_arm = {}
             for a, arm in enumerate(ARMS):
-                rec = dict(case=case, h_um=h, arm=arm, n_seeds=len(keys))
+                rec = dict(case=case, h_um=h, arm=arm, n_seeds=len(keys),
+                           velocity_artefact=_artefact(case, "tl_velocity"))
                 gm = {}
                 for kind, kname in kinds.items():
                     groups, gmeans = [], []
@@ -356,10 +372,12 @@ def junction_tables(T, n_boot):
                 rng = np.random.default_rng(5)
                 bs = [diff[rng.integers(0, len(diff), len(diff))].mean() for _ in range(n_boot)]
                 lo_, hi_ = np.percentile(bs, [2.5, 97.5])
+                small = abs(diff.mean()) < max(MIN_EFFECT_UM, MIN_EFFECT_REL * abs(m2))
                 best.append(dict(case=case, h_um=h, quantity=kname, best=a1, best_mean_um=m1,
                                  runner_up=a2, runner_up_mean_um=m2, diff_um=diff.mean(),
                                  diff_lo_um=lo_, diff_hi_um=hi_, n_groups=len(common),
-                                 verdict="best" if lo_ > 0 else "tie"))
+                                 verdict="best" if lo_ > 0 and not small else "tie",
+                                 artefact=_artefact(case, kname)))
     return rows, best
 
 
@@ -548,8 +566,10 @@ def gate(jrows, best, frows, floor, n_tasks):
             "best arm named per case": dict(
                 passed=all(any(b["case"] == c and b["h_um"] == h and b["quantity"] == q
                                for b in best) for c, h in cases_cov
-                           for q in ("tl_position", "tl_velocity")),
-                rows=len(best)),
+                           for q in ("tl_position", "tl_velocity")
+                           if not _artefact(c, q)),
+                rows=len(best), min_effect_um=MIN_EFFECT_UM, min_effect_rel=MIN_EFFECT_REL,
+                velocity_excluded=list(VELOCITY_ARTEFACT_CASES)),
             "A3b bias on the unequal-energy tricrystal": herr,
             "junction-aware face mean effect on the network floor for D3, D4, mesh": dict(
                 passed={f for f, _ in FM} <= {r["family"] for r in frows}, floor=floor)})
@@ -583,8 +603,9 @@ def wedge_bias(beds: Path):
                     pair = st.faces.pair[m.tri_face[t]]
                     tr = J.truth_lines(st.junctions)
                     L = tr.lines[0]
-                    zmid = (L[:, 0] > L[:, 0].min() + 8 * h) & (L[:, 0] < L[:, 0].max() - 8 * h)
-                    A = J.wedge_line(L[zmid], tr.tl_grains[0], P, pair, h, constrained=cons)
+                    # the line runs along x (at z = 128, moving in y): keep its middle in x
+                    xmid = (L[:, 0] > L[:, 0].min() + 8 * h) & (L[:, 0] < L[:, 0].max() - 8 * h)
+                    A = J.wedge_line(L[xmid], tr.tl_grains[0], P, pair, h, constrained=cons)
                     if len(A):
                         offs.append(J.closest_on_polyline(A, L)[0] / UM)
                 o = np.concatenate(offs) if offs else np.zeros(0)
