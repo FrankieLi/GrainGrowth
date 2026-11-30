@@ -1,0 +1,33 @@
+case,h_um,quantity,best,best_mean_um,runner_up,runner_up_mean_um,diff_um,diff_lo_um,diff_hi_um,n_groups,verdict,artefact
+tricrystal,4,tl_position,wedge120-mesh,0.9564,wedge120-vox,1.1,0.1436,0.06995,0.2171,24,best,
+tricrystal,4,tl_velocity,vox-smooth,0.0007758,mesh-smooth,0.0007758,9.863e-09,1.346e-09,2.087e-08,20,tie,whole-voxel motion
+tricrystal,2,tl_position,mesh-smooth,0.6748,mesh-raw,0.6748,1.336e-11,-2.701e-11,5.38e-11,12,tie,
+tricrystal,2,tl_velocity,mesh-raw,0.0007759,mesh-smooth,0.000776,5.498e-09,2.909e-11,1.479e-08,10,tie,whole-voxel motion
+herring,4,tl_position,wedge120-vox,0.5975,wedge120-mesh,0.6648,0.06702,-0.01443,0.1498,24,tie,
+herring,4,tl_velocity,mesh-smooth,0.001213,vox-raw,0.001213,-2.416e-08,-5.385e-08,-4.626e-09,20,tie,whole-voxel motion
+herring,2,tl_position,mesh-smooth,0.7605,mesh-raw,0.7605,2.461e-15,4.069e-16,4.265e-15,12,tie,
+herring,2,tl_velocity,mesh-raw,0.001213,mesh-smooth,0.001213,4.107e-16,-4.125e-15,5.12e-15,10,tie,whole-voxel motion
+four_grains,4,tl_position,wedge120-vox,0.5617,wedge120-mesh,0.567,0.005283,-0.01015,0.02039,24,tie,
+four_grains,4,tl_velocity,wedge120-vox,0.516,wedge120-mesh,0.542,0.02575,0.01236,0.03902,20,best,
+four_grains,4,qp_position,wedge120-mesh,1.007,wedge120-vox,1.066,0.0585,-0.02653,0.1469,24,tie,
+four_grains,4,qp_velocity,wedge120-mesh,1.048,wedge120-vox,1.161,0.1125,-0.03997,0.2655,20,tie,
+four_grains,2,tl_position,wedge120-mesh,0.312,wedge120-vox,0.3192,0.007185,0.0008125,0.01372,12,best,
+four_grains,2,tl_velocity,wedge120-vox,0.2815,wedge120-mesh,0.3031,0.02142,0.01424,0.02831,10,best,
+four_grains,2,qp_position,wedge120-mesh,0.5135,wedge120-vox,0.5935,0.07996,0.03773,0.1251,12,best,
+four_grains,2,qp_velocity,wedge120-mesh,0.6064,wedge120-vox,0.6611,0.05474,-0.04331,0.146,10,tie,
+voronoi,4,tl_position,mesh-smooth,0.7715,vox-smooth,0.895,0.1235,0.113,0.1339,24,best,
+voronoi,4,tl_velocity,wedge120-mesh,0.5412,wedge120-vox,0.5515,0.01036,0.001694,0.01843,20,best,
+voronoi,4,qp_position,vox-smooth,1.388,mesh-smooth,1.476,0.08788,0.03852,0.1353,24,best,
+voronoi,4,qp_velocity,wedge120-mesh,0.968,wedge120-vox,1.091,0.1233,0.0813,0.1635,20,best,
+voronoi,2,tl_position,mesh-smooth,0.4,vox-smooth,0.4603,0.06035,0.0558,0.06443,12,best,
+voronoi,2,tl_velocity,wedge120-vox,0.3049,wedge120-mesh,0.3145,0.009607,0.006324,0.01283,10,best,
+voronoi,2,qp_position,vox-smooth,0.7747,mesh-smooth,0.8,0.02537,0.001766,0.05328,12,best,
+voronoi,2,qp_velocity,wedge120-mesh,0.6487,wedge120-vox,0.6833,0.03469,0.005722,0.06424,10,best,
+voronoi_driven,4,tl_position,mesh-smooth,0.6624,wedge120-mesh,0.7425,0.07731,-0.03092,0.2148,24,tie,
+voronoi_driven,4,tl_velocity,mesh-smooth,0.7233,wedge120-mesh,0.7622,0.03831,-0.07791,0.1825,20,tie,
+voronoi_driven,4,qp_position,wedge120-mesh,1.091,wedge120-vox,1.166,0.07466,0.03716,0.1074,24,best,
+voronoi_driven,4,qp_velocity,wedge120-mesh,1.396,wedge120-vox,1.468,0.07234,0.01951,0.1273,20,best,
+voronoi_driven,2,tl_position,mesh-smooth,0.3521,wedge120-mesh,0.384,0.02993,-0.03223,0.1188,12,tie,
+voronoi_driven,2,tl_velocity,mesh-smooth,0.3867,wedge120-mesh,0.4108,0.02365,-0.03534,0.1068,10,tie,
+voronoi_driven,2,qp_position,wedge120-mesh,0.5718,wedge120-vox,0.605,0.03322,-0.002765,0.05761,12,tie,
+voronoi_driven,2,qp_velocity,wedge120-mesh,0.6454,wedge120-vox,0.7308,0.08536,0.0548,0.1242,10,best,

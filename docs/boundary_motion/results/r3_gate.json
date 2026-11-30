@@ -1,0 +1,260 @@
+{
+ "step": "R3",
+ "n_tasks": 30,
+ "clauses": {
+  "junction errors (mean, p95, intervals) on tricrystal, four grains, Voronoi, driven at h 4 and 2, plus herring": {
+   "passed": true,
+   "cases": 10,
+   "arms": 8
+  },
+  "best arm named per case": {
+   "passed": true,
+   "rows": 32,
+   "min_effect_um": 0.001,
+   "min_effect_rel": 0.01,
+   "velocity_excluded": [
+    "tricrystal",
+    "herring"
+   ]
+  },
+  "A3b bias on the unequal-energy tricrystal": {
+   "h4": {
+    "wedge120_vox_pos_tricrystal": 1.1003244026404848,
+    "wedge120_vox_pos_herring": 0.5974816396527529,
+    "wedgefree_vox_pos_herring": 2.5965482328394724,
+    "wedge120_mesh_pos_tricrystal": 0.9563903123431757,
+    "wedge120_mesh_pos_herring": 0.6647714552010751,
+    "wedgefree_mesh_pos_herring": 2.327865898977893
+   },
+   "h2": {
+    "wedge120_vox_pos_tricrystal": 0.9139895707954714,
+    "wedge120_vox_pos_herring": 1.0864233315242613,
+    "wedgefree_vox_pos_herring": 1.4983250483585817,
+    "wedge120_mesh_pos_tricrystal": 0.7770710140048767,
+    "wedge120_mesh_pos_herring": 0.8359013300328338,
+    "wedgefree_mesh_pos_herring": 1.8097105069891117
+   },
+   "exact_surface": [
+    {
+     "case": "tricrystal",
+     "h_um": 4.0,
+     "arm": "wedge120",
+     "n": 240,
+     "apex_offset_mean_um": 0.00785006222950082,
+     "apex_offset_p95_um": 0.008852354450484198
+    },
+    {
+     "case": "tricrystal",
+     "h_um": 4.0,
+     "arm": "wedgefree",
+     "n": 240,
+     "apex_offset_mean_um": 0.004944374278360356,
+     "apex_offset_p95_um": 0.008475363387548864
+    },
+    {
+     "case": "tricrystal",
+     "h_um": 2.0,
+     "arm": "wedge120",
+     "n": 545,
+     "apex_offset_mean_um": 0.008591997206243724,
+     "apex_offset_p95_um": 0.009315913523937697
+    },
+    {
+     "case": "tricrystal",
+     "h_um": 2.0,
+     "arm": "wedgefree",
+     "n": 545,
+     "apex_offset_mean_um": 0.03645732598478095,
+     "apex_offset_p95_um": 0.03887945768454863
+    },
+    {
+     "case": "herring",
+     "h_um": 4.0,
+     "arm": "wedge120",
+     "n": 240,
+     "apex_offset_mean_um": 0.6308598120817811,
+     "apex_offset_p95_um": 0.6561047864295718
+    },
+    {
+     "case": "herring",
+     "h_um": 4.0,
+     "arm": "wedgefree",
+     "n": 240,
+     "apex_offset_mean_um": 0.005013566783080148,
+     "apex_offset_p95_um": 0.00894519109526031
+    },
+    {
+     "case": "herring",
+     "h_um": 2.0,
+     "arm": "wedge120",
+     "n": 545,
+     "apex_offset_mean_um": 0.31135655933274303,
+     "apex_offset_p95_um": 0.32284689815719
+    },
+    {
+     "case": "herring",
+     "h_um": 2.0,
+     "arm": "wedgefree",
+     "n": 545,
+     "apex_offset_mean_um": 0.044628385418090104,
+     "apex_offset_p95_um": 0.047988396725530943
+    }
+   ]
+  },
+  "junction-aware face mean effect on the network floor for D3, D4, mesh": {
+   "passed": true,
+   "floor": [
+    {
+     "h_um": 4.0,
+     "family": "D3",
+     "quantity": "curvature",
+     "interior_min": 0.00037397151862502266,
+     "interior_max": 0.002190842760971727,
+     "whole_min": 0.00037397151862502266,
+     "whole_max": 0.002190842760971727,
+     "extrap_min": 0.0003639452034252048,
+     "extrap_max": 0.0021539096673380935,
+     "restricted_min": 0.0001650941154301766,
+     "restricted_max": 0.0011123355043016327,
+     "boundary_min": NaN,
+     "boundary_max": NaN
+    },
+    {
+     "h_um": 4.0,
+     "family": "D4",
+     "quantity": "curvature",
+     "interior_min": 0.0005340774556636647,
+     "interior_max": 0.003378593098559313,
+     "whole_min": 0.0016395087101355721,
+     "whole_max": 0.003321339027562685,
+     "extrap_min": 0.0018668072255332148,
+     "extrap_max": 0.004912032810004764,
+     "restricted_min": 0.00022684162230637235,
+     "restricted_max": 0.002008823484924317,
+     "boundary_min": NaN,
+     "boundary_max": NaN
+    },
+    {
+     "h_um": 4.0,
+     "family": "mesh",
+     "quantity": "curvature",
+     "interior_min": 0.0005388560251847849,
+     "interior_max": 0.001335665290482021,
+     "whole_min": 0.0010841643700676984,
+     "whole_max": 0.002914398782281059,
+     "extrap_min": 0.0005279228817495142,
+     "extrap_max": 0.0013799030846663122,
+     "restricted_min": 0.000529152057065941,
+     "restricted_max": 0.001214664583918926,
+     "boundary_min": 0.0009360117332841227,
+     "boundary_max": 0.0033324629575563636
+    },
+    {
+     "h_um": 4.0,
+     "family": "D4",
+     "quantity": "displacement",
+     "interior_min": 0.055402251650189215,
+     "interior_max": 0.3060230942079168,
+     "whole_min": 0.19858090705076753,
+     "whole_max": 0.4498932289163825,
+     "extrap_min": 0.08186988202516389,
+     "extrap_max": 0.8080026789330765,
+     "restricted_min": 0.05540225165018925,
+     "restricted_max": 0.09005503026869277,
+     "boundary_min": NaN,
+     "boundary_max": NaN
+    },
+    {
+     "h_um": 4.0,
+     "family": "mesh",
+     "quantity": "displacement",
+     "interior_min": 0.03624130206587722,
+     "interior_max": 0.1976136979870391,
+     "whole_min": 0.03599364699458238,
+     "whole_max": 0.1126280315114506,
+     "extrap_min": 0.03633055506798597,
+     "extrap_max": 0.20406101290071227,
+     "restricted_min": 0.03624130206587727,
+     "restricted_max": 0.08364926277831708,
+     "boundary_min": NaN,
+     "boundary_max": NaN
+    },
+    {
+     "h_um": 2.0,
+     "family": "D3",
+     "quantity": "curvature",
+     "interior_min": 0.0002271819480825412,
+     "interior_max": 0.0011631843413791455,
+     "whole_min": 0.0002271819480825412,
+     "whole_max": 0.0011631843413791455,
+     "extrap_min": 0.00022504887181840563,
+     "extrap_max": 0.001153002265044901,
+     "restricted_min": 0.00014171854380078312,
+     "restricted_max": 0.0003699422119635918,
+     "boundary_min": NaN,
+     "boundary_max": NaN
+    },
+    {
+     "h_um": 2.0,
+     "family": "D4",
+     "quantity": "curvature",
+     "interior_min": 0.0002804217929140662,
+     "interior_max": 0.001549746623166784,
+     "whole_min": 0.0017834857001056948,
+     "whole_max": 0.004497276362486109,
+     "extrap_min": 0.0032379596727657584,
+     "extrap_max": 0.021782796161234505,
+     "restricted_min": 0.00012862531776979043,
+     "restricted_max": 0.00040017801216865373,
+     "boundary_min": NaN,
+     "boundary_max": NaN
+    },
+    {
+     "h_um": 2.0,
+     "family": "mesh",
+     "quantity": "curvature",
+     "interior_min": 0.0003628035840137767,
+     "interior_max": 0.001112049390594075,
+     "whole_min": 0.000752198909533275,
+     "whole_max": 0.0033536746810528535,
+     "extrap_min": 0.00036680560650271935,
+     "extrap_max": 0.0010794042340782242,
+     "restricted_min": 0.0003710217590709483,
+     "restricted_max": 0.001112049390593783,
+     "boundary_min": 0.0006409439305483789,
+     "boundary_max": 0.003702630617506153
+    },
+    {
+     "h_um": 2.0,
+     "family": "D4",
+     "quantity": "displacement",
+     "interior_min": 0.011605033077871167,
+     "interior_max": 0.2017774565253501,
+     "whole_min": 0.15687412662850178,
+     "whole_max": 0.32239680785748703,
+     "extrap_min": 0.028281369853293912,
+     "extrap_max": 1.3427766472770322,
+     "restricted_min": 0.011605033077871045,
+     "restricted_max": 0.03526184113317991,
+     "boundary_min": NaN,
+     "boundary_max": NaN
+    },
+    {
+     "h_um": 2.0,
+     "family": "mesh",
+     "quantity": "displacement",
+     "interior_min": 0.010745113311307918,
+     "interior_max": 0.12140441909641694,
+     "whole_min": 0.014914087973861085,
+     "whole_max": 0.06837435962440702,
+     "extrap_min": 0.010776925933457793,
+     "extrap_max": 0.12575152842104087,
+     "restricted_min": 0.010745113311307852,
+     "restricted_max": 0.06059475793399682,
+     "boundary_min": NaN,
+     "boundary_max": NaN
+    }
+   ]
+  }
+ }
+}

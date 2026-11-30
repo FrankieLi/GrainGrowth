@@ -1,0 +1,9 @@
+case,h_um,arm,n,apex_offset_mean_um,apex_offset_p95_um
+tricrystal,4,wedge120,240,0.00785,0.008852
+tricrystal,4,wedgefree,240,0.004944,0.008475
+tricrystal,2,wedge120,545,0.008592,0.009316
+tricrystal,2,wedgefree,545,0.03646,0.03888
+herring,4,wedge120,240,0.6309,0.6561
+herring,4,wedgefree,240,0.005014,0.008945
+herring,2,wedge120,545,0.3114,0.3228
+herring,2,wedgefree,545,0.04463,0.04799
