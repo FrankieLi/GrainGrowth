@@ -1,0 +1,61 @@
+bed,h_um,mesh_arm,faces,faces_without_estimate,states,states_with_a_missing_face,states_lost_image,states_centroid_fallback,states_lost_after,state_counts
+cylinder_shrink,2.0,prod,30,0,30,0,0,0,0,no missing face
+cylinder_shrink,4.0,prod,30,0,30,0,0,0,0,no missing face
+cyltR10,2.0,prod,4,0,4,0,0,0,0,no missing face
+cyltR10,4.0,prod,4,0,4,0,0,0,0,no missing face
+cyltR20,2.0,prod,4,0,4,0,0,0,0,no missing face
+cyltR20,4.0,prod,4,0,4,0,0,0,0,no missing face
+cyltR40,2.0,prod,4,0,4,0,0,0,0,no missing face
+cyltR40,4.0,prod,4,0,4,0,0,0,0,no missing face
+cyltR80,2.0,prod,4,0,4,0,0,0,0,no missing face
+cyltR80,4.0,prod,4,0,4,0,0,0,0,no missing face
+plane_slow,2.0,prod,30,0,30,0,0,0,0,no missing face
+plane_slow,4.0,prod,30,0,30,0,0,0,0,no missing face
+plane_static,2.0,prod,18,0,18,0,0,0,0,no missing face
+plane_static,4.0,prod,18,0,18,0,0,0,0,no missing face
+plane_translate,2.0,prod,30,0,30,0,0,0,0,no missing face
+plane_translate,4.0,prod,30,0,30,0,0,0,0,no missing face
+saddle,2.0,prod,4,0,4,0,0,0,0,no missing face
+saddle,4.0,prod,4,0,4,0,0,0,0,no missing face
+sphR12,2.0,prod,12,0,12,0,8,8,0,recorded
+sphR12,4.0,prod,12,0,12,0,4,4,0,recorded
+sphR20,2.0,prod,12,0,12,0,3,3,0,recorded
+sphR20,4.0,prod,12,0,12,0,4,4,0,recorded
+sphR80,2.0,prod,12,0,12,0,0,0,0,no missing face
+sphR80,4.0,prod,12,0,12,0,0,0,0,no missing face
+sphere_shrink,2.0,prod,30,0,30,0,17,17,0,recorded
+sphere_shrink,4.0,prod,30,0,30,0,11,11,0,recorded
+t1_cylinder,2.0,prod,18,0,18,0,0,0,0,no missing face
+t1_cylinder,4.0,prod,18,0,18,0,0,0,0,no missing face
+t1_four_grains,2.0,prod,108,0,18,0,0,0,0,no missing face
+t1_four_grains,4.0,prod,108,0,18,0,0,0,0,no missing face
+t1_sphere,2.0,prod,18,0,18,0,0,0,0,no missing face
+t1_sphere,4.0,prod,18,0,18,0,0,0,0,no missing face
+t1_tricrystal,2.0,prod,54,0,18,0,0,0,0,no missing face
+t1_tricrystal,4.0,prod,54,0,18,0,0,0,0,no missing face
+t1_voronoi,2.0,prod,450,0,18,0,0,0,0,no missing face
+t1_voronoi,4.0,prod,450,0,18,0,0,0,0,no missing face
+t1_voronoi_driven,2.0,prod,450,0,18,0,0,0,0,no missing face
+t1_voronoi_driven,4.0,prod,450,0,18,0,0,0,0,no missing face
+torus,2.0,prod,4,0,4,0,0,0,0,no missing face
+torus,4.0,prod,4,0,4,0,0,0,0,no missing face
+cylinder_shrink,2.0,prodh,30,0,30,0,0,0,0,no missing face
+cyltR10,2.0,prodh,4,0,4,0,0,0,0,no missing face
+cyltR20,2.0,prodh,4,0,4,0,0,0,0,no missing face
+cyltR40,2.0,prodh,4,0,4,0,0,0,0,no missing face
+cyltR80,2.0,prodh,4,0,4,0,0,0,0,no missing face
+plane_slow,2.0,prodh,30,0,30,0,0,0,0,no missing face
+plane_static,2.0,prodh,18,0,18,0,0,0,0,no missing face
+plane_translate,2.0,prodh,30,0,30,0,0,0,0,no missing face
+saddle,2.0,prodh,4,0,4,0,0,0,0,no missing face
+sphR12,2.0,prodh,12,0,12,0,8,8,0,recorded
+sphR20,2.0,prodh,12,0,12,0,3,3,0,recorded
+sphR80,2.0,prodh,12,0,12,0,0,0,0,no missing face
+sphere_shrink,2.0,prodh,30,0,30,0,17,17,0,recorded
+t1_cylinder,2.0,prodh,18,0,18,0,0,0,0,no missing face
+t1_four_grains,2.0,prodh,108,0,18,0,0,0,0,no missing face
+t1_sphere,2.0,prodh,18,0,18,0,0,0,0,no missing face
+t1_tricrystal,2.0,prodh,54,0,18,0,0,0,0,no missing face
+t1_voronoi,2.0,prodh,450,0,18,0,0,0,0,no missing face
+t1_voronoi_driven,2.0,prodh,450,0,18,0,0,0,0,no missing face
+torus,2.0,prodh,4,0,4,0,0,0,0,no missing face

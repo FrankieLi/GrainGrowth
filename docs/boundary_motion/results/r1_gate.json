@@ -1,0 +1,357 @@
+{
+ "mesher": "xdm_mesh production arm D-N4 sizes, optimizers off (D-20261130-N57)",
+ "beds_displacement": [
+  "cylinder_shrink",
+  "plane_slow",
+  "plane_static",
+  "plane_translate",
+  "sphR12",
+  "sphR20",
+  "sphR80",
+  "sphere_shrink",
+  "t1_cylinder",
+  "t1_four_grains",
+  "t1_sphere",
+  "t1_tricrystal",
+  "t1_voronoi",
+  "t1_voronoi_driven"
+ ],
+ "beds_curvature": [
+  "cylinder_shrink",
+  "cyltR10",
+  "cyltR20",
+  "cyltR40",
+  "cyltR80",
+  "plane_slow",
+  "plane_static",
+  "plane_translate",
+  "saddle",
+  "sphR12",
+  "sphR20",
+  "sphR80",
+  "sphere_shrink",
+  "t1_cylinder",
+  "t1_four_grains",
+  "t1_sphere",
+  "t1_tricrystal",
+  "t1_voronoi",
+  "t1_voronoi_driven",
+  "torus"
+ ],
+ "spacings_um": [
+  2.0,
+  4.0
+ ],
+ "baseline_fixed_every_bed": {
+  "displacement": true,
+  "displacement_lag1_every_bed_and_h": true,
+  "curvature": true,
+  "surface": true
+ },
+ "better_family_named": {
+  "displacement": 49,
+  "curvature": 13
+ },
+ "hypotheses": {
+  "H1 h2.0": {
+   "mesh": "mesh-prod-sym",
+   "direct": "D1-l1local",
+   "n_paired": 944,
+   "n_mesh_rows": 944,
+   "rms_mesh": 0.06347952812611508,
+   "rms_mesh_ci": [
+    0.04936778398279548,
+    0.07533716740234664
+   ],
+   "rms_direct": 0.05406920381868752,
+   "rms_direct_ci": [
+    0.04249007367730025,
+    0.06168033588072902
+   ],
+   "diff_mesh_minus_direct": 0.009410324307427567,
+   "diff_ci": [
+    -0.0035095082358324666,
+    0.022353858867869437
+   ],
+   "unit": "um",
+   "verdict": "refuted (no difference within intervals)"
+  },
+  "H1 ray arm h2.0": {
+   "mesh": "mesh-prod-ray",
+   "direct": "D1-l1local",
+   "n_paired": 944,
+   "n_mesh_rows": 944,
+   "rms_mesh": 0.03988873592123042,
+   "rms_mesh_ci": [
+    0.028895128360191848,
+    0.048199121563050756
+   ],
+   "rms_direct": 0.05406920381868752,
+   "rms_direct_ci": [
+    0.042805686530692943,
+    0.061651605713246994
+   ],
+   "diff_mesh_minus_direct": -0.014180467897457097,
+   "diff_ci": [
+    -0.02069264081287014,
+    -0.007318804657761346
+   ],
+   "unit": "um",
+   "verdict": "refuted (reverse)"
+  },
+  "H1 h4.0": {
+   "mesh": "mesh-prod-sym",
+   "direct": "D1-l1local",
+   "n_paired": 916,
+   "n_mesh_rows": 916,
+   "rms_mesh": 0.22726109775380238,
+   "rms_mesh_ci": [
+    0.1903376581351488,
+    0.2662380386994359
+   ],
+   "rms_direct": 0.11907740684973707,
+   "rms_direct_ci": [
+    0.08963640259753387,
+    0.16909833865891605
+   ],
+   "diff_mesh_minus_direct": 0.10818369090406531,
+   "diff_ci": [
+    0.08091066040590782,
+    0.1319879133791147
+   ],
+   "unit": "um",
+   "verdict": "confirmed"
+  },
+  "H1 ray arm h4.0": {
+   "mesh": "mesh-prod-ray",
+   "direct": "D1-l1local",
+   "n_paired": 916,
+   "n_mesh_rows": 916,
+   "rms_mesh": 0.11134053028481244,
+   "rms_mesh_ci": [
+    0.07403909248133149,
+    0.1607519684959039
+   ],
+   "rms_direct": 0.11907740684973707,
+   "rms_direct_ci": [
+    0.08961425752862603,
+    0.16402245396874077
+   ],
+   "diff_mesh_minus_direct": -0.007736876564924625,
+   "diff_ci": [
+    -0.023057854811540088,
+    0.0021090153429373926
+   ],
+   "unit": "um",
+   "verdict": "refuted (no difference within intervals)"
+  },
+  "H1 hboth": {
+   "mesh": "mesh-prod-sym",
+   "direct": "D1-l1local",
+   "n_paired": 1860,
+   "n_mesh_rows": 1860,
+   "rms_mesh": 0.17273767531407827,
+   "rms_mesh_ci": [
+    0.13500774243216737,
+    0.20905292447802515
+   ],
+   "rms_direct": 0.09499546279098135,
+   "rms_direct_ci": [
+    0.07395393798947536,
+    0.12636406788917556
+   ],
+   "diff_mesh_minus_direct": 0.07774221252309692,
+   "diff_ci": [
+    0.051770611495240995,
+    0.10128108213074954
+   ],
+   "unit": "um",
+   "verdict": "confirmed"
+  },
+  "H1 ray arm hboth": {
+   "mesh": "mesh-prod-ray",
+   "direct": "D1-l1local",
+   "n_paired": 1860,
+   "n_mesh_rows": 1860,
+   "rms_mesh": 0.08629996894635326,
+   "rms_mesh_ci": [
+    0.05726091872739855,
+    0.1192398130039714
+   ],
+   "rms_direct": 0.09499546279098135,
+   "rms_direct_ci": [
+    0.07375792397433685,
+    0.12307256393290698
+   ],
+   "diff_mesh_minus_direct": -0.008695493844628088,
+   "diff_ci": [
+    -0.01986461581434375,
+    -0.0010647418487428155
+   ],
+   "unit": "um",
+   "verdict": "refuted (reverse)"
+  },
+  "H2 h2.0": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 20,
+   "n_mesh_rows": 20,
+   "rms_mesh": 0.1780883771468458,
+   "rms_mesh_ci": [
+    0.13909415489419708,
+    0.21613189180252676
+   ],
+   "rms_direct": 0.010283044851871415,
+   "rms_direct_ci": [
+    0.007111146780389667,
+    0.013276069121921044
+   ],
+   "diff_mesh_minus_direct": 0.16780533229497438,
+   "diff_ci": [
+    0.12846367466725306,
+    0.20490446064571405
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 prodh arm h2.0": {
+   "mesh": "monge-prodh-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 20,
+   "n_mesh_rows": 20,
+   "rms_mesh": 0.030121510732403253,
+   "rms_mesh_ci": [
+    0.018754958996335298,
+    0.04046938361322134
+   ],
+   "rms_direct": 0.010283044851871415,
+   "rms_direct_ci": [
+    0.007100829287498517,
+    0.013900670195818195
+   ],
+   "diff_mesh_minus_direct": 0.019838465880531838,
+   "diff_ci": [
+    0.006060072374003458,
+    0.03054310481227419
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 valid-ball (4 <= R/h < 8) h2.0": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 16,
+   "n_mesh_rows": 16,
+   "rms_mesh": 0.19590564310384562,
+   "rms_mesh_ci": [
+    0.15932526523602641,
+    0.22517287550335
+   ],
+   "rms_direct": 0.011113250438446853,
+   "rms_direct_ci": [
+    0.007496544700574712,
+    0.014855450080503917
+   ],
+   "diff_mesh_minus_direct": 0.18479239266539876,
+   "diff_ci": [
+    0.14870555084317003,
+    0.21411210270956105
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 h4.0": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 72,
+   "n_mesh_rows": 72,
+   "rms_mesh": 0.08035509446914432,
+   "rms_mesh_ci": [
+    0.0584680252940085,
+    0.09981198098823915
+   ],
+   "rms_direct": 0.02839238731804769,
+   "rms_direct_ci": [
+    0.019499166861267604,
+    0.037577317928050455
+   ],
+   "diff_mesh_minus_direct": 0.05196270715109663,
+   "diff_ci": [
+    0.028592344697102857,
+    0.07312620806956122
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 valid-ball (4 <= R/h < 8) h4.0": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 52,
+   "n_mesh_rows": 52,
+   "rms_mesh": 0.052008091467048226,
+   "rms_mesh_ci": [
+    0.04098208381578496,
+    0.06284140646903019
+   ],
+   "rms_direct": 0.019386740812171663,
+   "rms_direct_ci": [
+    0.014610951867514151,
+    0.023791167456699385
+   ],
+   "diff_mesh_minus_direct": 0.03262135065487656,
+   "diff_ci": [
+    0.022829745128197285,
+    0.042193339037735554
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 hboth": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 92,
+   "n_mesh_rows": 92,
+   "rms_mesh": 0.10930656770565625,
+   "rms_mesh_ci": [
+    0.08830393330654462,
+    0.1309316690762897
+   ],
+   "rms_direct": 0.025570875836671343,
+   "rms_direct_ci": [
+    0.017370138477873713,
+    0.03313097563264908
+   ],
+   "diff_mesh_minus_direct": 0.08373569186898491,
+   "diff_ci": [
+    0.06106290956984526,
+    0.10725124075971909
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 valid-ball (4 <= R/h < 8) hboth": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 68,
+   "n_mesh_rows": 68,
+   "rms_mesh": 0.10535068176286519,
+   "rms_mesh_ci": [
+    0.07611247218588797,
+    0.12941643958283153
+   ],
+   "rms_direct": 0.017789639569752137,
+   "rms_direct_ci": [
+    0.013520228397543767,
+    0.021616335883484106
+   ],
+   "diff_mesh_minus_direct": 0.08756104219311306,
+   "diff_ci": [
+    0.0576940794412938,
+    0.11242222041595773
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  }
+ },
+ "runtime_under_1_hour": true
+}
