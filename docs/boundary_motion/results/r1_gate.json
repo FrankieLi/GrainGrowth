@@ -1,0 +1,333 @@
+{
+ "mesher": "xdm_mesh production arm D-N4 sizes, optimizers off (D-20261130-N57)",
+ "beds_displacement": [
+  "cylinder_shrink",
+  "plane_slow",
+  "plane_static",
+  "plane_translate",
+  "sphR12",
+  "sphR20",
+  "sphR80",
+  "sphere_shrink",
+  "t1_cylinder",
+  "t1_four_grains",
+  "t1_sphere",
+  "t1_tricrystal",
+  "t1_voronoi",
+  "t1_voronoi_driven"
+ ],
+ "beds_curvature": [
+  "cylinder_shrink",
+  "cyltR10",
+  "cyltR20",
+  "cyltR40",
+  "cyltR80",
+  "plane_slow",
+  "plane_static",
+  "plane_translate",
+  "saddle",
+  "sphR12",
+  "sphR20",
+  "sphR80",
+  "sphere_shrink",
+  "t1_cylinder",
+  "t1_four_grains",
+  "t1_sphere",
+  "t1_tricrystal",
+  "t1_voronoi",
+  "t1_voronoi_driven",
+  "torus"
+ ],
+ "spacings_um": [
+  2.0,
+  4.0
+ ],
+ "baseline_fixed_every_bed": {
+  "displacement": true,
+  "curvature": true,
+  "surface": true
+ },
+ "better_family_named": {
+  "displacement": 49,
+  "curvature": 12
+ },
+ "hypotheses": {
+  "H1 h2.0": {
+   "mesh": "mesh-prod-sym",
+   "direct": "D1-l1local",
+   "n_paired": 936,
+   "n_mesh_rows": 944,
+   "rms_mesh": 0.06323526143490542,
+   "rms_mesh_ci": [
+    0.04847925889349182,
+    0.07526619543527524
+   ],
+   "rms_direct": 0.054016999136462775,
+   "rms_direct_ci": [
+    0.045459737407733264,
+    0.06186339035067285
+   ],
+   "diff_mesh_minus_direct": 0.009218262298442643,
+   "diff_ci": [
+    -0.005714256202627276,
+    0.021471897251131675
+   ],
+   "unit": "um",
+   "verdict": "refuted (no difference within intervals)"
+  },
+  "H1 ray arm h2.0": {
+   "mesh": "mesh-prod-ray",
+   "direct": "D1-l1local",
+   "n_paired": 936,
+   "n_mesh_rows": 944,
+   "rms_mesh": 0.03949807161468275,
+   "rms_mesh_ci": [
+    0.027610619383349213,
+    0.048031640900052255
+   ],
+   "rms_direct": 0.054016999136462775,
+   "rms_direct_ci": [
+    0.0422435232623908,
+    0.06140786331569726
+   ],
+   "diff_mesh_minus_direct": -0.014518927521780023,
+   "diff_ci": [
+    -0.021307456503249615,
+    -0.006769753637807759
+   ],
+   "unit": "um",
+   "verdict": "refuted (reverse)"
+  },
+  "H1 h4.0": {
+   "mesh": "mesh-prod-sym",
+   "direct": "D1-l1local",
+   "n_paired": 892,
+   "n_mesh_rows": 916,
+   "rms_mesh": 0.22709354301701234,
+   "rms_mesh_ci": [
+    0.19261455664049293,
+    0.263607754284192
+   ],
+   "rms_direct": 0.11922464755900924,
+   "rms_direct_ci": [
+    0.08928273774456912,
+    0.16091726785010876
+   ],
+   "diff_mesh_minus_direct": 0.1078688954580031,
+   "diff_ci": [
+    0.0800653906635371,
+    0.13569047433110765
+   ],
+   "unit": "um",
+   "verdict": "confirmed"
+  },
+  "H1 ray arm h4.0": {
+   "mesh": "mesh-prod-ray",
+   "direct": "D1-l1local",
+   "n_paired": 892,
+   "n_mesh_rows": 916,
+   "rms_mesh": 0.1111857687418832,
+   "rms_mesh_ci": [
+    0.07091287771681824,
+    0.15780857698162098
+   ],
+   "rms_direct": 0.11922464755900924,
+   "rms_direct_ci": [
+    0.08882068848566084,
+    0.1597740210470423
+   ],
+   "diff_mesh_minus_direct": -0.008038878817126047,
+   "diff_ci": [
+    -0.023804850646654652,
+    0.0036793509486033812
+   ],
+   "unit": "um",
+   "verdict": "refuted (no difference within intervals)"
+  },
+  "H1 hboth": {
+   "mesh": "mesh-prod-sym",
+   "direct": "D1-l1local",
+   "n_paired": 1828,
+   "n_mesh_rows": 1860,
+   "rms_mesh": 0.17231696686680867,
+   "rms_mesh_ci": [
+    0.1338234329882067,
+    0.20537049390246992
+   ],
+   "rms_direct": 0.09496980420577848,
+   "rms_direct_ci": [
+    0.07298502229403908,
+    0.12300337886521141
+   ],
+   "diff_mesh_minus_direct": 0.07734716266103019,
+   "diff_ci": [
+    0.053476745925687845,
+    0.10117201782793685
+   ],
+   "unit": "um",
+   "verdict": "confirmed"
+  },
+  "H1 ray arm hboth": {
+   "mesh": "mesh-prod-ray",
+   "direct": "D1-l1local",
+   "n_paired": 1828,
+   "n_mesh_rows": 1860,
+   "rms_mesh": 0.08599093098666163,
+   "rms_mesh_ci": [
+    0.05451285163439812,
+    0.1203387450169996
+   ],
+   "rms_direct": 0.09496980420577848,
+   "rms_direct_ci": [
+    0.07220939139608762,
+    0.1249104914943069
+   ],
+   "diff_mesh_minus_direct": -0.008978873219116848,
+   "diff_ci": [
+    -0.01957161943866828,
+    -0.0021728396420657194
+   ],
+   "unit": "um",
+   "verdict": "refuted (reverse)"
+  },
+  "H2 h2.0": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 11,
+   "n_mesh_rows": 20,
+   "rms_mesh": 0.2304593669828139,
+   "rms_mesh_ci": [
+    0.20519698021361898,
+    0.2512757581983554
+   ],
+   "rms_direct": 0.012946664185231972,
+   "rms_direct_ci": [
+    0.009110262816072957,
+    0.016049057388165495
+   ],
+   "diff_mesh_minus_direct": 0.21751270279758195,
+   "diff_ci": [
+    0.18941145740493281,
+    0.24156069109303138
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 valid-ball (4 <= R/h < 8) h2.0": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 11,
+   "n_mesh_rows": 16,
+   "rms_mesh": 0.2304593669828139,
+   "rms_mesh_ci": [
+    0.201953458180338,
+    0.25165156795972105
+   ],
+   "rms_direct": 0.012946664185231972,
+   "rms_direct_ci": [
+    0.009097738905964005,
+    0.01631741217691698
+   ],
+   "diff_mesh_minus_direct": 0.21751270279758195,
+   "diff_ci": [
+    0.18617404033293944,
+    0.24227787978462548
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 h4.0": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 53,
+   "n_mesh_rows": 72,
+   "rms_mesh": 0.08854831591953129,
+   "rms_mesh_ci": [
+    0.06293800078313211,
+    0.11308754665955115
+   ],
+   "rms_direct": 0.03260776840126627,
+   "rms_direct_ci": [
+    0.02205019982795375,
+    0.043164622869107695
+   ],
+   "diff_mesh_minus_direct": 0.055940547518265014,
+   "diff_ci": [
+    0.029073203266390367,
+    0.08279850563750357
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 valid-ball (4 <= R/h < 8) h4.0": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 41,
+   "n_mesh_rows": 52,
+   "rms_mesh": 0.05788725714544524,
+   "rms_mesh_ci": [
+    0.04748822085267975,
+    0.0672677409239091
+   ],
+   "rms_direct": 0.021483717590550244,
+   "rms_direct_ci": [
+    0.016723949265377614,
+    0.026134703943381198
+   ],
+   "diff_mesh_minus_direct": 0.03640353955489499,
+   "diff_ci": [
+    0.026698412976409954,
+    0.04570820158186216
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 hboth": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 64,
+   "n_mesh_rows": 92,
+   "rms_mesh": 0.12498683327511964,
+   "rms_mesh_ci": [
+    0.09646583306388812,
+    0.14775283493403102
+   ],
+   "rms_direct": 0.03015504335270876,
+   "rms_direct_ci": [
+    0.020606133612753735,
+    0.03956516669251265
+   ],
+   "diff_mesh_minus_direct": 0.09483178992241088,
+   "diff_ci": [
+    0.06410592265017356,
+    0.12107167425445353
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  },
+  "H2 valid-ball (4 <= R/h < 8) hboth": {
+   "mesh": "monge-prod-orig",
+   "direct": "D3-off-r2h",
+   "n_paired": 52,
+   "n_mesh_rows": 68,
+   "rms_mesh": 0.11780157977457519,
+   "rms_mesh_ci": [
+    0.09047005038364823,
+    0.14573979048241775
+   ],
+   "rms_direct": 0.019984288170146646,
+   "rms_direct_ci": [
+    0.015389826612517504,
+    0.023955982290264955
+   ],
+   "diff_mesh_minus_direct": 0.09781729160442854,
+   "diff_ci": [
+    0.07043899273633672,
+    0.12766804285113367
+   ],
+   "unit": "relative",
+   "verdict": "confirmed"
+  }
+ },
+ "runtime_under_1_hour": true
+}
