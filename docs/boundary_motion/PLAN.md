@@ -350,7 +350,8 @@ Beds: T1 and T1v geometries and a T0 shape, plus a cylinder-bounded bed resembli
 with imposed rigid motions (translations up to +-4 voxels, rotations up to a few degrees about
 the axis and small tilts) through `vexp` (rigid_rotvec_deg, rigid_shift), at h = 4 um cubic and
 4 x 2.3 x 2.3 um; grain orientations from `properties` for R5.
-**Judging rule (G-reg).** The best arm recovers the imposed rigid motion within 1 um and 0.05
-degrees on every bed; the residual-rigid-motion check detects a deliberately left residual of
+**Judging rule (G-reg, restated by Frankie on 2026-11-30, D-N97: judged on many-grain,
+roughly isotropic beds; small box networks reported, not gated).** The best arm recovers the
+imposed rigid motion within 1 um and 0.05 degrees on every gated bed; the residual-rigid-motion check detects a deliberately left residual of
 0.5 um and passes at zero; face-displacement error after registration within 10% of the error
 with exact registration; under an hour of compute. **Budget** 2 hours of runs; implementer Opus.
