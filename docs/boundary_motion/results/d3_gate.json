@@ -1,0 +1,22 @@
+{
+ "step": "D3",
+ "placements": 4,
+ "t1_placements": 3,
+ "n_boot": 1000,
+ "radii_over_h": [
+  1.5,
+  2.0,
+  3.0,
+  4.0,
+  6.0,
+  8.0
+ ],
+ "spacings_um": [
+  4.0,
+  2.0
+ ],
+ "reported_over_R_h_and_r_h": true,
+ "scaling_rows": 102,
+ "best_r_rows": 144,
+ "under_30_min": true
+}
