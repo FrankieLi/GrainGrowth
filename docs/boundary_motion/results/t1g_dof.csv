@@ -1,0 +1,25 @@
+state,law,faces,parameters,rank,loo_rel_rms,t1v_driven_loo_rel_rms
+0,"1 per grain (weight rate, N37)",144,240,23,0.87521,0.98
+0,4 per grain (seed and weight rates),144,240,95,0.654642,0.98
+0,10 per grain (all rates),144,240,144,0.972221,0.98
+0,"10 per grain, fitted to point speeds",144,240,238,4.91225e-13,0.98
+1,"1 per grain (weight rate, N37)",144,240,23,0.959845,0.98
+1,4 per grain (seed and weight rates),144,240,95,0.790737,0.98
+1,10 per grain (all rates),144,240,144,0.647074,0.98
+1,"10 per grain, fitted to point speeds",144,240,238,7.99477e-13,0.98
+2,"1 per grain (weight rate, N37)",144,240,23,0.943417,0.98
+2,4 per grain (seed and weight rates),144,240,95,0.678312,0.98
+2,10 per grain (all rates),144,240,144,1.39557,0.98
+2,"10 per grain, fitted to point speeds",144,240,238,7.94796e-13,0.98
+3,"1 per grain (weight rate, N37)",144,240,23,0.94882,0.98
+3,4 per grain (seed and weight rates),144,240,95,0.675207,0.98
+3,10 per grain (all rates),144,240,144,1.52689,0.98
+3,"10 per grain, fitted to point speeds",144,240,238,7.47615e-13,0.98
+4,"1 per grain (weight rate, N37)",144,240,23,0.878944,0.98
+4,4 per grain (seed and weight rates),144,240,95,0.728335,0.98
+4,10 per grain (all rates),144,240,144,1.43394,0.98
+4,"10 per grain, fitted to point speeds",144,240,238,6.70167e-13,0.98
+5,"1 per grain (weight rate, N37)",144,240,23,1.00575,0.98
+5,4 per grain (seed and weight rates),144,240,95,0.81854,0.98
+5,10 per grain (all rates),144,240,144,1.16356,0.98
+5,"10 per grain, fitted to point speeds",144,240,238,6.03735e-13,0.98
