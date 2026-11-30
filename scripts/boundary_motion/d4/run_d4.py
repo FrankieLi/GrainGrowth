@@ -239,7 +239,7 @@ def task_analytic(args):
                         name=f"D4-{arm}-{var}", face_pair=pairs, face_curvature=mean)))
     rows = []
     for (arm, var, s), rr in runs.items():
-        ev, _ = eval_block(rr, "face_curvature", n_boot, 1 / UM)
+        ev, res = eval_block(rr, "face_curvature", n_boot, 1 / UM)
         ps = stats[(arm, var, s)]
         est = np.array([q["est"] for q in ps])
         mt = np.array([q["matched"] for q in ps])
@@ -251,6 +251,7 @@ def task_analytic(args):
             bed=bed, scale_um=scale, h_um=h_um, R_over_h=(scale / h_um if scale else np.nan),
             sigma_over_h=s, sigma_over_R=(s * h_um / scale if scale else np.nan), arm=arm,
             variant=var, n_place=len(ps), frac_used=float(np.mean([q["used"] for q in ps])),
+            coverage=res["n_faces_matched"] / max(res["n_faces_truth"], 1) if ev else 0.0,
             k_true_per_um=float(rr[0][0].faces.curvature[0] * UM),
             **{f"{k}_per_um" if k in ("bias", "bias_lo", "bias_hi", "rms", "rms_lo", "rms_hi")
                else k: v for k, v in ev.items() if k != "n_faces"},
@@ -342,6 +343,7 @@ def task_flow(args):
         rows.append(dict(
             bed=bed, h_um=h_um, lag=L, sigma_over_h=s, arm=arm, variant=var,
             n_seeds=n_seed, n_runs=len(rr), abs_d_over_h=float(np.mean(np.abs(dtr)) / h_um),
+            coverage=res["n_faces_matched"] / max(res["n_faces_truth"], 1) if ev else 0.0,
             **{f"{k}_um" if k in ("bias", "bias_lo", "bias_hi", "rms", "rms_lo", "rms_hi")
                else k: v for k, v in ev.items()},
             seed_mean_err_um=float(sm.mean()) if len(sm) else np.nan,
@@ -444,6 +446,7 @@ def task_t1(args):
             tv = tv[np.isfinite(tv)]
             rows.append(dict(geometry=g, h_um=h_um, quantity=kind, sigma_over_h=s, arm=arm,
                              variant=var, junction_mask=jm, n_runs=len(rr),
+                             n_placements=placements,
                              coverage=res["n_faces_matched"] / max(res["n_faces_truth"], 1)
                              if ev else 0.0,
                              truth_rms=float(np.sqrt(np.mean(tv ** 2))) if len(tv) else np.nan,
@@ -544,46 +547,117 @@ def scaling(A, Bf):
     return out
 
 
+def _key(r):
+    return (r["arm"], r["variant"], r["sigma_over_h"])
+
+
+def _nplace(r):
+    for k in ("n_placements", "n_place", "n_seeds"):
+        if r.get(k) not in (None, ""):
+            return int(r[k])
+    return np.nan
+
+
+def best_of(q, rec, metric):
+    """The row of q with the smallest `metric` among the settings whose face coverage is at
+    least that of the recommended setting `rec` (arm, variant, sigma/h), so that a setting
+    cannot win by dropping hard faces. Returns (best, rec row or None)."""
+    r = [x for x in q if _key(x) == rec]
+    cov0 = r[0]["coverage"] if r else -np.inf
+    ok = [x for x in q if x["coverage"] >= cov0 - 1e-12] or q
+    return min(ok, key=lambda x: x[metric]), (r[0] if r else None)
+
+
 def best_sigma(A, Bf, T):
     """Best (arm, variant, sigma) per R/h for curvature (quadratic mean of matched relative
-    RMS over sphere, tilted cylinder, torus) and per bed for displacement (evaluator RMS)."""
+    RMS over sphere, tilted cylinder, torus) and per bed for displacement (evaluator RMS),
+    among the settings whose face coverage is at least that of the recommended one (REC_K
+    for curvature, REC_D for displacement)."""
     out = []
     curved = [q for q in A if q["bed"] in ("sphere", "cylinder_tilt", "torus")]
     for rh in sorted({q["R_over_h"] for q in curved}):
-        cand = {}
+        cand, cov, npl = {}, {}, {}
         for q in curved:
             if q["R_over_h"] == rh:
-                cand.setdefault((q["arm"], q["variant"], q["sigma_over_h"]), []).append(
-                    q["matched_rel_rms"])
-        sc = {k: float(np.sqrt(np.mean(np.square(v)))) for k, v in cand.items()}
-        k = min(sc, key=sc.get)
+                cand.setdefault(_key(q), []).append(q["matched_rel_rms"])
+                cov.setdefault(_key(q), []).append(q["coverage"])
+                npl.setdefault(_key(q), []).append(q["n_place"])
+        sc = [dict(arm=k[0], variant=k[1], sigma_over_h=k[2],
+                   score=float(np.sqrt(np.mean(np.square(v)))),
+                   coverage=float(np.mean(cov[k])), n_place=int(min(npl[k])))
+              for k, v in cand.items()]
+        b, rec = best_of(sc, REC_K, "score")
         beds = sorted({f"{q['bed']} {q['scale_um']} (h {q['h_um']:g})" for q in curved
                        if q["R_over_h"] == rh})
-        out.append(dict(quantity="curvature", regime=f"R/h={rh:g}", arm=k[0], variant=k[1],
-                        sigma_over_h=k[2], score=sc[k], metric="matched rel RMS (QM)",
-                        beds="; ".join(beds)))
+        out.append(dict(quantity="curvature", regime=f"R/h={rh:g}", arm=b["arm"],
+                        variant=b["variant"], sigma_over_h=b["sigma_over_h"], score=b["score"],
+                        metric="matched rel RMS (QM)", coverage=b["coverage"],
+                        rec_score=rec["score"] if rec else np.nan,
+                        rec_coverage=rec["coverage"] if rec else np.nan,
+                        n_placements=b["n_place"], beds="; ".join(beds)))
     for bed in T0_FLOWS[:-2] + ("plane_slow",):
         for h_um in SPACINGS:
             q = [x for x in Bf if x["bed"] == bed and x["h_um"] == h_um and x["lag"] == 1
                  and x.get("rms_um") is not None]
             if not q:
                 continue
-            b = min(q, key=lambda x: x["rms_um"])
+            b, rec = best_of(q, REC_D, "rms_um")
             out.append(dict(quantity="displacement", regime=f"{bed} h={h_um:g} lag 1",
                             arm=b["arm"], variant=b["variant"], sigma_over_h=b["sigma_over_h"],
-                            score=b["rms_um"], metric="evaluator RMS um", beds=bed))
+                            score=b["rms_um"], metric="evaluator RMS um",
+                            coverage=b["coverage"],
+                            rec_score=rec["rms_um"] if rec else np.nan,
+                            rec_coverage=rec["coverage"] if rec else np.nan,
+                            n_placements=_nplace(b), beds=bed))
     for g in T1_GEOMS:
         for h_um in SPACINGS:
-            for kind, metric in (("curvature", "evaluator RMS per um"),
-                                 ("displacement", "evaluator RMS um")):
+            for kind, metric, recset in (("curvature", "evaluator RMS per um", REC_K),
+                                         ("displacement", "evaluator RMS um", REC_D)):
                 q = [x for x in T if x["geometry"] == g and x["h_um"] == h_um
                      and x["quantity"] == kind and x["junction_mask"] == "on" and x.get("rms")]
                 if not q:
                     continue
-                b = min(q, key=lambda x: x["rms"])
+                b, rec = best_of(q, recset, "rms")
                 out.append(dict(quantity=kind, regime=f"T1 {g} h={h_um:g}", arm=b["arm"],
                                 variant=b["variant"], sigma_over_h=b["sigma_over_h"],
-                                score=b["rms"], metric=metric, beds=g))
+                                score=b["rms"], metric=metric, coverage=b["coverage"],
+                                rec_score=rec["rms"] if rec else np.nan,
+                                rec_coverage=rec["coverage"] if rec else np.nan,
+                                n_placements=_nplace(b), beds=g))
+    return out
+
+
+def ranking(A):
+    """Settings ranked by the quadratic mean (and worst) of the matched relative RMS over the
+    curved analytic beds (sphere, tilted cylinder, torus; each bed x h one entry), with the
+    same bed set for every setting and sigma <= R/2 and R/h >= 5 on every bed of the set:
+    group "R/h>=5" ranks sigma <= 2 h (which is <= R/2 there), group "R/h>=8" every sigma
+    (<= 4 h <= R/2)."""
+    curved = [q for q in A if q["bed"] in ("sphere", "cylinder_tilt", "torus")]
+    out = []
+    for group, rh_min, s_max in (("R/h>=5, sigma<=2h", 5.0, 2.0),
+                                 ("R/h>=8, sigma<=4h", 8.0, 4.0)):
+        beds = sorted({(q["bed"], q["scale_um"], q["h_um"]) for q in curved
+                       if q["R_over_h"] >= rh_min - 1e-9})
+        cand = {}
+        for q in curved:
+            if ((q["bed"], q["scale_um"], q["h_um"]) in beds and q["sigma_over_h"] <= s_max
+                    and q["sigma_over_h"] * q["h_um"] <= q["scale_um"] / 2 + 1e-9):
+                cand.setdefault(_key(q), {})[(q["bed"], q["scale_um"], q["h_um"])] = (
+                    q["matched_rel_rms"])
+        rows = []
+        for k, v in cand.items():
+            if set(v) != set(beds):           # same bed set for every setting
+                continue
+            e = np.array([v[b] for b in beds])
+            wb = beds[int(np.argmax(e))]
+            rows.append(dict(group=group, arm=k[0], variant=k[1], sigma_over_h=k[2],
+                             quad_mean=float(np.sqrt(np.mean(e ** 2))), worst=float(e.max()),
+                             worst_bed=f"{wb[0]} {wb[1]:g} (h {wb[2]:g})", n_beds=len(beds)))
+        rows.sort(key=lambda r: r["quad_mean"])
+        for i, r in enumerate(rows):
+            r["rank"] = i + 1
+        out += rows
     return out
 
 
@@ -611,13 +685,14 @@ def comparison(A, Bf, T, res_dir):
         for h in SPACINGS:
             q = [x for x in Bf if x["bed"] == bed and x["h_um"] == h and x["lag"] == 1
                  and x.get("rms_um") is not None]
-            rec = [x for x in q if (x["arm"], x["variant"], x["sigma_over_h"]) == REC_D]
-            best = min(q, key=lambda x: x["rms_um"])
+            best, rec = best_of(q, REC_D, "rms_um")
             row = dict(quantity="displacement", bed=bed, h_um=h,
-                       d4_rec_rms=rec[0]["rms_um"] if rec else np.nan,
-                       d4_rec_bias=rec[0]["bias_um"] if rec else np.nan,
+                       d4_rec_rms=rec["rms_um"] if rec else np.nan,
+                       d4_rec_bias=rec["bias_um"] if rec else np.nan,
+                       d4_rec_coverage=rec["coverage"] if rec else np.nan,
                        d4_best_rms=best["rms_um"],
-                       d4_best_setting=setting(best))
+                       d4_best_setting=setting(best), d4_best_coverage=best["coverage"],
+                       n_placements=_nplace(best))
             for arm in ("l1local", "l1face", "smooth"):
                 row[f"d1_{arm}_rms"], row[f"d1_{arm}_bias"] = d1row(d1bed, h, arm)
             row["unit"] = "um"
@@ -628,14 +703,15 @@ def comparison(A, Bf, T, res_dir):
                  and x["quantity"] == "displacement" and x["junction_mask"] == "on"]
             if not q:
                 continue
-            rec = [x for x in q if (x["arm"], x["variant"], x["sigma_over_h"]) == REC_D]
-            best = min(q, key=lambda x: x["rms"])
+            best, rec = best_of(q, REC_D, "rms")
+            rec = [rec] if rec else []
             row = dict(quantity="displacement", bed=f"t1_{g}", h_um=h,
                        d4_rec_rms=rec[0]["rms"] if rec else np.nan,
                        d4_rec_bias=rec[0]["bias"] if rec else np.nan,
                        d4_rec_coverage=rec[0]["coverage"] if rec else np.nan,
                        d4_best_rms=best["rms"],
-                       d4_best_setting=setting(best))
+                       d4_best_setting=setting(best), d4_best_coverage=best["coverage"],
+                       n_placements=_nplace(best))
             for arm in ("l1local", "l1face", "smooth"):
                 row[f"d1_{arm}_rms"], row[f"d1_{arm}_bias"] = d1row(f"t1_{g}", h, arm)
             row["unit"] = "um"
@@ -647,17 +723,21 @@ def comparison(A, Bf, T, res_dir):
             q = [x for x in A if x["bed"] == bed and x["scale_um"] == R and x["h_um"] == h]
             if not q:
                 continue
-            rec = [x for x in q if (x["arm"], x["variant"], x["sigma_over_h"]) == REC_K]
-            best = min(q, key=lambda x: x["matched_rel_rms"])
+            best, rec = best_of(q, REC_K, "matched_rel_rms")
             row = dict(quantity="curvature (matched rel RMS)", bed=f"{bed} {R}", h_um=h,
-                       R_over_h=R / h, d4_rec_rms=rec[0]["matched_rel_rms"] if rec else np.nan,
-                       d4_rec_bias=rec[0]["matched_rel_bias"] if rec else np.nan,
+                       R_over_h=R / h, d4_rec_rms=rec["matched_rel_rms"] if rec else np.nan,
+                       d4_rec_bias=rec["matched_rel_bias"] if rec else np.nan,
+                       d4_rec_coverage=rec["coverage"] if rec else np.nan,
                        d4_best_rms=best["matched_rel_rms"],
-                       d4_best_setting=setting(best))
+                       d4_best_setting=setting(best), d4_best_coverage=best["coverage"],
+                       n_placements=_nplace(best),
+                       d4_floor_ok=bool(R / h >= 5))       # D4's own floor R/h >= 5
             for r in d3a:
                 if (r["bed"] == bed and float(r["scale_um"]) == R and float(r["h_um"]) == h
                         and r["arm"] == "off" and float(r["r_over_h"]) in (2.0, 3.0)):
-                    row[f"d3_off_r{float(r['r_over_h']):g}h_rms"] = float(r["matched_rel_rms"])
+                    rr = float(r["r_over_h"])
+                    row[f"d3_off_r{rr:g}h_rms"] = float(r["matched_rel_rms"])
+                    row[f"d3_off_r{rr:g}h_valid"] = bool(2 * rr * h <= R)   # N52: 2r <= R
             row["unit"] = "relative"
             out.append(row)
     for g in ("sphere", "cylinder", "tricrystal", "four_grains", "voronoi", "voronoi_driven"):
@@ -666,14 +746,15 @@ def comparison(A, Bf, T, res_dir):
                  and x["quantity"] == "curvature" and x["junction_mask"] == "on"]
             if not q:
                 continue
-            rec = [x for x in q if (x["arm"], x["variant"], x["sigma_over_h"]) == REC_K]
-            best = min(q, key=lambda x: x["rms"])
+            best, rec = best_of(q, REC_K, "rms")
+            rec = [rec] if rec else []
             row = dict(quantity="curvature (face RMS per um)", bed=f"t1_{g}", h_um=h,
                        d4_rec_rms=rec[0]["rms"] if rec else np.nan,
                        d4_rec_bias=rec[0]["bias"] if rec else np.nan,
                        d4_rec_coverage=rec[0]["coverage"] if rec else np.nan,
                        d4_best_rms=best["rms"],
-                       d4_best_setting=setting(best))
+                       d4_best_setting=setting(best), d4_best_coverage=best["coverage"],
+                       n_placements=_nplace(best))
             for r in d3t:
                 if (r["geometry"] == g and float(r["h_um"]) == h and r["arm"] == "off"
                         and float(r["r_over_h"]) in (2.0, 3.0)):
@@ -889,6 +970,7 @@ def main():
     J = J + junction_pool(J)
     sc = scaling(A, Bf)
     best = best_sigma(A, Bf, T)
+    rank = ranking(A)
     comp = comparison(A, Bf, T, res)
     write_csv(res / "d4_analytic.csv", A)
     write_csv(res / "d4_flows.csv", Bf)
@@ -896,6 +978,10 @@ def main():
     write_csv(res / "d4_junction.csv", J)
     write_csv(res / "d4_scaling.csv", sc)
     write_csv(res / "d4_best.csv", best)
+    write_csv(res / "d4_ranking.csv", rank)
+    for r in rank:
+        print(f"  rank {r['group']}: {r['rank']:2d} {setting(r):18s} QM {r['quad_mean']:.4f}"
+              f" worst {r['worst']:.4f} ({r['worst_bed']}) n={r['n_beds']}")
     write_csv(res / "d4_compare.csv", comp)
     plot(A, Bf, T, J, comp, res / "d4_study.png")
     gate = dict(
@@ -903,7 +989,8 @@ def main():
         sigma_over_h_displacement=list(SIG_B), band_half_width_vox=B,
         placements=args.placements, flow_seeds=fs, t1_placements=tp, n_boot=args.n_boot,
         rows=dict(analytic=len(A), flows=len(Bf), t1=len(T), junction=len(J),
-                  scaling=len(sc), best=len(best), compare=len(comp)),
+                  scaling=len(sc), best=len(best), ranking=len(rank),
+                  compare=len(comp)),
         recommended_curvature=dict(zip(("arm", "variant", "sigma_over_h"), REC_K)),
         recommended_displacement=dict(zip(("arm", "variant", "sigma_over_h"), REC_D)),
         scored_over=["R/h", "v dt/h (lag, bed)", "sigma/h"],

@@ -26,10 +26,14 @@ d = x_1 - x_0 (positive when p grows, D-N23); the level-set velocity -(d phi/dt)
 of the plan written as a finite difference in the reinitialised field.
 
 Face means are narrow-band integrals: each voxel within |x| < B of the zero level (x at the
-mid-time for displacements) carries the weight w = cos^2(pi x / (2 B)); by the coarea formula
-sum w h^3 / (B h) is the face area and sum w q / sum w the area-weighted mean of q. With 2 B an
-integer number of voxels the sum over a lattice is exact for a plane at any offset (the
-window's Fourier transform vanishes at the lattice frequencies).
+mid-time for displacements) carries the weight w = cos^2(pi x / (2 B)) |grad x|; by the coarea
+formula (integral of g(x) |grad x| dV = integral of g(s) area(s) ds) sum w h^3 / (B h) is the
+face area and sum w q / sum w the area-weighted mean of q. The factor |grad x| matters for the
+`sd` arm, whose distance grows with slope about 0.9 near a voxelized surface (without it the
+area is 5 to 11% high); for `ind` the erfinv distance has slope close to 1. With 2 B an integer
+number of voxels the lattice sum of the window is exact for an axis-aligned plane at any offset
+(the window's Fourier transform vanishes at the lattice frequencies); for planes at rational
+tilts it varies by about +-0.7% with the offset.
 
 Junctions and walls: a voxel's junction distance is its raw distance (voxels) to the nearest
 third grain, its wall distance the distance to the edge of the grid; both are returned so the
@@ -275,7 +279,7 @@ class BandPoints:
     points: np.ndarray        # (N, 3) mm, voxel centres
     pair: np.ndarray          # (N, 2) grain ids, i < j
     x: np.ndarray             # (N,) voxels, positive in i
-    w: np.ndarray             # (N,) band weight
+    w: np.ndarray             # (N,) band weight, window(x) |grad x| (coarea)
     kappa: np.ndarray         # (N,) 1/mm, D-N23
     kappa_c: np.ndarray       # (N,) 1/mm, at the zero level with the smoothing shift undone
                               # (face_kk2 per face, smoothing_correction per point)
@@ -378,11 +382,12 @@ def curvature_points(gf: GrainFields, pf: PairField, band: np.ndarray, gvec, Hm,
     h = gf.h
     x = pf.x[band].astype(float)
     kappa, k0, kk0, normal = curvature_from_derivatives(gvec, Hm, offset=-x * h)
+    gx = np.linalg.norm(grad_x_from_phi(gf, pf, band, gvec), axis=1)    # coarea factor
     zyx = np.stack(np.unravel_index(band, gf.shape), 1)
     bp = BandPoints(idx=band, points=gf.origin + h * zyx,
                     pair=np.stack([gf.grains[pf.p[band]], gf.grains[pf.q[band]]],
                                   1).astype(np.int64),
-                    x=x, w=window(x, B), kappa=kappa, kappa_c=np.full(len(band), np.nan),
+                    x=x, w=window(x, B) * np.nan_to_num(gx), kappa=kappa, kappa_c=np.full(len(band), np.nan),
                     normal=normal, dist_j=pf.dist_j[band].astype(float),
                     dist_wall=wall_distance(gf.shape, band),
                     h=h, sigma_vox=gf.sigma_vox, B=B, arm=gf.arm)
@@ -408,7 +413,7 @@ class BandDisplacement:
     points: np.ndarray
     pair: np.ndarray          # (N, 2) i < j
     x_mid: np.ndarray         # voxels
-    w: np.ndarray
+    w: np.ndarray             # window(x_mid) |grad x_mid| (coarea)
     d: np.ndarray             # (N,) mm, positive when i grows (normalised)
     d_raw: np.ndarray         # (N,) mm, not normalised
     d_corr: np.ndarray        # (N,) mm, normalised and smoothing shift removed (or NaN)
@@ -475,7 +480,7 @@ def displacement_points(g0: GrainFields, pf0: PairField, gv0, H0, g1: GrainField
     return BandDisplacement(
         idx=band, points=g0.origin + h * zyx,
         pair=np.stack([g0.grains[pf0.p[band]], g0.grains[pf0.q[band]]], 1).astype(np.int64),
-        x_mid=xm, w=window(xm, B), d=dn * h, d_raw=raw * h, d_corr=dc,
+        x_mid=xm, w=window(xm, B) * np.nan_to_num(gm), d=dn * h, d_raw=raw * h, d_corr=dc,
         dist_j=np.minimum(pf0.dist_j[band], pf1.dist_j[band]).astype(float),
         dist_wall=wall_distance(g0.shape, band), n_saturated=sat, h=h,
         sigma_vox=g0.sigma_vox, B=B, arm=g0.arm)

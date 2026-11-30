@@ -90,3 +90,11 @@ def test_three_grains_junction_mask():
     assert np.all(bp.dist_j[m] >= 3 * 1.5 + 1.5)
     assert (~m).sum() > 0 and m.sum() > 0
     assert np.nanmax(np.abs(bp.kappa[m])) < 1e-3 / UM       # flat faces away from the line
+
+
+@pytest.mark.parametrize("arm", d4.ARMS)
+def test_band_area_coarea(arm):
+    # the band weight carries |grad x| (coarea): without it the sd arm's area is ~10% high
+    _, vol = _sphere()
+    bp = d4.band_curvature(d4.grain_fields(vol.labels, vol.spacing, vol.origin, 1.0, arm))
+    assert bp.area_weight().sum() == pytest.approx(4 * np.pi * (40 * UM) ** 2, rel=0.01)
