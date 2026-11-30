@@ -1,7 +1,7 @@
 # D3 findings: integral-invariant curvature
 
 Branch `feature/boundary-motion-d3`. Gate: every clause of the PLAN.md D3 judging rule passes.
-Decisions D-20261130-N47 to N50.
+Decisions D-20261130-N47 to N50, and N52 (best-r validity after review).
 
 ![D3 error study](results/d3_study.png)
 
@@ -11,14 +11,14 @@ voxel law c_vox (h/r)^2. Bottom row: per-point noise on the R = 80 um sphere wit
 8 (h / sqrt 24) / r^2; truncation bias of the exact surface against r/R; face RMS on the T1
 geometries at h = 2 um.
 
-Reproduce (about 150 s for the study and 60 s for the T1 bed, at most 3 threads):
+Reproduce (about 150 to 170 s for the study and 60 s for the T1 bed, at most 3 threads):
 
 ```bash
 uv run --group dev python -W ignore scripts/boundary_motion/t1/run_t1.py --out runs/t1 \
     --only sphere,cylinder,tricrystal,four_grains,voronoi --results runs/t1/results
 uv run --group dev python -W ignore scripts/boundary_motion/d3/run_d3.py --out runs/d3 \
     --t1 runs/t1                      # --results <dir> to write elsewhere
-uv run --group dev pytest -q tests    # 78 tests
+uv run --group dev pytest -q tests    # 86 tests on the track branch
 ```
 
 Two runs give byte-identical CSV, JSON and PNG files.
@@ -74,18 +74,18 @@ means radius over h; for the torus R is the tube radius. Errors are scored two w
 | face curvature error (bias, RMS, relative, 95% intervals) over R/h and r/h | `d3_analytic.csv`: 12 beds x 2 h x 6 r x 3 arms, 4 placements; `d3_t1.csv`: 5 geometries x 2 h, 3 placements x 2 states | yes |
 | measured scaling against the analytic expectation | table below (`d3_scaling.csv`, `d3_bias_model.csv`, `d3_truncation.csv`) | yes |
 | best r per R/h named | table below (`d3_best_r.csv`) | yes |
-| under 30 minutes | study 150 s plus T1 bed 60 s | yes |
+| under 30 minutes | study 150 to 170 s plus T1 bed 60 s | yes |
 
 ## Error terms: measured against expected
 
 | term | expectation | measured |
 |---|---|---|
 | truncation bias (exact surface) | O(r^2), 0 for a sphere | sphere below 2e-4 (quadrature level) up to r = R; cylinder +0.021 (r/R)^2 relative, abs(kappa) high; torus c_tr 0.015 |
-| plain voxel bias | mean offset of the points, which is O(h^2 kappa), gives 8 delta / r^2, so a relative bias c (h/r)^2 | c_vox: sphere +0.116, tilted cylinder +0.123, torus +0.146; fit residual 0.0016 to 0.003. Slope against r: -1.69 to -1.91 (expected -2). Slope against h at fixed r: 1.61 to 1.96 (expected 2) |
+| plain voxel bias | mean offset of the points, which is O(h^2 kappa), gives 8 delta / r^2, so a relative bias c (h/r)^2 | c_vox: sphere +0.116, tilted cylinder +0.123, torus +0.146; fit residual 0.0016 to 0.003. Slope against r: -1.69 to -1.91 on the sphere, -0.75 to -1.75 on the tilted cylinder (expected -2). Slope against h at fixed r: 1.61 to 1.96 on the sphere, 1.09 to 2.29 on the tilted cylinder (expected 2). The cylinder's matched bias still contains truncation, which bends its slopes |
 | box-axis cylinder | none clean (2D digitisation) | c_vox -0.033, residual 0.012, as large as the bias itself |
 | off arm bias | truncation times about 5 (t(r) and t(2 r) combined), no voxel term | after removing truncation: sphere 5.8e-4, tilted cylinder 3.5e-4, torus 1.0e-3 relative RMS |
-| plain per-point noise | 8 sigma_delta / r^2 with sigma_delta = h / sqrt 24 (isotropic normals), so h / r^2 | slope against r: -1.94 to -2.05 (sphere), -1.77 to -1.83 (cylinders). Slope against h: 0.88 to 0.98. Magnitude within 10% of the formula (panel d) |
-| off per-point noise | offset removed; the staircase residual in the ball is about h^2 r, so h^2 / r^3 | slope against r: -2.60 to -2.97 (sphere), -2.37 to -2.47 (cylinder). Slope against h: 1.76 to 1.92 (sphere), 1.27 to 1.43 (cylinder) |
+| plain per-point noise | 8 sigma_delta / r^2 with sigma_delta = h / sqrt 24 (isotropic normals), so h / r^2 | slope against r: -1.94 to -2.05 (sphere), -1.96 to -2.0 (tilted cylinder), -1.77 to -1.83 (box-axis cylinder). Slope against h: 0.88 to 0.98. Magnitude within 10% of the formula (panel d) |
+| off per-point noise | offset removed; the staircase residual in the ball is about h^2 r, so h^2 / r^3 | slope against r: -2.60 to -2.97 (sphere), -2.85 to -3.04 (tilted cylinder), -2.37 to -2.47 (box-axis cylinder). Slope against h: 1.76 to 1.92 (sphere), 2.02 (tilted cylinder), 1.27 to 1.43 (box-axis cylinder) |
 | face-level noise (spread over placements) | if patches of area pi r^2 were independent: sigma_p sqrt(pi r^2 / A) | 1e-6 to 2e-4 per um, about 100 times below that model. The point offsets cancel over a face, so on single faces the error is bias, not noise |
 
 The plain arm therefore trades a voxel bias c_vox (h/r)^2 against truncation c_tr (r/R)^2.
@@ -93,7 +93,9 @@ Its optimum is r* = (c_vox/c_tr)^(1/4) sqrt(h R), which is about 1.5 sqrt(h R) (
 1.55, torus 1.75). The off arm removes the voxel term. A sphere has no truncation term, so for a
 sphere plain improves monotonically up to the largest r tested.
 
-## Face error by bed (matched; abs(kappa)-relative RMS; 95% intervals in the CSV)
+## Face error by bed (matched; abs(kappa)-relative RMS)
+
+The CSV holds 95% intervals for the evaluator columns only, not for these matched values.
 
 | bed | R/h | plain r = 3 h | plain r = 8 h | off r = 2 h | off r = 3 h | off r = 4 h |
 |---|---|---|---|---|---|---|
@@ -137,9 +139,11 @@ each R/h (both spacings pooled).
 | 20 | sphere and tilted cylinder 40 and 80 | off, 3 h | 0.19% |
 | 40 | sphere and tilted cylinder 80 (h 2) | off, 3 h | 0.073% |
 
-Rule (D-N50): use the off arm with r = 2 h for R/h of about 8 to 10, and r = 3 h from R/h of
-about 16 upward. Below R/h = 5 no arm is reliable. There, rich at 3 to 4 h wins only because
-its errors cancel (rich amplifies the voxel bias by 1.25 and removes truncation). With the plain
+Rule (D-N50, D-N52): use the off arm with r = 2 h for R/h of about 8 to 10, and r = 3 h from
+R/h of about 16 upward. Below R/h = 5 no arm is reliable. The rows for R/h 2.5, 4 and 5 are
+flukes outside the expansion's range: rich at 3 to 4 h uses a 2 r ball at or beyond R (torus
+tube 16 at h 4: 2 r = 32 um; its 0.34% sits between 2.4% at 3 h and 4.5% at 2 h), so they
+should not be read as a recommendation; only balls with 2 r <= R are valid (D-N52). With the plain
 arm, use r near 1.5 sqrt(h R), capped at about R/2.
 
 ## T1 geometries (`d3_t1.csv`; evaluator over faces x 2 states x 3 placements)
