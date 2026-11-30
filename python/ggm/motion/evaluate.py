@@ -176,13 +176,12 @@ def _match_faces(truth: GroundTruthState, est: EstimatorOutput):
 
 
 def _truth_surface_distance(truth: GroundTruthState, pts: np.ndarray) -> np.ndarray:
-    """Exact for analytic shapes; otherwise distance to the fine mesh."""
-    a = truth.analytic or {}
-    if a.get("type") == "sphere":
-        return np.abs(np.linalg.norm(pts - np.asarray(a["center"]), axis=1) - a["radius"])
-    if a.get("type") == "plane":
-        n = np.asarray(a["normal"], float)
-        return np.abs((pts - np.asarray(a["point"])) @ (n / np.linalg.norm(n)))
+    """Exact for analytic shapes (ggm.motion.analytic.surface_distance); otherwise distance
+    to the fine mesh."""
+    from .analytic import surface_distance
+    d = surface_distance(truth.analytic, pts) if truth.analytic else None
+    if d is not None:
+        return d
     if len(truth.mesh.triangles):
         return distance_to_mesh(pts, truth.mesh.vertices, truth.mesh.triangles)
     raise ValueError("truth has no mesh and no analytic surface")
