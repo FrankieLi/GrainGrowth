@@ -9,7 +9,9 @@ grain i. Net signed displacement of face (i, j), i < j, normal from i to j:
 `area="naive"` counts voxel faces shared by i and j (mean of A and B), the I0 reference.
 For a randomly oriented surface the expected count is 3/2 of the true area (the mean of
 |n_z| + |n_y| + |n_x| over the sphere), so the naive form underestimates |d| by a third at
-every spacing. `area="crofton"` divides the count by that factor, a stand-in for D2.
+every spacing. `area="crofton"` divides the count by that factor, a stand-in for D2. The
+factor is exact only for isotropic normals (spheres, random networks): on an axis-aligned
+plane it overstates |d| by 1.5x, so T0 planar beds must use the naive count or a real D2.
 """
 from __future__ import annotations
 

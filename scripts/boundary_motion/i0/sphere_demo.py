@@ -104,6 +104,7 @@ def main() -> None:
     (res_dir / "i0_gate.json").write_text(json.dumps(gate, indent=1) + "\n")
     _plot(summary, res_dir / "i0_sphere.png")
     print(json.dumps(gate, indent=1))
+    print(f"runtime {runtime:.1f} s")  # kept out of committed files so reruns reproduce them
 
 
 def _row(res, h, name):
@@ -117,8 +118,7 @@ def _row(res, h, name):
                 spread_um=round(float(np.sqrt(max(fd["rms_um"] ** 2 - fd["bias_um"] ** 2, 0))), 5),
                 surface_mean_um=round(res["surface"]["mean_um"], 4) if res.get("surface") else "",
                 surface_p95_um=round(res["surface"]["p95_um"], 4) if res.get("surface") else "",
-                noise_floor_um=round(res["noise_floor_um"], 5) if res["noise_floor_um"] is not None else "",
-                wall_s_max=round(res["cost"]["wall_s_max"], 3))
+                noise_floor_um=round(res["noise_floor_um"], 5) if res["noise_floor_um"] is not None else "")
 
 
 def _gate(summary, runtime):
@@ -137,7 +137,6 @@ def _gate(summary, runtime):
         "amended_b_naive_spread_falls": n2["spread_um"] < n4["spread_um"],
         "amended_c_crofton_rms_h2_lt_h4_ci_disjoint": c2["rms_hi"] < c4["rms_lo"],
         "crofton_rms_um": [c4["rms_um"], c2["rms_um"]],
-        "runtime_s": round(runtime, 1),
         "runtime_under_120s": runtime < 120,
     }
     out = {k: (bool(v) if isinstance(v, (bool, np.bool_)) else v) for k, v in out.items()}

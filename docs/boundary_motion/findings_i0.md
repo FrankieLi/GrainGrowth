@@ -59,8 +59,8 @@ Junctions fit the format cleanly (polylines with offsets), so the stop rule was 
 
 `ggm.orient.cubic_symmetry_quats` returns wrong quaternions for 3 of the 24 cubic rotations
 (the 180-degree rotations about [0,1,1]-type axes with mixed signs), so
-`misorientation_deg` reports angles up to 80 degrees for random pairs, above the cubic
-maximum of 62.8. The motion package builds its own group (D-20261130-N22). The production
+`misorientation_deg` reports angles above the cubic maximum of 62.8 degrees (up to about
+86 for random pairs). The motion package builds its own group (D-20261130-N22). The production
 voxelizer uses `misorientation_deg` with a 0.5-degree threshold; whether this split any
 Anneal0 grains is untested and is a separate follow-up, since fixing it changes the
 reference volume.

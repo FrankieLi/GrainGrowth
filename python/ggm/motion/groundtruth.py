@@ -30,7 +30,8 @@ class FaceTable:
     displacement: np.ndarray               # (Nf,) mean normal displacement since prev state, mm
     M: np.ndarray                          # (Nf,) mobility (mm^4/(J time) or model units)
     gamma: np.ndarray                      # (Nf,) energy (J/mm^2 or model units)
-    cls: np.ndarray                        # (Nf,) int property class index, -1 = background
+    cls: np.ndarray                        # (Nf,) int: index into property_model classes, with
+                                           # len(classes) = background; -1 = no class assigned
     plane: np.ndarray                      # (Nf, 3) mean unit normal (i -> j), NaN if undefined
 
     @staticmethod

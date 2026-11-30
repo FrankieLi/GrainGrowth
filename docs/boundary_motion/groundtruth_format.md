@@ -44,7 +44,7 @@ an unused one has zero rows, so readers never test for keys.
 | `faces/curvature` | (Nf,) | area-weighted mean kappa, 1/mm |
 | `faces/displacement` | (Nf,) | mean normal displacement since `prev_state`, mm (NaN for a first state). The evaluator scores against this |
 | `faces/M`, `faces/gamma` | (Nf,) | assigned mobility and energy (NaN when velocities are prescribed) |
-| `faces/cls` | (Nf,) int | property class index, -1 when none |
+| `faces/cls` | (Nf,) int | index into the property model's `classes`, `len(classes)` = background (as `PropertyModel.classify` returns); -1 when no class was assigned (prescribed velocities) |
 | `faces/plane` | (Nf, 3) | mean unit normal (i to j) in the sample frame, NaN where undefined |
 | `mesh/vertices`, `mesh/triangles` | (V, 3), (T, 3) | fine boundary mesh (patches), 10 to 20 times finer than h |
 | `mesh/tri_face` | (T,) int | row of `faces` each triangle belongs to |
