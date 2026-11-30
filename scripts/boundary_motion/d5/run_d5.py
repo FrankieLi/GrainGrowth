@@ -13,7 +13,9 @@ Beds (regenerate first, into this worktree's runs/):
     uv run --group dev python -W ignore scripts/boundary_motion/t1v/run_t1v.py --out runs/t1v \
         --only driven --jobs 1 --results runs/t1v/results
     uv run --group dev python -W ignore scripts/boundary_motion/d5/run_d5.py --out runs/d5 \
-        --parts A ; (then --parts B, --parts C, then --parts none to write the results)
+        --parts A        (then --parts B; --parts C --geoms sphere,cylinder,tricrystal;
+                          --parts C --geoms four_grains,voronoi,voronoi_driven; and
+                          --parts none to write the results from runs/d5/part_*.json)
 
 Parts:
   A. Curvature on D4's static analytic shapes (sphere 10-80 um, tilted cylinder 20-80 um,
@@ -561,6 +563,8 @@ def main():
     ap.add_argument("--n-boot", type=int, default=500)
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--parts", default="A,B,C", help="A,B,C or none (analysis only)")
+    ap.add_argument("--geoms", default=",".join(R4.T1_GEOMS),
+                    help="T1 geometries for part C (split C into runs under 15 minutes)")
     ap.add_argument("--results", default=str(REPO / "docs/boundary_motion/results"))
     args = ap.parse_args()
     out = Path(args.out)
@@ -572,7 +576,7 @@ def main():
     tp = dict(zip(SPACINGS, map(int, args.t1_placements.split(","))))
     tasks = []
     if "C" in parts:
-        for g in R4.T1_GEOMS:
+        for g in args.geoms.split(","):
             st = R4.load_t1(args.t1, args.t1v, g)
             for h in SPACINGS:
                 tasks.append(("C", (g, st, h, tp[h], args.n_boot)))
@@ -594,15 +598,16 @@ def main():
             blob = dict(rows=[r for g in mine for r in g[part]],
                         faces=[r for g in mine for r in g["faces"]],
                         cost=[r for g in mine for r in g["cost"]])
-            (out / f"part_{part}.json").write_text(json.dumps(blob, default=float))
+            tag = part if part != "C" else "C_" + args.geoms.replace(",", "+")
+            (out / f"part_{tag}.json").write_text(json.dumps(blob, default=float))
         print(f"compute {time.time() - t_start:.0f} s", flush=True)
-    P = {p: json.loads((out / f"part_{p}.json").read_text()) for p in "ABC"
-         if (out / f"part_{p}.json").exists()}
+    P = {f.stem[5:]: json.loads(f.read_text()) for f in sorted(out.glob("part_*.json"))}
     A = P.get("A", {}).get("rows", [])
     Bf = P.get("B", {}).get("rows", [])
-    T = P.get("C", {}).get("rows", [])
-    F = [r for p in P.values() for r in p["faces"]]
-    cost = [r for p in P.values() for r in p["cost"]]
+    T = [r for g in R4.T1_GEOMS for k, v in P.items() if k.startswith("C")
+         for r in v["rows"] if r["geometry"] == g]
+    F = [r for k in sorted(P) for r in P[k]["faces"]]
+    cost = [r for k in sorted(P) for r in P[k]["cost"]]
     cal, lam = calibration(F)
     R4.write_csv(res / "d5_analytic.csv", A)
     R4.write_csv(res / "d5_flows.csv", Bf)

@@ -528,9 +528,16 @@ def _fit_on(labels, origin, h, fr, pair, prm: D5Params, td: ThirdDistance | None
             keep = np.ones(len(y), bool)
             gm = None
             if mask_on:
-                keep = td(foot(U)) >= jm
                 G, _ = _ugrid(rho)
-                gm = td(foot(G)) >= jm
+                FG = foot(G)
+                # exact shortcut: when even the farthest foot point is jm clear of every
+                # third label, nothing is masked and the tree queries are skipped
+                FU = foot(U)
+                far = np.sqrt(max(((FG - fr.centre) ** 2).sum(1).max(),
+                                  ((FU - fr.centre) ** 2).sum(1).max()))
+                if td(fr.centre[None])[0] - far < jm:
+                    keep = td(FU) >= jm
+                    gm = td(FG) >= jm
             third = y < 0
             n_band = len(y)
             if mask_on:
