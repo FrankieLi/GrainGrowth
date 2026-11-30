@@ -41,10 +41,15 @@ triangles):
 | T1 Voronoi | 1.87-1.88 um | 124-155 |
 | T1v driven Voronoi | 1.96-1.99 um | 166-211 |
 
-With no fiducial, every arm that reads translation from the grains absorbs this rigid part
-(R2, R4 and R5 all sit at 1.6-2.4 um). This is a property of these beds, not a fault of the
-arms: there are 4-9 grains and 6-25 faces, the walls pull the faces, and the motion is far
-from isotropic.
+Every arm that reads translation from the grains absorbs this rigid part (R2, R4 and R5 all
+sit at 1.6-2.4 um): grain-only registration is ill-posed on these beds (4-9 grains, 6-25 faces,
+walls pulling the faces, motion far from isotropic). Review checked that dropping triangles
+within 16-48 um of the walls leaves it (1.69-1.87 um on the Voronoi, 1.35-1.37 um on the four
+grains). The exact floor for R4 and R5 is the rigid part of the *measured* displacement field
+at exact registration (the "exact" check rows): R5's centroid error matches it draw by draw to
+0.02 um; it is the truth-field part plus a mesh-error rigid part of up to +-0.4 um. The box beds
+do show their walls (5-11% unlabelled voxels), so a plane-exterior arm like R3 would probably
+recover their translation; that was not tried.
 
 The saddle constrains its in-plane freedoms only through its curvature (R2 drifts to 4 deg
 and 9 um). It has 2 grains, so R5's lattice noise reaches 0.12 deg.
@@ -158,7 +163,9 @@ After each arm, on cyl_anneal0:
 | flagged | 6/8 | 6/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 
 The check is not independent of R4 and R5, whose least squares remove the rigid part by
-construction (R4 is flagged in 2 of 40 tasks overall).
+construction (R4 is flagged in 2 of 40 tasks overall). The deliberate residual is a pure shift,
+but the gate uses the 6-freedom chi2; the 3-freedom (translation) chi2 is computed in
+`run_r4.py` but not reported, and would have more power.
 
 ## Criterion for the continuous arms (N94)
 
@@ -248,7 +255,7 @@ Code:
 ## Open items
 
 - Frankie to rule on G-reg (N95). Should recovery be judged against the realised rigid part of
-  the motion (the truth-field floor), or on many-grain isotropic beds only? As written it
+  the measured field at exact registration (per draw), or on many-grain isotropic beds only? As written it
   cannot pass on 4-9-grain box networks for any arm without a fiducial.
 - The 0.5 um check level is below the floor on beds of this size. Test it on a bed of Anneal0
   size, or on Anneal0 itself under E0/E1, where the predicted standard error is 0.06 um.
