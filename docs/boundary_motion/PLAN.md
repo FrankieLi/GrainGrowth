@@ -46,3 +46,79 @@ All tests pass. Runtime of the whole demo under 2 minutes.
 
 **Stop rule.** If the format cannot hold junction data cleanly, ship faces and grains and
 record junctions as an open item rather than stall.
+
+## T0: analytic bed
+
+**Goal.** Closed-form shapes and flows written as groundtruth states, with every recorded
+quantity checked independently, so later estimator steps can score against exact answers.
+
+**Deliverables** (`python/ggm/motion/analytic.py` extended, new `python/ggm/motion/t0.py`
+and `meshgeom.py`, scripts in `scripts/boundary_motion/t0/`, tests in `tests/motion/`):
+
+1. Shapes (static): sphere, cylinder, inclined plane, torus, saddle (hyperbolic paraboloid),
+   each with an inside test, the exact normal and kappa (= k1 + k2, sign convention D-N23) on
+   the surface, exact distance where a closed form exists, a fine mesh (10 to 20 times finer
+   than h = 4 um) carrying per-triangle kappa, and closed-form area and volume where they exist.
+2. Flows (exact time evolution): shrinking sphere R^2 = R0^2 - 4 M gamma t, shrinking
+   cylinder R^2 = R0^2 - 2 M gamma t, translating inclined plane (constant c; c = 0 is the
+   zero-motion bed). States at experiment-like intervals with v dt / h near 1, each carrying
+   face and patch displacement since the previous state.
+3. Bed writer: one directory per shape or flow under `runs/t0/`, 32^3 to 64^3 voxels at 4 um.
+4. Evaluator support for the new analytic types (exact surface distance), without changing
+   evaluator behaviour for existing types.
+
+**Judging rule (done when).** (G1) fine-mesh area and, for closed shapes, volume within 0.1%
+of the closed form; (G2) discrete cotangent mean curvature on the fine mesh agrees with the
+recorded kappa, area-weighted relative RMS at most 1% (saddle: RMS over max |kappa|), same
+sign wherever |kappa| exceeds 5% of its scale; (G3) kinematic consistency: surface points
+moved by v n delta lie on the state at t + delta with a residual that falls at least first
+order in delta and is below 1% of |v| delta at delta = interval/100; (G4) radius recovered
+from voxel volume at h = 4 um within 1% for sphere, cylinder and torus over 8 random
+placements; (G5) voxel volume error falls at least first order over h = 4, 2, 1 um; (G6)
+the whole bed, its checks and a D1 plus evaluator pass over the flows run in under a minute.
+The G-sim junction-angle clause does not apply (no junctions; T1v covers it).
+
+**Budget.** 2 hours of runs; implementer Opus. **Stop rule.** If the saddle or torus mesh
+cannot meet G2 at a mesh size that runs in seconds, ship the other shapes and log it.
+
+## T1: prescribed-velocity front tracker
+
+**Goal.** An explicit triangulated boundary network of 2 to 10 grains whose faces move along
+their normals at assigned velocities, with triple lines and quadruple points moving with their
+faces and no topology changes (D-N9), writing groundtruth in the I0 format.
+
+**Deliverables** (new `python/ggm/motion/fronttrack/` package, scripts in
+`scripts/boundary_motion/t1/`, tests in `tests/motion/test_fronttrack*.py`):
+
+1. Network data structure: vertices, triangles tagged by face (grain pair), triple-line and
+   quadruple-point vertices, built from the five geometries of the plan: sphere in a matrix;
+   cylinder with a constant extra driving force; translating tricrystal (grim-reaper
+   travelling wave extruded to 3D, 120-degree triple lines); four grains around one quadruple
+   point; Voronoi cluster of 8 to 10 grains with random per-face velocities.
+2. Velocity laws per face: constant, spatially varying, and M gamma kappa + c (K4).
+3. Time stepping far below the snapshot interval, with remeshing that keeps triangle quality
+   but never changes topology; junction vertices move consistently with all their faces.
+4. Groundtruth output per snapshot: faces (area, mean v, kappa, displacement since previous
+   state), mesh with per-triangle values, junction polylines and quadruple points with
+   velocities, grain volumes and rates, and fine labels next to the mesh so the virtual
+   experiment can voxelize it (D-N24).
+
+**Judging rule (done when).** Each of the five geometries runs (setup, evolution over at least
+5 snapshots, groundtruth writing) in under a minute on the Mac; every state passes
+`GroundTruthState.validate` and reloads; fine-label grain volumes agree with mesh volumes
+within 1%; the sphere case matches R^2 = R0^2 - 4 M gamma t within 1% in radius; the snapshots
+voxelize through the virtual experiment at h = 4 um and pass through D1 and the evaluator.
+Full verification (convergence, junction angles, MacPherson-Srolovitz) is T1v.
+
+**Budget.** 2 hours of runs; implementer Fable 5.2 (complex step, D-N18 and D-N26).
+**Stop rule.** If the Voronoi cluster cannot run without topology changes, ship the other four
+geometries and log it.
+
+## O1: cubic symmetry fix (side task from D-N22)
+
+**Goal.** Fix `ggm.orient.cubic_symmetry_quats` and measure whether the bug changed the Anneal0
+segmentation and the mesh gate results. **Judging rule.** Test proves the group is closed and
+misorientations never exceed 62.8 degrees; Anneal0 re-voxelized with the fix is compared with
+`data/anneal0_4um.npz` (grain count, split and merged grains, changed and boundary voxels).
+Identical labels: merge. Any change: rerun the MR4 and MR6 gates on the new volume and report
+to the owner before merging.
