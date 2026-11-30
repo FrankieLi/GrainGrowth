@@ -98,11 +98,16 @@ def _snapshot(net, index, t, X, tri_disp, face_disp, face_swept, vol, dt, steps)
 
 def run(net: Network, times, *, cfl_curv: float = 0.2, cfl_adv: float = 0.1,
         min_substeps: int = 20, smooth_lam: float = 0.4, smooth_iters: int = 4,
-        max_steps: int = 200000) -> list[Snapshot]:
+        smooth_per_interval: float | None = 20.0, max_steps: int = 200000) -> list[Snapshot]:
     """Evolve `net` (its X is updated in place) and return a Snapshot at each time in `times`.
 
     Step size: the smallest of cfl_curv * a^2 / max(M gamma) (a = smallest triangle
     altitude; explicit curvature flow), cfl_adv * a / max |u|, and interval / min_substeps.
+
+    Tangential relaxation acts per unit of time, not per step: a step of length dt applies
+    `smooth_lam * min(1, dt * smooth_per_interval / interval)`, so the mesh a run ends on
+    does not depend on how many steps it took and the time-step error can be told apart
+    from the mesh error (T1v). `smooth_per_interval=None` relaxes fully at every step.
     """
     times = np.asarray(times, float)
     T, F = len(net.tris), len(net.pairs)
@@ -138,7 +143,9 @@ def run(net: Network, times, *, cfl_curv: float = 0.2, cfl_adv: float = 0.1,
             face_disp += dt * _face_sum(net, gm.area * tv) / _face_sum(net, gm.area)
             Xn = X + dt * U2
             if smooth_iters:
-                Xn = net.smooth(Xn, smooth_lam, smooth_iters, gm.nc[net.plain_c])
+                th = 1.0 if smooth_per_interval is None else min(
+                    1.0, dt * smooth_per_interval / (t_end - t0))
+                Xn = net.smooth(Xn, smooth_lam * th, smooth_iters, gm.nc[net.plain_c])
             gn = net.geometry(Xn)
             ph = 0.5 * (X + Xn)[net.tris]
             nh = 0.5 * cross(ph[:, 1] - ph[:, 0], ph[:, 2] - ph[:, 0])
