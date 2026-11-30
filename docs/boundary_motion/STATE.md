@@ -19,7 +19,12 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Position (2026-11-30, 09:00 UTC)
 
-- Merged and pushed: I0, T0, T1, O1, T1v, D1, D3 (track head 92758e7 before this batch).
+- Merged and pushed: I0, T0, T1, O1, T1v, D1, D3, D4, R1.
+- R1: D3 beats Monge curvature on every curved bin; closest-point mesh differencing is 4% short
+  (D1 beats it at h 4); the post-hoc ray arm ties D1 at h 4 and wins at h 2. Mesher drops small
+  enclosed grains with --init image; centroid fallback (N70).
+- D4: level-set curvature 0.18% for R/h >= 5 (best on tori and tilted cylinders; D3 at 3 h
+  wins on spheres); displacement best at h 2 except sub-voxel networks.
 - T1v: tracker verified (closed forms 2.9e-4, angles 0.9 deg, MacPherson-Srolovitz 0.13%,
   first order in time and mesh); driven Voronoi cluster (independent speeds) runs clean.
 - D1: swept volume, l1local area best pooled (0.07 um RMS at h 4, 0.035 at h 2); l1face best
@@ -32,14 +37,13 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- R1 (mesh baseline, head-to-head with D1/D3), D4 (level set), T2 (threshold dynamics) in
-  worktrees gg-bm-r1, gg-bm-d4, gg-bm-t2. Subagents cannot write .md files here: they return
-  findings text and the loop commits it.
+- T2 (gg-bm-t2), R2 (gg-bm-r2), R3 (gg-bm-r3). Subagents return findings text; the loop
+  commits it.
 
 ## Next action
 
-1. Review and merge R1, D4, T2 as they report.
-2. Then R2 (trade-off sweep), R3 (junctions), D5 (band fit); after T2: M1, D6, R4.
+1. Review and merge T2, R2, R3 as they report.
+2. Then D5 (band fit), S1 (phase-2 synthesis); after T2: M1, D6, R4.
 
 ## Waiting on the owner
 
