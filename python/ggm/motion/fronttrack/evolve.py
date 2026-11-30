@@ -98,11 +98,18 @@ def _snapshot(net, index, t, X, tri_disp, face_disp, face_swept, vol, dt, steps)
 
 def run(net: Network, times, *, cfl_curv: float = 0.2, cfl_adv: float = 0.1,
         min_substeps: int = 20, smooth_lam: float = 0.4, smooth_iters: int = 4,
-        max_steps: int = 200000) -> list[Snapshot]:
+        relax_ref: tuple | None = (0.2, 0.1, 20), max_steps: int = 200000) -> list[Snapshot]:
     """Evolve `net` (its X is updated in place) and return a Snapshot at each time in `times`.
 
     Step size: the smallest of cfl_curv * a^2 / max(M gamma) (a = smallest triangle
     altitude; explicit curvature flow), cfl_adv * a / max |u|, and interval / min_substeps.
+
+    Tangential relaxation acts per unit of time, not per step: a step of length dt applies
+    `smooth_lam * min(1, dt / dt_ref)`, dt_ref being the step the controls `relax_ref`
+    (cfl_curv, cfl_adv, min_substeps; the defaults) would take at that moment. A run with
+    the default controls relaxes fully at every step; a run with smaller steps relaxes the
+    same amount per unit of time, so the mesh does not depend on the number of steps and
+    the results converge in the time step (T1v). `relax_ref=None` relaxes fully always.
     """
     times = np.asarray(times, float)
     T, F = len(net.tris), len(net.pairs)
@@ -129,7 +136,15 @@ def run(net: Network, times, *, cfl_curv: float = 0.2, cfl_adv: float = 0.1,
             umax = float(np.sqrt((U1 ** 2).sum(1).max()))
             if umax > 0:
                 dt = min(dt, cfl_adv * a / umax)
-            dt = min(dt, t_end - t)
+            dt = min(dt, t_end - t)       # clamp first: a short last step relaxes less
+            th = 1.0
+            if relax_ref is not None:
+                ref = (t_end - t0) / relax_ref[2]
+                if kmax > 0:
+                    ref = min(ref, relax_ref[0] * a * a / kmax)
+                if umax > 0:
+                    ref = min(ref, relax_ref[1] * a / umax)
+                th = min(1.0, dt / ref)
             Xm = X + 0.5 * dt * U1
             gm = net.geometry(Xm)
             U2 = net.velocity(Xm, t + 0.5 * dt, gm)
@@ -138,7 +153,7 @@ def run(net: Network, times, *, cfl_curv: float = 0.2, cfl_adv: float = 0.1,
             face_disp += dt * _face_sum(net, gm.area * tv) / _face_sum(net, gm.area)
             Xn = X + dt * U2
             if smooth_iters:
-                Xn = net.smooth(Xn, smooth_lam, smooth_iters, gm.nc[net.plain_c])
+                Xn = net.smooth(Xn, smooth_lam * th, smooth_iters, gm.nc[net.plain_c])
             gn = net.geometry(Xn)
             ph = 0.5 * (X + Xn)[net.tris]
             nh = 0.5 * cross(ph[:, 1] - ph[:, 0], ph[:, 2] - ph[:, 0])

@@ -3,15 +3,15 @@
  "each_under_60s": true,
  "states_validate_and_reload": true,
  "label_vs_mesh_volume_max_rel": {
-  "sphere": 0.000159,
+  "sphere": 0.000163,
   "cylinder": 0.000744,
   "tricrystal": 0.000198,
   "four_grains": 5.23e-05,
   "voronoi": 4.87e-05,
-  "voronoi_indep": 0.00326
+  "voronoi_indep": 0.00333
  },
  "label_vs_mesh_volume_within_1pct": true,
- "sphere_radius_max_rel": 1.34e-05,
+ "sphere_radius_max_rel": 9.58e-06,
  "sphere_radius_within_1pct": true,
  "voxelized_d1_evaluator_all_faces_matched": true,
  "no_topology_change": "connectivity is fixed; Voronoi cluster ran (stop rule not used)",
@@ -20,9 +20,9 @@
   "mesh_edge_um": 8.24,
   "under_60s": true,
   "states_validate_and_reload": true,
-  "label_vs_mesh_volume_max_rel": 0.00326,
+  "label_vs_mesh_volume_max_rel": 0.00333,
   "label_vs_mesh_volume_within_1pct": true,
   "voxelized_d1_evaluator_all_faces_matched": true,
-  "label_chain_breaks_all_states": 3696
+  "label_chain_breaks_all_states": 3613
  }
 }

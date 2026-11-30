@@ -136,6 +136,8 @@ class Network:
         adj = sparse.csr_matrix((np.ones(len(e2)), (e2[:, 0], e2[:, 1])), shape=(V, V))
         deg = np.asarray(adj.sum(1)).ravel()
         self._avg = (sparse.diags(1.0 / deg) @ adj).tocsr()[self.plain]
+        self._nb_row = np.repeat(np.arange(len(self.plain)), np.diff(self._avg.indptr))
+        self._nb_idx = self._avg.indices.copy()
         # face law tables
         self.face_M = np.array([l.M if l.curvature_driven else 0.0 for l in self.laws])
         self.face_gamma = np.array([l.gamma if l.curvature_driven else 0.0 for l in self.laws])
@@ -261,6 +263,7 @@ class Network:
         Junction end points, quadruple points and box-edge vertices stay. `normals` are the
         unit normals of the plain vertices (computed from X when not given)."""
         X = X.copy()
+        X0 = X
         n = self.geometry(X).nc[self.plain_c] if normals is None else normals
         for _ in range(iters):
             d = self._avg @ X - X[self.plain]
@@ -276,7 +279,42 @@ class Network:
                     d = 0.5 * (a + b) - X[idx]
                     Xn[idx] += lam * np.einsum("ij,ij->i", d, tv)[:, None] * tv
             X = Xn
+        if iters and len(self.plain):
+            X[self.plain] += self._lift(X0, X[self.plain] - X0[self.plain], n)[:, None] * n
         return X
+
+    def _lift(self, X0: np.ndarray, D: np.ndarray, n: np.ndarray) -> np.ndarray:
+        """Height that puts a plain vertex back on its face after a tangential shift D.
+
+        A shift inside the tangent plane leaves a curved face by half the normal curvature
+        times |D|^2; repeated every step this adds up (7e-4 um on the T1 sphere, T1v). The
+        face near the vertex is modelled as the quadric through the vertex that fits the
+        heights of its neighbours above the tangent plane; planar faces get exactly zero
+        curvature terms up to round-off."""
+        r, nb = self._nb_row, self._nb_idx
+        e = X0[nb] - X0[self.plain][r]
+        ax = np.zeros_like(n)
+        ax[np.arange(len(n)), np.argmin(np.abs(n), axis=1)] = 1.0
+        e1 = cross(n, ax)
+        e1 /= np.linalg.norm(e1, axis=1, keepdims=True)
+        e2 = cross(n, e1)
+        w = np.einsum("ij,ij->i", e, n[r])
+        u = np.einsum("ij,ij->i", e, e1[r])
+        v = np.einsum("ij,ij->i", e, e2[r])
+        phi = np.stack([0.5 * u * u, u * v, 0.5 * v * v], 1)
+        P = len(n)
+        A = np.empty((P, 3, 3))
+        b = np.empty((P, 3))
+        for i in range(3):
+            b[:, i] = np.bincount(r, phi[:, i] * w, P)
+            for j in range(i, 3):
+                A[:, i, j] = A[:, j, i] = np.bincount(r, phi[:, i] * phi[:, j], P)
+        tr = np.einsum("pii->p", A)
+        A += (1e-9 * tr + 1e-300)[:, None, None] * np.eye(3)
+        coef = np.linalg.solve(A, b[:, :, None])[:, :, 0]
+        du = np.einsum("ij,ij->i", D, e1)
+        dv = np.einsum("ij,ij->i", D, e2)
+        return 0.5 * coef[:, 0] * du * du + coef[:, 1] * du * dv + 0.5 * coef[:, 2] * dv * dv
 
     def quality(self, X: np.ndarray) -> np.ndarray:
         """Per-triangle quality 4 sqrt(3) A / (sum of squared edges): 1 equilateral, 0 flat."""
