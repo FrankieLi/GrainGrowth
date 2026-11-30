@@ -685,7 +685,7 @@ def cmd_plots(args):
     a.legend(fontsize=8)
     a = ax[1, 2]
     fr = [f for f in read_csv(R / "t2_iso_faces.csv")
-          if f["valid_frac"] >= 0.2 and f["area_um2"] >= 64 and f["kappa_per_um"] != "nan"]
+          if f["valid_frac"] >= 0.2 and f["area_um2"] >= 64 and np.isfinite(f["kappa_per_um"])]
     x = np.array([f["m_um2_per_min"] * f["kappa_per_um"] for f in fr], float)
     y = np.array([f["v_um_per_min"] for f in fr], float)
     a.plot(x, y, ".", ms=2, alpha=0.4)
@@ -736,7 +736,7 @@ def cmd_plots(args):
     # ---- anisotropic
     mob = read_csv(R / "t2_aniso_mobility.csv")
     fr = [f for f in read_csv(R / "t2_aniso_faces.csv")
-          if f["valid_frac"] >= 0.2 and f["area_um2"] >= 64 and f["kappa_per_um"] != "nan"]
+          if f["valid_frac"] >= 0.2 and f["area_um2"] >= 64 and np.isfinite(f["kappa_per_um"])]
     model = json.loads((HERE / "t2_property_model.json").read_text())
     names = [c["name"] for c in model["classes"]] + [model["background"]["name"]]
     fig, ax = plt.subplots(1, 3, figsize=(15, 4.6))
