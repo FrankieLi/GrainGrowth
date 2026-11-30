@@ -1,0 +1,204 @@
+quantity,hkey,regime,unit,a,b,n_rows,n_groups,rms_a,rms_b,diff,diff_lo,diff_hi,verdict
+displacement,c4,all,um,mesh-lap-ray,D1-l1local,380,18,0.069406,0.066846,0.0025605,-0.0074398,0.011573,tie
+displacement,c4,all,um,D4-ind-norm-1h,mesh-lap-ray,378,18,0.19771,0.069329,0.12838,0.012605,0.20723,b better
+displacement,c4,all,um,D4-ind-norm-1h,D1-l1local,378,18,0.19771,0.066854,0.13085,0.016882,0.2081,b better
+displacement,c4,all,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,378,18,0.1964,0.19771,-0.0013095,-0.04119,0.054288,tie
+displacement,c4,all,um,D4-ind-norm-1h-nojm,mesh-lap-ray,380,18,0.1964,0.069406,0.12699,0.036895,0.18382,b better
+displacement,c4,all,um,D4-ind-corr-1.5h,mesh-lap-ray,346,18,0.24928,0.069257,0.18002,0.046677,0.26882,b better
+displacement,c4,all,um,D4-ind-corr-1.5h,D4-ind-norm-1h,346,18,0.24928,0.19263,0.056651,0.025751,0.080276,b better
+displacement,c4,all,um,D1-l1face,mesh-lap-ray,380,18,0.30361,0.069406,0.2342,0.075879,0.3951,b better
+displacement,c4,all,um,D1-l1face,D1-l1local,380,18,0.30361,0.066846,0.23676,0.073371,0.41605,b better
+displacement,c4,isotropic,um,mesh-lap-ray,D1-l1local,14,6,0.037708,0.036837,0.00087062,-0.010904,0.019942,tie
+displacement,c4,isotropic,um,D4-ind-norm-1h,mesh-lap-ray,14,6,0.057974,0.037708,0.020266,-0.003736,0.054829,tie
+displacement,c4,isotropic,um,D4-ind-norm-1h,D1-l1local,14,6,0.057974,0.036837,0.021137,-0.013803,0.07572,tie
+displacement,c4,isotropic,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,14,6,0.057974,0.057974,0.0,0.0,0.0,tie
+displacement,c4,isotropic,um,D4-ind-norm-1h-nojm,mesh-lap-ray,14,6,0.057974,0.037708,0.020266,-0.004116,0.055234,tie
+displacement,c4,isotropic,um,D4-ind-corr-1.5h,mesh-lap-ray,14,6,0.034776,0.037708,-0.002932,-0.019153,0.012627,tie
+displacement,c4,isotropic,um,D4-ind-corr-1.5h,D4-ind-norm-1h,14,6,0.034776,0.057974,-0.023198,-0.069157,0.0095252,tie
+displacement,c4,isotropic,um,D1-l1face,mesh-lap-ray,14,6,0.67776,0.037708,0.64005,0.1663,0.92658,b better
+displacement,c4,isotropic,um,D1-l1face,D1-l1local,14,6,0.67776,0.036837,0.64093,0.18033,0.92737,b better
+displacement,c4,confined,um,mesh-lap-ray,D1-l1local,24,4,0.081392,0.073819,0.0075726,-0.0084404,0.026496,tie
+displacement,c4,confined,um,D4-ind-norm-1h,mesh-lap-ray,24,4,0.076387,0.081392,-0.0050047,-0.025693,0.0012632,tie
+displacement,c4,confined,um,D4-ind-norm-1h,D1-l1local,24,4,0.076387,0.073819,0.0025679,-0.012282,0.0189,tie
+displacement,c4,confined,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,24,4,0.083151,0.076387,0.0067637,0.0,0.029941,tie
+displacement,c4,confined,um,D4-ind-norm-1h-nojm,mesh-lap-ray,24,4,0.083151,0.081392,0.001759,-0.0014643,0.006892,tie
+displacement,c4,confined,um,D4-ind-corr-1.5h,mesh-lap-ray,24,4,0.080069,0.081392,-0.0013221,-0.032073,0.016222,tie
+displacement,c4,confined,um,D4-ind-corr-1.5h,D4-ind-norm-1h,24,4,0.080069,0.076387,0.0036826,-0.014816,0.018049,tie
+displacement,c4,confined,um,D1-l1face,mesh-lap-ray,24,4,0.41905,0.081392,0.33766,0.0089669,0.72427,b better
+displacement,c4,confined,um,D1-l1face,D1-l1local,24,4,0.41905,0.073819,0.34524,0.033,0.70706,b better
+displacement,c4,plane,um,mesh-lap-ray,D1-l1local,6,2,0.0065641,0.0093838,-0.0028196,-0.0058314,-0.0006579,a better
+displacement,c4,plane,um,D4-ind-norm-1h,mesh-lap-ray,6,2,0.00038802,0.0065641,-0.0061761,-0.0086893,-0.0031816,a better
+displacement,c4,plane,um,D4-ind-norm-1h,D1-l1local,6,2,0.00038802,0.0093838,-0.0089957,-0.0096211,-0.0078499,a better
+displacement,c4,plane,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,6,2,0.00038802,0.00038802,0.0,0.0,0.0,tie
+displacement,c4,plane,um,D4-ind-norm-1h-nojm,mesh-lap-ray,6,2,0.00038802,0.0065641,-0.0061761,-0.0084627,-0.0034081,a better
+displacement,c4,plane,um,D4-ind-corr-1.5h,mesh-lap-ray,6,2,0.0018896,0.0065641,-0.0046745,-0.0069885,-0.0020597,a better
+displacement,c4,plane,um,D4-ind-corr-1.5h,D4-ind-norm-1h,6,2,0.0018896,0.00038802,0.0015016,4.4679e-05,0.0029199,b better
+displacement,c4,plane,um,D1-l1face,mesh-lap-ray,6,2,0.0018239,0.0065641,-0.0047403,-0.0069958,-0.0021014,a better
+displacement,c4,plane,um,D1-l1face,D1-l1local,6,2,0.0018239,0.0093838,-0.0075599,-0.0086557,-0.0063574,a better
+displacement,c4,network,um,mesh-lap-ray,D1-l1local,336,6,0.072965,0.071358,0.0016063,-0.011509,0.01268,tie
+displacement,c4,network,um,D4-ind-norm-1h,mesh-lap-ray,334,6,0.23691,0.072858,0.16405,0.030177,0.2509,b better
+displacement,c4,network,um,D4-ind-norm-1h,D1-l1local,334,6,0.23691,0.071373,0.16553,0.023545,0.25447,b better
+displacement,c4,network,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,334,6,0.23474,0.23691,-0.0021675,-0.05236,0.068446,tie
+displacement,c4,network,um,D4-ind-norm-1h-nojm,mesh-lap-ray,336,6,0.23471,0.072965,0.16175,0.082159,0.22529,b better
+displacement,c4,network,um,D4-ind-corr-1.5h,mesh-lap-ray,302,6,0.30252,0.072853,0.22966,0.082859,0.34056,b better
+displacement,c4,network,um,D4-ind-corr-1.5h,D4-ind-norm-1h,302,6,0.30252,0.23158,0.070938,0.048376,0.096381,b better
+displacement,c4,network,um,D1-l1face,mesh-lap-ray,336,6,0.075705,0.072965,0.0027406,-0.0097288,0.020253,tie
+displacement,c4,network,um,D1-l1face,D1-l1local,336,6,0.075705,0.071358,0.0043469,-0.0036136,0.013369,tie
+displacement,c4,network-bending,um,mesh-lap-ray,D1-l1local,186,4,0.089022,0.080594,0.0084277,-0.0039744,0.017737,tie
+displacement,c4,network-bending,um,D4-ind-norm-1h,mesh-lap-ray,186,4,0.29889,0.089022,0.20987,0.052703,0.29792,b better
+displacement,c4,network-bending,um,D4-ind-norm-1h,D1-l1local,186,4,0.29889,0.080594,0.21829,0.064584,0.30137,b better
+displacement,c4,network-bending,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,186,4,0.29733,0.29889,-0.0015599,-0.060304,0.10658,tie
+displacement,c4,network-bending,um,D4-ind-norm-1h-nojm,mesh-lap-ray,186,4,0.29733,0.089022,0.20831,0.15045,0.25028,b better
+displacement,c4,network-bending,um,D4-ind-corr-1.5h,mesh-lap-ray,174,4,0.37389,0.089042,0.28484,0.11989,0.39071,b better
+displacement,c4,network-bending,um,D4-ind-corr-1.5h,D4-ind-norm-1h,174,4,0.37389,0.29057,0.083314,0.060184,0.11119,b better
+displacement,c4,network-bending,um,D1-l1face,mesh-lap-ray,186,4,0.088745,0.089022,-0.00027656,-0.015749,0.017769,tie
+displacement,c4,network-bending,um,D1-l1face,D1-l1local,186,4,0.088745,0.080594,0.0081511,-0.0012502,0.017745,tie
+displacement,c4,network-flat,um,mesh-lap-ray,D1-l1local,150,2,0.033288,0.053079,-0.019791,-0.028185,-0.010844,a better
+displacement,c4,network-flat,um,D4-ind-norm-1h,mesh-lap-ray,148,2,0.04675,0.032534,0.014216,0.0044741,0.026344,b better
+displacement,c4,network-flat,um,D4-ind-norm-1h,D1-l1local,148,2,0.04675,0.053085,-0.0063347,-0.019855,0.0093095,tie
+displacement,c4,network-flat,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,148,2,0.031834,0.04675,-0.014916,-0.02526,-0.0052576,a better
+displacement,c4,network-flat,um,D4-ind-norm-1h-nojm,mesh-lap-ray,150,2,0.033102,0.033288,-0.00018578,-0.0038939,0.0037075,tie
+displacement,c4,network-flat,um,D4-ind-corr-1.5h,mesh-lap-ray,128,2,0.10199,0.030062,0.07193,0.039301,0.11164,b better
+displacement,c4,network-flat,um,D4-ind-corr-1.5h,D4-ind-norm-1h,128,2,0.10199,0.043255,0.058737,0.020775,0.10853,b better
+displacement,c4,network-flat,um,D1-l1face,mesh-lap-ray,150,2,0.047493,0.033288,0.014205,0.0055442,0.02338,b better
+displacement,c4,network-flat,um,D1-l1face,D1-l1local,150,2,0.047493,0.053079,-0.0055862,-0.011443,-0.00051478,a better
+displacement,c2,all,um,mesh-lap-ray,D1-l1local,380,18,0.031519,0.035247,-0.0037282,-0.015071,0.0037305,tie
+displacement,c2,all,um,D4-ind-norm-1h,mesh-lap-ray,380,18,0.12548,0.031519,0.093957,0.0061576,0.14128,b better
+displacement,c2,all,um,D4-ind-norm-1h,D1-l1local,380,18,0.12548,0.035247,0.090229,-0.007771,0.14455,tie
+displacement,c2,all,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,380,18,0.1067,0.12548,-0.018773,-0.042756,0.020193,tie
+displacement,c2,all,um,D4-ind-norm-1h-nojm,mesh-lap-ray,380,18,0.1067,0.031519,0.075185,0.016759,0.11038,b better
+displacement,c2,all,um,D4-ind-corr-1.5h,mesh-lap-ray,380,18,0.16172,0.031519,0.13021,0.015905,0.19735,b better
+displacement,c2,all,um,D4-ind-corr-1.5h,D4-ind-norm-1h,380,18,0.16172,0.12548,0.036248,0.0085772,0.052036,b better
+displacement,c2,all,um,D1-l1face,mesh-lap-ray,380,18,0.24742,0.031519,0.2159,0.050776,0.40035,b better
+displacement,c2,all,um,D1-l1face,D1-l1local,380,18,0.24742,0.035247,0.21218,0.049511,0.37787,b better
+displacement,c2,isotropic,um,mesh-lap-ray,D1-l1local,14,6,0.013298,0.02917,-0.015872,-0.022539,-0.0024442,a better
+displacement,c2,isotropic,um,D4-ind-norm-1h,mesh-lap-ray,14,6,0.011132,0.013298,-0.0021664,-0.0047389,8.7301e-06,tie
+displacement,c2,isotropic,um,D4-ind-norm-1h,D1-l1local,14,6,0.011132,0.02917,-0.018038,-0.025242,-0.0073374,a better
+displacement,c2,isotropic,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,14,6,0.011132,0.011132,0.0,0.0,0.0,tie
+displacement,c2,isotropic,um,D4-ind-norm-1h-nojm,mesh-lap-ray,14,6,0.011132,0.013298,-0.0021664,-0.0045314,0.00027219,tie
+displacement,c2,isotropic,um,D4-ind-corr-1.5h,mesh-lap-ray,14,6,0.0062003,0.013298,-0.0070978,-0.01997,0.00025941,tie
+displacement,c2,isotropic,um,D4-ind-corr-1.5h,D4-ind-norm-1h,14,6,0.0062003,0.011132,-0.0049314,-0.014944,0.00090631,tie
+displacement,c2,isotropic,um,D1-l1face,mesh-lap-ray,14,6,0.60951,0.013298,0.59621,0.16404,0.94688,b better
+displacement,c2,isotropic,um,D1-l1face,D1-l1local,14,6,0.60951,0.02917,0.58034,0.16667,0.97161,b better
+displacement,c2,confined,um,mesh-lap-ray,D1-l1local,24,4,0.022764,0.035682,-0.012918,-0.030644,0.0081379,tie
+displacement,c2,confined,um,D4-ind-norm-1h,mesh-lap-ray,24,4,0.020802,0.022764,-0.0019618,-0.0064735,0.0046367,tie
+displacement,c2,confined,um,D4-ind-norm-1h,D1-l1local,24,4,0.020802,0.035682,-0.01488,-0.028645,0.0057461,tie
+displacement,c2,confined,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,24,4,0.02562,0.020802,0.0048178,0.0,0.0097189,tie
+displacement,c2,confined,um,D4-ind-norm-1h-nojm,mesh-lap-ray,24,4,0.02562,0.022764,0.002856,-0.0053658,0.0091869,tie
+displacement,c2,confined,um,D4-ind-corr-1.5h,mesh-lap-ray,24,4,0.021899,0.022764,-0.00086488,-0.0089858,0.010602,tie
+displacement,c2,confined,um,D4-ind-corr-1.5h,D4-ind-norm-1h,24,4,0.021899,0.020802,0.001097,-0.0033748,0.007922,tie
+displacement,c2,confined,um,D1-l1face,mesh-lap-ray,24,4,0.26136,0.022764,0.2386,0.036119,0.55324,b better
+displacement,c2,confined,um,D1-l1face,D1-l1local,24,4,0.26136,0.035682,0.22568,0.023594,0.55114,b better
+displacement,c2,plane,um,mesh-lap-ray,D1-l1local,6,2,0.0079211,0.0082164,-0.00029528,-0.0039324,0.0021615,tie
+displacement,c2,plane,um,D4-ind-norm-1h,mesh-lap-ray,6,2,0.007766,0.0079211,-0.00015506,-0.0052917,0.0014421,tie
+displacement,c2,plane,um,D4-ind-norm-1h,D1-l1local,6,2,0.007766,0.0082164,-0.00045034,-0.0067102,0.0028621,tie
+displacement,c2,plane,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,6,2,0.007766,0.007766,0.0,0.0,0.0,tie
+displacement,c2,plane,um,D4-ind-norm-1h-nojm,mesh-lap-ray,6,2,0.007766,0.0079211,-0.00015506,-0.0053711,0.0014421,tie
+displacement,c2,plane,um,D4-ind-corr-1.5h,mesh-lap-ray,6,2,0.0081029,0.0079211,0.00018183,-0.0054589,0.0020298,tie
+displacement,c2,plane,um,D4-ind-corr-1.5h,D4-ind-norm-1h,6,2,0.0081029,0.007766,0.0003369,-8.2563e-05,0.00065164,tie
+displacement,c2,plane,um,D1-l1face,mesh-lap-ray,6,2,0.0078274,0.0079211,-9.3682e-05,-0.0048741,0.0012761,tie
+displacement,c2,plane,um,D1-l1face,D1-l1local,6,2,0.0078274,0.0082164,-0.00038896,-0.0052838,0.0026346,tie
+displacement,c2,network,um,mesh-lap-ray,D1-l1local,336,6,0.036297,0.037115,-0.00081771,-0.012956,0.0078879,tie
+displacement,c2,network,um,D4-ind-norm-1h,mesh-lap-ray,336,6,0.15261,0.036297,0.11631,0.016043,0.17252,b better
+displacement,c2,network,um,D4-ind-norm-1h,D1-l1local,336,6,0.15261,0.037115,0.1155,0.0037105,0.1826,b better
+displacement,c2,network,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,336,6,0.12944,0.15261,-0.023174,-0.055312,0.023709,tie
+displacement,c2,network,um,D4-ind-norm-1h-nojm,mesh-lap-ray,336,6,0.12944,0.036297,0.09314,0.029366,0.13348,b better
+displacement,c2,network,um,D4-ind-corr-1.5h,mesh-lap-ray,336,6,0.19693,0.036297,0.16063,0.03284,0.22771,b better
+displacement,c2,network,um,D4-ind-corr-1.5h,D4-ind-norm-1h,336,6,0.19693,0.15261,0.044318,0.01672,0.062172,b better
+displacement,c2,network,um,D1-l1face,mesh-lap-ray,336,6,0.046608,0.036297,0.010311,-0.0011938,0.019641,tie
+displacement,c2,network,um,D1-l1face,D1-l1local,336,6,0.046608,0.037115,0.0094933,-0.0038447,0.0196,tie
+displacement,c2,network-bending,um,mesh-lap-ray,D1-l1local,186,4,0.045377,0.039703,0.0056745,-0.0010591,0.012931,tie
+displacement,c2,network-bending,um,D4-ind-norm-1h,mesh-lap-ray,186,4,0.1939,0.045377,0.14853,0.030672,0.20436,b better
+displacement,c2,network-bending,um,D4-ind-norm-1h,D1-l1local,186,4,0.1939,0.039703,0.1542,0.034504,0.21147,b better
+displacement,c2,network-bending,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,186,4,0.16437,0.1939,-0.029536,-0.066047,0.037272,tie
+displacement,c2,network-bending,um,D4-ind-norm-1h-nojm,mesh-lap-ray,186,4,0.16437,0.045377,0.11899,0.061942,0.15137,b better
+displacement,c2,network-bending,um,D4-ind-corr-1.5h,mesh-lap-ray,186,4,0.25017,0.045377,0.20479,0.061674,0.27045,b better
+displacement,c2,network-bending,um,D4-ind-corr-1.5h,D4-ind-norm-1h,186,4,0.25017,0.1939,0.056264,0.028637,0.069783,b better
+displacement,c2,network-bending,um,D1-l1face,mesh-lap-ray,186,4,0.054953,0.045377,0.0095755,-0.0051352,0.021434,tie
+displacement,c2,network-bending,um,D1-l1face,D1-l1local,186,4,0.054953,0.039703,0.01525,-0.001846,0.025105,tie
+displacement,c2,network-flat,um,mesh-lap-ray,D1-l1local,150,2,0.010748,0.032486,-0.021738,-0.028358,-0.015124,a better
+displacement,c2,network-flat,um,D4-ind-norm-1h,mesh-lap-ray,150,2,0.0099061,0.010748,-0.00084166,-0.0026292,0.0011703,tie
+displacement,c2,network-flat,um,D4-ind-norm-1h,D1-l1local,150,2,0.0099061,0.032486,-0.02258,-0.029761,-0.015709,a better
+displacement,c2,network-flat,um,D4-ind-norm-1h-nojm,D4-ind-norm-1h,150,2,0.010935,0.0099061,0.0010292,-0.00064999,0.0027379,tie
+displacement,c2,network-flat,um,D4-ind-norm-1h-nojm,mesh-lap-ray,150,2,0.010935,0.010748,0.00018749,-0.00078514,0.0011879,tie
+displacement,c2,network-flat,um,D4-ind-corr-1.5h,mesh-lap-ray,150,2,0.014172,0.010748,0.0034241,0.00049793,0.0061612,b better
+displacement,c2,network-flat,um,D4-ind-corr-1.5h,D4-ind-norm-1h,150,2,0.014172,0.0099061,0.0042657,0.0023411,0.0064263,b better
+displacement,c2,network-flat,um,D1-l1face,mesh-lap-ray,150,2,0.028262,0.010748,0.017514,0.0093182,0.024082,b better
+displacement,c2,network-flat,um,D1-l1face,D1-l1local,150,2,0.028262,0.032486,-0.0042239,-0.0074357,-0.0019259,a better
+curvature,c4,curved,relative,D4-indc-1.5h,D3-off-r2h,28,8,0.017218,0.013378,0.00384,-0.01451,0.019169,tie
+curvature,c4,curved,relative,D3-off-r3h,D3-off-r2h,28,8,0.017611,0.013378,0.0042331,-0.00218,0.010092,tie
+curvature,c4,curved,relative,D4-indc-1.5h,D3-off-r3h,28,8,0.017218,0.017611,-0.00039311,-0.015594,0.0088515,tie
+curvature,c4,curved,relative,mesh-taubin-interior,D3-off-r2h,28,8,0.046287,0.013378,0.032908,0.017023,0.051416,b better
+curvature,c4,curved,relative,mesh-taubin-interior,D4-indc-1.5h,28,8,0.046287,0.017218,0.029069,0.019005,0.039919,b better
+curvature,c4,curved,relative,mesh-taubin-interior,mesh-taubin-whole,28,8,0.046287,0.048159,-0.0018723,-0.0054087,3.9416e-05,tie
+curvature,c4,curved,relative,mesh-taubin-whole,D3-off-r2h,28,8,0.048159,0.013378,0.034781,0.018561,0.052357,b better
+curvature,c4,curved R/h<8,relative,D4-indc-1.5h,D3-off-r2h,10,4,0.028518,0.015469,0.013049,-0.018035,0.030489,tie
+curvature,c4,curved R/h<8,relative,D3-off-r3h,D3-off-r2h,10,4,0.02674,0.015469,0.011271,0.0058406,0.016869,b better
+curvature,c4,curved R/h<8,relative,D4-indc-1.5h,D3-off-r3h,10,4,0.028518,0.02674,0.001778,-0.028375,0.014101,tie
+curvature,c4,curved R/h<8,relative,mesh-taubin-interior,D3-off-r2h,10,4,0.067589,0.015469,0.05212,0.027438,0.07302,b better
+curvature,c4,curved R/h<8,relative,mesh-taubin-interior,D4-indc-1.5h,10,4,0.067589,0.028518,0.039071,0.032518,0.052106,b better
+curvature,c4,curved R/h<8,relative,mesh-taubin-interior,mesh-taubin-whole,10,4,0.067589,0.071416,-0.003827,-0.012369,0.0,tie
+curvature,c4,curved R/h<8,relative,mesh-taubin-whole,D3-off-r2h,10,4,0.071416,0.015469,0.055947,0.039644,0.073891,b better
+curvature,c4,curved R/h>=8,relative,D4-indc-1.5h,D3-off-r2h,18,6,0.003057,0.012061,-0.0090037,-0.018596,-0.00072711,a better
+curvature,c4,curved R/h>=8,relative,D3-off-r3h,D3-off-r2h,18,6,0.0092318,0.012061,-0.0028289,-0.0074773,0.0040659,tie
+curvature,c4,curved R/h>=8,relative,D4-indc-1.5h,D3-off-r3h,18,6,0.003057,0.0092318,-0.0061748,-0.01201,0.0016362,tie
+curvature,c4,curved R/h>=8,relative,mesh-taubin-interior,D3-off-r2h,18,6,0.028192,0.012061,0.016131,0.010617,0.023328,b better
+curvature,c4,curved R/h>=8,relative,mesh-taubin-interior,D4-indc-1.5h,18,6,0.028192,0.003057,0.025135,0.011721,0.041679,b better
+curvature,c4,curved R/h>=8,relative,mesh-taubin-interior,mesh-taubin-whole,18,6,0.028192,0.027827,0.00036535,-0.00098689,0.0019153,tie
+curvature,c4,curved R/h>=8,relative,mesh-taubin-whole,D3-off-r2h,18,6,0.027827,0.012061,0.015766,0.009903,0.022645,b better
+curvature,c4,network-curved,per_um,D4-indc-1.5h,D3-off-r2h,259,6,0.0024101,0.0015403,0.00086985,4.9292e-05,0.0013033,b better
+curvature,c4,network-curved,per_um,D3-off-r3h,D3-off-r2h,254,6,0.0019496,0.0015206,0.00042897,-2.8322e-05,0.00061539,tie
+curvature,c4,network-curved,per_um,D4-indc-1.5h,D3-off-r3h,254,6,0.0023993,0.0019496,0.00044969,5.6195e-05,0.0007501,b better
+curvature,c4,network-curved,per_um,mesh-taubin-interior,D3-off-r2h,272,6,0.0014204,0.0015605,-0.00014013,-0.0003601,0.00029302,tie
+curvature,c4,network-curved,per_um,mesh-taubin-interior,D4-indc-1.5h,259,6,0.0013912,0.0024101,-0.0010189,-0.0015968,0.00022191,tie
+curvature,c4,network-curved,per_um,mesh-taubin-interior,mesh-taubin-whole,272,6,0.0014204,0.0021521,-0.00073165,-0.0013259,-0.0003878,a better
+curvature,c4,network-curved,per_um,mesh-taubin-whole,D3-off-r2h,272,6,0.0021521,0.0015605,0.00059152,0.00017642,0.0015325,b better
+curvature,c4,network-flat,per_um,D4-indc-1.5h,D3-off-r2h,178,2,0.0017597,0.00077636,0.00098334,0.00071236,0.0012852,b better
+curvature,c4,network-flat,per_um,D3-off-r3h,D3-off-r2h,167,2,0.0008876,0.00075652,0.00013108,2.4982e-05,0.00027142,b better
+curvature,c4,network-flat,per_um,D4-indc-1.5h,D3-off-r3h,167,2,0.0017092,0.0008876,0.00082159,0.00056368,0.0010742,b better
+curvature,c4,network-flat,per_um,mesh-taubin-interior,D3-off-r2h,198,2,0.001349,0.00092632,0.0004227,0.00012585,0.00073382,b better
+curvature,c4,network-flat,per_um,mesh-taubin-interior,D4-indc-1.5h,178,2,0.0012488,0.0017597,-0.0005109,-0.00091272,-9.3906e-05,a better
+curvature,c4,network-flat,per_um,mesh-taubin-interior,mesh-taubin-whole,200,2,0.0013525,0.0033729,-0.0020203,-0.0023651,-0.0016825,a better
+curvature,c4,network-flat,per_um,mesh-taubin-whole,D3-off-r2h,198,2,0.003256,0.00092632,0.0023297,0.001991,0.0027302,b better
+curvature,c4,plane,per_um,D4-indc-1.5h,D3-off-r2h,8,2,6.6109e-05,5.5275e-05,1.0834e-05,-1.9611e-05,3.2398e-05,tie
+curvature,c4,plane,per_um,D3-off-r3h,D3-off-r2h,8,2,4.8444e-05,5.5275e-05,-6.8311e-06,-2.7701e-05,1.2316e-05,tie
+curvature,c4,plane,per_um,D4-indc-1.5h,D3-off-r3h,8,2,6.6109e-05,4.8444e-05,1.7665e-05,1.9491e-06,3.5158e-05,b better
+curvature,c4,plane,per_um,mesh-taubin-interior,D3-off-r2h,8,2,0.00059805,5.5275e-05,0.00054277,0.00031999,0.00071426,b better
+curvature,c4,plane,per_um,mesh-taubin-interior,D4-indc-1.5h,8,2,0.00059805,6.6109e-05,0.00053194,0.00027079,0.00070101,b better
+curvature,c4,plane,per_um,mesh-taubin-interior,mesh-taubin-whole,8,2,0.00059805,0.00098039,-0.00038234,-0.00082337,1.7869e-05,tie
+curvature,c4,plane,per_um,mesh-taubin-whole,D3-off-r2h,8,2,0.00098039,5.5275e-05,0.00092511,0.00050832,0.0012173,b better
+curvature,c2,curved,relative,D4-indc-1.5h,D3-off-r2h,28,8,0.0019347,0.010859,-0.0089246,-0.015008,-0.00092808,a better
+curvature,c2,curved,relative,D3-off-r3h,D3-off-r2h,28,8,0.0054811,0.010859,-0.0053782,-0.0099032,-0.00098891,a better
+curvature,c2,curved,relative,D4-indc-1.5h,D3-off-r3h,28,8,0.0019347,0.0054811,-0.0035464,-0.0069678,0.00072004,tie
+curvature,c2,curved,relative,mesh-taubin-interior,D3-off-r2h,28,8,0.022835,0.010859,0.011975,0.00074504,0.02635,b better
+curvature,c2,curved,relative,mesh-taubin-interior,D4-indc-1.5h,28,8,0.022835,0.0019347,0.0209,0.010105,0.030998,b better
+curvature,c2,curved,relative,mesh-taubin-interior,mesh-taubin-whole,28,8,0.022835,0.023046,-0.00021106,-0.00067146,0.0,tie
+curvature,c2,curved,relative,mesh-taubin-whole,D3-off-r2h,28,8,0.023046,0.010859,0.012186,0.00043023,0.02686,b better
+curvature,c2,curved R/h>=8,relative,D4-indc-1.5h,D3-off-r2h,26,8,0.0018812,0.011196,-0.0093149,-0.015606,-0.00076975,a better
+curvature,c2,curved R/h>=8,relative,D3-off-r3h,D3-off-r2h,26,8,0.0056241,0.011196,-0.0055721,-0.0099084,-0.00077862,a better
+curvature,c2,curved R/h>=8,relative,D4-indc-1.5h,D3-off-r3h,26,8,0.0018812,0.0056241,-0.0037428,-0.007145,0.00095399,tie
+curvature,c2,curved R/h>=8,relative,mesh-taubin-interior,D3-off-r2h,26,8,0.016703,0.011196,0.0055071,-0.0013002,0.014028,tie
+curvature,c2,curved R/h>=8,relative,mesh-taubin-interior,D4-indc-1.5h,26,8,0.016703,0.0018812,0.014822,0.0087582,0.020211,b better
+curvature,c2,curved R/h>=8,relative,mesh-taubin-interior,mesh-taubin-whole,26,8,0.016703,0.017013,-0.0003093,-0.00080183,0.0,tie
+curvature,c2,curved R/h>=8,relative,mesh-taubin-whole,D3-off-r2h,26,8,0.017013,0.011196,0.0058164,-0.00014427,0.015591,tie
+curvature,c2,network-curved,per_um,D4-indc-1.5h,D3-off-r2h,272,6,0.0013043,0.00086716,0.00043717,0.00023401,0.00062945,b better
+curvature,c2,network-curved,per_um,D3-off-r3h,D3-off-r2h,272,6,0.0012456,0.00086716,0.00037845,0.00011569,0.00050563,b better
+curvature,c2,network-curved,per_um,D4-indc-1.5h,D3-off-r3h,272,6,0.0013043,0.0012456,5.8727e-05,-2.4626e-08,0.00023125,tie
+curvature,c2,network-curved,per_um,mesh-taubin-interior,D3-off-r2h,272,6,0.00071185,0.00086716,-0.0001553,-0.00029749,0.00024526,tie
+curvature,c2,network-curved,per_um,mesh-taubin-interior,D4-indc-1.5h,272,6,0.00071185,0.0013043,-0.00059248,-0.00083469,-7.8051e-05,a better
+curvature,c2,network-curved,per_um,mesh-taubin-interior,mesh-taubin-whole,272,6,0.00071185,0.00083442,-0.00012256,-0.0004147,2.9252e-05,tie
+curvature,c2,network-curved,per_um,mesh-taubin-whole,D3-off-r2h,272,6,0.00083442,0.00086716,-3.274e-05,-0.00030631,0.00064848,tie
+curvature,c2,network-flat,per_um,D4-indc-1.5h,D3-off-r2h,200,2,0.00032561,0.00028418,4.143e-05,-2.4674e-05,9.8825e-05,tie
+curvature,c2,network-flat,per_um,D3-off-r3h,D3-off-r2h,200,2,0.00019439,0.00028418,-8.9789e-05,-0.00013922,-4.4333e-05,a better
+curvature,c2,network-flat,per_um,D4-indc-1.5h,D3-off-r3h,200,2,0.00032561,0.00019439,0.00013122,9.3881e-05,0.00017325,b better
+curvature,c2,network-flat,per_um,mesh-taubin-interior,D3-off-r2h,200,2,0.00040646,0.00028418,0.00012228,6.0863e-05,0.00018975,b better
+curvature,c2,network-flat,per_um,mesh-taubin-interior,D4-indc-1.5h,200,2,0.00040646,0.00032561,8.0851e-05,6.067e-06,0.00014958,b better
+curvature,c2,network-flat,per_um,mesh-taubin-interior,mesh-taubin-whole,200,2,0.00040646,0.00068093,-0.00027447,-0.00032808,-0.00022184,a better
+curvature,c2,network-flat,per_um,mesh-taubin-whole,D3-off-r2h,200,2,0.00068093,0.00028418,0.00039675,0.00030042,0.00050639,b better
+curvature,c2,plane,per_um,D4-indc-1.5h,D3-off-r2h,8,2,6.3551e-05,7.0907e-05,-7.356e-06,-1.4214e-05,1.4923e-06,tie
+curvature,c2,plane,per_um,D3-off-r3h,D3-off-r2h,8,2,7.029e-06,7.0907e-05,-6.3878e-05,-7.7903e-05,-4.6256e-05,a better
+curvature,c2,plane,per_um,D4-indc-1.5h,D3-off-r3h,8,2,6.3551e-05,7.029e-06,5.6522e-05,4.1374e-05,6.4361e-05,b better
+curvature,c2,plane,per_um,mesh-taubin-interior,D3-off-r2h,8,2,6.0003e-05,7.0907e-05,-1.0904e-05,-3.9109e-05,1.4712e-05,tie
+curvature,c2,plane,per_um,mesh-taubin-interior,D4-indc-1.5h,8,2,6.0003e-05,6.3551e-05,-3.5481e-06,-3.7098e-05,2.4045e-05,tie
+curvature,c2,plane,per_um,mesh-taubin-interior,mesh-taubin-whole,8,2,6.0003e-05,6.2107e-05,-2.1042e-06,-3.483e-05,2.9049e-05,tie
+curvature,c2,plane,per_um,mesh-taubin-whole,D3-off-r2h,8,2,6.2107e-05,7.0907e-05,-8.7999e-06,-4.5389e-05,1.3147e-05,tie
