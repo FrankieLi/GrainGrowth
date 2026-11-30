@@ -89,7 +89,7 @@ SIGMA_H = 1.0
 
 
 def motion(bed, hkey, draw):
-    rng = np.random.default_rng([B.BEDS.index(bed), list(HKEYS).index(hkey), draw, 4])
+    rng = np.random.default_rng([B.ALL_BEDS.index(bed), list(HKEYS).index(hkey), draw, 4])
     sp = np.asarray(HKEYS[hkey]) * UM
     place = rng.uniform(0, 1, 3) * sp
     if draw == 0:
@@ -158,7 +158,7 @@ def task(args):
                                          outlier=OUTLIER_VOX * hmax)
     # R5: lattice rotation
     ga_ids = np.intersect1d(np.unique(la[la > 0]), np.unique(lb[lb > 0]))
-    orng = np.random.default_rng([B.BEDS.index(bed_name), 77])
+    orng = np.random.default_rng([B.ALL_BEDS.index(bed_name), 77])
     allG = Rotation.random(int(bed.grain_ids.max()) + 1, random_state=orng).as_matrix()
     GA = allG[ga_ids]
     wts = np.bincount(la.ravel(), minlength=int(bed.grain_ids.max()) + 1)[ga_ids]
@@ -174,7 +174,7 @@ def task(args):
     info["R5"].update(info_l)
     sens = []
     for nz in LATTICE_SENS:
-        srng = np.random.default_rng([B.BEDS.index(bed_name), list(HKEYS).index(hkey), draw,
+        srng = np.random.default_rng([B.ALL_BEDS.index(bed_name), list(HKEYS).index(hkey), draw,
                                       int(nz * 1000)])
         r_s, _ = G.lattice_rotation(GA, G.moved_orientations(GA, T_true.rot, nz, srng),
                                     arms["R4"].rot, wts)

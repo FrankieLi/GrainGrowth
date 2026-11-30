@@ -14,6 +14,9 @@ Bootstrap: 1000 resamples over draws (per bed and spacing) or (bed, draw) (poole
 faces within each; the ratio is recomputed on every resample (paired: same faces).
 Best arm: the arm passing clause 1 on the most (bed, spacing) cells; ties broken by the
 largest centroid error over all cells, then the largest rotation error.
+The post-hoc bed cyl_anneal0_x2 (D-20261130-N96), when its run files exist, gets its own
+rows in every table and the plot but enters neither the gate, the best arm, the pooled rows
+nor the "all" rows of r4_check.csv.
 
 Writes (into --results): r4_recovery.csv, r4_recovery_draws.csv, r4_floor.csv,
 r4_check.csv, r4_facedisp.csv, r4_gate.json, r4_study.png. No wall-clock times.
@@ -73,7 +76,7 @@ def write_csv(path, rows):
 # ---------------------------------------------------------------------- recovery
 def recovery(reg):
     out = []
-    for bed in B.BEDS:
+    for bed in B.ALL_BEDS:
         for hk in HKEYS:
             for arm in ARMS + ("R5-lattice-0.1deg", "R5-lattice-0.2deg"):
                 rr = [r for r in reg if r["bed"] == bed and r["hkey"] == hk and r["arm"] == arm]
@@ -96,6 +99,7 @@ def recovery(reg):
 
 
 def best_arm(rec):
+    rec = [r for r in rec if r["bed"] in B.BEDS]          # pre-registered beds only
     score = {}
     for arm in ARMS[:-1]:
         rr = [r for r in rec if r["arm"] == arm]
@@ -159,13 +163,15 @@ def facedisp(faces, rng):
     idx = _index(faces)
     out = []
     cells_all = [(b, h) for b in B.BEDS for h in HKEYS]
+    extra = [(b, h) for b in B.EXTRA_BEDS for h in HKEYS]
+    rng_x = np.random.default_rng([20261130, 96])        # post-hoc bed: its own stream
     for arm in ARMS[:-1]:
-        for cell in cells_all + [("pooled", h) for h in HKEYS]:
+        for cell in cells_all + [("pooled", h) for h in HKEYS] + extra:
             cells = [c for c in cells_all if c[1] == cell[1]] if cell[0] == "pooled" else [cell]
             groups = paired_arrays(idx, cells, arm)
             if not groups:
                 continue
-            ra, re, q, lo, hi = ratio_stats(groups, rng)
+            ra, re, q, lo, hi = ratio_stats(groups, rng_x if cell in extra else rng)
             out.append(dict(bed=cell[0], hkey=cell[1], arm=arm, n_groups=len(groups),
                             n_faces=int(sum(len(g[0]) for g in groups)), rms_arm_um=ra,
                             rms_exact_um=re, ratio=q, ratio_lo=lo, ratio_hi=hi,
@@ -177,9 +183,10 @@ def facedisp(faces, rng):
 def check_table(chk):
     out = []
     cases = ("exact", "exact+0.5um", "exact+1um", "exact+2um", "truth-field") + ARMS[:-1]
-    for bed in B.BEDS + ("all",):
+    for bed in B.ALL_BEDS + ("all",):
         for case in cases:
-            rr = [r for r in chk if r["case"] == case and (bed == "all" or r["bed"] == bed)]
+            rr = [r for r in chk if r["case"] == case
+                  and (r["bed"] == bed or (bed == "all" and r["bed"] in B.BEDS))]
             if not rr:
                 continue
             se = np.array([[r[f"se_db{k}_um"] for k in range(3)] for r in rr])
@@ -198,11 +205,14 @@ def plot(rec_draws, fd, chk, best, path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    beds = list(B.BEDS)
+    beds = [b for b in B.ALL_BEDS if any(r["bed"] == b for r in rec_draws)]
+    ticks = [b.replace("_", "\n", 1) + ("\n(post hoc)" if b in B.EXTRA_BEDS else "")
+             for b in beds]
     arms = list(ARMS[:-1])
     cols = {"R0": "#9e9e9e", "R1": "#7b9fd4", "R2": "#2f6db5", "R3": "#e0a030", "R4": "#c0392b",
             "R5": "#2e8b57"}
     fig, ax = plt.subplots(2, 2, figsize=(12, 8.5))
+    seen = set()
     for k, (q, tol, lab) in enumerate((("centre_err_um", CEN_TOL, "centroid error (um)"),
                                        ("rot_err_deg", ROT_TOL, "rotation error (deg)"))):
         a = ax[0, k]
@@ -213,13 +223,21 @@ def plot(rec_draws, fd, chk, best, path):
                          and r["arm"] == arm]
                     if v:
                         x = b + (j - 2.5) * 0.13 + (0.03 if hk == "a4" else -0.03)
+                        leg = arm if (hk == "c4" and arm not in seen) else None
+                        seen.add(arm)
                         a.scatter([x] * len(v), np.maximum(v, 1e-4), s=12, marker=mk,
-                                  color=cols[arm], label=arm if (b == 0 and hk == "c4") else None)
+                                  color=cols[arm], label=leg)
+        if k == 0:
+            for b, bed in enumerate(beds):
+                v = [r["db_um"] for r in chk if r["bed"] == bed and r["case"] == "truth-field"]
+                a.scatter([b + 0.45] * len(v), np.maximum(v, 1e-4), s=18, marker="x", color="k",
+                          label="rigid part of true motion" if b == 0 else None)
         a.axhline(tol, color="k", lw=0.8, ls="--")
         a.set_yscale("log")
-        a.set_xticks(range(len(beds)), [b.replace("_", "\n", 1) for b in beds], fontsize=8)
+        a.set_xticks(range(len(beds)), ticks, fontsize=8)
         a.set_ylabel(lab)
-        a.set_title(f"{'ab'[k]}) {lab}, every draw (o c4, ^ a4); dashed: G-reg")
+        a.set_title(f"{'ab'[k]}) {lab}, every draw (o c4, ^ a4; 0 drawn at 1e-4); "
+                    "dashed: G-reg", fontsize=9)
         if k == 0:
             a.legend(fontsize=7, ncol=3)
     a = ax[1, 0]
@@ -236,9 +254,9 @@ def plot(rec_draws, fd, chk, best, path):
     a.axhline(RATIO_TOL, color="k", lw=0.8, ls="--")
     a.axhline(1.0, color="k", lw=0.5)
     a.set_yscale("log")
-    a.set_xticks(range(len(beds)), [b.replace("_", "\n", 1) for b in beds], fontsize=8)
+    a.set_xticks(range(len(beds)), ticks, fontsize=8)
     a.set_ylabel("face RMS error / exact registration")
-    a.set_title("c) face displacement (mesh lap ray) after registration")
+    a.set_title("c) face RMS error after registration / exact (95% interval)", fontsize=10)
     a = ax[1, 1]
     cases = ("exact", "exact+0.5um", "exact+1um", "exact+2um", "truth-field")
     for b, bed in enumerate(beds):
@@ -248,9 +266,9 @@ def plot(rec_draws, fd, chk, best, path):
                       color=plt.cm.viridis(c / 4), label=case if b == 0 else None)
     a.axhline(12.592, color="k", lw=0.8, ls="--")
     a.set_yscale("log")
-    a.set_xticks(range(len(beds)), [b.replace("_", "\n", 1) for b in beds], fontsize=8)
+    a.set_xticks(range(len(beds)), ticks, fontsize=8)
     a.set_ylabel("chi2 (6 dof) of the rigid part")
-    a.set_title("d) residual-rigid-motion check; dashed: 95% threshold")
+    a.set_title("d) residual-rigid-motion check (0 drawn at 0.01); dashed: 95%", fontsize=10)
     a.legend(fontsize=7)
     fig.suptitle(f"R4 registration arms (best arm by G-reg clause 1: {best})")
     fig.tight_layout()
@@ -266,7 +284,9 @@ def main():
     res = Path(a.results)
     res.mkdir(parents=True, exist_ok=True)
     reg, faces, chk = [], [], []
-    for bed in B.BEDS:
+    for bed in B.ALL_BEDS:
+        if bed in B.EXTRA_BEDS and not (d / f"reg_{bed}.csv.gz").exists():
+            continue
         reg += read(d / f"reg_{bed}.csv.gz")
         faces += read(d / f"faces_{bed}.csv.gz")
         chk += read(d / f"check_{bed}.csv.gz")

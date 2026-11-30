@@ -33,6 +33,10 @@ from ggm.motion.vexp import VirtualExperiment
 
 UM = 1e-3
 BEDS = ("t0_saddle", "t1_four_grains", "t1_voronoi", "t1v_voronoi_driven", "cyl_anneal0")
+# post-hoc follow-up (D-20261130-N96), not part of the gate: the cylinder bed at twice the
+# radius (same grain size, motion law and height), about 3.5 times the grains and faces
+EXTRA_BEDS = ("cyl_anneal0_x2",)
+ALL_BEDS = BEDS + EXTRA_BEDS
 
 # cylinder bed constants
 CYL_R = 120 * UM
@@ -114,15 +118,24 @@ def load_bed(name: str, runs: Path) -> Bed:
                    np.asarray(a.domain["hi"]), truth, gid, False)
     if name == "cyl_anneal0":
         return cylinder_bed(runs / "r4/beds")
+    if name == "cyl_anneal0_x2":
+        return cylinder_bed(runs / "r4/beds", scale=2)
     raise ValueError(name)
 
 
 # ---------------------------------------------------------------------- cylinder bed
-def _seeds(rng):
+def _n_seeds(scale):
+    """Seed count at the same density for a cylinder of radius scale * CYL_R."""
+    if scale == 1:
+        return CYL_N_SEEDS
+    return int(round(CYL_N_SEEDS * ((scale * CYL_R + 20 * UM) / (CYL_R + 20 * UM)) ** 2))
+
+
+def _seeds(rng, scale=1):
     pts = []
-    rmax = CYL_R + 20 * UM
+    rmax = scale * CYL_R + 20 * UM
     tries = 0
-    while len(pts) < CYL_N_SEEDS and tries < 200_000:
+    while len(pts) < _n_seeds(scale) and tries < 200_000 * scale ** 2:
         tries += 1
         r = rmax * np.sqrt(rng.uniform())
         t = rng.uniform(0, 2 * np.pi)
@@ -132,26 +145,27 @@ def _seeds(rng):
     return np.array(pts)
 
 
-def _wander(rng):
+def _wander(rng, radius=CYL_R):
     """Exterior radius offset profile along z: four sinusoids, rms CYL_WANDER * R."""
     lam = rng.uniform(20, 90, 4) * UM
     ph = rng.uniform(0, 2 * np.pi, 4)
     amp = rng.normal(0, 1, 4)
-    amp *= CYL_WANDER * CYL_R / np.sqrt((amp ** 2).sum() / 2)
+    amp *= CYL_WANDER * radius / np.sqrt((amp ** 2).sum() / 2)
     return lambda z: (amp[None] * np.sin(2 * np.pi * np.asarray(z)[:, None] / lam + ph)).sum(1)
 
 
-def power_labels(seeds, w, wander):
+def power_labels(seeds, w, wander, radius=CYL_R):
+    step = max(1000, 7_500_000 // len(seeds))          # bounded chunk memory
     def f(p):
         p = np.asarray(p, float)
         out = np.zeros(len(p), np.int32)
-        for s in range(0, len(p), 50_000):
-            q = p[s:s + 50_000]
+        for s in range(0, len(p), step):
+            q = p[s:s + step]
             d = ((q[:, None, :] - seeds[None]) ** 2).sum(-1) - w[None]
             lab = d.argmin(1).astype(np.int32) + 1
             r = np.sqrt(q[:, 1] ** 2 + q[:, 2] ** 2)
-            lab[r >= CYL_R + wander(q[:, 0])] = 0
-            out[s:s + 50_000] = lab
+            lab[r >= radius + wander(q[:, 0])] = 0
+            out[s:s + step] = lab
         return out
     return f
 
@@ -174,18 +188,20 @@ def _fine_areas(src, lo, hi, hf):
     return {(k // 100_000, k % 100_000): c for k, c in cnt.items()}
 
 
-def cylinder_bed(cache: Path, seed: int = 20261130) -> Bed:
-    rng = np.random.default_rng(seed)
-    seeds = _seeds(rng)
+def cylinder_bed(cache: Path, seed: int = 20261130, scale: int = 1) -> Bed:
+    rng = np.random.default_rng(seed if scale == 1 else [seed, scale])
+    radius = scale * CYL_R
+    seeds = _seeds(rng, scale)
     w0 = np.zeros(len(seeds))
     dw = rng.normal(0, CYL_DW_SD, len(seeds))
-    wa, wb = _wander(rng), _wander(rng)
-    src_a = power_labels(seeds, w0, wa)
-    src_b = power_labels(seeds, w0 + dw, wb)
-    e = CYL_R + CYL_MARGIN
+    wa, wb = _wander(rng, radius), _wander(rng, radius)
+    src_a = power_labels(seeds, w0, wa, radius)
+    src_b = power_labels(seeds, w0 + dw, wb, radius)
+    e = radius + CYL_MARGIN
     lo, hi = np.array([0.0, -e, -e]), np.array([CYL_H, e, e])
     cache.mkdir(parents=True, exist_ok=True)
-    cf = cache / "cyl_anneal0_truth.json"
+    name = "cyl_anneal0" if scale == 1 else f"cyl_anneal0_x{scale}"
+    cf = cache / f"{name}_truth.json"
     if cf.exists():
         rows = json.loads(cf.read_text())
     else:
@@ -201,4 +217,4 @@ def cylinder_bed(cache: Path, seed: int = 20261130) -> Bed:
             rows.append([int(i), int(j), float(d), float(area)])
         cf.write_text(json.dumps(rows))
     truth = {(r[0], r[1]): (r[2], r[3]) for r in rows}
-    return Bed("cyl_anneal0", src_a, src_b, lo, hi, truth, np.arange(1, len(seeds) + 1), True)
+    return Bed(name, src_a, src_b, lo, hi, truth, np.arange(1, len(seeds) + 1), True)
