@@ -297,7 +297,8 @@ def continuum_kappa(in_i, point, normal, radii, *, n_rho: int = 96, n_phi: int =
         rho = (xg + 1) * r / 2
         wr = wg * r / 2 * rho                                  # rho d rho
         R_, P_ = np.meshgrid(rho, phi, indexing="ij")
-        base = point + (R_ * np.cos(P_)).reshape(-1, 1) * e1 + (R_ * np.sin(P_)).reshape(-1, 1) * e2
+        base = (point + (R_ * np.cos(P_)).reshape(-1, 1) * e1
+                + (R_ * np.sin(P_)).reshape(-1, 1) * e2)
         H = np.sqrt(np.clip(r * r - R_.ravel() ** 2, 0, None))
         z = np.linspace(-1, 1, n_scan)[None] * H[:, None]       # (L, n_scan)
         pts = base[:, None] + z[..., None] * n
