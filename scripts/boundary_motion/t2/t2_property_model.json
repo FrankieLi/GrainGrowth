@@ -1,0 +1,20 @@
+{
+  "format": "ggm-property-model",
+  "version": 1,
+  "name": "t2-3class",
+  "notes": "T2 bed. Three classes over misorientation with reduced mobilities 1 : 0.6 : 0.45 and energies 1 : 0.7 : 0.6 (relative units). The simulator's kernels span M_gamma 0.36e-6 to 1.26e-6 mm^2/min (a factor 3.5); draws outside are clipped. The contrast is bounded by the two-Gaussian kernel construction: a slow boundary has a heavy kernel and a third grain would be nucleated along it if the mobility ratio approached 4 at equal energies (decision D-20261130-N65).",
+  "units": {"M_gamma": "mm^2/min", "gamma": "relative"},
+  "classes": [
+    {"name": "twin",
+     "criterion": {"type": "axis_angle", "axis": [1, 1, 1], "angle_deg": 60.0, "tol_deg": 8.66},
+     "M_gamma": {"mean": 0.45e-6, "scatter": 0.1, "dist": "lognormal"},
+     "gamma": {"mean": 0.6, "scatter": 0.05}},
+    {"name": "low_angle",
+     "criterion": {"type": "angle_below", "angle_deg": 15.0},
+     "M_gamma": {"mean": 0.6e-6, "scatter": 0.1, "dist": "lognormal"},
+     "gamma": {"mean": 0.7, "scatter": 0.05}}
+  ],
+  "background": {"name": "general",
+                 "M_gamma": {"mean": 1.0e-6, "scatter": 0.1, "dist": "lognormal"},
+                 "gamma": {"mean": 1.0, "scatter": 0.05}}
+}
