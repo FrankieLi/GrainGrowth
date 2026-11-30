@@ -1,0 +1,37 @@
+{
+ "G1": {
+  "pass": true,
+  "n_checks": 30,
+  "failed": []
+ },
+ "G2": {
+  "pass": true,
+  "n_checks": 74,
+  "failed": []
+ },
+ "G3": {
+  "pass": true,
+  "n_checks": 28,
+  "failed": []
+ },
+ "G4": {
+  "pass": true,
+  "n_checks": 3,
+  "failed": []
+ },
+ "G5": {
+  "pass": true,
+  "n_checks": 3,
+  "failed": []
+ },
+ "REC": {
+  "pass": true,
+  "n_checks": 110,
+  "failed": []
+ },
+ "G6": {
+  "pass": true,
+  "runtime_under_60s": true
+ },
+ "gate_pass": true
+}
