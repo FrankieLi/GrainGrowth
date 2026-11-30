@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N86, N64-N68 reserved for T2, N82-N84 for D5) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N87, N64-N68 reserved for T2) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -19,7 +19,7 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Position (2026-11-30, 09:00 UTC)
 
-- Merged and pushed: I0, T0, T1, O1, T1v, D1, D3, D4, R1, R3, R2.
+- Merged and pushed: I0, T0, T1, O1, T1v, D1, D3, D4, R1, R3, R2, D5 (negative result, N86).
 - R2: curvature wants about 3x the position smoothing scale (3.06 [3.02, 3.12]); exponents
   differ from the error model; mesh ray ties D1 at lag 1, wins at lags 2-3; anisotropic
   4x2.3x2.3 um adds under 0.02 um displacement bias; label noise doubles the displacement s.
@@ -43,12 +43,12 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- T2 (gg-bm-t2), D5 (gg-bm-d5). Subagents return findings text; the loop
+- T2 (gg-bm-t2). Subagents return findings text; the loop
   commits it.
 
 ## Next action
 
-1. Review and merge T2, D5 as they report.
+1. S1 (phase-2 synthesis) can start now; review and merge T2 when it reports.
 2. Then S1 (phase-2 synthesis); after T2: M1, D6, R4.
 
 ## Waiting on the owner
