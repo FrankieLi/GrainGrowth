@@ -5,6 +5,12 @@ result and is not carried into S1 (D-20261130-N86).
 - The per-face error bars are calibrated pooled for curvature only after an out-of-sample factor.
 - They miss for displacement at 95% and per bed group for both quantities.
 - Accuracy is below D4 and D3 for curvature and below D4 on planar displacement.
+- Review found that the two largest defects (the curvature offset and the near-wall
+  displacement bias) come from the implementation, not the method: lexicographic choice of patch
+  centres and a hard, lattice-tied mask edge. With centres in random order and the whole disc
+  clear, the plane at h 2 reaches 6.1e-5 per um (committed 5.3e-4) and the tilted cylinder 80 at
+  h 2 reaches 0.78% (committed 4.3%), still worse than D4's 0.12%. So the gate failure stands,
+  but the margins below are inflated by those defects.
 
 Decisions D-20261130-N82 (method), N83 (settings, cost), N84 (gate reading), N86 (merged as a
 negative result).
@@ -90,14 +96,20 @@ Relative RMS over 4 placements. * marks a row outside the arm's valid range.
 | inclined plane (abs, 1/um) | 4 | 2.7e-4 | 1.7e-3 | 3.3e-5 | 3.5e-5 | 1.4e-5 |
 | inclined plane (abs, 1/um) | 2 | 5.3e-4 | 4.3e-3 | 2.4e-5 | 5.5e-5 | 2.5e-5 |
 
-D5 is 1.5 to 90 times worse than the better of D4 and D3 on every bed with R/h >= 5.
+As committed, D5 is 1.5 to 90 times worse than the better of D4 and D3 on every bed with
+R/h >= 5; the defects above inflate that range (with them fixed the tilted cylinder is about
+6 times worse than D4 rather than 36).
 
 The inclined plane and the tilted cylinders share a kappa offset of about +1e-3 per voxel:
 - plane: +2.7e-4 per um at h 4 and +5e-4 per um at h 2;
 - tilted cylinder 80 at h 2: -0.0119 against -0.0125 per um.
 
-This offset, not noise, sets the cylinder and plane rows. Its source is not pinned down. It is
-not the initial quadric: zeroing its curvature or using one fitting pass leaves it.
+This offset, not noise, sets the cylinder and plane rows. Review traced it to the patch-centre
+choice: `patch_centres` picks centres greedily in lexicographic order, which biases where centres
+sit relative to the staircase (interior patches -2.3e-3 per voxel, sign flipping with an inverted
+volume), plus truncated patches near walls (+2e-3 per voxel). The band reference and frame are
+ruled out (true normal and flat f0 leave it). Shuffled centres bring the h 4 plane from bias
+2.2e-4 / RMS 2.7e-4 to -3e-5 / 1.4e-4 per um.
 
 ### Displacement, lag 1, um (`d5_flows.csv`, `d5_t1.csv`)
 
@@ -132,11 +144,16 @@ h 2, it scores 0.0095 against 0.019. It ties on the cylinder.
 On plane_translate at h 4, lag 1:
 - patches whose centre lies 3-5 h from a wall are biased by +0.29 um;
 - patches beyond 5 h are within 0.03 um;
-- so the defect sits in truncated patches next to walls (and junctions).
+- so the defect sits in truncated patches next to walls (and junctions). Review: data and model
+  skip the same foot points, and a synthetic truncated fit with random placement is unbiased; in
+  the runs both states are biased (a0 +0.25 um, a1 +0.70 um at 3-4 h) and the bias moves with
+  the mask edge, so the hard, lattice-tied mask edge breaks the unbiased-sampling argument. It
+  also affects the masked network results.
 
 **Networks.**
 - The junction mask hurts displacement on bending faces: driven Voronoi 0.31 masked against
-  0.092 without. This is the interior-versus-whole-face lesson of D4 and R3.
+  0.092 without. Part of this is the interior-versus-whole-face lesson of D4 and R3, and part is
+  the mask-edge bias above.
 - It helps on the flat Voronoi at h 2 (0.027 against 0.071).
 - D1 stays best on the four grains and the driven Voronoi.
 
@@ -235,7 +252,7 @@ $D5 --parts C --geoms sphere,cylinder,tricrystal --results runs/d5/res
 $D5 --parts C --geoms four_grains,voronoi,voronoi_driven --d5-arms D5-r6,D5-r6-nomask \
     --results runs/d5/res
 $D5 --parts none            # writes docs/boundary_motion/results/d5_*
-uv run --group dev pytest -q tests     # 127 tests
+uv run --group dev pytest -q tests     # 136 tests on the track branch
 ```
 
 An analysis-only rerun reproduced every committed result file byte for byte. A full recompute
@@ -255,11 +272,9 @@ No shared module was edited. DECISIONS.md gains rows N82 to N84.
 
 ## Open items
 
-- **Kappa offset.** About +1e-3 per voxel on the inclined plane and the tilted cylinders. The
-  candidate cause is the data-dependent band reference and frame.
-- **Truncated patches.** Patches next to walls and junctions are biased (+0.29 um on
-  plane_translate at h 4). Requiring the whole disc to be clear would fix it at a cost in
-  coverage.
+- **Fixes not applied.** Choose patch centres in random order (direct_d5.py ~line 153) and use a
+  smooth taper for the mask or require the whole disc clear (~lines 528-540, 610). Not applied,
+  because even with them D5 stays behind D4 and costs 12 to 20 times more (D-N86).
 - **Group-dependent calibration.** A per-group factor, or a bias term in sigma, is needed before
   the error bars can be used on their own.
 - **Cost.** The quantisation-model error bar and the u-grid integral dominate the run time.
