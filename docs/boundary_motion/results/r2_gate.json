@@ -1,7 +1,7 @@
 {
  "flow": {
   "aniso_rows": 51,
-  "assumption_tests": 117,
+  "assumption_tests": 142,
   "design": {
    "beds": [
     "sphR20",
@@ -475,8 +475,8 @@
     -0.7869127683442185
    ],
    "pooled_ratio_ci": [
-    3.0099981080341243,
-    3.1382085452488924
+    3.01762755881878,
+    3.1230218476788227
    ],
    "pooled_ratio_lap": 3.0590952080908935,
    "position_ci": [

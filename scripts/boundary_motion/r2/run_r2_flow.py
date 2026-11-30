@@ -265,8 +265,9 @@ def regime_c(C):
 
 # ---------------------------------------------------------------------- analysis
 def summaries(F, C, Fl, Cl):
-    """Per (bed, hkey, noise, label, lag) displacement RMS/bias (test seeds and all seeds),
-    and per (bed, hkey, noise, label) curvature."""
+    """Per (bed, hkey, noise, label, lag) displacement RMS/bias and per (bed, hkey, noise,
+    label) curvature. `*_test` columns score seeds 1 and 2; `*_incl_sel_seed` columns pool
+    seeds 0 to 2 and so include seed 0, on which the mesh s was selected."""
     dsum, csum = [], []
     test_d, test_c = F["seed"] > 0, C["seed"] > 0
     keyd = list(zip(F["bed"], F["hkey"], F["noise"], Fl, F["lag"]))
@@ -279,7 +280,7 @@ def summaries(F, C, Fl, Cl):
         n_all = len(idx[k])
         row = dict(bed=k[0], hkey=k[1], noise=k[2], estimator=k[3], lag=int(k[4]),
                    n_faces=n_all, coverage=len(q) / n_all)
-        for split, sel in (("test", test_d[q]), ("all", np.ones(len(q), bool))):
+        for split, sel in (("test", test_d[q]), ("incl_sel_seed", np.ones(len(q), bool))):
             qq = q[sel]
             if len(qq) == 0:
                 continue
@@ -300,7 +301,7 @@ def summaries(F, C, Fl, Cl):
         q = q[np.isfinite(C["k_est_per_um"][q])]
         row = dict(bed=k[0], hkey=k[1], noise=k[2], estimator=k[3], n_faces=n_all,
                    coverage=len(q) / n_all)
-        for split, sel in (("test", test_c[q]), ("all", np.ones(len(q), bool))):
+        for split, sel in (("test", test_c[q]), ("incl_sel_seed", np.ones(len(q), bool))):
             qq = q[sel]
             if len(qq) == 0:
                 continue
@@ -314,10 +315,16 @@ def summaries(F, C, Fl, Cl):
 
 
 def select(F, C, Fl, Cl):
-    """Per (hkey, noise, family): the s with the lowest pooled RMS on seed 0 (displacement:
-    area-weighted over every bed and lag, faces every candidate s estimates; curvature:
-    quadratic mean of the per-regime RMS over curved (relative), network and flat (per um,
-    each divided by the D3 r 2 h value at c2 or its own median) regimes)."""
+    """Per (hkey, noise, family): the s with the lowest pooled RMS on seed 0.
+
+    Displacement: area-weighted RMS over every bed and lag, on the faces each candidate s
+    estimates (no restriction to faces common to every s).
+    Curvature: the quadratic mean of three per-regime RMS values, curved single faces
+    (relative error), network and flat faces (absolute error per um), with no normalisation
+    between regimes and again no common-face restriction. Relative errors on curved faces
+    (order 1e-2) are an order of magnitude or more above the per-um errors on network and
+    flat faces (order 1e-3), so the score, and hence the selected s, is dominated by the
+    curved faces."""
     out = []
     for quant, T, L in (("displacement", F, Fl), ("curvature", C, Cl)):
         fams = sorted({family(x) for x in L if "@" in x})
@@ -419,7 +426,8 @@ def assumptions(F, C, Fl, Cl, sel, n_boot, rng):
     def index(T, m, keys):
         return {tuple(T[k][q] for k in keys): q for q in np.flatnonzero(m)}
 
-    def pair_rows(lab_a, lab_b, extra_a=None, extra_b=None, where=None, tag="", hk="c4"):
+    def pair_rows(lab_a, lab_b, extra_a=None, extra_b=None, where=None, tag="", hk="c4",
+                  r_rng=None):
         ma = (F["seed"] > 0) & (Fl == lab_a) & np.isfinite(F["d_est_um"]) & (F["hkey"] == hk)
         mb = (F["seed"] > 0) & (Fl == lab_b) & np.isfinite(F["d_est_um"]) & (F["hkey"] == hk)
         if extra_a is not None:
@@ -440,10 +448,14 @@ def assumptions(F, C, Fl, Cl, sel, n_boot, rng):
         g = groups_of(F, mm)
         pos = {q: k for k, q in enumerate(qa)}
         g = [np.array([pos[q] for q in np.flatnonzero(mm)[gg]]) for gg in g]
-        (ra, rb, d), lo, hi = paired(ea, eb, F["area_um2"][qa], g, rng, n_boot)
+        (ra, rb, d), lo, hi = paired(ea, eb, F["area_um2"][qa], g,
+                                     rng if r_rng is None else r_rng, n_boot)
+        cls = np.array([R1.CLASS[b] for b in F["bed"][qa]])
         return dict(test=tag, hkey=hk, a=lab_a, b=lab_b, n=len(common), rms_a=ra,
                     rms_b=rb, diff=d, diff_lo=lo[2], diff_hi=hi[2],
-                    verdict="a better" if hi[2] < 0 else "b better" if lo[2] > 0 else "tie")
+                    verdict="a better" if hi[2] < 0 else "b better" if lo[2] > 0 else "tie",
+                    share_network=float(np.mean(cls == "network")),
+                    share_junction_beds=float(np.mean(np.isin(F["bed"][qa], JUNCTION_BEDS))))
 
     for hk in HKEYS:
         chd = chosen_labels(sel, "displacement", hk, 0.0)
@@ -481,6 +493,44 @@ def assumptions(F, C, Fl, Cl, sel, n_boot, rng):
                           hk="c4")
             if r:
                 out.append(dict(r, s_over_h=np.nan))
+    # Reference rows added in review. They draw from their own generator so that the rows
+    # above and below (and r2_flow_aniso.csv) keep their bootstrap streams.
+    rr = np.random.default_rng(20261130)
+    for hk in HKEYS:
+        chd = chosen_labels(sel, "displacement", hk, 0.0)
+        nz0 = F["noise"] == 0
+        for fam in ("mesh-lap-ray", "mesh-taubin-ray"):
+            if fam not in chd:
+                continue
+            for L in (1, 2, 3):
+                r = pair_rows("D1-l1local", chd[fam], where=nz0 & (F["lag"] == L),
+                              tag=f"reference per lag: D1 l1local vs {fam[5:]} at selected s",
+                              hk=hk, r_rng=rr)
+                if r:
+                    out.append(dict(r, s_over_h=np.nan, lag=L))
+    # D4 ind norm 1 h (its default mask: 3 sigma + B voxels from third grains and walls) vs
+    # mesh lap ray at the selected s, on the beds without junctions; D4 runs at cubic spacings
+    # only. sphR20 at h 4 starts at R/h 5 and shrinks, so it sits below D4's R/h floor of 5.
+    jf = np.isin(F["bed"], ("sphR20", "sphR80", "plane_translate", "cylinder_shrink",
+                            "t1_sphere")) & (F["noise"] == 0)
+    for hk in ("c4", "c2"):
+        chd = chosen_labels(sel, "displacement", hk, 0.0)
+        if "mesh-lap-ray" not in chd:
+            continue
+        below = (F["bed"] == "sphR20") & (hval(hk) >= 4)
+        sets = [("junction-free beds", jf, "includes sphR20 below the D4 R/h floor of 5"
+                 if hk == "c4" else "")]
+        if hk == "c4":
+            sets += [("junction-free beds without sphR20", jf & ~below, ""),
+                     ("sphR20 only", jf & below, "below the D4 R/h floor of 5")]
+        for bset, where, note in sets:
+            for lag in (1, "pooled"):
+                w = where if lag == "pooled" else where & (F["lag"] == lag)
+                r = pair_rows("D4-ind-norm-1h", chd["mesh-lap-ray"], where=w,
+                              tag=f"reference: D4 ind norm 1 h vs lap ray at selected s, {bset}",
+                              hk=hk, r_rng=rr)
+                if r:
+                    out.append(dict(r, s_over_h=np.nan, lag=lag, note=note))
     # A3 curvature: pin vs free on junction beds
     for hk in HKEYS:
         jb = np.isin(C["bed"], JUNCTION_BEDS) & (C["noise"] == 0) & (C["seed"] > 0) \

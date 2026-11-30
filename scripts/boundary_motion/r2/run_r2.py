@@ -260,9 +260,22 @@ def fit_exponents(sstar, boots, n_boot):
     return out
 
 
-def two_scales(sstar, boots):
-    """Per cubic noise-free cell and arm: s*_curvature / s*_position with a 95% interval
-    from the independent bootstrap replicates; pooled geometric mean."""
+def two_scales(sstar, T, n_boot, rng_seed=2):
+    """Per noise-free cell (every spacing: cubic 2, 2.83, 4 um and anisotropic a4) and arm:
+    s*_curvature / s*_position with a 95% interval, and the pooled geometric mean over the
+    cells with an interior minimum for both quantities.
+
+    The two s* of a cell come from the same meshes and (seed, octant) groups, so each bootstrap
+    replicate resamples the groups once and applies the same weights to the position and the
+    curvature curves (cells, being independent meshes, get independent weights). These
+    replicates are drawn from their own generator, apart from the per-quantity s* intervals
+    of `analyse_static`.
+
+    s is the nominal kernel width. `recon_r2.gauss_operator` cuts the Gaussian at 2.5 s; on a
+    surface that truncation leaves a per-axis standard deviation of about 0.92 s, so the
+    effective smoothing scale is about 0.9 of the nominal s (for both quantities alike, so the
+    ratio is unaffected)."""
+    rng = np.random.default_rng(rng_seed)
     out = []
     for arm in Q.SMOOTH_ARMS:
         ratios = []
@@ -274,8 +287,16 @@ def two_scales(sstar, boots):
                       and x["noise"] == 0), None)
             if k is None:
                 continue
-            bx = boots[(r["R_um"], r["hkey"], 0.0, arm, "position")]
-            bk = boots[(r["R_um"], r["hkey"], 0.0, arm, "curvature")]
+            cells = []
+            for qty in ("position", "curvature"):
+                m = ((T["R_um"] == r["R_um"]) & (T["hkey"] == r["hkey"]) & (T["noise"] == 0)
+                     & (T["arm"] == arm) & (T["qty"] == qty))
+                cells.append(Cell(T, m))
+            cx, ck = cells
+            assert np.array_equal(cx.seeds, ck.seeds)
+            W = cx.boot_weights(n_boot, rng)
+            bx = np.array([argmin_log(cx.s, cx.curve(w)[0])[0] for w in W])
+            bk = np.array([argmin_log(ck.s, ck.curve(w)[0])[0] for w in W])
             br = bk / bx
             lo, hi = np.nanpercentile(br, [2.5, 97.5])
             ratio = k["s_star_um"] / r["s_star_um"]
@@ -542,7 +563,7 @@ def main():
             for a, b, c, d, e, f, g in meta]
     curves, sstar, boots = analyse_static(T, res, args.n_boot)
     exps = fit_exponents(sstar, boots, args.n_boot)
-    ts = two_scales(sstar, boots)
+    ts = two_scales(sstar, T, args.n_boot)
     an = aniso_table(T, sstar, 200)
     write_csv(res / "r2_static_curves.csv", curves)
     write_csv(res / "r2_sstar.csv", sstar)

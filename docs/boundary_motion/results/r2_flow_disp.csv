@@ -1,4 +1,4 @@
-bed,hkey,noise,estimator,lag,n_faces,coverage,rms_um_test,bias_um_test,rms_um_all,bias_um_all,abs_d_over_h
+bed,hkey,noise,estimator,lag,n_faces,coverage,rms_um_test,bias_um_test,rms_um_incl_sel_seed,bias_um_incl_sel_seed,abs_d_over_h
 cylinder_shrink,a4,0.0,D1-l1face,1,9,1.0,0.9596,0.95411,0.93375,0.92894,1.1309
 cylinder_shrink,a4,0.0,D1-l1face,2,6,1.0,1.9034,1.9003,1.8579,1.8543,2.2698
 cylinder_shrink,a4,0.0,D1-l1face,3,3,1.0,2.7179,2.714,2.6744,2.671,3.4425

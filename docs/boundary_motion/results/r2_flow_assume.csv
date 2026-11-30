@@ -1,118 +1,143 @@
-test,hkey,a,b,n,rms_a,rms_b,diff,diff_lo,diff_hi,verdict,s_over_h
-"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@0,mesh-lap-ray@0,636,0.10025,0.10025,0.0,0.0,0.0,tie,0.0
-"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@0.5,mesh-lap-ray@0.5,636,0.10063,0.0962,0.0044265,0.0019738,0.0066985,b better,0.5
-"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@1,mesh-lap-ray@1,636,0.10307,0.10672,-0.0036485,-0.011752,0.010256,tie,1.0
-"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@1.41,mesh-lap-ray@1.41,636,0.10631,0.12448,-0.018171,-0.036427,0.014178,tie,1.41
-"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@2,mesh-lap-ray@2,636,0.11408,0.14757,-0.033491,-0.055138,0.015279,tie,2.0
-"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@2.83,mesh-lap-ray@2.83,636,0.13354,0.16632,-0.032782,-0.056867,0.01748,tie,2.83
-"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@4,mesh-lap-ray@4,636,0.17448,0.17365,0.00083072,-0.02193,0.0257,tie,4.0
-A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@0,mesh-lap-ray@0,684,0.16713,0.094447,0.072685,0.022379,0.15939,b better,0.0
-A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@0.5,mesh-lap-ray@0.5,684,0.16642,0.090985,0.075436,0.026271,0.16347,b better,0.5
-A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@1,mesh-lap-ray@1,684,0.16758,0.10227,0.065316,0.0085612,0.14429,b better,1.0
-A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@1.41,mesh-lap-ray@1.41,684,0.17063,0.121,0.049639,-0.012257,0.13893,tie,1.41
-A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@2,mesh-lap-ray@2,684,0.17529,0.1493,0.025992,-0.023268,0.1171,tie,2.0
-A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@2.83,mesh-lap-ray@2.83,684,0.17962,0.18321,-0.0035947,-0.066661,0.078219,tie,2.83
-A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@4,mesh-lap-ray@4,684,0.18128,0.22863,-0.04735,-0.13087,0.022546,tie,4.0
-reference: D1 l1local vs lap ray at selected s,c4,D1-l1local,mesh-lap-ray@0.5,684,0.13669,0.090985,0.045702,0.014657,0.070717,b better,
-"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@0,mesh-lap-ray@0,636,0.077331,0.077331,0.0,0.0,0.0,tie,0.0
-"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@0.5,mesh-lap-ray@0.5,636,0.073308,0.073008,0.00030033,-0.0015286,0.0021583,tie,0.5
-"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@1,mesh-lap-ray@1,636,0.070697,0.066536,0.004161,-0.0016749,0.010423,tie,1.0
-"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@1.41,mesh-lap-ray@1.41,636,0.071484,0.070807,0.00067684,-0.0077991,0.0095455,tie,1.41
-"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@2,mesh-lap-ray@2,636,0.074454,0.082318,-0.0078633,-0.018489,0.010191,tie,2.0
-"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@2.83,mesh-lap-ray@2.83,636,0.080765,0.098144,-0.017379,-0.033516,0.011154,tie,2.83
-"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@4,mesh-lap-ray@4,636,0.094426,0.1153,-0.020876,-0.038344,0.012466,tie,4.0
-A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@0,mesh-lap-ray@0,684,0.19366,0.068828,0.12483,0.072567,0.20698,b better,0.0
-A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@0.5,mesh-lap-ray@0.5,684,0.19315,0.065056,0.12809,0.076225,0.21293,b better,0.5
-A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@1,mesh-lap-ray@1,684,0.1927,0.059845,0.13285,0.085205,0.21609,b better,1.0
-A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@1.41,mesh-lap-ray@1.41,684,0.19317,0.064079,0.12909,0.078845,0.22458,b better,1.41
-A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@2,mesh-lap-ray@2,684,0.19434,0.075333,0.11901,0.065514,0.20571,b better,2.0
-A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@2.83,mesh-lap-ray@2.83,684,0.19618,0.092521,0.10366,0.05015,0.1944,b better,2.83
-A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@4,mesh-lap-ray@4,684,0.1985,0.11595,0.082547,0.025448,0.17606,b better,4.0
-reference: D1 l1local vs lap ray at selected s,c2,D1-l1local,mesh-lap-ray@1,684,0.11676,0.059845,0.056918,0.028736,0.082425,b better,
-"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@0,mesh-lap-ray@0,636,0.11379,0.11379,0.0,0.0,0.0,tie,0.0
-"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@0.5,mesh-lap-ray@0.5,636,0.11365,0.11067,0.0029823,0.0011529,0.0054613,b better,0.5
-"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@1,mesh-lap-ray@1,636,0.11466,0.11592,-0.0012658,-0.011106,0.0093385,tie,1.0
-"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@1.41,mesh-lap-ray@1.41,636,0.11811,0.13012,-0.012004,-0.025818,0.010986,tie,1.41
-"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@2,mesh-lap-ray@2,636,0.12643,0.15056,-0.024128,-0.045644,0.011949,tie,2.0
-"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@2.83,mesh-lap-ray@2.83,636,0.14586,0.16731,-0.021455,-0.043237,0.020882,tie,2.83
-"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@4,mesh-lap-ray@4,636,0.18739,0.17319,0.014205,-0.0056041,0.040689,tie,4.0
-A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@0,mesh-lap-ray@0,684,0.18596,0.10804,0.07792,0.037997,0.16147,b better,0.0
-A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@0.5,mesh-lap-ray@0.5,684,0.18516,0.10506,0.080102,0.040274,0.16255,b better,0.5
-A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@1,mesh-lap-ray@1,684,0.186,0.11228,0.073726,0.034121,0.14648,b better,1.0
-A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@1.41,mesh-lap-ray@1.41,684,0.18855,0.12811,0.060436,0.015833,0.12396,b better,1.41
-A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@2,mesh-lap-ray@2,684,0.19233,0.15434,0.037988,-0.004375,0.12748,tie,2.0
-A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@2.83,mesh-lap-ray@2.83,684,0.19558,0.18696,0.0086246,-0.040711,0.081921,tie,2.83
-A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@4,mesh-lap-ray@4,684,0.19641,0.2311,-0.03469,-0.10632,0.027959,tie,4.0
-reference: D1 l1local vs lap ray at selected s,a4,D1-l1local,mesh-lap-ray@0.5,684,0.13575,0.10506,0.030692,0.0042547,0.05644,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,D1-l1local,D1-l1local,318,1.2069,0.11904,1.0879,0.89433,2.0462,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,D1-l1face,D1-l1face,318,1.2069,0.15317,1.0537,0.84665,1.8775,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,D4-ind-norm-1h,D4-ind-norm-1h,312,0.21468,0.053699,0.16098,0.085453,0.18185,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-pin-ray-A5@0.5,mesh-lap-pin-ray-A5@0.5,300,0.72945,0.080583,0.64887,0.58123,0.7147,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-pin-ray@0,mesh-lap-pin-ray@0,300,0.24649,0.050119,0.19637,0.16747,0.22221,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-pin-sym@1.41,mesh-lap-pin-sym@1.41,300,0.19483,0.043036,0.1518,0.13406,0.17088,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-ray-A5@0.5,mesh-lap-ray-A5@0.5,318,0.86613,0.087141,0.77899,0.62824,1.4209,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-ray@0.5,mesh-lap-ray@0.5,318,0.20352,0.043179,0.16035,0.13091,0.18557,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-sym@1,mesh-lap-sym@1,318,0.23919,0.039542,0.19965,0.16484,0.33241,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-taubin-ray-A5@0.5,mesh-taubin-ray-A5@0.5,318,0.86659,0.087573,0.77902,0.61827,1.4005,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-taubin-ray@0.5,mesh-taubin-ray@0.5,318,0.22281,0.045562,0.17724,0.14425,0.20437,b better,
-"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-taubin-sym@1.41,mesh-taubin-sym@1.41,318,0.18792,0.03392,0.154,0.13568,0.22326,b better,
-A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-pin-ray@2,mesh-lap-pin-ray@0,300,0.147,0.24649,-0.099486,-0.11854,-0.082157,a better,
-A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-pin-ray-A5@1.41,mesh-lap-pin-ray-A5@0.5,300,0.7276,0.72945,-0.0018471,-0.012693,0.0091343,tie,
-A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-pin-sym@2.83,mesh-lap-pin-sym@1.41,300,0.17597,0.19483,-0.018865,-0.02524,-0.012131,a better,
-A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-ray@1,mesh-lap-ray@0.5,318,0.14801,0.20352,-0.055518,-0.07231,-0.013478,a better,
-A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-ray-A5@1.41,mesh-lap-ray-A5@0.5,318,0.86489,0.86613,-0.0012366,-0.0092848,0.006677,tie,
-A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-sym@4,mesh-lap-sym@1,318,0.1395,0.23919,-0.099694,-0.21996,-0.054628,a better,
-A6 under noise: s selected under noise vs at p 0,c4,mesh-taubin-ray@1.41,mesh-taubin-ray@0.5,318,0.13657,0.22281,-0.086234,-0.10651,-0.064854,a better,
-A6 under noise: s selected under noise vs at p 0,c4,mesh-taubin-ray-A5@1.41,mesh-taubin-ray-A5@0.5,318,0.86495,0.86659,-0.0016429,-0.0088429,0.0058285,tie,
-A6 under noise: s selected under noise vs at p 0,c4,mesh-taubin-sym@2,mesh-taubin-sym@1.41,318,0.14416,0.18792,-0.043763,-0.11112,-0.0095526,a better,
-"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@0,mesh-lap@0,424,0.0028506,0.0028506,0.0,0.0,0.0,tie,0.0
-"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@0.5,mesh-lap@0.5,424,0.0027168,0.0027281,-1.132e-05,-5.3826e-05,3.7601e-05,tie,0.5
-"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@1,mesh-lap@1,424,0.0021451,0.0018263,0.00031885,0.00020133,0.00044648,b better,1.0
-"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@1.41,mesh-lap@1.41,424,0.0018534,0.0013507,0.00050275,0.00033625,0.00067993,b better,1.41
-"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@2,mesh-lap@2,424,0.0016962,0.0011655,0.0005307,0.00027711,0.00087325,b better,2.0
-"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@2.83,mesh-lap@2.83,424,0.0017941,0.0014621,0.000332,0.00011263,0.00083406,b better,2.83
-"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@4,mesh-lap@4,424,0.0021758,0.0019642,0.0002116,2.0725e-05,0.00081842,b better,4.0
-"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@0,mesh-lap@0,424,0.0029657,0.0029657,0.0,0.0,0.0,tie,0.0
-"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@0.5,mesh-lap@0.5,424,0.0027491,0.0027216,2.7486e-05,-9.5973e-06,6.4153e-05,tie,0.5
-"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@1,mesh-lap@1,424,0.0021189,0.0016879,0.00043096,0.00028496,0.00059714,b better,1.0
-"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@1.41,mesh-lap@1.41,424,0.0016891,0.0010718,0.00061726,0.00047545,0.00080613,b better,1.41
-"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@2,mesh-lap@2,424,0.0013899,0.00073697,0.00065289,0.00042476,0.00087897,b better,2.0
-"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@2.83,mesh-lap@2.83,424,0.0013426,0.00078271,0.00055993,0.0003579,0.00090307,b better,2.83
-"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@4,mesh-lap@4,424,0.0015518,0.001062,0.00048977,0.00027461,0.00099001,b better,4.0
-"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@0,mesh-lap@0,424,0.0022358,0.0022358,0.0,0.0,0.0,tie,0.0
-"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@0.5,mesh-lap@0.5,424,0.0020413,0.0019959,4.5462e-05,-1.1783e-05,0.000116,tie,0.5
-"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@1,mesh-lap@1,424,0.0015769,0.0012969,0.00027997,0.00018692,0.00036314,b better,1.0
-"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@1.41,mesh-lap@1.41,424,0.0014062,0.0010085,0.00039771,0.00030358,0.00049018,b better,1.41
-"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@2,mesh-lap@2,424,0.0014191,0.0010686,0.00035047,0.00022392,0.00055048,b better,2.0
-"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@2.83,mesh-lap@2.83,424,0.0016804,0.0014471,0.00023326,8.5625e-05,0.00063054,b better,2.83
-"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@4,mesh-lap@4,424,0.0021105,0.0019418,0.00016866,-8.876e-06,0.00077623,tie,4.0
-"A4 lag analysis (ls vs lag1), states 0..3",c4,D1-l1local ls,D1-l1local lag1,112,0.070161,0.047101,0.023059,0.0038534,0.03787,b better,
-"A4 lag analysis (ls vs span), states 0..3",c4,D1-l1local ls,D1-l1local span,112,0.070161,0.091475,-0.021314,-0.033553,-0.0082157,a better,
-A4 error per interval at lag L,c4,D1-l1local,lag 1,344,0.060627,,,,,,
-A4 error per interval at lag L,c4,D1-l1local,lag 2,228,0.06198,,,,,,
-A4 error per interval at lag L,c4,D1-l1local,lag 3,112,0.091475,,,,,,
-"A4 lag analysis (ls vs lag1), states 0..3",c4,mesh-lap-ray@0.5 ls,mesh-lap-ray@0.5 lag1,112,0.04413,0.04568,-0.0015505,-0.0068733,0.0041353,tie,
-"A4 lag analysis (ls vs span), states 0..3",c4,mesh-lap-ray@0.5 ls,mesh-lap-ray@0.5 span,112,0.04413,0.051039,-0.0069089,-0.01196,-0.0019616,a better,
-A4 error per interval at lag L,c4,mesh-lap-ray@0.5,lag 1,344,0.06157,,,,,,
-A4 error per interval at lag L,c4,mesh-lap-ray@0.5,lag 2,228,0.045041,,,,,,
-A4 error per interval at lag L,c4,mesh-lap-ray@0.5,lag 3,112,0.051039,,,,,,
-"A4 lag analysis (ls vs lag1), states 0..3",c2,D1-l1local ls,D1-l1local lag1,112,0.060061,0.029865,0.030196,0.011344,0.04416,b better,
-"A4 lag analysis (ls vs span), states 0..3",c2,D1-l1local ls,D1-l1local span,112,0.060061,0.083362,-0.023301,-0.036703,-0.010136,a better,
-A4 error per interval at lag L,c2,D1-l1local,lag 1,344,0.034247,,,,,,
-A4 error per interval at lag L,c2,D1-l1local,lag 2,228,0.049976,,,,,,
-A4 error per interval at lag L,c2,D1-l1local,lag 3,112,0.083362,,,,,,
-"A4 lag analysis (ls vs lag1), states 0..3",c2,mesh-lap-ray@1 ls,mesh-lap-ray@1 lag1,112,0.02848,0.02446,0.0040194,-0.0031733,0.0088618,tie,
-"A4 lag analysis (ls vs span), states 0..3",c2,mesh-lap-ray@1 ls,mesh-lap-ray@1 span,112,0.02848,0.039395,-0.010916,-0.016984,-0.00026402,a better,
-A4 error per interval at lag L,c2,mesh-lap-ray@1,lag 1,344,0.029558,,,,,,
-A4 error per interval at lag L,c2,mesh-lap-ray@1,lag 2,228,0.026941,,,,,,
-A4 error per interval at lag L,c2,mesh-lap-ray@1,lag 3,112,0.039395,,,,,,
-"A4 lag analysis (ls vs lag1), states 0..3",a4,D1-l1local ls,D1-l1local lag1,112,0.067493,0.040111,0.027381,0.0072491,0.042598,b better,
-"A4 lag analysis (ls vs span), states 0..3",a4,D1-l1local ls,D1-l1local span,112,0.067493,0.090745,-0.023252,-0.03489,-0.0098893,a better,
-A4 error per interval at lag L,a4,D1-l1local,lag 1,344,0.061498,,,,,,
-A4 error per interval at lag L,a4,D1-l1local,lag 2,228,0.061226,,,,,,
-A4 error per interval at lag L,a4,D1-l1local,lag 3,112,0.090745,,,,,,
-"A4 lag analysis (ls vs lag1), states 0..3",a4,mesh-lap-ray@0.5 ls,mesh-lap-ray@0.5 lag1,112,0.048913,0.044729,0.0041846,-0.0031736,0.0084255,tie,
-"A4 lag analysis (ls vs span), states 0..3",a4,mesh-lap-ray@0.5 ls,mesh-lap-ray@0.5 span,112,0.048913,0.059188,-0.010275,-0.015214,-0.0018858,a better,
-A4 error per interval at lag L,a4,mesh-lap-ray@0.5,lag 1,344,0.069854,,,,,,
-A4 error per interval at lag L,a4,mesh-lap-ray@0.5,lag 2,228,0.052356,,,,,,
-A4 error per interval at lag L,a4,mesh-lap-ray@0.5,lag 3,112,0.059188,,,,,,
+test,hkey,a,b,n,rms_a,rms_b,diff,diff_lo,diff_hi,verdict,share_network,share_junction_beds,s_over_h,lag,note
+"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@0,mesh-lap-ray@0,636,0.10025,0.10025,0.0,0.0,0.0,tie,0.9434,1.0,0.0,,
+"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@0.5,mesh-lap-ray@0.5,636,0.10063,0.0962,0.0044265,0.0019738,0.0066985,b better,0.9434,1.0,0.5,,
+"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@1,mesh-lap-ray@1,636,0.10307,0.10672,-0.0036485,-0.011752,0.010256,tie,0.9434,1.0,1.0,,
+"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@1.41,mesh-lap-ray@1.41,636,0.10631,0.12448,-0.018171,-0.036427,0.014178,tie,0.9434,1.0,1.41,,
+"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@2,mesh-lap-ray@2,636,0.11408,0.14757,-0.033491,-0.055138,0.015279,tie,0.9434,1.0,2.0,,
+"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@2.83,mesh-lap-ray@2.83,636,0.13354,0.16632,-0.032782,-0.056867,0.01748,tie,0.9434,1.0,2.83,,
+"A3 pin vs free (displacement, junction beds)",c4,mesh-lap-pin-ray@4,mesh-lap-ray@4,636,0.17448,0.17365,0.00083072,-0.02193,0.0257,tie,0.9434,1.0,4.0,,
+A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@0,mesh-lap-ray@0,684,0.16713,0.094447,0.072685,0.022379,0.15939,b better,0.87719,0.92982,0.0,,
+A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@0.5,mesh-lap-ray@0.5,684,0.16642,0.090985,0.075436,0.026271,0.16347,b better,0.87719,0.92982,0.5,,
+A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@1,mesh-lap-ray@1,684,0.16758,0.10227,0.065316,0.0085612,0.14429,b better,0.87719,0.92982,1.0,,
+A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@1.41,mesh-lap-ray@1.41,684,0.17063,0.121,0.049639,-0.012257,0.13893,tie,0.87719,0.92982,1.41,,
+A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@2,mesh-lap-ray@2,684,0.17529,0.1493,0.025992,-0.023268,0.1171,tie,0.87719,0.92982,2.0,,
+A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@2.83,mesh-lap-ray@2.83,684,0.17962,0.18321,-0.0035947,-0.066661,0.078219,tie,0.87719,0.92982,2.83,,
+A5 volume-consistent vs plain (lap ray),c4,mesh-lap-ray-A5@4,mesh-lap-ray@4,684,0.18128,0.22863,-0.04735,-0.13087,0.022546,tie,0.87719,0.92982,4.0,,
+reference: D1 l1local vs lap ray at selected s,c4,D1-l1local,mesh-lap-ray@0.5,684,0.13669,0.090985,0.045702,0.014657,0.070717,b better,0.87719,0.92982,,,
+"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@0,mesh-lap-ray@0,636,0.077331,0.077331,0.0,0.0,0.0,tie,0.9434,1.0,0.0,,
+"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@0.5,mesh-lap-ray@0.5,636,0.073308,0.073008,0.00030033,-0.0015286,0.0021583,tie,0.9434,1.0,0.5,,
+"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@1,mesh-lap-ray@1,636,0.070697,0.066536,0.004161,-0.0016749,0.010423,tie,0.9434,1.0,1.0,,
+"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@1.41,mesh-lap-ray@1.41,636,0.071484,0.070807,0.00067684,-0.0077991,0.0095455,tie,0.9434,1.0,1.41,,
+"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@2,mesh-lap-ray@2,636,0.074454,0.082318,-0.0078633,-0.018489,0.010191,tie,0.9434,1.0,2.0,,
+"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@2.83,mesh-lap-ray@2.83,636,0.080765,0.098144,-0.017379,-0.033516,0.011154,tie,0.9434,1.0,2.83,,
+"A3 pin vs free (displacement, junction beds)",c2,mesh-lap-pin-ray@4,mesh-lap-ray@4,636,0.094426,0.1153,-0.020876,-0.038344,0.012466,tie,0.9434,1.0,4.0,,
+A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@0,mesh-lap-ray@0,684,0.19366,0.068828,0.12483,0.072567,0.20698,b better,0.87719,0.92982,0.0,,
+A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@0.5,mesh-lap-ray@0.5,684,0.19315,0.065056,0.12809,0.076225,0.21293,b better,0.87719,0.92982,0.5,,
+A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@1,mesh-lap-ray@1,684,0.1927,0.059845,0.13285,0.085205,0.21609,b better,0.87719,0.92982,1.0,,
+A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@1.41,mesh-lap-ray@1.41,684,0.19317,0.064079,0.12909,0.078845,0.22458,b better,0.87719,0.92982,1.41,,
+A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@2,mesh-lap-ray@2,684,0.19434,0.075333,0.11901,0.065514,0.20571,b better,0.87719,0.92982,2.0,,
+A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@2.83,mesh-lap-ray@2.83,684,0.19618,0.092521,0.10366,0.05015,0.1944,b better,0.87719,0.92982,2.83,,
+A5 volume-consistent vs plain (lap ray),c2,mesh-lap-ray-A5@4,mesh-lap-ray@4,684,0.1985,0.11595,0.082547,0.025448,0.17606,b better,0.87719,0.92982,4.0,,
+reference: D1 l1local vs lap ray at selected s,c2,D1-l1local,mesh-lap-ray@1,684,0.11676,0.059845,0.056918,0.028736,0.082425,b better,0.87719,0.92982,,,
+"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@0,mesh-lap-ray@0,636,0.11379,0.11379,0.0,0.0,0.0,tie,0.9434,1.0,0.0,,
+"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@0.5,mesh-lap-ray@0.5,636,0.11365,0.11067,0.0029823,0.0011529,0.0054613,b better,0.9434,1.0,0.5,,
+"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@1,mesh-lap-ray@1,636,0.11466,0.11592,-0.0012658,-0.011106,0.0093385,tie,0.9434,1.0,1.0,,
+"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@1.41,mesh-lap-ray@1.41,636,0.11811,0.13012,-0.012004,-0.025818,0.010986,tie,0.9434,1.0,1.41,,
+"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@2,mesh-lap-ray@2,636,0.12643,0.15056,-0.024128,-0.045644,0.011949,tie,0.9434,1.0,2.0,,
+"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@2.83,mesh-lap-ray@2.83,636,0.14586,0.16731,-0.021455,-0.043237,0.020882,tie,0.9434,1.0,2.83,,
+"A3 pin vs free (displacement, junction beds)",a4,mesh-lap-pin-ray@4,mesh-lap-ray@4,636,0.18739,0.17319,0.014205,-0.0056041,0.040689,tie,0.9434,1.0,4.0,,
+A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@0,mesh-lap-ray@0,684,0.18596,0.10804,0.07792,0.037997,0.16147,b better,0.87719,0.92982,0.0,,
+A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@0.5,mesh-lap-ray@0.5,684,0.18516,0.10506,0.080102,0.040274,0.16255,b better,0.87719,0.92982,0.5,,
+A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@1,mesh-lap-ray@1,684,0.186,0.11228,0.073726,0.034121,0.14648,b better,0.87719,0.92982,1.0,,
+A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@1.41,mesh-lap-ray@1.41,684,0.18855,0.12811,0.060436,0.015833,0.12396,b better,0.87719,0.92982,1.41,,
+A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@2,mesh-lap-ray@2,684,0.19233,0.15434,0.037988,-0.004375,0.12748,tie,0.87719,0.92982,2.0,,
+A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@2.83,mesh-lap-ray@2.83,684,0.19558,0.18696,0.0086246,-0.040711,0.081921,tie,0.87719,0.92982,2.83,,
+A5 volume-consistent vs plain (lap ray),a4,mesh-lap-ray-A5@4,mesh-lap-ray@4,684,0.19641,0.2311,-0.03469,-0.10632,0.027959,tie,0.87719,0.92982,4.0,,
+reference: D1 l1local vs lap ray at selected s,a4,D1-l1local,mesh-lap-ray@0.5,684,0.13575,0.10506,0.030692,0.0042547,0.05644,b better,0.87719,0.92982,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,D1-l1local,D1-l1local,318,1.2069,0.11904,1.0879,0.89433,2.0462,b better,0.9434,0.9434,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,D1-l1face,D1-l1face,318,1.2069,0.15317,1.0537,0.84665,1.8775,b better,0.9434,0.9434,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,D4-ind-norm-1h,D4-ind-norm-1h,312,0.21468,0.053699,0.16098,0.085453,0.18185,b better,0.94231,0.94231,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-pin-ray-A5@0.5,mesh-lap-pin-ray-A5@0.5,300,0.72945,0.080583,0.64887,0.58123,0.7147,b better,1.0,1.0,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-pin-ray@0,mesh-lap-pin-ray@0,300,0.24649,0.050119,0.19637,0.16747,0.22221,b better,1.0,1.0,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-pin-sym@1.41,mesh-lap-pin-sym@1.41,300,0.19483,0.043036,0.1518,0.13406,0.17088,b better,1.0,1.0,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-ray-A5@0.5,mesh-lap-ray-A5@0.5,318,0.86613,0.087141,0.77899,0.62824,1.4209,b better,0.9434,0.9434,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-ray@0.5,mesh-lap-ray@0.5,318,0.20352,0.043179,0.16035,0.13091,0.18557,b better,0.9434,0.9434,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-lap-sym@1,mesh-lap-sym@1,318,0.23919,0.039542,0.19965,0.16484,0.33241,b better,0.9434,0.9434,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-taubin-ray-A5@0.5,mesh-taubin-ray-A5@0.5,318,0.86659,0.087573,0.77902,0.61827,1.4005,b better,0.9434,0.9434,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-taubin-ray@0.5,mesh-taubin-ray@0.5,318,0.22281,0.045562,0.17724,0.14425,0.20437,b better,0.9434,0.9434,,,
+"A6 label noise 0.2 vs 0 (c4, noise beds)",c4,mesh-taubin-sym@1.41,mesh-taubin-sym@1.41,318,0.18792,0.03392,0.154,0.13568,0.22326,b better,0.9434,0.9434,,,
+A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-pin-ray@2,mesh-lap-pin-ray@0,300,0.147,0.24649,-0.099486,-0.11854,-0.082157,a better,1.0,1.0,,,
+A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-pin-ray-A5@1.41,mesh-lap-pin-ray-A5@0.5,300,0.7276,0.72945,-0.0018471,-0.012693,0.0091343,tie,1.0,1.0,,,
+A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-pin-sym@2.83,mesh-lap-pin-sym@1.41,300,0.17597,0.19483,-0.018865,-0.02524,-0.012131,a better,1.0,1.0,,,
+A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-ray@1,mesh-lap-ray@0.5,318,0.14801,0.20352,-0.055518,-0.07231,-0.013478,a better,0.9434,0.9434,,,
+A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-ray-A5@1.41,mesh-lap-ray-A5@0.5,318,0.86489,0.86613,-0.0012366,-0.0092848,0.006677,tie,0.9434,0.9434,,,
+A6 under noise: s selected under noise vs at p 0,c4,mesh-lap-sym@4,mesh-lap-sym@1,318,0.1395,0.23919,-0.099694,-0.21996,-0.054628,a better,0.9434,0.9434,,,
+A6 under noise: s selected under noise vs at p 0,c4,mesh-taubin-ray@1.41,mesh-taubin-ray@0.5,318,0.13657,0.22281,-0.086234,-0.10651,-0.064854,a better,0.9434,0.9434,,,
+A6 under noise: s selected under noise vs at p 0,c4,mesh-taubin-ray-A5@1.41,mesh-taubin-ray-A5@0.5,318,0.86495,0.86659,-0.0016429,-0.0088429,0.0058285,tie,0.9434,0.9434,,,
+A6 under noise: s selected under noise vs at p 0,c4,mesh-taubin-sym@2,mesh-taubin-sym@1.41,318,0.14416,0.18792,-0.043763,-0.11112,-0.0095526,a better,0.9434,0.9434,,,
+reference per lag: D1 l1local vs lap-ray at selected s,c4,D1-l1local,mesh-lap-ray@0.5,344,0.060627,0.06157,-0.00094274,-0.011175,0.013357,tie,0.87209,0.92442,,1,
+reference per lag: D1 l1local vs lap-ray at selected s,c4,D1-l1local,mesh-lap-ray@0.5,228,0.12396,0.090082,0.033877,0.0090808,0.063349,b better,0.87719,0.92982,,2,
+reference per lag: D1 l1local vs lap-ray at selected s,c4,D1-l1local,mesh-lap-ray@0.5,112,0.27442,0.15312,0.12131,0.041288,0.18753,b better,0.89286,0.94643,,3,
+reference per lag: D1 l1local vs taubin-ray at selected s,c4,D1-l1local,mesh-taubin-ray@0.5,344,0.060627,0.061834,-0.0012076,-0.010688,0.01164,tie,0.87209,0.92442,,1,
+reference per lag: D1 l1local vs taubin-ray at selected s,c4,D1-l1local,mesh-taubin-ray@0.5,228,0.12396,0.091453,0.032507,0.0094691,0.057305,b better,0.87719,0.92982,,2,
+reference per lag: D1 l1local vs taubin-ray at selected s,c4,D1-l1local,mesh-taubin-ray@0.5,112,0.27442,0.15851,0.11592,0.043983,0.19245,b better,0.89286,0.94643,,3,
+reference per lag: D1 l1local vs lap-ray at selected s,c2,D1-l1local,mesh-lap-ray@1,344,0.034247,0.029558,0.0046892,-0.0035666,0.016491,tie,0.87209,0.92442,,1,
+reference per lag: D1 l1local vs lap-ray at selected s,c2,D1-l1local,mesh-lap-ray@1,228,0.099951,0.053881,0.04607,0.021673,0.070886,b better,0.87719,0.92982,,2,
+reference per lag: D1 l1local vs lap-ray at selected s,c2,D1-l1local,mesh-lap-ray@1,112,0.25009,0.11819,0.1319,0.062295,0.19795,b better,0.89286,0.94643,,3,
+reference per lag: D1 l1local vs taubin-ray at selected s,c2,D1-l1local,mesh-taubin-ray@1.41,344,0.034247,0.028855,0.0053923,-0.0035483,0.017997,tie,0.87209,0.92442,,1,
+reference per lag: D1 l1local vs taubin-ray at selected s,c2,D1-l1local,mesh-taubin-ray@1.41,228,0.099951,0.053946,0.046005,0.022893,0.075477,b better,0.87719,0.92982,,2,
+reference per lag: D1 l1local vs taubin-ray at selected s,c2,D1-l1local,mesh-taubin-ray@1.41,112,0.25009,0.1217,0.12838,0.060552,0.19505,b better,0.89286,0.94643,,3,
+reference per lag: D1 l1local vs lap-ray at selected s,a4,D1-l1local,mesh-lap-ray@0.5,344,0.061498,0.069854,-0.0083555,-0.01846,0.0037088,tie,0.87209,0.92442,,1,
+reference per lag: D1 l1local vs lap-ray at selected s,a4,D1-l1local,mesh-lap-ray@0.5,228,0.12245,0.10471,0.01774,-0.0061949,0.045479,tie,0.87719,0.92982,,2,
+reference per lag: D1 l1local vs lap-ray at selected s,a4,D1-l1local,mesh-lap-ray@0.5,112,0.27224,0.17756,0.094671,0.021165,0.16779,b better,0.89286,0.94643,,3,
+reference per lag: D1 l1local vs taubin-ray at selected s,a4,D1-l1local,mesh-taubin-ray@1,344,0.061498,0.070923,-0.0094249,-0.018261,0.0049876,tie,0.87209,0.92442,,1,
+reference per lag: D1 l1local vs taubin-ray at selected s,a4,D1-l1local,mesh-taubin-ray@1,228,0.12245,0.1058,0.016652,-0.012672,0.050461,tie,0.87719,0.92982,,2,
+reference per lag: D1 l1local vs taubin-ray at selected s,a4,D1-l1local,mesh-taubin-ray@1,112,0.27224,0.17447,0.097766,0.014079,0.16367,b better,0.89286,0.94643,,3,
+"reference: D4 ind norm 1 h vs lap ray at selected s, junction-free beds",c4,D4-ind-norm-1h,mesh-lap-ray@0.5,26,0.062701,0.057849,0.004852,-0.0005484,0.016969,tie,0.0,0.0,,1,includes sphR20 below the D4 R/h floor of 5
+"reference: D4 ind norm 1 h vs lap ray at selected s, junction-free beds",c4,D4-ind-norm-1h,mesh-lap-ray@0.5,48,0.073018,0.070792,0.0022263,-0.0074092,0.01962,tie,0.0,0.0,,pooled,includes sphR20 below the D4 R/h floor of 5
+"reference: D4 ind norm 1 h vs lap ray at selected s, junction-free beds without sphR20",c4,D4-ind-norm-1h,mesh-lap-ray@0.5,22,0.05667,0.056568,0.00010223,-0.0027198,0.0019752,tie,0.0,0.0,,1,
+"reference: D4 ind norm 1 h vs lap ray at selected s, junction-free beds without sphR20",c4,D4-ind-norm-1h,mesh-lap-ray@0.5,42,0.066801,0.069857,-0.0030552,-0.0092513,0.00079347,tie,0.0,0.0,,pooled,
+"reference: D4 ind norm 1 h vs lap ray at selected s, sphR20 only",c4,D4-ind-norm-1h,mesh-lap-ray@0.5,6,0.37549,0.15982,0.21567,0.10905,0.3832,b better,0.0,0.0,,pooled,below the D4 R/h floor of 5
+"reference: D4 ind norm 1 h vs lap ray at selected s, junction-free beds",c2,D4-ind-norm-1h,mesh-lap-ray@1,26,0.023646,0.025988,-0.0023418,-0.0068232,0.0022822,tie,0.0,0.0,,1,
+"reference: D4 ind norm 1 h vs lap ray at selected s, junction-free beds",c2,D4-ind-norm-1h,mesh-lap-ray@1,48,0.022581,0.027412,-0.0048309,-0.0082558,-0.00088507,a better,0.0,0.0,,pooled,
+"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@0,mesh-lap@0,424,0.0028506,0.0028506,0.0,0.0,0.0,tie,,,0.0,,
+"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@0.5,mesh-lap@0.5,424,0.0027168,0.0027281,-1.132e-05,-5.3826e-05,3.7601e-05,tie,,,0.5,,
+"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@1,mesh-lap@1,424,0.0021451,0.0018263,0.00031885,0.00020133,0.00044648,b better,,,1.0,,
+"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@1.41,mesh-lap@1.41,424,0.0018534,0.0013507,0.00050275,0.00033625,0.00067993,b better,,,1.41,,
+"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@2,mesh-lap@2,424,0.0016962,0.0011655,0.0005307,0.00027711,0.00087325,b better,,,2.0,,
+"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@2.83,mesh-lap@2.83,424,0.0017941,0.0014621,0.000332,0.00011263,0.00083406,b better,,,2.83,,
+"A3 pin vs free (curvature per um, junction beds)",c4,mesh-lap-pin@4,mesh-lap@4,424,0.0021758,0.0019642,0.0002116,2.0725e-05,0.00081842,b better,,,4.0,,
+"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@0,mesh-lap@0,424,0.0029657,0.0029657,0.0,0.0,0.0,tie,,,0.0,,
+"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@0.5,mesh-lap@0.5,424,0.0027491,0.0027216,2.7486e-05,-9.5973e-06,6.4153e-05,tie,,,0.5,,
+"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@1,mesh-lap@1,424,0.0021189,0.0016879,0.00043096,0.00028496,0.00059714,b better,,,1.0,,
+"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@1.41,mesh-lap@1.41,424,0.0016891,0.0010718,0.00061726,0.00047545,0.00080613,b better,,,1.41,,
+"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@2,mesh-lap@2,424,0.0013899,0.00073697,0.00065289,0.00042476,0.00087897,b better,,,2.0,,
+"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@2.83,mesh-lap@2.83,424,0.0013426,0.00078271,0.00055993,0.0003579,0.00090307,b better,,,2.83,,
+"A3 pin vs free (curvature per um, junction beds)",c2,mesh-lap-pin@4,mesh-lap@4,424,0.0015518,0.001062,0.00048977,0.00027461,0.00099001,b better,,,4.0,,
+"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@0,mesh-lap@0,424,0.0022358,0.0022358,0.0,0.0,0.0,tie,,,0.0,,
+"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@0.5,mesh-lap@0.5,424,0.0020413,0.0019959,4.5462e-05,-1.1783e-05,0.000116,tie,,,0.5,,
+"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@1,mesh-lap@1,424,0.0015769,0.0012969,0.00027997,0.00018692,0.00036314,b better,,,1.0,,
+"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@1.41,mesh-lap@1.41,424,0.0014062,0.0010085,0.00039771,0.00030358,0.00049018,b better,,,1.41,,
+"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@2,mesh-lap@2,424,0.0014191,0.0010686,0.00035047,0.00022392,0.00055048,b better,,,2.0,,
+"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@2.83,mesh-lap@2.83,424,0.0016804,0.0014471,0.00023326,8.5625e-05,0.00063054,b better,,,2.83,,
+"A3 pin vs free (curvature per um, junction beds)",a4,mesh-lap-pin@4,mesh-lap@4,424,0.0021105,0.0019418,0.00016866,-8.876e-06,0.00077623,tie,,,4.0,,
+"A4 lag analysis (ls vs lag1), states 0..3",c4,D1-l1local ls,D1-l1local lag1,112,0.070161,0.047101,0.023059,0.0038534,0.03787,b better,,,,,
+"A4 lag analysis (ls vs span), states 0..3",c4,D1-l1local ls,D1-l1local span,112,0.070161,0.091475,-0.021314,-0.033553,-0.0082157,a better,,,,,
+A4 error per interval at lag L,c4,D1-l1local,lag 1,344,0.060627,,,,,,,,,,
+A4 error per interval at lag L,c4,D1-l1local,lag 2,228,0.06198,,,,,,,,,,
+A4 error per interval at lag L,c4,D1-l1local,lag 3,112,0.091475,,,,,,,,,,
+"A4 lag analysis (ls vs lag1), states 0..3",c4,mesh-lap-ray@0.5 ls,mesh-lap-ray@0.5 lag1,112,0.04413,0.04568,-0.0015505,-0.0068733,0.0041353,tie,,,,,
+"A4 lag analysis (ls vs span), states 0..3",c4,mesh-lap-ray@0.5 ls,mesh-lap-ray@0.5 span,112,0.04413,0.051039,-0.0069089,-0.01196,-0.0019616,a better,,,,,
+A4 error per interval at lag L,c4,mesh-lap-ray@0.5,lag 1,344,0.06157,,,,,,,,,,
+A4 error per interval at lag L,c4,mesh-lap-ray@0.5,lag 2,228,0.045041,,,,,,,,,,
+A4 error per interval at lag L,c4,mesh-lap-ray@0.5,lag 3,112,0.051039,,,,,,,,,,
+"A4 lag analysis (ls vs lag1), states 0..3",c2,D1-l1local ls,D1-l1local lag1,112,0.060061,0.029865,0.030196,0.011344,0.04416,b better,,,,,
+"A4 lag analysis (ls vs span), states 0..3",c2,D1-l1local ls,D1-l1local span,112,0.060061,0.083362,-0.023301,-0.036703,-0.010136,a better,,,,,
+A4 error per interval at lag L,c2,D1-l1local,lag 1,344,0.034247,,,,,,,,,,
+A4 error per interval at lag L,c2,D1-l1local,lag 2,228,0.049976,,,,,,,,,,
+A4 error per interval at lag L,c2,D1-l1local,lag 3,112,0.083362,,,,,,,,,,
+"A4 lag analysis (ls vs lag1), states 0..3",c2,mesh-lap-ray@1 ls,mesh-lap-ray@1 lag1,112,0.02848,0.02446,0.0040194,-0.0031733,0.0088618,tie,,,,,
+"A4 lag analysis (ls vs span), states 0..3",c2,mesh-lap-ray@1 ls,mesh-lap-ray@1 span,112,0.02848,0.039395,-0.010916,-0.016984,-0.00026402,a better,,,,,
+A4 error per interval at lag L,c2,mesh-lap-ray@1,lag 1,344,0.029558,,,,,,,,,,
+A4 error per interval at lag L,c2,mesh-lap-ray@1,lag 2,228,0.026941,,,,,,,,,,
+A4 error per interval at lag L,c2,mesh-lap-ray@1,lag 3,112,0.039395,,,,,,,,,,
+"A4 lag analysis (ls vs lag1), states 0..3",a4,D1-l1local ls,D1-l1local lag1,112,0.067493,0.040111,0.027381,0.0072491,0.042598,b better,,,,,
+"A4 lag analysis (ls vs span), states 0..3",a4,D1-l1local ls,D1-l1local span,112,0.067493,0.090745,-0.023252,-0.03489,-0.0098893,a better,,,,,
+A4 error per interval at lag L,a4,D1-l1local,lag 1,344,0.061498,,,,,,,,,,
+A4 error per interval at lag L,a4,D1-l1local,lag 2,228,0.061226,,,,,,,,,,
+A4 error per interval at lag L,a4,D1-l1local,lag 3,112,0.090745,,,,,,,,,,
+"A4 lag analysis (ls vs lag1), states 0..3",a4,mesh-lap-ray@0.5 ls,mesh-lap-ray@0.5 lag1,112,0.048913,0.044729,0.0041846,-0.0031736,0.0084255,tie,,,,,
+"A4 lag analysis (ls vs span), states 0..3",a4,mesh-lap-ray@0.5 ls,mesh-lap-ray@0.5 span,112,0.048913,0.059188,-0.010275,-0.015214,-0.0018858,a better,,,,,
+A4 error per interval at lag L,a4,mesh-lap-ray@0.5,lag 1,344,0.069854,,,,,,,,,,
+A4 error per interval at lag L,a4,mesh-lap-ray@0.5,lag 2,228,0.052356,,,,,,,,,,
+A4 error per interval at lag L,a4,mesh-lap-ray@0.5,lag 3,112,0.059188,,,,,,,,,,

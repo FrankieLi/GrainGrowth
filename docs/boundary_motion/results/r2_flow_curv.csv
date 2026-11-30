@@ -1,4 +1,4 @@
-bed,hkey,noise,estimator,n_faces,coverage,rms_test,bias_test,unit,rms_all,bias_all
+bed,hkey,noise,estimator,n_faces,coverage,rms_test,bias_test,unit,rms_incl_sel_seed,bias_incl_sel_seed
 cylinder_shrink,a4,0.0,mesh-lap@0,12,1.0,0.041276,-0.031311,relative,0.036549,-0.028452
 cylinder_shrink,a4,0.0,mesh-lap@0.5,12,1.0,0.044451,-0.034253,relative,0.040017,-0.0311
 cylinder_shrink,a4,0.0,mesh-lap@1,12,1.0,0.041003,-0.038286,relative,0.039032,-0.036299
