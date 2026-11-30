@@ -1,0 +1,134 @@
+clause,bed,state,quantity,value,threshold,passed
+G1,sphere,s0,area_rel_err,-2.1042e-05,|x| <= 1e-3,True
+G1,sphere,s0,volume_rel_err,-3.7914e-05,|x| <= 1e-3,True
+G1,sphere,s0,mean_edge_um,0.39772,info,True
+G2,sphere,s0,kappa_rel_rms,2.5077e-12,<= 0.01,True
+G2,sphere,s0,kappa_sign_mismatch,0.0,== 0,True
+G1,cylinder,s0,area_rel_err,-4.1576e-06,|x| <= 1e-3,True
+G1,cylinder,s0,mean_edge_um,0.45498,info,True
+G2,cylinder,s0,kappa_rel_rms,2.7001e-12,<= 0.01,True
+G2,cylinder,s0,kappa_sign_mismatch,0.0,== 0,True
+G1,plane,s0,area_rel_err,-2.2204e-16,|x| <= 1e-3,True
+G1,plane,s0,mean_edge_um,0.39993,info,True
+G2,plane,s0,kappa_max_abs_per_um,9.8957e-13,<= 1e-9,True
+G1,torus,s0,area_rel_err,-3.1213e-05,|x| <= 1e-3,True
+G1,torus,s0,volume_rel_err,-0.0001121,|x| <= 1e-3,True
+G1,torus,s0,mean_edge_um,0.39319,info,True
+G2,torus,s0,kappa_rel_rms,7.8488e-06,<= 0.01,True
+G2,torus,s0,kappa_sign_mismatch,0.0,== 0,True
+G1,saddle,s0,area_rel_err,7.2815e-07,|x| <= 1e-3,True
+G1,saddle,s0,mean_edge_um,0.48672,info,True
+G2,saddle,s0,kappa_rel_rms_over_max,6.4378e-06,<= 0.01,True
+G2,saddle,s0,kappa_sign_mismatch,0.0,== 0,True
+G1,sphere_shrink,s0,area_rel_err,-2.1042e-05,|x| <= 1e-3,True
+G1,sphere_shrink,s0,volume_rel_err,-3.7914e-05,|x| <= 1e-3,True
+G1,sphere_shrink,s0,mean_edge_um,0.39772,info,True
+G2,sphere_shrink,s0,kappa_rel_rms,2.5077e-12,<= 0.01,True
+G2,sphere_shrink,s0,kappa_sign_mismatch,0.0,== 0,True
+G1,sphere_shrink,s1,area_rel_err,-2.593e-05,|x| <= 1e-3,True
+G1,sphere_shrink,s1,volume_rel_err,-4.6721e-05,|x| <= 1e-3,True
+G1,sphere_shrink,s1,mean_edge_um,0.39736,info,True
+G2,sphere_shrink,s1,kappa_rel_rms,2.1721e-12,<= 0.01,True
+G2,sphere_shrink,s1,kappa_sign_mismatch,0.0,== 0,True
+G1,sphere_shrink,s2,area_rel_err,-3.3429e-05,|x| <= 1e-3,True
+G1,sphere_shrink,s2,volume_rel_err,-6.0231e-05,|x| <= 1e-3,True
+G1,sphere_shrink,s2,mean_edge_um,0.39472,info,True
+G2,sphere_shrink,s2,kappa_rel_rms,1.8534e-12,<= 0.01,True
+G2,sphere_shrink,s2,kappa_sign_mismatch,0.0,== 0,True
+G1,sphere_shrink,s3,area_rel_err,-4.8136e-05,|x| <= 1e-3,True
+G1,sphere_shrink,s3,volume_rel_err,-8.673e-05,|x| <= 1e-3,True
+G1,sphere_shrink,s3,mean_edge_um,0.39446,info,True
+G2,sphere_shrink,s3,kappa_rel_rms,1.5034e-12,<= 0.01,True
+G2,sphere_shrink,s3,kappa_sign_mismatch,0.0,== 0,True
+G1,sphere_shrink,s4,area_rel_err,-8.5572e-05,|x| <= 1e-3,True
+G1,sphere_shrink,s4,volume_rel_err,-0.00015418,|x| <= 1e-3,True
+G1,sphere_shrink,s4,mean_edge_um,0.39292,info,True
+G2,sphere_shrink,s4,kappa_rel_rms,1.1903e-12,<= 0.01,True
+G2,sphere_shrink,s4,kappa_sign_mismatch,0.0,== 0,True
+G1,cylinder_shrink,s0,area_rel_err,-4.1576e-06,|x| <= 1e-3,True
+G1,cylinder_shrink,s0,mean_edge_um,0.45498,info,True
+G2,cylinder_shrink,s0,kappa_rel_rms,2.7001e-12,<= 0.01,True
+G2,cylinder_shrink,s0,kappa_sign_mismatch,0.0,== 0,True
+G1,cylinder_shrink,s1,area_rel_err,-5.1347e-06,|x| <= 1e-3,True
+G1,cylinder_shrink,s1,mean_edge_um,0.45502,info,True
+G2,cylinder_shrink,s1,kappa_rel_rms,2.3209e-12,<= 0.01,True
+G2,cylinder_shrink,s1,kappa_sign_mismatch,0.0,== 0,True
+G1,cylinder_shrink,s2,area_rel_err,-6.7133e-06,|x| <= 1e-3,True
+G1,cylinder_shrink,s2,mean_edge_um,0.45511,info,True
+G2,cylinder_shrink,s2,kappa_rel_rms,1.9669e-12,<= 0.01,True
+G2,cylinder_shrink,s2,kappa_sign_mismatch,0.0,== 0,True
+G1,cylinder_shrink,s3,area_rel_err,-9.6438e-06,|x| <= 1e-3,True
+G1,cylinder_shrink,s3,mean_edge_um,0.45468,info,True
+G2,cylinder_shrink,s3,kappa_rel_rms,1.6417e-12,<= 0.01,True
+G2,cylinder_shrink,s3,kappa_sign_mismatch,0.0,== 0,True
+G1,cylinder_shrink,s4,area_rel_err,-1.734e-05,|x| <= 1e-3,True
+G1,cylinder_shrink,s4,mean_edge_um,0.45509,info,True
+G2,cylinder_shrink,s4,kappa_rel_rms,1.068e-12,<= 0.01,True
+G2,cylinder_shrink,s4,kappa_sign_mismatch,0.0,== 0,True
+G1,plane_translate,s0,area_rel_err,4.4409e-16,|x| <= 1e-3,True
+G1,plane_translate,s0,mean_edge_um,0.39992,info,True
+G2,plane_translate,s0,kappa_max_abs_per_um,9.6656e-13,<= 1e-9,True
+G1,plane_translate,s1,area_rel_err,-2.2204e-16,|x| <= 1e-3,True
+G1,plane_translate,s1,mean_edge_um,0.39992,info,True
+G2,plane_translate,s1,kappa_max_abs_per_um,1.0829e-12,<= 1e-9,True
+G1,plane_translate,s2,area_rel_err,-2.2204e-16,|x| <= 1e-3,True
+G1,plane_translate,s2,mean_edge_um,0.39993,info,True
+G2,plane_translate,s2,kappa_max_abs_per_um,1.104e-12,<= 1e-9,True
+G1,plane_translate,s3,area_rel_err,0.0,|x| <= 1e-3,True
+G1,plane_translate,s3,mean_edge_um,0.39993,info,True
+G2,plane_translate,s3,kappa_max_abs_per_um,1.0106e-12,<= 1e-9,True
+G1,plane_translate,s4,area_rel_err,-2.2204e-16,|x| <= 1e-3,True
+G1,plane_translate,s4,mean_edge_um,0.39992,info,True
+G2,plane_translate,s4,kappa_max_abs_per_um,1.0813e-12,<= 1e-9,True
+G1,plane_static,s0,area_rel_err,0.0,|x| <= 1e-3,True
+G1,plane_static,s0,mean_edge_um,0.39993,info,True
+G2,plane_static,s0,kappa_max_abs_per_um,1.6197e-12,<= 1e-9,True
+G1,plane_static,s1,area_rel_err,0.0,|x| <= 1e-3,True
+G1,plane_static,s1,mean_edge_um,0.39993,info,True
+G2,plane_static,s1,kappa_max_abs_per_um,1.6197e-12,<= 1e-9,True
+G1,plane_static,s2,area_rel_err,0.0,|x| <= 1e-3,True
+G1,plane_static,s2,mean_edge_um,0.39993,info,True
+G2,plane_static,s2,kappa_max_abs_per_um,1.6197e-12,<= 1e-9,True
+G3,sphere_shrink,s0,slope,2.0026,>= 1,True
+G3,sphere_shrink,s0,rel_residual_at_interval_over_100,0.00047545,< 0.01,True
+G3,sphere_shrink,s1,slope,2.0032,>= 1,True
+G3,sphere_shrink,s1,rel_residual_at_interval_over_100,0.00058711,< 0.01,True
+G3,sphere_shrink,s2,slope,2.0042,>= 1,True
+G3,sphere_shrink,s2,rel_residual_at_interval_over_100,0.00076731,< 0.01,True
+G3,sphere_shrink,s3,slope,2.0062,>= 1,True
+G3,sphere_shrink,s3,rel_residual_at_interval_over_100,0.0011071,< 0.01,True
+G3,sphere_shrink,s4,slope,2.0112,>= 1,True
+G3,sphere_shrink,s4,rel_residual_at_interval_over_100,0.001987,< 0.01,True
+G3,cylinder_shrink,s0,slope,2.0026,>= 1,True
+G3,cylinder_shrink,s0,rel_residual_at_interval_over_100,0.00047545,< 0.01,True
+G3,cylinder_shrink,s1,slope,2.0032,>= 1,True
+G3,cylinder_shrink,s1,rel_residual_at_interval_over_100,0.00058711,< 0.01,True
+G3,cylinder_shrink,s2,slope,2.0042,>= 1,True
+G3,cylinder_shrink,s2,rel_residual_at_interval_over_100,0.00076731,< 0.01,True
+G3,cylinder_shrink,s3,slope,2.0062,>= 1,True
+G3,cylinder_shrink,s3,rel_residual_at_interval_over_100,0.0011071,< 0.01,True
+G3,cylinder_shrink,s4,slope,2.0112,>= 1,True
+G3,cylinder_shrink,s4,rel_residual_at_interval_over_100,0.001987,< 0.01,True
+G3,plane_translate,s0,residual_um_max,9.7145e-14,exact (roundoff),True
+G3,plane_translate,s1,residual_um_max,4.5103e-14,exact (roundoff),True
+G3,plane_translate,s2,residual_um_max,7.9797e-14,exact (roundoff),True
+G3,plane_translate,s3,residual_um_max,4.5103e-14,exact (roundoff),True
+G3,plane_translate,s4,residual_um_max,4.5103e-14,exact (roundoff),True
+G3,plane_static,s0,residual_um_max,1.0408e-13,exact (roundoff),True
+G3,plane_static,s1,residual_um_max,1.0408e-13,exact (roundoff),True
+G3,plane_static,s2,residual_um_max,1.0408e-13,exact (roundoff),True
+G4,sphere,8 placements,max_abs_radius_rel_err_h4,0.0012089,<= 0.01,True
+G4,cylinder,8 placements,max_abs_radius_rel_err_h4,0.0060941,<= 0.01,True
+G4,torus,8 placements,max_abs_radius_rel_err_h4,0.0023287,<= 0.01,True
+G5,cylinder,h=1,mean_abs_volume_rel_err,0.00055429,info,True
+G5,cylinder,h=2,mean_abs_volume_rel_err,0.0006963,info,True
+G5,cylinder,h=4,mean_abs_volume_rel_err,0.0083733,info,True
+G5,cylinder,"h=4,2,1",loglog_slope,1.9585,>= 1,True
+G5,sphere,h=1,mean_abs_volume_rel_err,0.00011244,info,True
+G5,sphere,h=2,mean_abs_volume_rel_err,0.00047373,info,True
+G5,sphere,h=4,mean_abs_volume_rel_err,0.0014324,info,True
+G5,sphere,"h=4,2,1",loglog_slope,1.8356,>= 1,True
+G5,torus,h=1,mean_abs_volume_rel_err,7.6067e-05,info,True
+G5,torus,h=2,mean_abs_volume_rel_err,0.00081446,info,True
+G5,torus,h=4,mean_abs_volume_rel_err,0.0033209,info,True
+G5,torus,"h=4,2,1",loglog_slope,2.7241,>= 1,True
