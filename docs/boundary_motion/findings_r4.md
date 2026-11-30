@@ -267,3 +267,27 @@ Code:
   vs 0.38 on cyl_anneal0). Not investigated: it affects the exact reference, not the ratios.
 - The joint fit of transform and modes (v1 gap 1) waits for M1, as planned.
 - No label noise or missing voxels were applied. Those were R2's/S1's subject, not R4's.
+
+## Gate restated by Frankie (D-20261130-N97) and what we tried
+
+Frankie restated G-reg on 2026-11-30 "for now": recovery, the residual check and the
+face-displacement clause are judged on many-grain, roughly isotropic beds (here cyl_anneal0),
+where R5 passes clauses 1 and 3 at both spacings; small box networks are reported but not gated.
+The original G-reg may be revisited, so this is the record of what was tried:
+
+| tried | result | why it fell short |
+|---|---|---|
+| R0, whole-voxel translation (2021 method) | 2-5 um, 1-3 deg | no rotation, integer shifts |
+| R1, R0 plus sub-voxel refinement on trilinear label mismatch | locks onto whole voxels | trilinear mismatch is lowest at integer shifts (N94); replaced by a blurred boundary-density criterion |
+| R2, R1 plus rotation (boundary density) | cylinder 0.4 deg, 0.7-1.0 um; saddle drifts 4 deg, 9 um | in-plane freedoms of a single face fixed only by its curvature |
+| R3, cylinder exterior for 4 freedoms | cylinder 0.24-0.30 deg | exterior tilt noise 0.01-0.10 deg at 128 um height; exterior leaves the grid on the x2 bed |
+| R4, R3 plus least squares on face displacements | cylinder 0.08-0.10 deg, 0.21 um; ties R5 on face error | rotation floor from the exterior fit |
+| R5, lattice rotation + exterior axis + axial least squares | cylinder 0.010-0.014 deg, 0.19-0.21 um, face error 1.03-1.04x exact (passes) | box networks 1.7-2.3 um: the measured field's own rigid part (1.35-2.0 um truth plus up to 0.4 um mesh) cannot be separated by grain-only registration |
+| residual-rigid-motion check (6-freedom chi2, block bootstrap) | passes at zero on the cylinder; misses 0.5 um (SE 0.28 um), sees 1 um in 5/8, 2 um in 8/8 | floor is the motion's own rigid scatter; falls about as 1/sqrt(faces) |
+
+Not tried, candidates if G-reg is revisited:
+- A plane-exterior arm for box beds (their walls are visible: 5-11% unlabelled voxels).
+- The 3-freedom (translation) chi2 for the residual check (computed, not reported).
+- A bed of Anneal0 size (about 2430 grains), where the check's predicted SE is about 0.06 um.
+- A systematic lattice calibration rotation between scans (would pass straight into R5).
+- The joint fit of transform and modes (after M1).
