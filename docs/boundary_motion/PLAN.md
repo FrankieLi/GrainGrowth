@@ -384,3 +384,36 @@ degrees of freedom shown in use: a per-grain law with 10 parameters fitted to al
 fails to predict the held-out face speed by more than the T1v driven cluster's margin, and faces
 show along-face speed variation; runs in minutes; D1, D3 and the mesh pipeline run on it through
 the evaluator. **Budget** 2 hours; implementer Opus.
+
+## M1: mobility and character recovery (headline metric)
+
+**Goal.** From the voxel snapshots alone (virtual experiment at h = 4 um, S1 default pipeline),
+recover the property model that generated them: reduced mobility M gamma per misorientation
+class (general, low angle, twin) on the T2 anisotropic run, and the per-grain or per-face law on
+T1v and T1g where the truth is exact. Inputs: T2 states in `runs/t2/aniso` (5 states, 498 to
+104 grains), T1v driven cluster, T1g GBPD bed, T0 shapes for curvature checks.
+**Deliverables** (`python/ggm/motion/m1/`, `scripts/boundary_motion/m1/`, tests):
+1. The mixture model of the analysis: per face, v = M gamma kappa + noise, with class modes plus
+   a broad background (outlier) component; fitted by EM or a robust likelihood on estimated
+   displacement (D1 l1local and mesh lap ray, the latter with a ray-length cap, N103) and
+   curvature (D3 off r 2 h with the mesh taubin companion).
+2. Errors-in-variables: curvature noise from the S1 error model enters the fit (no plain
+   regression of v on a noisy kappa, which biases M low).
+3. Survival term (v1 gap 5): faces that vanish within an interval are censored, not dropped,
+   using the T2 events; report the bias with and without it.
+4. Faces against patches (B1): the same fit with faces split into patches; report which unit
+   recovers the classes better at equal data.
+5. Per-interval fits beside the pooled fit (v1 gap 4).
+**Judging rule (headline, reported per class).** On T2: (a) class ratios M gamma(class) /
+M gamma(general) within 10% of assigned (T2's own truth reproduces these to 1%, N109); (b) the
+absolute M gamma per class within 15% of the T2 groundtruth fit (truth v against truth m kappa,
+which reads about 9% above assigned, N109), and the gap to assigned reported separately so the
+simulator bias and the estimator bias are kept apart; (c) the background component absorbs
+injected outlier faces (5% with random velocities) without moving (a) by more than 3%; (d) the
+survival term reduces the bias on short-lived faces, shown with T2 events. On T1v and T1g: the
+recovered per-grain law predicts held-out face displacements no worse than 1.5 times the D1
+estimation error. Bootstrap over grains (faces of one grain are correlated); equal states,
+placements and seeds across arms; a difference under 3% is a tie. **Budget** 2 hours of runs;
+Opus implementer. **Stop rule.** If (a) fails because the estimators cannot resolve curvature on
+T2 faces (D3 needs 2 r <= R), report which faces are in regime and fit only those, stating the
+coverage.
