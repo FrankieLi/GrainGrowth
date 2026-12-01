@@ -1,0 +1,5 @@
+model,cls,faces_injected,rows,ratio_clean,ratio_injected,shift,shift_lo,shift_hi,pi_background,m_general_shift
+with background,twin,19,496,0.454921,0.459877,0.0108934,-0.00945405,0.0438729,0.071268,-0.0118648
+with background,low_angle,19,496,0.653482,0.658817,0.00816391,-0.0104379,0.030755,0.071268,-0.0118648
+without background,twin,19,496,0.478816,0.588577,0.229234,0.087472,0.49858,0,-0.163196
+without background,low_angle,19,496,0.724736,0.855471,0.18039,0.060259,0.431774,0,-0.163196

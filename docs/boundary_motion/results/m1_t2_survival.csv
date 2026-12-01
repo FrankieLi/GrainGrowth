@@ -1,0 +1,37 @@
+case,cls,rows,m_um2_per_min,m_lo,m_hi
+"truth inst., all faces at k-1",twin,467,0.491789,0.477956,0.507882
+"truth inst., all faces at k-1",low_angle,1605,0.660032,0.648472,0.671059
+"truth inst., all faces at k-1",general,4612,1.10931,1.09564,1.12404
+"truth inst., survivors at k-1",twin,347,0.439229,0.428161,0.452566
+"truth inst., survivors at k-1",low_angle,1165,0.615924,0.603268,0.626136
+"truth inst., survivors at k-1",general,2395,0.985803,0.970113,1.0064
+"truth inst., short-lived at k-1",twin,120,0.522186,0.505994,0.539411
+"truth inst., short-lived at k-1",low_angle,440,0.683181,0.671086,0.694797
+"truth inst., short-lived at k-1",general,2217,1.14313,1.12917,1.15805
+"D1, truth kappa: survivors only (dropped)",twin,1070,0.412681,0.396905,0.434197
+"D1, truth kappa: survivors only (dropped)",low_angle,3644,0.575241,0.563046,0.586583
+"D1, truth kappa: survivors only (dropped)",general,7661,0.972832,0.950937,0.99556
+"D1, truth kappa: + short-lived, uncensored d/dt",twin,1428,0.5225,0.469889,0.602797
+"D1, truth kappa: + short-lived, uncensored d/dt",low_angle,4964,0.722936,0.677003,0.772764
+"D1, truth kappa: + short-lived, uncensored d/dt",general,14288,1.15302,1.10586,1.19723
+"D1, truth kappa: + short-lived, survival term",twin,1428,0.788635,0.667449,0.899448
+"D1, truth kappa: + short-lived, survival term",low_angle,4964,0.975952,0.896492,1.05784
+"D1, truth kappa: + short-lived, survival term",general,14288,1.7791,1.7261,1.84459
+"D1, truth kappa: short-lived only, uncensored",twin,358,0.611135,0.520681,0.744976
+"D1, truth kappa: short-lived only, uncensored",low_angle,1320,0.826777,0.744399,0.90688
+"D1, truth kappa: short-lived only, uncensored",general,6627,1.21953,1.15409,1.27653
+"D1, truth kappa: short-lived only, survival term",twin,358,0.864494,0.721804,0.992548
+"D1, truth kappa: short-lived only, survival term",low_angle,1320,1.04638,0.951189,1.14219
+"D1, truth kappa: short-lived only, survival term",general,6627,1.8535,1.79683,1.92639
+"D1, truth kappa: + short-lived, constant-rate term (post hoc)",twin,1428,0.50324,0.446038,0.556609
+"D1, truth kappa: + short-lived, constant-rate term (post hoc)",low_angle,4964,0.647081,0.610798,0.684856
+"D1, truth kappa: + short-lived, constant-rate term (post hoc)",general,14288,1.16481,1.13509,1.19934
+"D1, truth kappa: short-lived only, constant-rate term (post hoc)",twin,358,0.576329,0.481203,0.661699
+"D1, truth kappa: short-lived only, constant-rate term (post hoc)",low_angle,1320,0.697589,0.634126,0.761463
+"D1, truth kappa: short-lived only, constant-rate term (post hoc)",general,6627,1.23567,1.19789,1.28426
+"D1, D3 kappa, in regime: survivors only",twin,102,0.37752,nan,nan
+"D1, D3 kappa, in regime: survivors only",low_angle,261,0.457733,nan,nan
+"D1, D3 kappa, in regime: survivors only",general,133,0.677161,nan,nan
+"D1, D3 kappa, in regime: + survival rows",twin,103,0.370816,nan,nan
+"D1, D3 kappa, in regime: + survival rows",low_angle,265,0.451541,nan,nan
+"D1, D3 kappa, in regime: + survival rows",general,133,0.653963,nan,nan
