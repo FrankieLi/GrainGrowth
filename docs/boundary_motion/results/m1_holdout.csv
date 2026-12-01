@@ -1,0 +1,7 @@
+bed,law,rows,faces,truth_disp_rms_um,d1_err_rms_um,pred_err_rms_um,ratio_to_d1,ratio_lo,ratio_hi,law_floor_rms_um,law_floor_ratio_to_d1,m_fit_mean,m_fit_sd,passes_1p5,k_est_coverage
+t1v_driven,curv+drive,375,25,2.5286,0.08787,0.17821,2.0281,1.696,2.5358,0.16293,1.8542,53.024,8.9989,False,1
+t1v_driven,drive,375,25,2.5286,0.08787,0.20987,2.3885,1.8266,2.8899,0.1988,2.2625,nan,nan,False,1
+t1v_driven,trend,375,25,2.5286,0.08787,0.092888,1.0571,0.97552,1.1571,0.056667,0.6449,nan,nan,True,1
+t1g_gbpd,curv+drive,2160,144,2.0443,0.23965,2.31,9.6393,8.921,10.658,2.3155,9.6623,-8.9683,14.697,False,0.83102
+t1g_gbpd,drive,2160,144,2.0443,0.23965,2.3065,9.6245,8.9055,10.641,2.2942,9.5732,nan,nan,False,0.83102
+t1g_gbpd,trend,2160,144,2.0443,0.23965,3.2379,13.511,12.434,14.902,3.1953,13.333,nan,nan,False,0.83102
