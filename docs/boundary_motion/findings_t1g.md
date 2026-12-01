@@ -1,8 +1,12 @@
 # T1g findings: generalized balanced power diagram bed
 
-Branch `feature/boundary-motion-t1g`. Gate: the exactness clauses pass, and the degrees-of-freedom
-clause passes on the pooled reading. One state is below the margin there (D-N102, coordinator to
-rule). The run takes 11 minutes. D1, D3 and the mesh pipeline ran through the evaluator.
+Branch `feature/boundary-motion-t1g`. Gate: the three exactness clauses pass; the
+degrees-of-freedom clause fails (D-N102). Read in units that do not change the answer, a 10-rate
+per-grain law fitted to 143 face means predicts the 144th to 0.20-0.28 of the RMS speed pooled,
+well inside the T1v driven margin 0.98. An earlier pass (1.23) came from the parameter units of a
+minimum-norm fit and is withdrawn (found by the independent review). The bed's real extra
+freedom is along faces: the speed varies along a face by 0.43 of the RMS face speed (median). The
+run takes 11 minutes. D1, D3 and the mesh pipeline ran through the evaluator.
 
 ![GBPD bed and its checks](results/t1g_bed.png)
 
@@ -15,7 +19,7 @@ Panels, left to right:
   cotangent curvature on the face mesh against the exact quadric curvature. Last, the face
   displacement per interval.
 
-Reproduce (about 11 minutes on 3 cores, 146 motion tests pass):
+Reproduce (about 11 minutes on 3 cores, 147 motion tests pass):
 
 ```bash
 uv run --group dev python -W ignore scripts/boundary_motion/t1g/run_t1g.py --out runs/t1g
@@ -54,8 +58,11 @@ uv run --group dev pytest -q tests/motion
 - **Generator.** A body-centred lattice of 2 x 2 x 3 cells, made cubic by a common metric, so the
   unperturbed cells are generic truncated octahedra. Seed jitter 0.02 a, S entries 0.15, weights
   0.003 a^2.
-- **Bed seed.** Seed 42 was chosen among draws whose face set did not change at 21 times on a 2 um
-  grid. It was picked for speed and curvature, before any check was run.
+- **Bed seed.** Seed 42 was chosen among draws whose face set did not change at 11 times on a 4 um
+  grid (all 9 survivors of seeds 5-50 also pass at 21 times on 2 um), before any check was run.
+  The screen was reconstructed afterwards (`screen_seeds.py`, `results/t1g_screen.csv`): 42 has
+  the highest curvature of the 9 but is not the fastest, and seed 23 has a larger smallest face.
+  No gate or estimator number entered the choice.
 
 ## Bed
 
@@ -72,13 +79,13 @@ uv run --group dev pytest -q tests/motion
 
 | clause | result |
 |---|---|
-| labels vs fine-mesh inside test, volume within 0.1% | pass. Worst grain is 1.1e-4 (state 5). Voxel mismatch is at most 2.9e-5 (chord flips next to faces); 0-3 broken scan rays per state. |
-| displacement integral vs swept volume, within 1% | pass. Relative RMS is 0.51% over 720 face intervals; median 0.23% on large faces; worst face 0.24 um displacement-equivalent. |
-| curvature vs cotangent operator, within 1% | pass. Vertex relative RMS is at most 7.6e-5; face means 6.0e-5. |
-| 10-parameter law fails on the held-out face by more than the T1v driven margin (0.98) | pass pooled (1.23). Per state 0.97, 0.65, 1.40, 1.53, 1.43, 1.16: state 1 is below (N102). |
+| labels vs fine-mesh inside test, volume within 0.1% | pass. Worst grain is 1.1e-4 (state 5); voxel mismatch at most 2.9e-5 (chord flips next to faces). The labels are the definition, so this is a mesh-integrity check (completeness, orientation, wall clipping, copies). |
+| displacement integral vs swept volume, within 1% | pass pooled. Relative RMS 0.51% over 720 face intervals (0.45-0.63% per interval). Per face: median 0.45%, p90 2.7%, 26% above 1% (small exchanges); displacement-equivalent median 0.005 um, p90 0.019 um, max 0.24 um. |
+| curvature vs cotangent operator, within 1% | pass. Vertex relative RMS at most 7.6e-5; face means 6.0e-5. This checks the kappa formula and sign; the margin is expected by construction ((edge/R)^2 about 1.6e-5, rims excluded), so it is not a discretization test. |
+| 10-rate law misses the held-out face by more than the T1v driven margin (0.98) | **fail.** Pooled 0.28 with unit-norm columns, 0.20 with generator rate scales (per state 0.21-0.34 and 0.11-0.28). Like-for-like overdetermined laws: 0.93 (1 per grain), 0.72 (4 per grain). |
 | along-face speed variation shown | std along the face is 0.43 of the RMS face speed (median), 0.93 at p90 |
 | runs in minutes | 11 minutes (topology 13 s, intervals 490 s, states 85 s, estimators 23 s) |
-| D1, D3 and the mesh pipeline through the evaluator | 1440 face intervals and 1728 face states (D3 reported 1363); no truth face missing |
+| D1, D3 and the mesh pipeline through the evaluator | 1440 face intervals (D1, mesh ray: all scored); 1728 face states for D3, of which 365 (21%) have no D3 value; no truth face unmatched |
 
 How each check was run:
 - **Inside test:** scanline rasterization of the mesh (`fronttrack.labels`) on the 0.8 um grid,
@@ -87,29 +94,38 @@ How each check was run:
   = int flux dt. This is checked against the net exchange of 0.8 um voxels per grain pair, counted
   at 9 times per interval. Voxels outside the band that can change label were checked to stay put:
   0 changed.
+- **Stored D.** D = int flux / area dt is the T1 definition; the check above covers V. Against
+  exchange over the interval-mean area D differs by 0.037 um RMS, 0.30 um max (1.8% relative);
+  against V over the mean area by 0.19 um max (the area changes within the interval). No face
+  went missing at any quadrature node.
 
 ## Degrees of freedom
 
 | law fitted to the other 143 faces | parameters (rank) | held-out error / RMS speed, per state | pooled |
 |---|---|---|---|
-| 1 per grain: weight rate (the N37 law) | 24 (23) | 0.88-1.01 | 0.93 |
-| 4 per grain: seed and weight rates | 96 (95) | 0.65-0.82 | 0.72 |
-| 10 per grain: all rates, minimum norm, on face means | 240 (144) | 0.65-1.53 | 1.23 |
+| 1 per grain: weight rate (the N37 law), overdetermined | 24 (23) | 0.88-1.01 | 0.93 |
+| 4 per grain: seed and weight rates, overdetermined | 96 (95) | 0.65-0.82 | 0.72 |
+| 10 per grain, minimum norm, unit-norm columns | 240 (144) | 0.21-0.34 | 0.28 |
+| 10 per grain, minimum norm, generator rate scales | 240 (144) | 0.11-0.28 | 0.20 |
+| 10 per grain, minimum norm, raw units (diagnostic only) | 240 (144) | 0.65-1.53 | 1.23 |
 | 10 per grain, on 30 point speeds per face | 240 (238) | 5e-13 to 8e-13 | 7e-13 |
 | T1v driven cluster (N41) / T1 compatible cluster (N37) | | 0.98 / 6e-15 | |
 
 What the table shows:
-- **Face means are free.** The bed's kinematics is a linear map from 10 rates per grain to speeds;
-  the check of that map is exact to 6e-14. Its face-mean form has full row rank, 144 of 144.
-- **No held-out face is determined by the others.** Each face's row keeps 4.0-5.0% of its norm
-  outside the span of the other rows (median 6-9%). So no per-grain law, of any form linear in
-  these rates, pins a held-out face mean.
-- **Point speeds do pin it.** Fitted to point speeds along the faces, the same law predicts
-  held-out means to round-off. An estimator that resolves speed along faces could identify the
-  238-number law; one that uses face means cannot.
-- **Why the minimum-norm number varies.** The minimum-norm prediction is one arbitrary member of an
-  unconstrained family, so its per-state value scatters (0.65 to 1.53). The pooled reading and the
-  rank are the robust statements.
+- **The gate fails.** The 10-rate law has more unknowns (240) than rows (143), so its fit is
+  the minimum-norm one, and which solution that is depends on the units of the rates. In raw
+  units the weight-rate column has norm 0.016 against a true rate of about 140 um^2, so the
+  fit leaves weights out and misses (1.23). With unit-norm columns or the generator's rate
+  scales, the same law predicts held-out faces to 0.20-0.28 of the RMS speed, far inside 0.98.
+- **Like-for-like with T1v.** The 1- and 4-rate laws are overdetermined and give the same
+  answer under any column scaling. They miss by 0.93 and 0.72, also inside the T1v margin.
+- **Face means are not pinned exactly.** The face-mean map has full row rank (144 of 144), and
+  each face's row keeps 4.0-5.0% of its norm outside the span of the others. So no held-out face
+  is determined exactly, but a sensibly scaled per-grain law predicts most of it. Full row rank
+  is expected of any generic bed with more parameters than faces.
+- **The extra freedom is along faces.** Fitted to point speeds, the law predicts held-out means
+  to round-off. The speed varies along a face by 0.43 of the RMS face speed (median; p90 0.93).
+  An estimator that resolves speed along faces sees freedom a face-mean estimator cannot.
 
 ## Estimators on the bed (h 4 um cubic, centre sampling of the exact diagram, placements 3 and 4)
 
@@ -119,16 +135,18 @@ What the table shows:
 | mesh lap ray, s 0.5 h (displacement, um) | 2.04 | 2.28 [0.28, 4.91] | 111% | 0.090 | 0.339 (3 rows removed) | 0.078 |
 | D3 off r 2 h (curvature, per um) | 0.0039 | 0.0052 [0.0046, 0.0059] | 135% | 0.0014 | | 0.0023 (truth 0.0061) |
 
-- **D1 does worse here than on the T1v driven cluster.** The faces are smaller and move further
-  relative to their size: median area 3850 um^2, junction wedges of order d^2 L. Even the direct
-  exchange on the 0.8 um grid, without sub-steps, is about 6% off on a 1500 um^2 face.
+- **D1 does worse here than on the T1v driven cluster.** A likely cause, not tested: the faces
+  are smaller and move further relative to their size (median area 3850 um^2, junction wedges of
+  order d^2 L). The two beds differ in many ways, so this is a hypothesis.
 - **The mesh ray arm fails on wrap-around faces.** Faces (9, 12) and (3, 6) are split across the
   periodic walls into patches at opposite walls. Rays from one state's patch reach another patch:
-  errors of 11, 23 and 127 um. The arm has no ray-length cap; an Anneal0 face cut by the sample
-  boundary into separate patches would hit the same failure.
+  errors of 11, 23 and 127 um. The arm has no ray-length cap. Part of this comes from the bed
+  itself (periodic faces as two patches); whether faces cut into patches by a sample boundary
+  fail the same way is untested.
 - **D3 cannot resolve this curvature at h 4.** GBPD faces are weakly curved, with face R about 500
-  um and R/h about 130. Correlation with truth is 0.53, and 21% of face states have no valid D3
-  point.
+  um and R/h about 130. Correlation with truth is 0.53. D3 is scored on 1363 of 1728 face
+  states (79%); the 365 without a value are dropped, not penalized, so its coverage differs from
+  D1's. This says the bed is outside D3's regime; it is not an evaluation of D3.
 
 ## Built
 
@@ -140,7 +158,7 @@ What the table shows:
 | groundtruth states and a VirtualExperiment that samples the exact diagram | `gbpd.py` (`to_state`, `exact_experiment_class`) |
 | checks: label exchange, per-grain rate design | `gbpd.py` (`exchange_volumes`, `rate_design`) |
 | run, gate, plot | `scripts/boundary_motion/t1g/run_t1g.py` |
-| tests (sphere signs, finite-difference velocity, Voronoi reduction, copy filter, inside test, state round trip, quadruple-point velocity) | `tests/motion/test_gbpd.py`, 6 tests |
+| tests (sphere signs, finite-difference velocity, Voronoi reduction, copy filter, inside test, state round trip, quadruple-point velocity) | `tests/motion/test_gbpd.py`, 7 tests (incl. filtered copies vs all copies) |
 
 No shared module was changed. Decisions D-20261130-N100 to N103.
 
