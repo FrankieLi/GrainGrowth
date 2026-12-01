@@ -1,0 +1,202 @@
+{
+ "tolerances": {
+  "ms_rms": 0.05,
+  "angle_mean_deg": 1.0,
+  "angle_rms_deg": 3.0,
+  "disp_rel_rms": 0.05,
+  "curvature_rel_rms": 0.1,
+  "growth_r2": 0.99,
+  "size_cv_change": 0.15,
+  "class_ratio": 0.1,
+  "sphere_rate": 0.03,
+  "herring_deg": 2.0,
+  "size_ks_p": 0.05,
+  "run_minutes": 30.0
+ },
+ "grains": {
+  "iso": [
+   499,
+   271,
+   175,
+   117,
+   89,
+   68
+  ],
+  "aniso": [
+   498,
+   302,
+   185,
+   138,
+   104
+  ]
+ },
+ "ms": {
+  "rms_worst": 0.00796472,
+  "mean_worst": 0.00338894,
+  "max_worst": 0.0364789
+ },
+ "angles": {
+  "mean_worst_dev": 0.007000000000005002,
+  "rms_worst": 1.84503,
+  "herring_worst_deg": 1.76164
+ },
+ "refinement": {
+  "aniso": {
+   "disp_rel_rms": 0.29829,
+   "disp_rms_um": 1.06848,
+   "velocity_rel_rms": 0.638126,
+   "curvature_rel_rms": 0.377793,
+   "area_rel_rms": 0.102059,
+   "n_ref": 192
+  },
+  "iso": {
+   "disp_rel_rms": 0.183665,
+   "disp_rms_um": 0.680156,
+   "velocity_rel_rms": 0.464178,
+   "curvature_rel_rms": 0.271288,
+   "area_rel_rms": 0.0754604,
+   "n_ref": 256
+  }
+ },
+ "volume": {
+  "sum_rel_err_worst": 1.13413e-07,
+  "ledger_err_vox": 8.73115e-11
+ },
+ "growth": {
+  "r2": 0.9934057065726362,
+  "slope_um2_per_min": 0.5304540033814367,
+  "size_cv": [
+   0.359437,
+   0.348126,
+   0.398986,
+   0.359116,
+   0.379909,
+   0.395248
+  ],
+  "size_cv_rel_range": 0.1351663800870104,
+  "size_ks_vs_state1": {
+   "1-2": {
+    "D": 0.09311544544016867,
+    "p": 0.2918187638560241
+   },
+   "1-3": {
+    "D": 0.05443592897467431,
+    "p": 0.954695081125651
+   },
+   "1-4": {
+    "D": 0.09386790497118447,
+    "p": 0.5573783773201159
+   },
+   "1-5": {
+    "D": 0.1281202517907532,
+    "p": 0.2987534562721841
+   }
+  }
+ },
+ "mobility": {
+  "class_ratio": {
+   "twin": 1.08573,
+   "low_angle": 1.08025,
+   "general": 1.09666
+  },
+  "null_rms_ratio": 1.55163,
+  "class_ratio_over_all_faces": {
+   "twin": 0.9962470866748638,
+   "low_angle": 0.9912187333688132,
+   "general": 1.0062762658053623
+  },
+  "all_faces_ratio": 1.08982,
+  "faces": {
+   "twin": 394,
+   "low_angle": 1305,
+   "general": 2381
+  }
+ },
+ "sphere": {
+  "rate_err_worst": 0.00978311
+ },
+ "v_dt_over_h": {
+  "iso": [
+   1.0032675,
+   0.9983125,
+   0.99547,
+   0.9969475,
+   1.0007425
+  ],
+  "aniso": [
+   0.999695,
+   1.0028975,
+   1.00389,
+   1.00031
+  ]
+ },
+ "pass": {
+  "grains_100_500": false,
+  "ms": true,
+  "angles": true,
+  "refinement": false,
+  "volume": false,
+  "growth": true,
+  "mobility": true,
+  "sphere": true,
+  "refinement_common_interval1": false,
+  "size_distribution": true,
+  "mobility_relative": true,
+  "run_time": false,
+  "all": false
+ },
+ "refinement_common": {
+  "aniso_state0": {
+   "disp_rel_rms": NaN,
+   "disp_rms_um": NaN,
+   "velocity_rel_rms": 0.111575,
+   "velocity_faces": 626,
+   "curvature_rel_rms": 0.103129,
+   "area_rel_rms": 0.0200886
+  },
+  "aniso_state1": {
+   "disp_rel_rms": 0.15302,
+   "disp_rms_um": 0.282799,
+   "velocity_rel_rms": 0.342679,
+   "velocity_faces": 531,
+   "curvature_rel_rms": 0.191102,
+   "area_rel_rms": 0.0358148
+  },
+  "aniso_state2": {
+   "disp_rel_rms": 0.20762,
+   "disp_rms_um": 0.334224,
+   "velocity_rel_rms": 0.291749,
+   "velocity_faces": 426,
+   "curvature_rel_rms": 0.226787,
+   "area_rel_rms": 0.0445252
+  },
+  "iso_state0": {
+   "disp_rel_rms": NaN,
+   "disp_rms_um": NaN,
+   "velocity_rel_rms": 0.163233,
+   "velocity_faces": 642,
+   "curvature_rel_rms": 0.0970506,
+   "area_rel_rms": 0.0154774
+  },
+  "iso_state1": {
+   "disp_rel_rms": 0.143434,
+   "disp_rms_um": 0.255462,
+   "velocity_rel_rms": 0.287836,
+   "velocity_faces": 543,
+   "curvature_rel_rms": 0.193509,
+   "area_rel_rms": 0.0326026
+  },
+  "iso_state2": {
+   "disp_rel_rms": 0.259229,
+   "disp_rms_um": 0.438635,
+   "velocity_rel_rms": 0.434844,
+   "velocity_faces": 446,
+   "curvature_rel_rms": 0.28806,
+   "area_rel_rms": 0.0594341
+  }
+ },
+ "run_minutes": {
+  "iso": 36.7,
+  "aniso": 45.2
+ }
+}

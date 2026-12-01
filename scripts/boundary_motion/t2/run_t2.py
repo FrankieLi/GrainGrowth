@@ -880,7 +880,11 @@ def cmd_gate(args):
     pre = ("grains_100_500", "ms", "angles", "refinement", "volume", "growth", "mobility",
            "sphere")
     g["pass"]["all"] = all(g["pass"][k] for k in pre)
-    (R / "t2_gate.json").write_text(json.dumps(g, indent=1, default=float) + "\n")
+    g["pass"] = {k: bool(v) for k, v in g["pass"].items()}
+
+    def _js(o):
+        return o.item() if hasattr(o, "item") else float(o)
+    (R / "t2_gate.json").write_text(json.dumps(g, indent=1, default=_js) + "\n")
     print(json.dumps(g["pass"], indent=1))
 
 
@@ -990,7 +994,7 @@ def cmd_plots(args):
         ax[k].axvline(1.0, color="0.7", lw=0.8)
         ax[k].set_xlabel("fine voxel dx (um); main runs use 1 um")
         ax[k].set_ylabel("relative RMS difference from the finest grid")
-        ax[k].set_title(f"{tag}: solid = own trajectories (ref n = {rr[0]['n_ref']}), "
+        ax[k].set_title(f"{tag}: solid = own trajectories (ref n = {rr[0]['n_ref']}),\n"
                         "dashed = common state (ref n = 256)", fontsize=9)
         ax[k].legend(fontsize=6)
         ax[k].grid(alpha=0.3, which="both")
