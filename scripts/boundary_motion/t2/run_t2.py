@@ -838,8 +838,9 @@ def cmd_gate(args):
         mobility=all(abs(v - 1) <= tol["class_ratio"] for v in
                      g["mobility"]["class_ratio"].values()),
         sphere=g["sphere"]["rate_err_worst"] <= tol["sphere_rate"])
-    # added on 2026-12-01 (D-N105..): common-state refinement, size-distribution KS test,
-    # class slopes relative to the all-face slope, run time. Tolerances fixed before the data.
+    # added on 2026-11-30 (D-N106): common-state refinement, size-distribution KS test,
+    # class slopes relative to the all-face slope, run time. Set before the main runs finished;
+    # the class-slope form was prompted by the known ~9% slope excess (state 0 already written).
     tol.update(size_ks_p=0.05, run_minutes=30.0)
     rc_path = R / "t2_refine_common.csv"
     if rc_path.exists():
