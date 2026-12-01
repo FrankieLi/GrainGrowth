@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N104, N100-N103 reserved for T1g) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N104) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -45,11 +45,14 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- T1g (merged): periodic GBPD bed, 24 grains, 144 faces, exact labels, v_n, kappa, junctions.
+  Exactness gates pass; the face-mean DOF gate fails unit-free (0.20-0.28 vs 0.98, N102). Use
+  it for displacement truth and along-face speed variation (std 0.43 of RMS speed), not
+  curvature (R/h 130). Mesh ray arm needs a length cap (N103).
 
 ## Running
 
-- T1g (gg-bm-t1g); T2 paused for Frankie. Subagents return findings text; the loop
-  commits it.
+- Nothing; T2 paused for Frankie. Subagents return findings text; the loop commits it.
 
 ## Next action
 
@@ -60,6 +63,7 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 - CLAUDE.md worktree line (D-N15).
 - T2: incomplete and over budget; Frankie to choose finish (1), level-set fallback (2) or stop (3).
-- N51 accepted by Frankie (N98); N37 revisited as step T1g (N99).
+- N51 accepted by Frankie (N98); N37 revisited as T1g (N99): bed built, face-mean DOF gate
+  fails (N102); along-face freedom is real. Frankie to say if more is wanted.
 - Q0, Q1, Q4, Q5 from the v1 plan (N54); none needed before P0.
 - Overrule or keep any loop decision N21-N37.
