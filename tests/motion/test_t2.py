@@ -263,3 +263,19 @@ def test_states_pass_the_virtual_experiment_and_d1(small_run):
     res, _ = evaluate([(b, out)], voxel_um=4.0, n_boot=50)
     assert res["n_faces_matched"] > 0.7 * res["n_faces_truth"]
     assert res["face_displacement"]["rel_rms"] < 0.5
+
+
+def test_downsample_labels_partial_volume():
+    """refine-common's down-sampling keeps the label filling most of each coarse voxel."""
+    import importlib.util
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[2] / "scripts/boundary_motion/t2/run_t2.py"
+    spec = importlib.util.spec_from_file_location("run_t2", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    lab = np.ones((12, 12, 12), np.int16)
+    lab[:, :, 7:] = 2                       # plane at x = 7 fine voxels
+    out = mod.downsample_labels(lab, 8)     # coarse voxel = 1.5 fine voxels
+    # coarse voxel k covers [1.5 k, 1.5 k + 1.5): k = 4 is [6, 7.5), two thirds label 1
+    assert (out[..., :5] == 1).all() and (out[..., 5:] == 2).all()
+    assert (mod.downsample_labels(lab, 12) == lab).all()

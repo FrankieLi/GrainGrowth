@@ -1,0 +1,10 @@
+{
+ "n": 256,
+ "dx_um": 1.0,
+ "seeds": 900,
+ "relaxed_steps": 137,
+ "steps": 744,
+ "s_alpha_vox": 2.5,
+ "dt_min": 3.1250000000000004,
+ "slot_overflow": 42938
+}
