@@ -1,0 +1,43 @@
+state,law,fit,unit_invariant,faces,parameters,rank,loo_rel_rms,t1v_driven_loo_rel_rms
+0,"1 per grain (weight rate, N37)",overdetermined,True,144,24,23,0.87521,0.98
+0,4 per grain (seed and weight rates),overdetermined,True,144,96,95,0.654642,0.98
+0,"10 per grain, unit-norm columns",min-norm,True,144,240,144,0.212882,0.98
+0,"10 per grain, generator rate scales",min-norm,True,144,240,144,0.10927,0.98
+0,"10 per grain, raw units (diagnostic)",min-norm,False,144,240,144,0.972221,0.98
+0,"10 per grain, fitted to point speeds",points,True,144,240,238,4.91225e-13,0.98
+1,"1 per grain (weight rate, N37)",overdetermined,True,144,24,23,0.959845,0.98
+1,4 per grain (seed and weight rates),overdetermined,True,144,96,95,0.790737,0.98
+1,"10 per grain, unit-norm columns",min-norm,True,144,240,144,0.30896,0.98
+1,"10 per grain, generator rate scales",min-norm,True,144,240,144,0.212741,0.98
+1,"10 per grain, raw units (diagnostic)",min-norm,False,144,240,144,0.647074,0.98
+1,"10 per grain, fitted to point speeds",points,True,144,240,238,7.99477e-13,0.98
+2,"1 per grain (weight rate, N37)",overdetermined,True,144,24,23,0.943417,0.98
+2,4 per grain (seed and weight rates),overdetermined,True,144,96,95,0.678312,0.98
+2,"10 per grain, unit-norm columns",min-norm,True,144,240,144,0.333561,0.98
+2,"10 per grain, generator rate scales",min-norm,True,144,240,144,0.277425,0.98
+2,"10 per grain, raw units (diagnostic)",min-norm,False,144,240,144,1.39557,0.98
+2,"10 per grain, fitted to point speeds",points,True,144,240,238,7.94796e-13,0.98
+3,"1 per grain (weight rate, N37)",overdetermined,True,144,24,23,0.94882,0.98
+3,4 per grain (seed and weight rates),overdetermined,True,144,96,95,0.675207,0.98
+3,"10 per grain, unit-norm columns",min-norm,True,144,240,144,0.20727,0.98
+3,"10 per grain, generator rate scales",min-norm,True,144,240,144,0.177723,0.98
+3,"10 per grain, raw units (diagnostic)",min-norm,False,144,240,144,1.52689,0.98
+3,"10 per grain, fitted to point speeds",points,True,144,240,238,7.47615e-13,0.98
+4,"1 per grain (weight rate, N37)",overdetermined,True,144,24,23,0.878944,0.98
+4,4 per grain (seed and weight rates),overdetermined,True,144,96,95,0.728335,0.98
+4,"10 per grain, unit-norm columns",min-norm,True,144,240,144,0.335496,0.98
+4,"10 per grain, generator rate scales",min-norm,True,144,240,144,0.18635,0.98
+4,"10 per grain, raw units (diagnostic)",min-norm,False,144,240,144,1.43394,0.98
+4,"10 per grain, fitted to point speeds",points,True,144,240,238,6.70167e-13,0.98
+5,"1 per grain (weight rate, N37)",overdetermined,True,144,24,23,1.00575,0.98
+5,4 per grain (seed and weight rates),overdetermined,True,144,96,95,0.81854,0.98
+5,"10 per grain, unit-norm columns",min-norm,True,144,240,144,0.238575,0.98
+5,"10 per grain, generator rate scales",min-norm,True,144,240,144,0.219063,0.98
+5,"10 per grain, raw units (diagnostic)",min-norm,False,144,240,144,1.16356,0.98
+5,"10 per grain, fitted to point speeds",points,True,144,240,238,6.03735e-13,0.98
+pooled,"1 per grain (weight rate, N37)",overdetermined,True,144,24,,0.933377,0.98
+pooled,4 per grain (seed and weight rates),overdetermined,True,144,96,,0.724392,0.98
+pooled,"10 per grain, unit-norm columns",min-norm,True,144,240,,0.277359,0.98
+pooled,"10 per grain, generator rate scales",min-norm,True,144,240,,0.200496,0.98
+pooled,"10 per grain, raw units (diagnostic)",min-norm,False,144,240,,1.23108,0.98
+pooled,"10 per grain, fitted to point speeds",points,True,144,240,,6.88135e-13,0.98

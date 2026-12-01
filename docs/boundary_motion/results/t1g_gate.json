@@ -1,0 +1,392 @@
+{
+ "bed": {
+  "seed": 42,
+  "grains": 24,
+  "copies": 105,
+  "faces": 144,
+  "states": 6,
+  "box_um": 256,
+  "periodic": true,
+  "events": [],
+  "min_voxel_faces_2um": 154,
+  "self_faces": 0,
+  "max_components": 1,
+  "face_disp_rms_um": 1.99377,
+  "face_disp_max_um": 7.00006,
+  "v_dt_over_h_rms": 0.498442,
+  "kappa_rms_per_um": 0.0038813,
+  "gap_bound_um2": [
+   2885.84,
+   2580.29,
+   3157.4,
+   2852.43,
+   3117.26
+  ],
+  "band_fraction": [
+   0.651363,
+   0.603633,
+   0.69896,
+   0.652262,
+   0.689688
+  ],
+  "outside_band_changes": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "exact_labels_vs_mesh": {
+  "threshold": 0.001,
+  "worst_grain_vol_rel": 0.000106544,
+  "worst_mismatch": 2.92053e-05,
+  "chain_breaks": [
+   0,
+   0,
+   3,
+   0,
+   0,
+   2
+  ],
+  "passed": true
+ },
+ "exact_swept_volume": {
+  "threshold": 0.01,
+  "rel_rms": 0.0051488,
+  "median_rel_large_faces": 0.00225888,
+  "worst_displacement_equivalent_um": 0.244632,
+  "pooled": {
+   "rel_median": 0.00450883,
+   "rel_p90": 0.0270257,
+   "frac_rel_over_1pct": 0.258333,
+   "disp_equiv_median_um": 0.00547408,
+   "disp_equiv_p90_um": 0.0194964,
+   "disp_equiv_max_um": 0.244632
+  },
+  "per_interval": {
+   "rel_rms": [
+    0.00452969,
+    0.00487209,
+    0.00450606,
+    0.00505069,
+    0.00629434
+   ],
+   "rel_median": [
+    0.00472185,
+    0.00490364,
+    0.00427301,
+    0.00431556,
+    0.00380011
+   ],
+   "rel_p90": [
+    0.0284809,
+    0.0317388,
+    0.0221117,
+    0.0325891,
+    0.0222882
+   ],
+   "frac_rel_over_1pct": [
+    0.256944,
+    0.243056,
+    0.256944,
+    0.263889,
+    0.270833
+   ],
+   "disp_equiv_median_um": [
+    0.00678721,
+    0.00519723,
+    0.00472913,
+    0.00487029,
+    0.00685634
+   ],
+   "disp_equiv_p90_um": [
+    0.0188565,
+    0.020967,
+    0.0177526,
+    0.0185293,
+    0.0208918
+   ],
+   "disp_equiv_max_um": [
+    0.0808441,
+    0.112633,
+    0.117052,
+    0.13027,
+    0.244632
+   ]
+  },
+  "stored_D_check": {
+   "D_vs_exchange_over_mean_area_rms_um": 0.0365758,
+   "D_vs_exchange_over_mean_area_max_um": 0.297801,
+   "D_vs_exchange_over_mean_area_rel_rms": 0.018345,
+   "D_vs_V_over_mean_area_max_um": 0.188815,
+   "D_vs_V_over_mean_area_rms_um": 0.0311279
+  },
+  "quadrature_nodes_with_missing_face": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "passed": true
+ },
+ "exact_curvature": {
+  "threshold": 0.01,
+  "worst_vertex_rel_rms": 7.5564e-05,
+  "worst_face_rel_rms": 5.9661e-05,
+  "passed": true
+ },
+ "dof": {
+  "threshold": 0.98,
+  "rule": "passes when the unit-invariant held-out error / RMS speed of the 10-rate minimum-norm fit (pooled over states, both scalings) is at least the T1v driven margin",
+  "gate_laws": [
+   "10 per grain, unit-norm columns",
+   "10 per grain, generator rate scales"
+  ],
+  "t1v_comparison_laws": [
+   "1 per grain (weight rate, N37)",
+   "4 per grain (seed and weight rates)"
+  ],
+  "point_speed_law": "10 per grain, fitted to point speeds",
+  "laws": {
+   "1 per grain (weight rate, N37)": [
+    0.87521,
+    0.959845,
+    0.943417,
+    0.94882,
+    0.878944,
+    1.00575
+   ],
+   "4 per grain (seed and weight rates)": [
+    0.654642,
+    0.790737,
+    0.678312,
+    0.675207,
+    0.728335,
+    0.81854
+   ],
+   "10 per grain, unit-norm columns": [
+    0.212882,
+    0.30896,
+    0.333561,
+    0.20727,
+    0.335496,
+    0.238575
+   ],
+   "10 per grain, generator rate scales": [
+    0.10927,
+    0.212741,
+    0.277425,
+    0.177723,
+    0.18635,
+    0.219063
+   ],
+   "10 per grain, raw units (diagnostic)": [
+    0.972221,
+    0.647074,
+    1.39557,
+    1.52689,
+    1.43394,
+    1.16356
+   ],
+   "10 per grain, fitted to point speeds": [
+    4.91225e-13,
+    7.99477e-13,
+    7.94796e-13,
+    7.47615e-13,
+    6.70167e-13,
+    6.03735e-13
+   ]
+  },
+  "law_fit": {
+   "1 per grain (weight rate, N37)": "overdetermined",
+   "4 per grain (seed and weight rates)": "overdetermined",
+   "10 per grain, unit-norm columns": "min-norm",
+   "10 per grain, generator rate scales": "min-norm",
+   "10 per grain, raw units (diagnostic)": "min-norm",
+   "10 per grain, fitted to point speeds": "points"
+  },
+  "law_unit_invariant": {
+   "1 per grain (weight rate, N37)": true,
+   "4 per grain (seed and weight rates)": true,
+   "10 per grain, unit-norm columns": true,
+   "10 per grain, generator rate scales": true,
+   "10 per grain, raw units (diagnostic)": false,
+   "10 per grain, fitted to point speeds": true
+  },
+  "law_rank": {
+   "1 per grain (weight rate, N37)": [
+    23,
+    23,
+    23,
+    23,
+    23,
+    23
+   ],
+   "4 per grain (seed and weight rates)": [
+    95,
+    95,
+    95,
+    95,
+    95,
+    95
+   ],
+   "10 per grain, unit-norm columns": [
+    144,
+    144,
+    144,
+    144,
+    144,
+    144
+   ],
+   "10 per grain, generator rate scales": [
+    144,
+    144,
+    144,
+    144,
+    144,
+    144
+   ],
+   "10 per grain, raw units (diagnostic)": [
+    144,
+    144,
+    144,
+    144,
+    144,
+    144
+   ],
+   "10 per grain, fitted to point speeds": [
+    238,
+    238,
+    238,
+    238,
+    238,
+    238
+   ]
+  },
+  "point_speed_loo_rel_unit_cols": [
+   3.04439e-15,
+   3.29681e-15,
+   3.17475e-15,
+   3.09147e-15,
+   2.83441e-15,
+   3.60624e-15
+  ],
+  "col_norm_per_rate_state0": [
+   0.682565,
+   0.706063,
+   1.25015,
+   0.0163541,
+   28.024,
+   27.6092,
+   11.9625,
+   24.862,
+   16.7775,
+   16.4736
+  ],
+  "true_rate_rms_per_rate_state0": [
+   2.83608,
+   2.02857,
+   2.74597,
+   137.26,
+   0.0338491,
+   0.0451533,
+   0.0852713,
+   0.0295279,
+   0.049443,
+   0.0423978
+  ],
+  "rank_face_means": [
+   144,
+   144,
+   144,
+   144,
+   144,
+   144
+  ],
+  "rank_points": [
+   238,
+   238,
+   238,
+   238,
+   238,
+   238
+  ],
+  "identifiability_min": [
+   0.0425922,
+   0.0400308,
+   0.0397413,
+   0.0487154,
+   0.0413249,
+   0.050464
+  ],
+  "identifiability_median": [
+   0.0631502,
+   0.0627696,
+   0.0683143,
+   0.0785509,
+   0.0850647,
+   0.0942863
+  ],
+  "loo_rel_pooled": {
+   "1 per grain (weight rate, N37)": 0.933377,
+   "4 per grain (seed and weight rates)": 0.724392,
+   "10 per grain, unit-norm columns": 0.277359,
+   "10 per grain, generator rate scales": 0.200496,
+   "10 per grain, raw units (diagnostic)": 1.23108,
+   "10 per grain, fitted to point speeds": 6.88135e-13
+  },
+  "consistency_max": 5.86198e-14,
+  "along_face_std_over_rms_median": 0.434614,
+  "along_face_std_over_rms_p90": 0.931672,
+  "passed": false
+ },
+ "estimators": {
+  "D1-l1local": {
+   "rms": 0.226663,
+   "ci95": [
+    0.200428,
+    0.253989
+   ],
+   "rel_rms": 0.110876,
+   "n": 1440,
+   "n_expected": 1440,
+   "rows_without_value": 0,
+   "unmatched_faces": 0,
+   "median_abs_err": 0.092712,
+   "rows_err_over_10um": 0,
+   "rms_without_those": 0.226663
+  },
+  "mesh-lap-ray": {
+   "rms": 2.27743,
+   "ci95": [
+    0.284022,
+    4.90786
+   ],
+   "rel_rms": 1.11405,
+   "n": 1440,
+   "n_expected": 1440,
+   "rows_without_value": 0,
+   "unmatched_faces": 0,
+   "median_abs_err": 0.0903876,
+   "rows_err_over_10um": 3,
+   "rms_without_those": 0.338686
+  },
+  "D3-off-r2h": {
+   "rms": 0.00524949,
+   "ci95": [
+    0.00458236,
+    0.00588886
+   ],
+   "rel_rms": 1.34504,
+   "n": 1363,
+   "n_expected": 1728,
+   "rows_without_value": 365,
+   "unmatched_faces": 0,
+   "median_abs_err": 0.00144478,
+   "rows_err_over_10um": 0,
+   "rms_without_those": 0.00524949
+  }
+ }
+}
