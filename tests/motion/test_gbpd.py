@@ -104,3 +104,15 @@ def test_quad_point_velocity_is_consistent():
         same = [k for k, g2 in enumerate(qp2["qp_grains"]) if np.array_equal(g2, gr)]
         d = [np.linalg.norm(qp2["qp_position"][k] - (x + u * dt)) for k in same]
         assert min(d) < 1e-6
+
+
+def test_copy_filter_matches_full_copy_set():
+    """The copies kept by make_bed (seed within copy_margin steps of the box at 11 sample
+    times) label the box as all 27 shifts do, at random points and times between samples."""
+    g = G.make_bed(42)
+    gf = g.full()
+    assert gf.n > g.n
+    rng = np.random.default_rng(5)
+    for t in (0.07, 1.23, 2.77, 3.61, 4.93):
+        x = rng.uniform(g.lo, g.hi, (20000, 3))
+        assert np.array_equal(g.labels(x, t), gf.labels(x, t))

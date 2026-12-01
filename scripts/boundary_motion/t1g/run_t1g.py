@@ -1,11 +1,13 @@
 """T1g: generalized balanced power diagram (GBPD) bed, groundtruth and gate checks.
 
 Bed (fixed before any gate number was looked at, D-20261130-N100): `gbpd.make_bed(42)`,
-24 grains in a periodic 256 um box, 6 states one interval apart. Of the draws of the
-packaged generator (seeds 5 to 50) whose grain-pair face set stays the same at 11 times in
-[0, 5] on a 4 um grid, those with the largest smallest face (21, 37, 42) also passed on a
-2 um grid; 42 has the highest face speed and curvature of the three. It was picked on
-topology and speed only, not on any check below.
+24 grains in a periodic 256 um box, 6 states one interval apart, picked on topology, speed
+and curvature only, not on any check below. The screen, reconstructed in `screen_seeds.py`:
+9 of the draws 5 to 50 keep their grain-pair face set (and connected grains) at 11 times in
+[0, 5] on a 4 um grid, and all 9 also at 21 times on a 2 um grid; 42 has the highest RMS
+curvature of the 9 and the third largest smallest face (154 voxel faces at 2 um, after 23
+and 37). The original note (21, 37, 42 by smallest face, 42 fastest of those) is not
+reproduced exactly by the reconstruction.
 
 Per state (edge 2 um face meshes, labels on a 0.8 um grid):
 - labels from the formula against the inside test of the mesh (`fronttrack.labels.rasterize`
@@ -13,13 +15,18 @@ Per state (edge 2 um face meshes, labels on a 0.8 um grid):
 - cotangent mean curvature (`meshgeom.discrete_kappa`, exact normals) against the exact
   quadric curvature at vertices two rings from the rim;
 - the linear map from the 10 per-grain rates to face mean speeds and to point speeds
-  (`gbpd.rate_design`): rank, and leave-one-face-out prediction for per-grain laws with
-  1 (weight rate only, the N37 law), 4 (seed and weight rates, a moving Laguerre law) and
-  10 (all) rates per grain, fitted to face means, and the 10-rate law fitted to point
-  speeds; compared with the T1v driven cluster (98% of the RMS speed, D-N41).
+  (`gbpd.rate_design`): rank, and leave-one-face-out prediction for per-grain laws fitted
+  to face means: 1 (weight rate only, the N37 law) and 4 (seed and weight rates, a moving
+  Laguerre law) rates per grain, overdetermined and unit-free, the like-for-like comparison
+  with the T1v driven cluster (98% of the RMS speed, D-N41); 10 rates per grain (240
+  unknowns, 143 rows), a minimum-norm fit that depends on the parameter units, read with
+  unit-norm columns and with the generator rate scales (the gate) and in raw units (a
+  diagnostic only); and the 10-rate law fitted to point speeds.
 Per interval: displacement D = int (flux / area) dt and swept volume V = int flux dt by
 composite Gauss-Legendre (4 x 3 nodes, edge 3 um), against the net label exchange per
-grain pair counted on the 0.8 um grid at 9 times (`gbpd.exchange_volumes`).
+grain pair counted on the 0.8 um grid at 9 times (`gbpd.exchange_volumes`): pooled relative
+RMS (the gate), per face relative and displacement-equivalent differences, and the stored D
+against exchange over mean area.
 Estimators (S1 defaults, D-N90) on the written states through the evaluator: D1 l1local,
 mesh lap ray at s 0.5 h (displacement, lag 1), D3 off r 2 h (curvature), h = 4 um cubic,
 centre sampling of the exact diagram, placements 3 and 4 (random sub-voxel shifts).
@@ -82,6 +89,7 @@ def interval_task(args):
     ex = G.exchange_volumes(g, float(k - 1), float(k), bound, lab1=lab1, **EXCH)
     Vl = np.array([ex["volume"].get(tuple(p), 0.0) for p in pairs])
     return k, dict(D=I["D"], V=I["V"], Abar=I["Abar"], V_lab=Vl, gap_bound=bound,
+                   quad_missing=I["missing"],
                    band=ex["band_fraction"], outside=ex["outside_band_changes"],
                    wall=time.perf_counter() - t0)
 
@@ -96,9 +104,15 @@ def _interior(m, rings=2):
     return ~bad
 
 
-def loo(M, y, rows_fit=None, y_fit=None, face_of_row=None):
-    """Leave-one-face-out prediction of y (face means) from a min-norm least-squares fit
-    of the other faces (rows M) or of the other faces' point rows."""
+def loo(M, y, rows_fit=None, y_fit=None, face_of_row=None, W=None):
+    """Leave-one-face-out prediction of y (face means) from a least-squares fit of the
+    other faces (rows M) or of the other faces' point rows. Where the fit is
+    underdetermined, lstsq returns the minimum-norm solution, which depends on the units of
+    the parameters: W (per column) fits the scaled parameters z = x / W, i.e. the minimum
+    of |x / W|. An overdetermined fit of full column rank does not depend on W."""
+    if W is not None:
+        M = M * W[None]
+        rows_fit = None if rows_fit is None else rows_fit * W[None]
     pred = np.empty(len(y))
     for f in range(len(y)):
         if rows_fit is None:
@@ -111,8 +125,27 @@ def loo(M, y, rows_fit=None, y_fit=None, face_of_row=None):
     return pred
 
 
-LAWS = {"1 per grain (weight rate, N37)": [3], "4 per grain (seed and weight rates)": [0, 1, 2, 3],
-        "10 per grain (all rates)": list(range(10))}
+def gen_scales(g):
+    """Rate scale of each of the 10 per-grain rates in the generator (`make_bed`): seeds
+    v_seed um, weight v_w a^2, anisotropy entries v_S per interval (dA ~ A dS, A of order 1
+    as det A = 1), tiled over the grains."""
+    m = g.meta
+    a = float(np.exp(np.log(np.asarray(m["box"]) / np.asarray(m["counts"], float)).mean()))
+    return np.tile(np.r_[[m["v_seed"]] * 3, m["v_w"] * a * a, [m["v_S"]] * 6], g.n_grains)
+
+
+# law name -> (rates per grain, column scaling, fit); the per-grain laws with 1 and 4 rates
+# are overdetermined (24 and 96 unknowns, 143 rows) and do not depend on units; the 10-rate
+# law (240 unknowns) is a minimum-norm fit and is reported in two unit-free scalings, raw
+# SI-like units (um, um^2, 1) kept as a diagnostic only
+LAWS = {"1 per grain (weight rate, N37)": ([3], None, "overdetermined"),
+        "4 per grain (seed and weight rates)": ([0, 1, 2, 3], None, "overdetermined"),
+        "10 per grain, unit-norm columns": (list(range(10)), "unit", "min-norm"),
+        "10 per grain, generator rate scales": (list(range(10)), "gen", "min-norm"),
+        "10 per grain, raw units (diagnostic)": (list(range(10)), None, "min-norm")}
+POINT_LAW = "10 per grain, fitted to point speeds"
+T1V_LAWS = ("1 per grain (weight rate, N37)", "4 per grain (seed and weight rates)")
+GATE_LAWS = ("10 per grain, unit-norm columns", "10 per grain, generator rate scales")
 
 
 def state_task(args):
@@ -158,16 +191,31 @@ def state_task(args):
                rms_speed=rms, n_faces=len(pairs), n_params=int(d["M"].shape[1]),
                rank_face_means=int(np.linalg.matrix_rank(d["M"])),
                rank_points=int(np.linalg.matrix_rank(d["Mp"])), laws={})
-    for name, cols in LAWS.items():
+    gsc = gen_scales(g)
+    cnorm = np.linalg.norm(d["M"], axis=0)
+    dof["col_norm_per_rate"] = cnorm.reshape(-1, 10).mean(0).tolist()
+    dof["true_rate_rms_per_rate"] = np.sqrt((d["rates"].reshape(-1, 10) ** 2).mean(0)).tolist()
+    for name, (cols, scl, fit) in LAWS.items():
         c = np.concatenate([10 * i + np.asarray(cols) for i in range(g.n_grains)])
-        p = loo(d["M"][:, c], vmean)
+        W = (None if scl is None else 1 / np.maximum(cnorm[c], 1e-300) if scl == "unit"
+             else gsc[c])
+        p = loo(d["M"][:, c], vmean, W=W)
         dof["laws"][name] = dict(rank=int(np.linalg.matrix_rank(d["M"][:, c])),
+                                 n_cols=int(len(c)), fit=fit,
+                                 unit_invariant=bool(scl is not None or fit != "min-norm"),
                                  loo_rel=float(np.sqrt(((p - vmean) ** 2).mean()) / rms),
                                  sq_err=float(((p - vmean) ** 2).sum()))
     p = loo(d["M"], vmean, rows_fit=d["Mp"], y_fit=d["vp"], face_of_row=d["pface"])
-    dof["laws"]["10 per grain, fitted to point speeds"] = dict(
-        rank=dof["rank_points"], loo_rel=float(np.sqrt(((p - vmean) ** 2).mean()) / rms),
+    pu = loo(d["M"], vmean, rows_fit=d["Mp"], y_fit=d["vp"], face_of_row=d["pface"],
+             W=1 / np.maximum(np.linalg.norm(d["Mp"], axis=0), 1e-300))
+    dof["laws"][POINT_LAW] = dict(
+        rank=dof["rank_points"], n_cols=int(d["M"].shape[1]), fit="points",
+        loo_rel=float(np.sqrt(((p - vmean) ** 2).mean()) / rms),
+        loo_rel_unit_cols=float(np.sqrt(((pu - vmean) ** 2).mean()) / rms),
         sq_err=float(((p - vmean) ** 2).sum()))
+    pl = dof["laws"][POINT_LAW]
+    # rank 238 of 240: min-norm, but the data are consistent, so both scalings predict exactly
+    pl["unit_invariant"] = bool(abs(pl["loo_rel"] - pl["loo_rel_unit_cols"]) < 1e-6)
     dof["sq_speed"] = float((vmean ** 2).sum())
     # identifiability: part of each face's row outside the span of the other faces' rows
     # (0 means the other faces' means determine it under some 10-rate law)
@@ -392,17 +440,54 @@ def write_results(res, out, gt, g, topo, ivs, sts, est, pairs, events, comps, mi
     swept_disp_err = (Vv - Vl) / Ab
     big = np.abs(Vl) > np.sqrt((Vl ** 2).mean())
     swept_rel_big = float(np.median(np.abs(Vv - Vl)[big] / np.abs(Vl[big])))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        rel_face = np.abs(Vv - Vl) / np.abs(Vl)          # per face and interval
+    ade = np.abs(swept_disp_err)                         # um, displacement equivalent
+    q = lambda a, f: [float(f(r)) for r in a]
+    swept_iv = dict(
+        rel_rms=q(range(len(Vv)), lambda k: np.sqrt(((Vv[k] - Vl[k]) ** 2).mean()
+                                                    / (Vl[k] ** 2).mean())),
+        rel_median=q(rel_face, np.nanmedian),
+        rel_p90=q(rel_face, lambda r: np.nanpercentile(r, 90)),
+        frac_rel_over_1pct=q(rel_face, lambda r: np.mean(r > 0.01)),
+        disp_equiv_median_um=q(ade, np.median),
+        disp_equiv_p90_um=q(ade, lambda r: np.percentile(r, 90)),
+        disp_equiv_max_um=q(ade, np.max))
+    swept_all = dict(rel_median=float(np.nanmedian(rel_face)),
+                     rel_p90=float(np.nanpercentile(rel_face, 90)),
+                     frac_rel_over_1pct=float(np.mean(rel_face > 0.01)),
+                     disp_equiv_median_um=float(np.median(ade)),
+                     disp_equiv_p90_um=float(np.percentile(ade, 90)),
+                     disp_equiv_max_um=float(ade.max()))
+    # stored D (time integral of the mean speed) against the exchange over the mean area,
+    # and against the velocity swept volume over the mean area (same integrand, other
+    # weighting: the difference is the area change times the speed change in the interval)
+    dvl = np.abs(D - Vl / Ab)
+    dvv = np.abs(D - Vv / Ab)
+    d_check = dict(D_vs_exchange_over_mean_area_rms_um=float(np.sqrt((dvl ** 2).mean())),
+                   D_vs_exchange_over_mean_area_max_um=float(dvl.max()),
+                   D_vs_exchange_over_mean_area_rel_rms=float(np.sqrt((dvl ** 2).mean()
+                                                                      / (D ** 2).mean())),
+                   D_vs_V_over_mean_area_max_um=float(dvv.max()),
+                   D_vs_V_over_mean_area_rms_um=float(np.sqrt((dvv ** 2).mean())))
+    qmiss = [int(np.sum(ivs[k].get("quad_missing", [-1]))) for k in range(1, N_STATES)]
     # ------------------------------------------------------------ DOF table
     drows = []
-    for k in range(N_STATES):
-        dd = sts[k]["dof"]
-        for name, v in dd["laws"].items():
-            drows.append((k, name, dd["n_faces"], dd["n_params"], v["rank"], v["loo_rel"],
-                          T1V_DRIVEN_LOO))
-    write_csv(res / "t1g_dof.csv", ("state", "law", "faces", "parameters", "rank",
-                                    "loo_rel_rms", "t1v_driven_loo_rel_rms"), drows)
-    loo10 = [sts[k]["dof"]["laws"]["10 per grain (all rates)"]["loo_rel"]
-             for k in range(N_STATES)]
+    names = list(sts[0]["dof"]["laws"])
+    pooled = {name: float(np.sqrt(sum(sts[k]["dof"]["laws"][name]["sq_err"]
+                                      for k in range(N_STATES))
+                                  / sum(sts[k]["dof"]["sq_speed"] for k in range(N_STATES))))
+              for name in names}
+    for k in list(range(N_STATES)) + ["pooled"]:
+        for name in names:
+            v = sts[0 if k == "pooled" else k]["dof"]["laws"][name]
+            dd = sts[0 if k == "pooled" else k]["dof"]
+            drows.append((k, name, v["fit"], v["unit_invariant"], dd["n_faces"], v["n_cols"],
+                          "" if k == "pooled" else v["rank"],
+                          pooled[name] if k == "pooled" else v["loo_rel"], T1V_DRIVEN_LOO))
+    write_csv(res / "t1g_dof.csv", ("state", "law", "fit", "unit_invariant", "faces",
+                                    "parameters", "rank", "loo_rel_rms",
+                                    "t1v_driven_loo_rel_rms"), drows)
     vstd = np.concatenate([sts[k]["faces"]["vstd"] for k in range(N_STATES)])
     vrms = np.array([sts[k]["dof"]["rms_speed"] for k in range(N_STATES)])
     vratio = vstd / np.repeat(vrms, len(pairs))
@@ -432,6 +517,8 @@ def write_results(res, out, gt, g, topo, ivs, sts, est, pairs, events, comps, mi
                               else x["k_est_per_um"] - x["k_true_per_um"] for x in rows], float)
             wr = np.array([x["area_um2"] for x in rows], float)
             okr = np.isfinite(e)
+            n_expected = sum(len(st.faces.pair) for st, _ in runs)
+            no_value = int(len(rows) - okr.sum()) + int(r["n_faces_missing"])
             e, wr = e[okr], wr[okr]
             big = np.abs(e) > (10.0 if q == "disp" else np.inf)
             robust = (float(np.median(np.abs(e))), int(big.sum()),
@@ -444,16 +531,19 @@ def write_results(res, out, gt, g, topo, ivs, sts, est, pairs, events, comps, mi
             trms = float(np.sqrt((w * truth ** 2).sum() / w.sum())) * (1e3 if q == "disp"
                                                                        else 1e-3)
             erows.append((arm, "displacement" if q == "disp" else "curvature", unit,
-                          blk["n"], r["n_faces_missing"], trms, blk[f"rms_{unit}"],
+                          n_expected, blk["n"], no_value, trms, blk[f"rms_{unit}"],
                           blk["ci95"][f"rms_{unit}"][0], blk["ci95"][f"rms_{unit}"][1],
                           blk[f"bias_{unit}"], blk["rel_rms"], *robust,
                           *ref.get(arm, (None, None))))
             est_json[arm] = dict(rms=blk[f"rms_{unit}"], ci95=blk["ci95"][f"rms_{unit}"],
-                                 rel_rms=blk["rel_rms"], n=blk["n"],
-                                 missing=r["n_faces_missing"], median_abs_err=robust[0],
+                                 rel_rms=blk["rel_rms"], n=blk["n"], n_expected=n_expected,
+                                 rows_without_value=no_value,
+                                 unmatched_faces=r["n_faces_missing"],
+                                 median_abs_err=robust[0],
                                  rows_err_over_10um=robust[1], rms_without_those=robust[2])
         write_csv(res / "t1g_estimators.csv",
-                  ("arm", "quantity", "unit", "n_rows", "missing_faces", "truth_rms", "rms",
+                  ("arm", "quantity", "unit", "n_face_states", "n_rows_scored",
+                   "rows_without_value", "truth_rms", "rms",
                    "rms_lo", "rms_hi", "bias", "rel_rms", "median_abs_err",
                    "rows_err_over_10um", "rms_without_those_area_weighted", "t1v_driven_truth_rms",
                    "t1v_driven_rms"), erows)
@@ -483,23 +573,37 @@ def write_results(res, out, gt, g, topo, ivs, sts, est, pairs, events, comps, mi
                                 median_rel_large_faces=swept_rel_big,
                                 worst_displacement_equivalent_um=float(
                                     np.abs(swept_disp_err).max()),
+                                pooled=swept_all, per_interval=swept_iv,
+                                stored_D_check=d_check,
+                                quadrature_nodes_with_missing_face=qmiss,
                                 passed=swept_rel <= 0.01),
         exact_curvature=dict(threshold=0.01, worst_vertex_rel_rms=curv_max,
                              worst_face_rel_rms=max(sts[k]["curv"]["face_rel_rms"]
                                                     for k in range(N_STATES)),
                              passed=curv_max <= 0.01),
-        dof=dict(threshold=T1V_DRIVEN_LOO, loo_rel_10_per_grain=loo10,
+        dof=dict(threshold=T1V_DRIVEN_LOO,
+                 rule=("passes when the unit-invariant held-out error / RMS speed of the "
+                       "10-rate minimum-norm fit (pooled over states, both scalings) is at "
+                       "least the T1v driven margin"),
+                 gate_laws=list(GATE_LAWS), t1v_comparison_laws=list(T1V_LAWS),
+                 point_speed_law=POINT_LAW,
                  laws={name: [sts[k]["dof"]["laws"][name]["loo_rel"] for k in range(N_STATES)]
-                       for name in sts[0]["dof"]["laws"]},
+                       for name in names},
+                 law_fit={name: sts[0]["dof"]["laws"][name]["fit"] for name in names},
+                 law_unit_invariant={name: all(sts[k]["dof"]["laws"][name]["unit_invariant"]
+                                               for k in range(N_STATES)) for name in names},
+                 law_rank={name: [sts[k]["dof"]["laws"][name]["rank"] for k in range(N_STATES)]
+                           for name in names},
+                 point_speed_loo_rel_unit_cols=[sts[k]["dof"]["laws"][POINT_LAW]
+                                                ["loo_rel_unit_cols"] for k in range(N_STATES)],
+                 col_norm_per_rate_state0=sts[0]["dof"]["col_norm_per_rate"],
+                 true_rate_rms_per_rate_state0=sts[0]["dof"]["true_rate_rms_per_rate"],
                  rank_face_means=[sts[k]["dof"]["rank_face_means"] for k in range(N_STATES)],
                  rank_points=[sts[k]["dof"]["rank_points"] for k in range(N_STATES)],
                  identifiability_min=[sts[k]["dof"]["ident_min"] for k in range(N_STATES)],
                  identifiability_median=[sts[k]["dof"]["ident_median"]
                                          for k in range(N_STATES)],
-                 loo_rel_pooled={name: float(np.sqrt(
-                     sum(sts[k]["dof"]["laws"][name]["sq_err"] for k in range(N_STATES))
-                     / sum(sts[k]["dof"]["sq_speed"] for k in range(N_STATES))))
-                     for name in sts[0]["dof"]["laws"]},
+                 loo_rel_pooled=pooled,
                  consistency_max=max(max(sts[k]["dof"]["consistency"],
                                          sts[k]["dof"]["consistency_patch"])
                                      for k in range(N_STATES)),
@@ -508,8 +612,7 @@ def write_results(res, out, gt, g, topo, ivs, sts, est, pairs, events, comps, mi
                  passed=None),
         estimators=est_json,
     )
-    pooled10 = gate["dof"]["loo_rel_pooled"]["10 per grain (all rates)"]
-    gate["dof"]["passed"] = bool(pooled10 >= T1V_DRIVEN_LOO
+    gate["dof"]["passed"] = bool(min(pooled[n] for n in GATE_LAWS) >= T1V_DRIVEN_LOO
                                  and min(gate["dof"]["identifiability_min"]) > 1e-6
                                  and min(gate["dof"]["rank_face_means"]) == len(pairs))
     (res / "t1g_gate.json").write_text(json.dumps(_round(gate), indent=1) + "\n")
@@ -565,23 +668,26 @@ def plot(path, g, sts, ivs, pairs, D, Vv, Vl, gate):
     # (c) per-grain laws, leave one face out
     a = ax[0, 2]
     names = list(gate["dof"]["laws"])
-    colors = ["#7aa6c2", "#7aa6c2", "#2a6f97", "#c44e52"]
+    colors = {"overdetermined": "#2a6f97", "min-norm": "#7aa6c2", "points": "#c44e52"}
     for q, n in enumerate(names):
         v = np.maximum(np.array(gate["dof"]["laws"][n]), 1e-14)
         pooled = max(gate["dof"]["loo_rel_pooled"][n], 1e-14)
-        a.scatter(v, np.full(len(v), q), s=18, color=colors[q], alpha=0.7)
+        diag = not gate["dof"]["law_unit_invariant"][n]
+        a.scatter(v, np.full(len(v), q), s=18, color=colors[gate["dof"]["law_fit"][n]],
+                  alpha=0.3 if diag else 0.7, marker="x" if diag else "o")
         a.scatter([pooled], [q], marker="|", s=400, color="k")
         a.text(pooled * 1.6, q + 0.18, f"{pooled:.2g}", fontsize=8)
     a.axvline(T1V_DRIVEN_LOO, color="k", ls="--", lw=1)
     a.text(T1V_DRIVEN_LOO * 1.1, len(names) - 0.55, "T1v driven\ncluster 0.98", fontsize=8)
     a.set_yticks(range(len(names)))
-    a.set_yticklabels([n.replace(" (", "\n(").replace(", fitted", ",\nfitted")
-                       for n in names], fontsize=8)
+    a.set_yticklabels([n.replace(" (", "\n(").replace(", ", ",\n") for n in names],
+                      fontsize=7)
     a.set_xscale("log")
     a.set_xlim(1e-14, 10)
     a.set_ylim(-0.5, len(names) - 0.2)
     a.set_xlabel("held-out face speed error / RMS speed (dots: states, bar: pooled)")
-    a.set_title("per-grain laws, leave one face out", fontsize=10)
+    a.set_title("per-grain laws, leave one face out (x: unit-dependent, diagnostic)",
+                fontsize=10)
     # (d) swept volume
     a = ax[1, 0]
     a.scatter(Vl.ravel(), Vv.ravel(), s=6, alpha=0.5, color="#2a6f97")

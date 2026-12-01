@@ -205,8 +205,9 @@ class GBPD:
 
     def slab_copies(self, sz: np.ndarray, z: float) -> np.ndarray:
         """Copies whose seed lies within `reach` um of the plane z (meta "reach", default
-        the largest cell step); a cell never extends farther from its seed (checked against
-        all copies in the tests)."""
+        half the largest box period). That no cell extends farther from its seed is assumed,
+        not proven: the tests compare the slab labels with the labels of every copy in the
+        copy set at one time on an 8 um grid (bed 42)."""
         reach = self.meta.get("reach", float(self.period.max()) / 2)
         return np.flatnonzero(np.abs(sz - z) <= reach)
 
@@ -912,22 +913,28 @@ def interval_integrals(g: GBPD, t0: float, t1: float, pairs, *, n_sub: int = 4,
     """Composite Gauss-Legendre integrals over [t0, t1] per face: displacement
     D = int (flux / area) dt (as the T1 tracker accumulates it), swept volume
     V = int flux dt and the time-mean area; `ft_max` is the largest |dF/dt| met on the
-    faces (um^2 per interval), which bounds how fast a label can change."""
+    faces (um^2 per interval), which bounds how fast a label can change. `missing` counts,
+    per face, the quadrature nodes at which the face had no copy face (its integrand is then
+    taken as 0; nonzero counts mean the face set changed inside the interval)."""
     xg, wg = np.polynomial.legendre.leggauss(order)
     F = len(pairs)
     D, V, Abar = np.zeros(F), np.zeros(F), np.zeros(F)
     ft = 0.0
+    miss = np.zeros(F, np.int64)
+    index = {tuple(int(x) for x in p): f for f, p in enumerate(pairs)}
     h = (t1 - t0) / n_sub
     for k in range(n_sub):
         for x, w in zip(xg, wg):
             tq = t0 + k * h + 0.5 * h * (x + 1)
             sn = snapshot(g, tq, edge=edge, pairs=pairs, support_spacing=support_spacing)
+            for p in sn.info["missing"]:
+                miss[index[p]] += 1
             ww = 0.5 * h * w
             V += ww * sn.flux
             D += ww * sn.flux / np.maximum(sn.area, 1e-300)
             Abar += ww * sn.area / (t1 - t0)
             ft = max(ft, max(float(np.abs(f["v"] * f["gnorm"]).max()) for f in sn.fields))
-    return dict(D=D, V=V, Abar=Abar, ft_max=ft)
+    return dict(D=D, V=V, Abar=Abar, ft_max=ft, missing=miss)
 
 
 # ===================================================================== junctions
