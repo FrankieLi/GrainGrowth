@@ -1,12 +1,55 @@
 # M1 findings: mobility and character recovery (headline metric)
 
 Branch `feature/boundary-motion-m1`. **Status: not passed as pre-registered.**
-- Pass: (a) class ratios, (c) injected outliers, faces against patches.
+- Pass on point estimates only: (a) class ratios (the low-angle interval spans +2.6% to
+  +15.7%), (c) injected outliers (the twin interval reaches 4.4%). Faces beat patches.
 - Fail: (b) for the low-angle class (+15.0%, just over the line), (d) the pre-registered survival
   term (it overshoots), and the held-out law check on T1v and T1g.
 - Coverage is the binding limit. D3 off r 2 h has a value on 12% of the face intervals (32% of
   the area); for the general class, 5% (17% of the area).
+- The absolute values inherit D3's scale: D3 reads 0.77 to 0.86 of the true curvature on
+  these faces, and the model takes D3 as the reference indicator (review, below).
 Decisions D-20261130-N111 to N115. Run: about 35 minutes on 3 cores.
+
+## Corrections from the independent review
+
+The review recomputed every number from `runs/m1/` and confirmed them; it corrected these
+readings (scripts `chk1-3.py` in the session scratchpad, not committed):
+- **D3 scale, not correlated errors.** On in-regime rows the slope of D3 on true curvature is
+  0.774 / 0.771 / 0.857 (twin / low angle / general), from its O(r^2) truncation at R/h about 5
+  (N47); the mesh companion reads 0.860 / 0.982 / 1.036 (consistent with lam 1.25). With D3's
+  loading fixed at 1, the latent curvature is scaled low and m high by 1.29 / 1.30 / 1.17. Truth
+  displacement through the same model overshoots the matched truth by +27 / +26 / +21%; the D1
+  arm by +27 / +25 / +24%. The residual D3-mesh correlation is +0.19, which would bias m low, not
+  high. Clause (b) cannot be met with D3 as the reference by construction, and the ratios carry
+  the class-dependent part of the scale (0.77 against 0.86, about +11% on twin and low angle).
+- **Matched-row truth.** Against truth on the same rows and pairing (0.432, 0.628, 1.031) the
+  headline reads +21 / +19 / +11%; D1 fails (b) in every class (+13 / +21 / +16% against the
+  truth fit). (b) bootstrap intervals for the headline: twin +0.3% to +15.6%, low angle +8.2% to
+  +22.4%, general -2.8% to +10.6%. The mesh arm's near-pass on twin and general comes from two
+  biases cancelling: the ray-length cap biases mesh velocity low on fast faces (below).
+- **Ray-length cap (N112).** Points are dropped on 38% of in-regime rows, and the dropped
+  fraction correlates with |true displacement| (r = 0.69). Slope of mesh on true displacement is
+  0.83 / 0.92 / 0.90 on rows with drops, 0.99 to 1.00 without; D1 reads 1.00 to 1.03. D1 against
+  mesh is unresolved, not a tie (-3.8% is over the 3% tie rule), and class ratios must not be
+  used to rank displacement estimators (standing rule).
+- **In-regime selection.** Truth slope in regime against all surviving faces (area-weighted):
+  twin 0.432 / 0.411 (+5%), low angle 0.628 / 0.576 (+9%), general 1.031 / 0.902 (+14%; +27%
+  count-weighted). Truth ratios shift from 0.456 / 0.639 (all surviving) to 0.419 / 0.609 (in
+  regime). The general class, the denominator of every ratio, is the most selected.
+- **Clause (c).** 19 of about 496 rows per placement are injected, 3.8%, not 5% (the 5% was
+  drawn over 554 interval-pair keys).
+- **Weights.** Mixture fits are count-weighted; the OLS variants and truth references are
+  area-weighted. On the truth, count against area weights moves the class values by -5% /
+  -1.4% / -0.9%.
+- **Survival.** Vanished faces get d1 = 3 net / a0 (the geo3 form with a1 = 0), which with 2 kappa
+  is the likely cause of the overshoot; the post-hoc term d1 / (3 t_life) only removes that
+  factor.
+- **Selection.** The smoke run used the scored measurements and already gave the final point
+  estimates of every arm; the data-estimated curvature noise (a deviation from PLAN deliverable
+  2) was chosen after seeing D3's error against truth on placement 3, a scored placement; code
+  and results were committed together after the runs. No sign of tuning, but the design was not
+  fixed blind.
 
 ![M1 on T2](results/m1_t2.png)
 
@@ -83,14 +126,16 @@ Reading:
   of the truth fit.
 - **The low-angle class is the weak one.** It sits at +15.0% against the truth fit and +25%
   against assigned.
-- **Truth displacement with D3 curvature through the same EIV reads 13-21% high.** Its ratios are
-  right (-3%, +5%), so the identification by the mesh companion can over-correct where the two
-  curvature errors are correlated.
-- **D1 and the mesh tie** on ratios (differences under 4%, intervals contain 0).
+- **Truth displacement with D3 curvature through the same EIV reads 13-21% high** against the
+  truth fit (+21% to +27% against matched rows). The cause is D3's scale as reference indicator,
+  not correlated errors (corrections above).
+- **D1 against mesh is unresolved** (ratio differences -2.7% and -3.8%); ranking them on class
+  ratios would break the standing rule. On displacement the capped mesh reads low on fast faces.
 
 ## Clause (c): injected outliers (`m1_t2_outliers.csv`)
 
-19 face intervals per placement (5%) get a uniform random velocity within +-3 times the 99th
+19 face intervals per placement (3.8% of rows; 5% of interval-pair keys) get a uniform random
+velocity within +-3 times the 99th
 percentile of |y|.
 - With the background component: the ratios move +1.1% [-0.9, 4.4] and +0.8% [-1.0, 3.1], and
   the background weight rises from 4.5% to 7.1%. **Pass.**
@@ -107,7 +152,7 @@ percentile of |y|.
     self-similar shrinking sphere.
   - On short-lived faces it reads 1.85 against 1.14 (+62%); taking d1 / dt instead reads 1.22
     (+7%).
-  - Face areas are not the cause: the l1local a0 is 0.96 of truth.
+  - Likely cause: the geo3 form d1 = 3 net / a0 for vanished faces (corrections above).
 - **Post hoc, not pre-registered.** Constant speed until the face vanishes (d1 / (3 t_life),
   kappa(k - 1)) reads 1.24 on short-lived faces and 1.165 pooled against 1.109.
 - **In regime the term is empty.** 5 survival rows per placement have D3 curvature; adding them
@@ -158,8 +203,11 @@ the area-weighted RMS of the prediction error divided by the RMS of the D1 error
   class. The stop rule applies: these are fits on the in-regime faces only.
 - **The truth references disagree** by up to 10% (instantaneous against interval pairing,
   survivors against all), so (b) at 15% is not a sharp test.
-- **The EIV identification assumes the D3 and mesh curvature errors are independent.** The
-  truth-velocity diagnostic suggests they are not quite independent.
+- **The EIV takes D3 as the reference (loading 1), and D3 reads 0.77 to 0.86 of truth.**
+  Absolute values inherit that scale; a third indicator (D3 at r 1.5 h, or D4), or the mesh
+  companion as reference, would test it.
+- **In-regime selection** raises the truth slope by 5% to 14% and shifts the truth ratios by
+  -8% / -5% (corrections above).
 
 ## Reproduce
 
