@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N104) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N110) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -45,6 +45,11 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- T2 (merged, finished at Frankie's request N104; G-sim not passed as pre-registered, N109):
+  threshold dynamics at 256^3, 1 um; physics checks pass (MacPherson-Srolovitz, angles,
+  growth law, class mobility contrast to 1%). The 1 um truth carries 14-31% of the interval
+  displacement, 29-34% velocity, 19%+ curvature vs 0.5 um, partly a systematic fast bias.
+  Mobility contrast capped at 4. Run outputs in this worktree's runs/t2 (not committed).
 - T1g (merged): periodic GBPD bed, 24 grains, 144 faces, exact labels, v_n, kappa, junctions.
   Exactness gates pass; the face-mean DOF gate fails unit-free (0.20-0.28 vs 0.98, N102). Use
   it for displacement truth and along-face speed variation (std 0.43 of RMS speed), not
@@ -52,17 +57,17 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- Nothing; T2 paused for Frankie. Subagents return findings text; the loop commits it.
+- Nothing. Subagents return findings text; the loop commits it.
 
 ## Next action
 
-1. Review and merge T2 when it reports.
-2. Then M1 (mobility recovery), D6, R4 (after T2).
+1. M1 (mobility recovery, the headline metric), using T2 states with their stated error
+   bars, T1v and T1g; then D6. Mesh ray arm needs a length cap first (N103).
 
 ## Waiting on the owner
 
 - CLAUDE.md worktree line (D-N15).
-- T2: incomplete and over budget; Frankie to choose finish (1), level-set fallback (2) or stop (3).
+- T2 groundtruth error: finer grid in a smaller box, error bars, or level-set fallback (N109).
 - N51 accepted by Frankie (N98); N37 revisited as T1g (N99): bed built, face-mean DOF gate
   fails (N102); along-face freedom is real. Frankie to say if more is wanted.
 - Q0, Q1, Q4, Q5 from the v1 plan (N54); none needed before P0.
