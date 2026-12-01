@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N116, N111-N115 reserved for M1) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N116) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -45,6 +45,11 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- M1 (merged, not passed as pre-registered, N113-N115): on T2 in-regime faces (12%; general
+  5%) class ratios 0.455 / 0.653 vs 0.45 / 0.60; absolute values inherit D3's low scale
+  (0.77-0.86 of true curvature) and read +11-21% vs matched truth; the 3 h mesh ray cap
+  truncates fast faces; survival term and held-out law checks fail. Faces stay the unit.
+  Outputs in runs/m1 (not committed).
 - T2 (merged, finished at Frankie's request N104; G-sim not passed as pre-registered, N109):
   threshold dynamics at 256^3, 1 um; physics checks pass (MacPherson-Srolovitz, angles,
   growth law, class mobility contrast to 1%). The 1 um truth carries 14-31% of the interval
@@ -61,8 +66,10 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Next action
 
-1. M1 (mobility recovery, the headline metric), using T2 states with their stated error
-   bars, T1v and T1g; then D6. Mesh ray arm needs a length cap first (N103).
+1. Curvature scale and coverage for M1: a third curvature indicator (D3 r 1.5 h or D4) or the
+   mesh companion as reference; a curvature that reaches small faces (rim integral of
+   conormals); a cap that rejects only wrap-around rays; a grain-level survival term.
+2. D6, then T3 (Anneal0-seeded simulator).
 
 ## Waiting on the owner
 
