@@ -1,4 +1,4 @@
-arm,quantity,unit,n_rows,missing_faces,truth_rms,rms,rms_lo,rms_hi,bias,rel_rms,median_abs_err,rows_err_over_10um,rms_without_those_area_weighted,t1v_driven_truth_rms,t1v_driven_rms
-D1-l1local,displacement,um,1440,0,2.04429,0.226663,0.200428,0.253989,-0.00427679,0.110876,0.092712,0,0.226663,2.5899,0.072883
-mesh-lap-ray,displacement,um,1440,0,2.04429,2.27743,0.284022,4.90786,-0.0465397,1.11405,0.0903876,3,0.338686,2.5899,0.077952
-D3-off-r2h,curvature,per_um,1363,0,0.00386189,0.00524949,0.00458236,0.00588886,0.000212847,1.34504,0.00144478,0,0.00524949,0.0060831,0.0022535
+arm,quantity,unit,n_face_states,n_rows_scored,rows_without_value,truth_rms,rms,rms_lo,rms_hi,bias,rel_rms,median_abs_err,rows_err_over_10um,rms_without_those_area_weighted,t1v_driven_truth_rms,t1v_driven_rms
+D1-l1local,displacement,um,1440,1440,0,2.04429,0.226663,0.200428,0.253989,-0.00427679,0.110876,0.092712,0,0.226663,2.5899,0.072883
+mesh-lap-ray,displacement,um,1440,1440,0,2.04429,2.27743,0.284022,4.90786,-0.0465397,1.11405,0.0903876,3,0.338686,2.5899,0.077952
+D3-off-r2h,curvature,per_um,1728,1363,365,0.00386189,0.00524949,0.00458236,0.00588886,0.000212847,1.34504,0.00144478,0,0.00524949,0.0060831,0.0022535
