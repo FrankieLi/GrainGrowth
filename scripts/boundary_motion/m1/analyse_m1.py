@@ -82,7 +82,8 @@ def truth_reference(states):
         vf = np.array(json.loads(st.notes)["face_curvature_valid_fraction"], float)
         ok = np.isfinite(f.curvature) & (vf >= 0.2) & (f.area >= 4 * UM ** 2)
         X.append(f.curvature[ok] * UM); Y.append(f.velocity[ok] / UM)
-        W.append(f.area[ok] / UM ** 2); C.append(f.cls[ok]); MG.append((f.M * f.gamma)[ok] / UM ** 2)
+        W.append(f.area[ok] / UM ** 2); C.append(f.cls[ok])
+        MG.append((f.M * f.gamma)[ok] / UM ** 2)
         G.append(f.pair[ok])
     return {k: np.concatenate(v) for k, v in
             dict(x=X, y=Y, w=W, cls=C, mg=MG, pair=G).items()}
@@ -402,8 +403,8 @@ def main():
         sp["init"] = fit(Ak["x1"], Ak["y_mesh"], Ak["cls"], x2=Ak["x2"], w=Ak["w0"],
                          eiv="factor", outlier=True)
         B = boot(pool, sp, Ak, args.boot_side, grains)
-        rows_int += summarise(f"interval {k}", m, B, model, m_ref, dict(ex, rows=int(s.sum() / nP)),
-                              group="per-interval")
+        rows_int += summarise(f"interval {k}", m, B, model, m_ref,
+                              dict(ex, rows=int(s.sum() / nP)), group="per-interval")
         print("interval", k, np.round(m, 3), flush=True)
     rows_int += [dict(r, group="pooled") for r in summarise("pooled", m_h, B_h, model, m_ref,
                                                             ex_h)]
