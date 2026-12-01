@@ -1,6 +1,8 @@
 """M1 step 2: class mobility recovery on T2 anisotropic (PLAN M1, judging clauses a-d).
 
-Design (fixed before any fit was looked at, D-20261130-N111):
+Design (D-20261130-N111; fixed after an exploratory look at placement 3 (coverage, D3
+noise against truth, plain regressions) and before the bootstrap run; one smoke run with 6
+draws preceded it; only the post-hoc survival variant was added after the smoke run):
 - Rows: face intervals present in both measured states (survivors), placements 3, 4, 5 pooled
   with weight 1/3 each; classes from the grain misorientations (the T2 criteria).
 - In regime: D3 off r 2 h (balls of 2 h and 4 h free of a third grain) has a value at state
