@@ -1,13 +1,18 @@
 # T2 findings: intermediate simulator (threshold dynamics)
 
-Branch `feature/boundary-motion-t2`. **Status: incomplete, stopped over budget.** The simulator,
-its measurements, the run driver and 18 tests are in place. The refinement study ran. The two
-main runs at 100 to 500 grains (isotropic and anisotropic, 256^3) were not started, so there
-are no plots, no `t2_gate.json`, and the growth-law and size-distribution clauses are
-unmeasured. The refinement clause fails as defined (below). Decisions D-20261130-N64 to N68.
-Not merged; the next step is Frankie's call (D-20261130-N98).
+Branch `feature/boundary-motion-t2`. **Status: finished at Frankie's request (D-N104); G-sim not
+passed as pre-registered.** Both main runs (isotropic and anisotropic, 256^3 at 1 um) and the
+common-state refinement study ran. Passed: MacPherson-Srolovitz, junction angles, Herring
+angles, parabolic growth, stable sizes, unequal mobilities, spheres. Failed:
+- refinement: also from a common state, 14% to 15% (displacement) and 19% (curvature) at 1 um
+- grain count: the last two isotropic states have 89 and 68 grains
+- run time: 37 and 45 min, timed with three jobs at once
+- volume: the tolerance as written (1e-9); the error is float32 round-off of 1e-7
+Decisions D-20261130-N64 to N68, D-20261201-N105 to N109. Not merged.
 
-No figures yet: `run_t2.py plots` needs the main-run CSVs.
+Figures: `results/t2_gsim.png` (isotropic G-sim), `results/t2_refine.png` (both refinement
+studies), `results/t2_aniso.png` (classes, mobility read-back, events). Gate:
+`results/t2_gate.json`.
 
 ## What was built
 
@@ -21,132 +26,173 @@ No figures yet: `run_t2.py plots` needs the main-run CSVs.
 - `t2/run.py`: snapshots as I0 groundtruth states when the RMS face displacement reaches 4 um;
   displacement from the swept-volume ledger; centred velocities; events `face_vanish` (time,
   cause, area, M gamma, gamma, class), `grain_vanish`, `face_appear`.
-- `t2/setup.py`, `scripts/boundary_motion/t2/run_t2.py`, `t2_property_model.json`,
+- `t2/setup.py`, `scripts/boundary_motion/t2/run_t2.py` (sub-commands spheres, herring, iso,
+  aniso, refine, refine-common, rim, plots, gate), `t2_property_model.json`,
   `tests/motion/test_t2.py`.
 
-## G-sim clauses
+## G-sim clauses (`results/t2_gate.json`)
 
-| clause | measured | where | status |
+| clause | measured | tolerance | status |
 |---|---|---|---|
-| 100 to 500 grains | not run; pilots have 61 to 110 grains | - | not done |
-| MacPherson-Srolovitz per grain | RMS 0.4% to 1.2% of 2 pi m max(L, E/6), mean within 0.4% | `t2_refine_levels.csv` (iso) | met in pilots (tolerance 5%) |
-| equal-energy junction angles | mean 119.94 to 120.00, RMS over line pieces 1.2 to 2.1 degrees | `t2_refine_levels.csv` (iso) | met in pilots (1 and 3 degrees) |
-| Herring angles, unequal energies | tricrystal within 1.8 degrees | printed, not committed | met (2 degrees) |
-| refinement of face groundtruth | displacement 18%, curvature 27%, area 7.5% between 1 um and 0.5 um | `t2_refine.csv` | **fails** (5% and 10%) |
-| volume conservation | sum of grain volumes equals the box to round-off; ledger equals the fields to 1e-6 voxel | tests | met |
-| parabolic growth, stable sizes | not measured | - | not done |
-| each run at most 30 minutes | refinement study about 19 minutes; main runs projected 24 and 27 minutes | - | projected |
-| unequal mobilities | class slopes 1.09 to 1.21 times assigned; low angle and general agree to 2% relative | pilot, printed | partly shown |
+| 100 to 500 grains | iso 499, 271, 175, 117, 89, 68; aniso 498, 302, 185, 138, 104 | all | **fails** (iso 4, 5) |
+| MacPherson-Srolovitz | RMS 0.56% to 0.80%, mean within 0.34%, 1156 grain states | 5% | met |
+| equal-energy angles | mean within 0.007 deg; RMS 1.33 to 1.85 deg | 1 and 3 deg | met |
+| Herring, tricrystal | within 1.76 deg (`t2_herring.csv`) | 2 deg | met |
+| Herring, network | bins -1.12 to +0.58 deg, RMS 2.6 deg, 28248 angles | reported | - |
+| refinement, trajectories | displacement 18%, curvature 27% at 1 um (`t2_refine.csv`) | 5%, 10% | **fails** |
+| refinement, common state | 14% (iso), 15% (aniso); curvature 19% (`t2_refine_common.csv`) | 5%, 10% | **fails** |
+| volume | ledger 9e-11 voxel; sum of grains vs box 1.1e-7 | 1e-9 written | **fails as written** |
+| parabolic growth | R^2 of mean R^2 on t 0.9934, slope 0.530 um^2/min | 0.99 | met |
+| stable sizes | CV 0.348 to 0.399 (13.5%); KS vs state 1, p 0.29 to 0.95 | 15%; 0.05 | met |
+| run time | iso 36.7 min, aniso 45.2 min (three jobs at once) | 30 min | **fails as measured** |
+| unequal mobilities | class slopes 1.080 to 1.097 x assigned, 0.991 to 1.006 x all-face | 10% | met |
+| sphere rate | worst 0.98% (`t2_sphere.csv`) | 3% | met |
+| v dt / h | 0.995 to 1.004 on every interval | about 1 | met |
 
-### Refinement (`t2_refine.csv`, `t2_refine_levels.csv`, `t2_refine_faces.csv`)
+`pass.all` in the gate keeps the clauses as pre-registered in D-N67 (refinement from own
+trajectories). The common-state refinement, the KS test, the class slopes relative to the
+all-face slope and the run time were added on 2026-12-01 with tolerances set before the main
+runs finished (D-N106).
 
-One structure (112 seeds in a 128 um box, the density planned for the main runs) on grids of
-64 to 256 voxels per side. Kernel widths are fixed in voxels, so grid and time step refine
-together. Each grid runs 100 min of relaxation and one 300 min interval. Each grid is compared
-with the finest of its run over faces of at least 64 um^2 (area-weighted RMS difference,
-relative to the RMS of the finest values).
+Notes on the failures:
+- Grain count: a 4 um RMS interval coarsens 500 grains to 271 in the first interval; the
+  isotropic run keeps 100 or more for states 0 to 3 only. The anisotropic run (800 seeds,
+  5 states) stays within. Fewer states or more seeds would fix it; time grows with seeds.
+- Volume: the sum of grain volumes misses the box by at most 1.9 voxels of 16.7 million. That
+  is the round-off of float32 fractions; the ledger itself agrees with the fields to 1e-10.
+  The 1e-9 tolerance came from 64^3 tests (D-N108).
+- Run time: iso, aniso and the refinement study ran at once on 10 cores (9 threads), memory
+  3.2 and 4.4 GB peak. No solo timing was made; the earlier projection was 24 and 27 minutes.
 
-Isotropic, reference 256 voxels (0.5 um):
+## Refinement from a common state (`t2_refine_common.csv`, `_levels.csv`, `_faces.csv`)
 
-| voxel (um) | faces matched of 415 | displacement | displacement (um) | velocity | curvature | area |
-|---|---|---|---|---|---|---|
-| 2 | 370 | 0.511 | 1.85 | 0.987 | 0.457 | 0.194 |
-| 1.33 | 396 | 0.272 | 1.00 | 0.831 | 0.305 | 0.112 |
-| 1 | 404 | 0.184 | 0.68 | 0.464 | 0.271 | 0.075 |
-| 0.67 | 410 | 0.108 | 0.41 | 1.211 | 0.136 | 0.034 |
+Relax once on the 256 grid (128 um box, 0.5 um voxels, 112 seeds, seed 31) for 100 min,
+down-sample the labels to each grid by partial-volume majority (the 256 grid restarts from
+its labels too), settle 50 min, then two intervals of 100 min. Comparison against the 256
+grid over faces of at least 64 um^2: area-weighted RMS difference relative to the RMS of the
+256 values. Velocity: a window of about 25 min on every grid (22 min at 1.33 um), only faces
+present at every step of the window on both grids. 95% intervals: bootstrap over faces (the
+unit is the face; faces of one structure are not independent, so the interval is indicative).
 
-Anisotropic, reference 192 voxels (0.67 um):
+| run | voxel (um) | disp, interval 1 | disp (um) | velocity | curvature | area | disp, interval 2 |
+|---|---|---|---|---|---|---|---|
+| iso | 2 | 0.436 | 0.73 | 1.07 | 0.365 | 0.101 | 0.683 |
+| iso | 1.33 | 0.248 | 0.44 | 0.46 | 0.252 | 0.053 | 0.397 |
+| iso | 1 | 0.143 (0.125-0.162) | 0.26 | 0.29 | 0.194 (0.150-0.242) | 0.033 | 0.259 |
+| iso | 0.67 | 0.056 | 0.10 | 0.16 | 0.116 | 0.013 | 0.081 |
+| aniso | 2 | 0.572 | 0.99 | 1.14 | 0.320 | 0.113 | 0.751 |
+| aniso | 1.33 | 0.279 | 0.51 | 0.66 | 0.287 | 0.063 | 0.348 |
+| aniso | 1 | 0.153 (0.138-0.167) | 0.28 | 0.34 | 0.191 (0.167-0.218) | 0.036 | 0.208 |
+| aniso | 0.67 | 0.046 | 0.09 | 0.12 | 0.087 | 0.013 | 0.067 |
 
-| voxel (um) | faces matched of 409 | displacement | displacement (um) | velocity | curvature | area |
-|---|---|---|---|---|---|---|
-| 2 | 353 | 0.679 | 2.39 | 1.243 | 0.774 | 0.246 |
-| 1.33 | 392 | 0.435 | 1.56 | 0.699 | 0.511 | 0.151 |
-| 1 | 398 | 0.298 | 1.07 | 0.638 | 0.378 | 0.102 |
+Velocity, curvature and area at the end of interval 1. The 256 RMS displacement per interval is
+1.78 um (iso) and 1.85 um (aniso). At state 0 (50 min after the common start) the 1 um grid
+already differs by 9.7% (iso) and 10.3% (aniso) in curvature and 16% and 11% in velocity.
 
 Reading:
-- The differences fall roughly in proportion to the voxel size, so convergence is about first
-  order. At the planned 1 um voxel the displacement groundtruth is 0.68 um (18%) from the
-  0.5 um run, and the error against the limit is larger than that.
-- This study compares whole trajectories from the same seeds. Coarser grids coarsen faster
-  (61, 63, 64, 67, 69 grains from 2 um to 0.5 um), so faces differ because the structures
-  differ. It does not separate that from the error of measuring a given structure.
-- Within one run the displacement is the swept volume of that run's own fields (the ledger is
-  exact), so it is consistent with the labels the virtual experiment samples. The separate
-  measurement checks are: sphere area +0.3% to +0.4%, sphere curvature +0.1% to +0.2%, Kelvin
-  cell total area -1.0% to -1.5%.
-- The velocity column is not usable as it stands: a 4-step window on faces that appear or
-  vanish gives outliers (1.21 at 0.67 um).
+- The refinement clause (5% displacement, 10% curvature at 1 um) is not met from a common
+  state either.
+- Grain counts differ by one or two at the end of interval 1 (90 against 91), so the error is
+  mostly the grid's own error, not divergence of structure. Divergence adds to it in interval
+  2 (26% and 21% at 1 um).
+- Convergence is first order: the displacement difference is close to 0.5 um times
+  (dx - 0.5 um) / 1 um. Against the limit, the error at 1 um is then about 0.5 um, roughly
+  27% of a 1.8 um interval. That error is in the definition of the groundtruth (each run's
+  own ledger), not a fault of the ledger.
+- 0.67 um would nearly meet it (displacement 4.6% to 5.6%, curvature 8.7% to 11.6%). In the
+  256 um box that is 384^3, beyond 30 minutes and 16 GB.
 
-Per level (isotropic): slope of v against m kappa 1.097, 1.079, 1.068, 1.069, 1.061 from 2 um
-to 0.5 um; MacPherson-Srolovitz RMS 1.16%, 0.89%, 0.88%, 0.54%, 0.42%; angle RMS 1.58 (one
-piece), 2.09, 1.65, 1.41, 1.18 degrees. Anisotropic slope: 1.096, 1.084, 1.078, 1.074.
+## Refinement along own trajectories (`t2_refine.csv`, pre-registered definition)
 
-### Velocity against curvature
+Same structure on each grid from the Voronoi seeds, 100 min relax, one 300 min interval;
+faces against the finest of each run (iso 256, aniso 192).
 
-Face velocity (swept volume over area) against m times the interior curvature has a slope of
-1.06 to 1.10 with correlation 0.97 to 0.998, and the slope barely moves with resolution. The
-MacPherson-Srolovitz check holds to 0.4%, so grain volume rates are right. The curvature is
-measured only where no third grain is felt (a median of about 40% of a face's area in the
-pilots); the remaining rim near triple lines is where the excess must sit. It is not shown
-whether that is a property of the true flow or of the kernel's rounding at junctions. Either
-way, a fit of v on kappa on T2 data would read mobilities 6% to 10% high. (R3 found the same
-interior-versus-whole-face effect in the estimators.)
+| run | voxel (um) | faces matched | displacement | displacement (um) | velocity | curvature | area |
+|---|---|---|---|---|---|---|---|
+| iso | 2 | 370 of 415 | 0.511 | 1.85 | 0.987 | 0.457 | 0.194 |
+| iso | 1.33 | 396 | 0.272 | 1.00 | 0.831 | 0.305 | 0.112 |
+| iso | 1 | 404 | 0.184 | 0.68 | 0.464 | 0.271 | 0.075 |
+| iso | 0.67 | 410 | 0.108 | 0.41 | 1.211 | 0.136 | 0.034 |
+| aniso | 2 | 353 of 409 | 0.679 | 2.39 | 1.243 | 0.774 | 0.246 |
+| aniso | 1.33 | 392 | 0.435 | 1.56 | 0.699 | 0.511 | 0.151 |
+| aniso | 1 | 398 | 0.298 | 1.07 | 0.638 | 0.378 | 0.102 |
 
-### Other checks (printed in the session, not committed as CSV)
+The velocity column of this table uses a 4-step window, which is a different physical time
+on each grid, and includes faces that appear or vanish in it; it is not usable. The
+common-state table above uses a common window of about 25 min and persistent faces only.
 
-- Shrinking sphere against R^2 = R0^2 - 4 m t: rate error -0.25% to +0.85% for one kernel and
-  the ends of the two-kernel range, -0.6% to -1.0% for a mid-range mobility.
-- Mean width on Kelvin cells within 0.2% to 0.4% after extrapolating the smoothing width to
-  zero (3% and 6% low without it); triple-line length within 0.2% to 0.4%.
-- Anisotropic pilot (90 grains): measured against Herring angles by bin, errors -1.1 to +1.6
-  degrees, RMS 2.8 degrees over 2034 angles; class fit over assigned mobility: twin 1.21
-  (7 faces), low angle 1.09 (124), general 1.11 (321); one mobility for all faces leaves 1.56
-  times the residual; 0 kernel-triangle violations.
+## Main runs
+
+Isotropic (`t2_iso_*.csv`, `t2_iso_run.json`): 900 seeds coarsened to 499 grains in 137
+steps, then 5 intervals of 4 um RMS displacement (744 steps, dt 3.125 min, one kernel of 2.5
+voxels). MacPherson-Srolovitz residual mean -0.30%, RMS 0.71% over all resolved grain states.
+Size distribution in R / <R> unchanged within counting noise.
+
+Anisotropic (`t2_aniso_*.csv`, `t2_aniso_run.json`, states under `runs/t2/aniso`): 800 seeds to
+498 grains, 4 intervals (667 steps, kernels 1.5 and 2.81 voxels). Pair classes: 89% general,
+8.0% low angle, 2.5% twin. Faces vanished per interval 1826, 1061, 461, 338 (200, 116, 48, 34
+grains vanished). Kernel-triangle violations 0 in every state. Slot overflow (more than 8
+phases reaching a voxel, the smallest dropped): 42,938 (iso) and 125,494 (aniso)
+voxel-phase entries over the run, about 1e-5 per voxel per step.
+
+Virtual experiment at h = 4 um + D1 + evaluator on the anisotropic states (`t2_aniso_d1.csv`,
+chain check, not a scored comparison): l1local relative RMS 0.22 to 0.42, bias within 1.2%;
+crofton 0.23 to 0.42; 99% of truth faces matched. Both arms on the same states; no selection.
+
+## Velocity against curvature (`t2_rim.csv`)
+
+Face velocity against m times the interior curvature has a slope of 1.05 to 1.09 (iso main
+run) and 1.04 to 1.13 (aniso), correlation 0.94 to 0.999. Test with 112 seeds at 1 um, same
+faces in each comparison:
+- curvature over the whole face (the level set of B_i - B_j continued past the triple lines)
+  gives slopes of 1.15 to 1.38: worse, not better.
+- the interior slope falls as the interior share of the face grows: share 0.5 or more,
+  1.05 to 1.08; under 0.3, 1.10 to 1.24 (iso).
+- spheres (no junctions) shrink at the right rate within 1%.
+
+So the excess sits with faces dominated by the regions near triple lines, and the whole-face
+level-set curvature does not measure the rim. Whether the excess is the true flow or the
+kernel's rounding at junctions is still open. A fit of v on kappa on T2 data reads mobilities
+4% to 10% high; class ratios between classes are not affected (0.991 to 1.006).
 
 ## Limits found
 
-- **Mobility contrast.** With these kernels a slow boundary has a heavy kernel, and a third
-  grain is nucleated along it once the kernel masses break the triangle inequality. At equal
-  energies that is a mobility ratio of 4 (seen: grain 3 spread along the slow 1-2 boundary).
-  The T2 model is 1 : 0.6 : 0.45 with kernels spanning 3.5 (D-N65). The I0 example model
-  (factor 10 or more) cannot be run this way.
-- **Grid.** 512^3 does not fit 30 minutes or 16 GB. The plan is 256^3 at 1 um (h / 4) in a
-  256 um box, which is 64^3 at h = 4 um, not 128^3.
-- **Coarsening per interval.** A 4 um RMS displacement raises the mean radius by about 2.3 um,
-  so 500 grains at state 0 leave about 120 after 5 intervals.
-
-## Stop rule
-
-The refinement clause is not met. Measured errors are in the tables above. The plan's fallback
-is the level-set simulator. Before switching, one more study of about 10 minutes is proposed:
-relax once on the finest grid, down-sample that state to each grid, run one short interval.
-That separates trajectory divergence from groundtruth measurement error. If the per-face error
-from a common state is a few percent, the remaining issue is first-order junction accuracy,
-which a finer grid or smaller kernel addresses, and a level set would not obviously fix.
+- **Mobility contrast** (accepted, D-N104). With these kernels a slow boundary has a heavy
+  kernel, and a third grain is nucleated along it once the kernel masses break the triangle
+  inequality. At equal energies that is a mobility ratio of 4. The T2 model is 1 : 0.6 : 0.45
+  with kernels spanning 3.5 (D-N65); 0.84% of pairs clipped. The I0 example model (factor 10
+  or more) cannot be run this way.
+- **Grid.** First-order error of about 0.5 um per um of voxel in face displacement; 1 um
+  carries about 0.5 um. 512^3 or 384^3 does not fit 30 minutes or 16 GB.
+- **Coarsening per interval.** A 4 um RMS interval takes 500 grains to about 270; 5 intervals
+  end below 100.
 
 ## Reproduce
 
 ```bash
-uv run --group dev pytest -q tests                                        # 110 pass
-uv run --group dev python scripts/boundary_motion/t2/run_t2.py refine --fine   # about 19 min
-uv run --group dev python scripts/boundary_motion/t2/run_t2.py spheres
-uv run --group dev python scripts/boundary_motion/t2/run_t2.py herring
+uv run --group dev pytest -q tests                                                  # 170 pass
+uv run --group dev python scripts/boundary_motion/t2/run_t2.py spheres              # 35 s
+uv run --group dev python scripts/boundary_motion/t2/run_t2.py herring              # 13 s
+uv run --group dev python scripts/boundary_motion/t2/run_t2.py refine --fine        # 19 min
+uv run --group dev python scripts/boundary_motion/t2/run_t2.py refine-common        # 45 min*
+uv run --group dev python scripts/boundary_motion/t2/run_t2.py rim                  # minutes
+uv run --group dev python scripts/boundary_motion/t2/run_t2.py iso                  # 37 min*
+uv run --group dev python scripts/boundary_motion/t2/run_t2.py aniso                # 45 min*
+uv run --group dev python scripts/boundary_motion/t2/run_t2.py plots
+uv run --group dev python scripts/boundary_motion/t2/run_t2.py gate --wall iso:36.7 aniso:45.2
 ```
 
-Not yet run (each about 25 minutes on 3 cores): `run_t2.py iso`, `run_t2.py aniso`, then
-`plots` and `gate`. The `plots` and `gate` commands and the virtual-experiment + D1 + evaluator
-chain on full states have only been exercised by the 64^3 test, not at scale.
+* timed with the three marked jobs running at once on 10 cores.
 
 ## Open items
 
-- Main isotropic and anisotropic runs; growth law, size distribution, plots, gate.
-- Refinement from a common state; a longer or event-free window for the velocity groundtruth.
-- The 1.06 to 1.10 slope of v against m kappa: decide whether curvature should cover the rim.
+- Refinement: groundtruth error about 0.5 um at 1 um; options are a 0.67 um grid in a smaller
+  box, carrying the error as a stated bar, or the level-set fallback (Frankie's call, D-N109).
+- The 1.04 to 1.13 slope of v against m kappa near triple lines.
+- Solo timing of the main runs; fewer states or more seeds for the 100-grain floor.
 - No mesh and no junction arrays in the states, so the evaluator's surface-distance and
   junction metrics are unavailable on T2.
 - The box is periodic: a grain can appear in two pieces in a sampled volume, and a pair can
   share two faces.
-- Curvature is NaN on faces with no interior (about 10% to 17% of faces in the pilots).
-- Mid-range mobilities run about 1% slow on spheres; cause not found.
-- The `spheres` and `herring` CSVs were written to a scratch folder only and need a rerun
-  into `docs/boundary_motion/results/` (seconds each).
+- Curvature is NaN on faces with no interior (11% to 18% of faces in the anisotropic run).
+- Mid-range mobilities run about 0.6% to 1% slow on spheres; cause not found.
