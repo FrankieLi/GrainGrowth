@@ -12,6 +12,8 @@ Sub-commands (each writes slim CSVs under --results; states go to --runs, not co
               mobilities, vanish events, virtual experiment + D1 + evaluator on the states
     refine    the same structure on grids of 64 to 256 voxels per 128 um: error of the face
               displacement, velocity, curvature and area groundtruth
+    refine-common  one relaxed state on the 256 grid, down-sampled to every grid, two
+              short intervals: groundtruth error from a common state (not in `all`)
     plots     figures from the CSVs
     gate      t2_gate.json from the CSVs
     all       everything above, in that order
@@ -178,6 +180,7 @@ def face_rows(tag, summ, tables, min_valid=0.2):
                          m_um2_per_min=tables["m"][i, j] / UM ** 2, gamma=f.gamma[k],
                          area_um2=f.area[k] / UM ** 2, v_um_per_min=f.velocity[k] / UM,
                          kappa_per_um=f.curvature[k] * UM,
+                         kappa_all_per_um=summ["kappa_all"][k] * UM,
                          disp_um=f.displacement[k] / UM,
                          valid_frac=summ["valid_frac"][k]))
     return rows
@@ -552,6 +555,228 @@ def refine_compare(frows, min_area_um2=64.0):
     return out
 
 
+# ---------------------------------------------------------------------- common-state refinement
+def downsample_labels(lab: np.ndarray, n: int) -> np.ndarray:
+    """Labels of an n^3 grid covering the same periodic box: each coarse voxel takes the label
+    that fills most of its volume (exact partial-volume overlap, separable per axis)."""
+    N = lab.shape[0]
+    if n == N:
+        return lab.copy()
+    r = N / n
+    W = np.zeros((n, N), np.float32)
+    for k in range(n):
+        a, b = k * r, (k + 1) * r
+        for i in range(int(np.floor(a)), min(int(np.ceil(b)), N)):
+            W[k, i] = min(b, i + 1) - max(a, i)
+    best = np.full((n, n, n), -1.0, np.float32)
+    out = np.zeros((n, n, n), np.int16)
+    for g in np.unique(lab):
+        x = (lab == g).astype(np.float32).reshape(N, -1)
+        x = (W @ x).reshape(n, N, N)                               # z
+        x = np.einsum("jb,abc->ajc", W, x, optimize=True)          # y
+        x = x @ W.T                                                # x
+        sel = x > best
+        best[sel] = x[sel]
+        out[sel] = g
+    return out
+
+
+class PersistRun(Run):
+    """Run that also records, per pair, whether the face existed at every step of the rate
+    window, so velocities can be compared on faces with no event inside the window."""
+
+    def __init__(self, *a, **kw):
+        from collections import deque
+        self._seen = deque(maxlen=2 * a[0].half_window + 1)
+        super().__init__(*a, **kw)
+
+    def step(self):
+        super().step()
+        self._seen.append(self.nadj > 0)
+
+    def _finish(self, p, out_dir=None):
+        summ, st = super()._finish(p, out_dir)
+        nst = max(len(self._seen) - 1, 1)
+        alive = np.logical_and.reduce(list(self._seen)[-nst:])
+        pair = summ["faces"].pair
+        summ["persist"] = alive[pair[:, 0], pair[:, 1]]
+        return summ, st
+
+
+def cmd_refine_common(args):
+    """Common-state refinement: relax once on the finest grid (128 um box, 256 voxels of
+    0.5 um), down-sample that label field to every grid (including 256 itself, so every grid
+    restarts from labels alone), settle 50 min, then two fixed intervals of 100 min. Faces
+    are compared with the finest grid per interval. Interval 1 measures the groundtruth error
+    from (nearly) one structure; interval 2 adds trajectory divergence. Velocities use a
+    window of about 25 min on every grid and only faces present at every step of it."""
+    from dataclasses import replace
+    t_relax, t_settle, t_int, t_win = (x * (256 / args.common_n) ** 2
+                                       for x in (100.0, 50.0, 100.0, 25.0))
+    nf = args.common_n
+    levels = [nf // 4, 3 * nf // 8, nf // 2, 3 * nf // 4, nf]
+    rows, frows = [], []
+    for tag in args.tags:
+        if tag == "iso":
+            cfg = RunConfig(name="rc_iso", n=nf, dx=128 * UM / nf, n_grains=112, seed=31,
+                            s_min=2.5, workers=args.workers, write_labels=False)
+        else:
+            cfg = aniso_config(nf, 112, None, args.workers, name="rc_aniso", write_labels=False)
+            cfg.dx, cfg.seed = 128 * UM / nf, 31
+        t0 = time.time()
+        fine = Run(cfg)
+        k = int(round(t_relax / fine.sim.dt))
+        for _ in range(k):
+            fine.step()
+        lab = fine.sim.l1.copy()
+        print(f"common {tag}: relaxed {k} steps on {nf}^3, "
+              f"{int((fine.sim.vol > 0.5).sum())} grains, {time.time() - t0:.0f} s wall",
+              flush=True)
+        tables, quats = fine.tables, fine.quats
+        del fine
+        for n in levels:
+            dx = 128 * UM / n
+            t0 = time.time()
+            ln = downsample_labels(lab, n)
+            dt = (cfg.s_min * dx) ** 2 / (2 * (cfg.m_lo if cfg.m_lo else cfg.m_iso))
+            hw = max(1, int(round(t_win / (2 * dt))))
+            c = replace(cfg, name=f"rc_{tag}_{n}", n=n, dx=dx, n_states=3, half_window=hw,
+                        relax_steps=int(round(t_settle / dt)),
+                        fixed_interval_steps=int(round(t_int / dt)), relax_until_grains=None)
+            g1 = int(ln.max()) + 1               # the top label may vanish on a coarse grid
+            tb = {key: (v[:g1, :g1] if isinstance(v, np.ndarray) and v.ndim == 2 else v)
+                  for key, v in tables.items()}
+            run = PersistRun(c, labels=ln, tables=tb, quats=quats[:g1])
+            assert abs(run.sim.dt - dt) < 1e-9 * dt, (run.sim.dt, dt)
+            for tt in (t_settle, t_int):
+                assert abs(round(tt / dt) * dt - tt) < 1e-6 * tt, (n, dt)
+            states = run.run()
+            print(f"common {tag} n={n}: {run.sim.n_steps} steps, window {2 * hw * dt:.1f} min, "
+                  f"{time.time() - t0:.0f} s wall", flush=True)
+            for s in states:
+                f = s["faces"]
+                row = dict(run=tag, n=n, dx_um=dx / UM, state=s["index"], dt_min=dt,
+                           window_min=2 * hw * dt, grains=len(s["grains"].grain_id),
+                           faces=len(f.pair),
+                           rms_disp_um=wrms(np.nan_to_num(f.displacement), f.area) / UM
+                           if s["dt"] is not None else np.nan)
+                row.update(law_stats(s, run.tables))
+                rows.append(row)
+                for q, (i, j) in enumerate(f.pair):
+                    frows.append(dict(run=tag, n=n, state=s["index"], i=int(i), j=int(j),
+                                      area_um2=f.area[q] / UM ** 2,
+                                      disp_um=f.displacement[q] / UM,
+                                      v_um_per_min=f.velocity[q] / UM,
+                                      kappa_per_um=f.curvature[q] * UM,
+                                      valid_frac=s["valid_frac"][q],
+                                      persist=int(s["persist"][q])))
+        sfx = "" if args.tags == ["iso", "aniso"] else "_" + "_".join(args.tags)
+        write_csv(args.results / f"t2_refine_common_levels{sfx}.csv", rows)
+        write_csv(args.results / f"t2_refine_common_faces{sfx}.csv", frows)
+        write_csv(args.results / f"t2_refine_common{sfx}.csv", refine_common_compare(frows))
+
+
+def refine_common_compare(frows, min_area_um2=64.0, n_boot=1000, seed=0):
+    """Per run, state and grid against the 256 grid: area-weighted RMS difference relative to
+    the RMS of the finest values over faces of at least 64 um^2 on the finest. Displacement
+    at states 1 and 2 (end of intervals 1 and 2); curvature and area at states 0, 1, 2;
+    velocity only on faces present through the rate window on both grids. Bootstrap unit:
+    the face (faces of one structure are not independent; the interval is indicative)."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for tag in sorted({r["run"] for r in frows}):
+        for st in sorted({r["state"] for r in frows if r["run"] == tag}):
+            sub = [r for r in frows if r["run"] == tag and r["state"] == st]
+            levels = sorted({r["n"] for r in sub})
+            tabs = {n: {(r["i"], r["j"]): r for r in sub if r["n"] == n} for n in levels}
+            fine = tabs[levels[-1]]
+            nbig = sum(r["area_um2"] >= min_area_um2 for r in fine.values())
+            for n in levels[:-1]:
+                keys = [k for k in tabs[n] if k in fine and fine[k]["area_um2"] >= min_area_um2]
+                row = dict(run=tag, state=st, n=n, n_ref=levels[-1], dx_um=128.0 / n,
+                           faces_ref=nbig, faces_matched=len(keys))
+                for q, nm in (("disp_um", "disp"), ("v_um_per_min", "velocity"),
+                              ("kappa_per_um", "curvature"), ("area_um2", "area")):
+                    a = np.array([tabs[n][k][q] for k in keys], float)
+                    b = np.array([fine[k][q] for k in keys], float)
+                    w = np.array([fine[k]["area_um2"] for k in keys], float)
+                    ok = np.isfinite(a) & np.isfinite(b)
+                    if q == "v_um_per_min":
+                        ok &= np.array([bool(tabs[n][k]["persist"] and fine[k]["persist"])
+                                        for k in keys], bool)
+                        row["velocity_faces"] = int(ok.sum())
+                    for sfx in ("_rel_rms", "_rel_bias", "_rel_rms_lo", "_rel_rms_hi"):
+                        row[nm + sfx] = np.nan
+                    if q == "disp_um":
+                        row["disp_rms_um"] = row["disp_ref_rms_um"] = np.nan
+                    if ok.sum() < 3:
+                        continue
+                    a, b, w = a[ok], b[ok], w[ok]
+                    row[f"{nm}_rel_rms"] = wrms(a - b, w) / wrms(b, w)
+                    row[f"{nm}_rel_bias"] = float((w * (a - b) * np.sign(b)).sum()
+                                                  / (w * np.abs(b)).sum())
+                    bs = []
+                    for _ in range(n_boot):
+                        ix = rng.integers(0, len(a), len(a))
+                        bs.append(wrms(a[ix] - b[ix], w[ix]) / wrms(b[ix], w[ix]))
+                    lo, hi = np.quantile(bs, [0.025, 0.975])
+                    row[f"{nm}_rel_rms_lo"], row[f"{nm}_rel_rms_hi"] = lo, hi
+                    if q == "disp_um":
+                        row["disp_rms_um"] = wrms(a - b, w)
+                        row["disp_ref_rms_um"] = wrms(b, w)
+                out.append(row)
+    return out
+
+
+# ---------------------------------------------------------------------- rim test
+def rim_rows(tag, summ, tables, min_area=4 * H * H):
+    """Slope of v against m kappa on one set of faces (interior curvature defined, area at
+    least 4 h^2), with kappa from the interior only and from the whole face (rim included),
+    and the interior slope per bin of the interior fraction."""
+    f = summ["faces"]
+    m = tables["m"][f.pair[:, 0], f.pair[:, 1]]
+    vf = summ["valid_frac"]
+    ka = summ["kappa_all"]
+    ok = np.isfinite(f.curvature) & np.isfinite(ka) & (f.area >= min_area)
+    rows = []
+    for nm, sel in (("all faces", ok), ("interior >= 0.2", ok & (vf >= 0.2)),
+                    ("interior < 0.3", ok & (vf < 0.3)),
+                    ("interior 0.3-0.5", ok & (vf >= 0.3) & (vf < 0.5)),
+                    ("interior >= 0.5", ok & (vf >= 0.5))):
+        if sel.sum() < 3:
+            continue
+        v, w = f.velocity[sel], f.area[sel]
+        rows.append(dict(run=tag, state=summ["index"], faces_set=nm, faces=int(sel.sum()),
+                         median_interior_frac=float(np.median(vf[sel])),
+                         slope_interior=slope0(v, (m * f.curvature)[sel], w),
+                         slope_whole_face=slope0(v, (m * ka)[sel], w),
+                         rel_rms_interior=wrms(v - (m * f.curvature)[sel], w) / wrms(v, w),
+                         rel_rms_whole_face=wrms(v - (m * ka)[sel], w) / wrms(v, w)))
+    return rows
+
+
+def cmd_rim(args):
+    """Is the 1.06-1.10 slope of v against m kappa (interior curvature) a property of the
+    interior-only definition? Same run definitions as the refine study at 1 um (112 seeds,
+    128 um box, seed 31), 100 min relax, three 300 min intervals, iso and aniso."""
+    rows = []
+    for tag in ("iso", "aniso"):
+        n = 128
+        if tag == "iso":
+            cfg = RunConfig(name="rim_iso", n=n, dx=UM, n_grains=112, seed=31, s_min=2.5,
+                            n_states=4, workers=args.workers, write_labels=False)
+        else:
+            cfg = aniso_config(n, 112, None, args.workers, name="rim_aniso", write_labels=False)
+            cfg.dx, cfg.seed, cfg.n_states = UM, 31, 4
+        run = Run(cfg)
+        cfg.relax_steps = int(round(100.0 / run.sim.dt))
+        cfg.fixed_interval_steps = int(round(300.0 / run.sim.dt))
+        for s in run.run():
+            rows += rim_rows(tag, s, run.tables)
+            print(rows[-1])
+    write_csv(args.results / "t2_rim.csv", rows)
+
+
 # ---------------------------------------------------------------------- gate
 def cmd_gate(args):
     R = args.results
@@ -613,7 +838,48 @@ def cmd_gate(args):
         mobility=all(abs(v - 1) <= tol["class_ratio"] for v in
                      g["mobility"]["class_ratio"].values()),
         sphere=g["sphere"]["rate_err_worst"] <= tol["sphere_rate"])
-    g["pass"]["all"] = all(g["pass"].values())
+    # added on 2026-12-01 (D-N105..): common-state refinement, size-distribution KS test,
+    # class slopes relative to the all-face slope, run time. Tolerances fixed before the data.
+    tol.update(size_ks_p=0.05, run_minutes=30.0)
+    rc_path = R / "t2_refine_common.csv"
+    if rc_path.exists():
+        rc = [r for r in read_csv(rc_path) if r["n"] == 128]
+        g["refinement_common"] = {
+            f"{r['run']}_state{r['state']}": dict(
+                disp_rel_rms=r["disp_rel_rms"], disp_rms_um=r["disp_rms_um"],
+                velocity_rel_rms=r["velocity_rel_rms"], velocity_faces=r["velocity_faces"],
+                curvature_rel_rms=r["curvature_rel_rms"], area_rel_rms=r["area_rel_rms"])
+            for r in rc}
+        first = [v for k, v in g["refinement_common"].items() if k.endswith("state1")]
+        g["pass"]["refinement_common_interval1"] = all(
+            v["disp_rel_rms"] <= tol["disp_rel_rms"]
+            and v["curvature_rel_rms"] <= tol["curvature_rel_rms"] for v in first)
+    from scipy.stats import ks_2samp
+    gr = read_csv(R / "t2_iso_grains.csv")
+    states = sorted({r["state"] for r in gr})
+    rel = {}
+    for st in states:
+        rr = np.array([r["R_vox"] for r in gr if r["state"] == st], float)
+        rel[st] = rr / rr.mean()
+    ks = {f"{states[1]}-{st}": dict(D=float(ks_2samp(rel[states[1]], rel[st]).statistic),
+                                    p=float(ks_2samp(rel[states[1]], rel[st]).pvalue))
+          for st in states[2:]}
+    g["growth"]["size_ks_vs_state1"] = ks
+    g["pass"]["size_distribution"] = all(v["p"] >= tol["size_ks_p"] for v in ks.values())
+    allr = [r for r in mob if r["group"] == "all"][0]["ratio"]
+    g["mobility"]["class_ratio_over_all_faces"] = {k: v["ratio"] / allr for k, v in cls.items()}
+    g["mobility"]["all_faces_ratio"] = allr
+    g["mobility"]["faces"] = {k: v["faces"] for k, v in cls.items()}
+    g["pass"]["mobility_relative"] = all(
+        abs(v - 1) <= tol["class_ratio"]
+        for v in g["mobility"]["class_ratio_over_all_faces"].values())
+    if args.wall:
+        g["run_minutes"] = {k: float(v) for k, v in (w.split(":") for w in args.wall)}
+        g["pass"]["run_time"] = all(v <= tol["run_minutes"] for v in g["run_minutes"].values())
+    # "all" keeps the clauses as pre-registered in D-N67 (refinement from trajectories)
+    pre = ("grains_100_500", "ms", "angles", "refinement", "volume", "growth", "mobility",
+           "sphere")
+    g["pass"]["all"] = all(g["pass"][k] for k in pre)
     (R / "t2_gate.json").write_text(json.dumps(g, indent=1, default=float) + "\n")
     print(json.dumps(g["pass"], indent=1))
 
@@ -710,11 +976,23 @@ def cmd_plots(args):
         for q, nm in (("disp_rel_rms", "displacement"), ("velocity_rel_rms", "velocity"),
                       ("curvature_rel_rms", "curvature"), ("area_rel_rms", "area")):
             ax[k].loglog(dx, [r[q] for r in rr], "-o", label=nm)
+        rcp = R / "t2_refine_common.csv"
+        if rcp.exists():
+            rc = [r for r in read_csv(rcp) if r["run"] == tag and r["state"] == 1]
+            for q, nm, c in (("disp_rel_rms", "displacement", col[0]),
+                             ("velocity_rel_rms", "velocity", col[1]),
+                             ("curvature_rel_rms", "curvature", col[2]),
+                             ("area_rel_rms", "area", col[3])):
+                ax[k].loglog([r["dx_um"] for r in rc], [r[q] for r in rc], "--s", color=c,
+                             mfc="none", label=f"{nm}, common state (interval 1)")
+            ax[k].axhline(0.05, color="k", lw=0.6, ls=":")
+            ax[k].axhline(0.10, color="k", lw=0.6, ls=":")
         ax[k].axvline(1.0, color="0.7", lw=0.8)
         ax[k].set_xlabel("fine voxel dx (um); main runs use 1 um")
-        ax[k].set_ylabel(f"relative RMS difference from n = {rr[0]['n_ref']}")
-        ax[k].set_title(f"{tag}: face groundtruth under refinement")
-        ax[k].legend(fontsize=8)
+        ax[k].set_ylabel("relative RMS difference from the finest grid")
+        ax[k].set_title(f"{tag}: solid = own trajectories (ref n = {rr[0]['n_ref']}), "
+                        "dashed = common state (ref n = 256)", fontsize=9)
+        ax[k].legend(fontsize=6)
         ax[k].grid(alpha=0.3, which="both")
     a = ax[2]
     for tag in ("iso", "aniso"):
@@ -785,8 +1063,8 @@ def cmd_plots(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["spheres", "herring", "iso", "aniso", "refine", "plots",
-                                    "gate", "all"])
+    ap.add_argument("cmd", choices=["spheres", "herring", "iso", "aniso", "refine",
+                                    "refine-common", "rim", "plots", "gate", "all"])
     ap.add_argument("--results", type=Path, default=Path("docs/boundary_motion/results"))
     ap.add_argument("--runs", type=Path, default=Path("runs/t2"))
     ap.add_argument("--n", type=int, default=256, help="fine voxels per side (box 256 um)")
@@ -796,10 +1074,17 @@ def main():
     ap.add_argument("--aniso-states", type=int, default=5)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--fine", action="store_true", help="refine: add the 256 grid (iso)")
+    ap.add_argument("--wall", nargs="*", default=[], help="gate: run:minutes wall times")
+    ap.add_argument("--tags", nargs="+", default=["iso", "aniso"], help="refine-common runs")
+    ap.add_argument("--common-n", type=int, default=256, help="refine-common finest grid")
     args = ap.parse_args()
     args.results.mkdir(parents=True, exist_ok=True)
     cmds = dict(spheres=cmd_spheres, herring=cmd_herring, iso=cmd_iso, aniso=cmd_aniso,
                 refine=cmd_refine, plots=cmd_plots, gate=cmd_gate)
+    if args.cmd == "refine-common":
+        return cmd_refine_common(args)
+    if args.cmd == "rim":
+        return cmd_rim(args)
     for c in (list(cmds) if args.cmd == "all" else [args.cmd]):
         cmds[c](args)
 
