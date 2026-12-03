@@ -97,3 +97,39 @@ def test_consumers_bit_identical(monkeypatch, exterior):
         assert np.array_equal(x, y)
     assert np.array_equal(new_d1.face_pair, old_d1.face_pair)
     assert np.array_equal(new_d1.face_displacement, old_d1.face_displacement, equal_nan=True)
+
+
+def _split_mesh(seed=2, n=9, faces=4):
+    from ggm.motion import recon_r1 as R1
+    from ggm.motion import recon_r2 as Q
+    rng = np.random.default_rng(seed)
+    V, T, F, P = [], [], [], []
+    off = 0
+    for f in range(faces):
+        u, v = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+        p = np.stack([0.001 * f + 0.0002 * rng.normal(size=u.shape), u * 0.002, v * 0.002],
+                     -1).reshape(-1, 3) + rng.normal(0, 2e-4, (n * n, 3))
+        idx = np.arange(n * n).reshape(n, n) + off
+        t = np.concatenate([np.stack([idx[:-1, :-1], idx[1:, :-1], idx[:-1, 1:]], -1)
+                            .reshape(-1, 3),
+                            np.stack([idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1)
+                            .reshape(-1, 3)])
+        V.append(p); T.append(t); F.append(np.full(n * n, f))
+        P.append(np.tile([f + 1, f + 2], (len(t), 1)))
+        off += n * n
+    S = R1.SurfMesh(vertices=np.concatenate(V), triangles=np.concatenate(T),
+                    pair=np.concatenate(P), h=0.004, stats={})
+    fov = np.concatenate(F)
+    return Q.SplitMesh(S, fov, rng.uniform(size=len(fov)) < 0.2, np.arange(len(fov)))
+
+
+@pytest.mark.parametrize("s", [0.002, 0.004, 0.0])
+def test_face_gauss_operator_matches_global_matrix_bits(s):
+    from ggm.motion import recon_r2 as Q
+    P = _split_mesh()
+    X = P.mesh.vertices
+    for cache in (False, True):
+        op = Q.FaceGaussOperator(P, s, cache=cache)
+        a, b = op @ X, Q.gauss_operator(P, s) @ X
+        assert np.array_equal(a, b)
+        assert np.array_equal(op @ a, Q.gauss_operator(P, s) @ b)     # second pass (cache)

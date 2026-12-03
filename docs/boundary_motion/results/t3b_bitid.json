@@ -2,14 +2,14 @@
  "old_commit": "e2a86c9",
  "cases": [
   {
-   "case": "T2 aniso (seed 21), M1c placement 11",
+   "case": "T2 aniso (seed 21), M1c placement 12",
    "shape": [
     64,
     64,
     64
    ],
    "grains": [
-    495,
+    497,
     302
    ],
    "checks": {
@@ -25,16 +25,34 @@
    },
    "identical": true,
    "faces": [
-    3399,
-    2081
+    3416,
+    2084
    ],
    "wall_s": {
-    "new": 2.4668498749961145,
-    "old": 10.219422457972541
+    "new": 2.544341875007376,
+    "old": 11.250249500037171
    }
   },
   {
-   "case": "H1 T2 aniso (seed 41), M1c placement 12",
+   "case": "T2 aniso (seed 21), M1c placement 12, state 0 mesh",
+   "vertices": 231516,
+   "faces": 3448,
+   "checks": {
+    "lap 0.5": true,
+    "lap 0.5 pin": true,
+    "lap 1.0 pin": true,
+    "taubin 0.0": true,
+    "lap 2.0": true,
+    "taubin 0.5": true
+   },
+   "identical": true,
+   "wall_s": {
+    "new": 4.28601487504784,
+    "old": 9.002988625026774
+   }
+  },
+  {
+   "case": "H1 T2 aniso (seed 41), M1c placement 13",
    "shape": [
     64,
     64,
@@ -57,15 +75,33 @@
    },
    "identical": true,
    "faces": [
-    3440,
-    2172
+    3433,
+    2169
    ],
    "wall_s": {
-    "new": 2.562281166028697,
-    "old": 10.554038459027652
+    "new": 3.014995292003732,
+    "old": 12.743003292009234
+   }
+  },
+  {
+   "case": "H1 T2 aniso (seed 41), M1c placement 13, state 0 mesh",
+   "vertices": 224974,
+   "faces": 3467,
+   "checks": {
+    "lap 0.5": true,
+    "lap 0.5 pin": true,
+    "lap 1.0 pin": true,
+    "taubin 0.0": true,
+    "lap 2.0": true,
+    "taubin 0.5": true
+   },
+   "identical": true,
+   "wall_s": {
+    "new": 4.342809792025946,
+    "old": 8.894242417009082
    }
   }
  ],
  "all_identical": true,
- "peak_rss_gb": 3.593142272
+ "peak_rss_gb": 5.02022144
 }
