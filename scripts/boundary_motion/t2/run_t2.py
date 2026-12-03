@@ -321,9 +321,9 @@ TEXTURE = {"components": 3, "fraction": 0.5, "spread_deg": 5.0}
 M_LO, M_HI = 0.36e-6, 1.26e-6
 
 
-def aniso_config(n, seeds, start, workers, name="t2_aniso", **kw):
+def aniso_config(n, seeds, start, workers, name="t2_aniso", seed=21, **kw):
     model = json.loads((HERE / "t2_property_model.json").read_text())
-    return RunConfig(name=name, n=n, dx=UM * 256 / n, n_grains=seeds, seed=21, model=model,
+    return RunConfig(name=name, n=n, dx=UM * 256 / n, n_grains=seeds, seed=seed, model=model,
                      m_lo=M_LO, m_hi=M_HI, texture=TEXTURE, s_min=1.5,
                      relax_until_grains=start, n_states=6, target_disp=H, workers=workers, **kw)
 
@@ -391,9 +391,10 @@ def d1_rows(tag, kept):
 
 
 def cmd_aniso(args):
-    cfg = aniso_config(args.n, args.aniso_seeds, args.start_grains, args.workers)
+    cfg = aniso_config(args.n, args.aniso_seeds, args.start_grains, args.workers,
+                       seed=args.aniso_seed)
     cfg.n_states = args.aniso_states
-    out = args.runs / "aniso"
+    out = args.aniso_out or args.runs / "aniso"
     t0 = time.time()
     run = Run(cfg)
     cls = run.tables["cls"][np.triu_indices(run.G1, 1)]
@@ -432,7 +433,7 @@ def cmd_aniso(args):
                 pairs_total=int(len(cls)), slot_overflow=run.sim.overflow,
                 pair_class_fractions={nm: float((cls == c).mean())
                                       for c, nm in enumerate(names)},
-                states_dir=str(out))
+                seed=cfg.seed, states_dir=str(out))
     (args.results / "t2_aniso_run.json").write_text(json.dumps(info, indent=1) + "\n")
 
 
@@ -1077,6 +1078,10 @@ def main():
     ap.add_argument("--start-grains", type=int, default=500)
     ap.add_argument("--aniso-seeds", type=int, default=800)
     ap.add_argument("--aniso-states", type=int, default=5)
+    ap.add_argument("--aniso-seed", type=int, default=21,
+                    help="aniso: base seed (Voronoi seed, +1 orientations, +2 pair draws)")
+    ap.add_argument("--aniso-out", type=Path, default=None,
+                    help="aniso: states directory (default RUNS/aniso)")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--fine", action="store_true", help="refine: add the 256 grid (iso)")
     ap.add_argument("--wall", nargs="*", default=[], help="gate: run:minutes wall times")
