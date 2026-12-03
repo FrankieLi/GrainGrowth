@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N134, N129-N133 reserved for D6) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N140, N135-N139 reserved for H1) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -45,6 +45,10 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- D6 (merged, not passed, N129-N134): grain-level MS per-grain median consistent (+0.3 to
+  +12% across rules and truth operators), RMS not established (D is 2-8% of 2 pi L on T2);
+  class split unidentified (composition regression, MS misspecified on anisotropic T2). Kept as
+  a whole-grain rate cross-check. Runs in runs/d6.
 - M1c (merged, not passed, N123-N127): piece-rule fix gives T2 displacement slope 1.003; rim
   de-attenuation fit -6 / +2 / +8% vs matched truth, twin ratio -16% (model); survival fails
   with bracketed timing. Design and scored placements share faces (review). M1 closed (N128):
@@ -73,9 +77,8 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Next action
 
-1. D6 running (grain-level MacPherson-Srolovitz mobility, curvature-free cross-check).
-2. Then T3 (Anneal0-seeded simulator). A future M1 revisit needs a new T2 realization (new
-   seed), a validated noise model and a pre-registered candidate set (M1c review).
+1. H1 running: new T2 seed, rescore frozen M1c and D6 unchanged (held-out test of the bands).
+2. Then T3 (Anneal0-seeded simulator).
 
 ## Waiting on the owner
 

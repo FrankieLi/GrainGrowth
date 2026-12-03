@@ -512,3 +512,25 @@ timing reported (no oracle times). Bootstrap over grains; ties under 3%. A new T
 not required here (D6 does not use the M1 reference), but the shared-microstructure caveat is
 stated. **Budget** 1.5 hours of runs; Opus implementer. **Stop rule.** If (a) fails, report and
 stop before T2.
+
+## H1: held-out test on a new T2 realization
+
+Decided by the loop (Frankie delegated decisions for this thread on 2026-12-03), D-20261130-N134.
+Every M1, M1b, M1c and D6 score so far used sub-voxel placements of the same five T2 states, so
+the M1 bias bands carried forward (N128: absolute within +-10%, twin ratio low by about 15%, no
+survival term) have never had a held-out test (reviews of M1c and D6).
+**Method.** Run the anisotropic T2 simulation with a new seed (same property model, grid and
+schedule as the scored T2 run; `run_t2.py aniso` with a seed never used before), then rescore
+the frozen M1c configuration and the frozen D6 configuration unchanged on placements of the new
+states. No code or configuration change between the frozen commits and the scores, except
+plumbing for the new input path; any fix needed to run is reported and kept minimal. D6 (b)
+also reports the truth-operator sweep (quad + c4, quad + c3, quad + c2, q2 + c4, q2 + c2).
+**Judging rule (held-out).** (h1) the new T2 run meets the G-sim physics clauses it met before
+(MacPherson-Srolovitz, angles, class mobility contrast); (h2) the M1c headline on the new
+states falls inside the carried bands: absolute M gamma within +-10% of the new matched-row
+truth per class, twin ratio between -25% and -5% of assigned, low-angle ratio within +-10%;
+(h3) the M1c clauses (a), (b), (d), (f), (g) graded as in M1c, reported beside the old scores;
+(h4) D6 (b) median and RMS on the new states with the operator sweep. If (h2) fails, the bands
+are revised from the two realizations together and say so. **Budget** 1.5 hours (simulation
+about 45 minutes, scoring about 30 minutes); Opus implementer. **Stop rule.** If the new T2
+run fails a physics clause it passed before, stop and report before scoring.
