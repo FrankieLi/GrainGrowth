@@ -1,0 +1,37 @@
+case,cls,rows_per_placement,m_um2_per_min,m_lo,m_hi
+"grain term (MS), faces of vanishing grains",twin,68.6667,0.614999,0.565588,0.666109
+"grain term (MS), faces of vanishing grains",low_angle,277.333,0.744029,0.699431,0.778336
+"grain term (MS), faces of vanishing grains",general,1463,1.21677,1.16403,1.26466
+"truth at k-1, same faces (grain term rows)",twin,61,0.500619,0.477755,0.522712
+"truth at k-1, same faces (grain term rows)",low_angle,239.333,0.683877,0.670471,0.697278
+"truth at k-1, same faces (grain term rows)",general,1111,1.14105,1.12581,1.15728
+"face term (constant rate), calibrated rim at k-1",twin,6,0.0570396,0.0323934,0.287271
+"face term (constant rate), calibrated rim at k-1",low_angle,30.6667,0.110619,-0.018056,0.206046
+"face term (constant rate), calibrated rim at k-1",general,256.333,0.0503274,0.0359833,0.0724221
+"face term (constant rate), truth kappa at k-1 (oracle)",twin,5.66667,0.368925,0.109823,0.431099
+"face term (constant rate), truth kappa at k-1 (oracle)",low_angle,19,0.301742,-0.0786501,0.466164
+"face term (constant rate), truth kappa at k-1 (oracle)",general,171.667,0.327949,0.256129,0.420417
+"truth at k-1, same faces (face term rows)",twin,5.66667,0.717107,0.250909,0.824599
+"truth at k-1, same faces (face term rows)",low_angle,19,0.557953,0.470683,0.666324
+"truth at k-1, same faces (face term rows)",general,171.333,0.702781,0.600056,0.804229
+"truth at k-1, all face-term rows",twin,5.66667,0.717107,0.250909,0.824599
+"truth at k-1, all face-term rows",low_angle,19,0.557953,0.470683,0.666324
+"truth at k-1, all face-term rows",general,171.667,0.702649,0.599952,0.803998
+"uncensored d1 / dt, calibrated rim at k-1, face-term rows",twin,6,0.165747,0.0953693,0.815048
+"uncensored d1 / dt, calibrated rim at k-1, face-term rows",low_angle,30.6667,0.326441,-0.0552867,0.611381
+"uncensored d1 / dt, calibrated rim at k-1, face-term rows",general,256.333,0.141586,0.0992056,0.206416
+"uncensored d1 / dt, MS curvature, grain-term rows",twin,68.6667,0.427328,0.30123,0.525676
+"uncensored d1 / dt, MS curvature, grain-term rows",low_angle,277.333,0.570029,0.484365,0.668425
+"uncensored d1 / dt, MS curvature, grain-term rows",general,1463,0.687369,0.615614,0.754577
+"ratio: grain term (MS), faces of vanishing grains / truth",twin,,0.228477,0.143772,0.327038
+"ratio: grain term (MS), faces of vanishing grains / truth",low_angle,,0.0879561,0.0309027,0.142149
+"ratio: grain term (MS), faces of vanishing grains / truth",general,,0.0663573,0.0164756,0.111421
+"ratio: face term (constant rate), calibrated rim at k-1 / truth",twin,,-0.920459,-0.978064,-0.550109
+"ratio: face term (constant rate), calibrated rim at k-1 / truth",low_angle,,-0.801741,-1.03146,-0.607425
+"ratio: face term (constant rate), calibrated rim at k-1 / truth",general,,-0.928388,-0.950217,-0.893089
+"ratio: uncensored d1 / dt, calibrated rim at k-1, face-term rows / truth",twin,,-0.768867,-0.935417,0.276434
+"ratio: uncensored d1 / dt, calibrated rim at k-1, face-term rows / truth",low_angle,,-0.414931,-1.09601,0.165256
+"ratio: uncensored d1 / dt, calibrated rim at k-1, face-term rows / truth",general,,-0.798534,-0.86075,-0.698467
+"ratio: uncensored d1 / dt, MS curvature, grain-term rows / truth",twin,,-0.1464,-0.402922,0.0648553
+"ratio: uncensored d1 / dt, MS curvature, grain-term rows / truth",low_angle,,-0.166475,-0.296937,-0.0253192
+"ratio: uncensored d1 / dt, MS curvature, grain-term rows / truth",general,,-0.397601,-0.461291,-0.342598
