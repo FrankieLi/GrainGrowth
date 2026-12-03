@@ -1,0 +1,185 @@
+{
+ "step": "M1b",
+ "frozen_on": "exact beds only (T0 caps and double bubbles, T1v, T1g)",
+ "h_um": 4.0,
+ "t2_placements": [
+  6,
+  7,
+  8
+ ],
+ "t2_states": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "indicators": {
+  "rim_raw": {
+   "scale_var": "q",
+   "scale_bins": [
+    0.15,
+    0.3,
+    0.5,
+    0.8,
+    1.01
+   ],
+   "scale": [
+    1.1630855202121975,
+    1.0883970751541,
+    1.021147918227501,
+    0.9089772250249554
+   ],
+   "scale_pooled": 1.0734718978161621,
+   "noise_p": 0.7132623365252593,
+   "noise_c_per_um": 0.1687384500507808,
+   "loading": "fixed 1 (reference)"
+  },
+  "d3_15": {
+   "scale_var": "A_h2",
+   "scale_bins": [
+    0.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0,
+    1000000000.0
+   ],
+   "scale": [
+    0.9896852663772822,
+    0.9896852663772822,
+    0.9896852663772822,
+    0.9452116869101888,
+    1.0243288180282346,
+    1.008758736412159,
+    0.9930585111496362
+   ],
+   "scale_pooled": 0.9896852663772822,
+   "noise_p": 0.7710074342641215,
+   "noise_c_per_um": 0.19752431012087837,
+   "loading": "free"
+  },
+  "d3_20": {
+   "scale_var": "A_h2",
+   "scale_bins": [
+    0.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0,
+    1000000000.0
+   ],
+   "scale": [
+    0.9804227171162426,
+    0.9804227171162426,
+    0.9804227171162426,
+    0.9804227171162426,
+    0.9647753504054836,
+    0.9973470589589856,
+    0.9817120238796982
+   ],
+   "scale_pooled": 0.9804227171162426,
+   "noise_p": 0.6165860310504073,
+   "noise_c_per_um": 0.09696424988869451,
+   "loading": "free"
+  },
+  "taubin": {
+   "scale_var": "A_h2",
+   "scale_bins": [
+    0.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0,
+    1000000000.0
+   ],
+   "scale": [
+    1.1839733086716222,
+    1.1839733086716222,
+    1.3232238141718826,
+    1.1677928685626142,
+    1.0962680487034602,
+    1.0471709038292651,
+    1.0107366716115211
+   ],
+   "scale_pooled": 1.1839733086716222,
+   "noise_p": 1.0441060791851624,
+   "noise_c_per_um": 1.152690564945169,
+   "loading": "free"
+  }
+ },
+ "reference": "rim_raw",
+ "validity": {
+  "rim_q_min": 0.15,
+  "rim_area_min_h2": 1.0,
+  "d3_nvalid_min": 1,
+  "taubin_nin_min": 1,
+  "row_value": "mean of the valid, scale-corrected values at k - 1 and k"
+ },
+ "noise_A0_h2": 64.0,
+ "displacement": {
+  "headline": "mesh lap s 0.5 h, piece rule",
+  "check": "D1 l1local",
+  "piece_rule_verified": true,
+  "verification": {
+   "t1v fast (|d| >= 3 um)": {
+    "d1": 1.007387817033557,
+    "piece": 0.9925012357004074,
+    "cap3h": 0.9916944652604602,
+    "none": 0.9925012357004074
+   },
+   "t1g wrap-around (pieces > 1)": {
+    "d1": 1.0265873311218814,
+    "piece": 1.0179366506203875,
+    "cap3h": 1.0193239548810844,
+    "none": 1.1351734556240152
+   }
+  }
+ },
+ "fit": {
+  "model": "class mixture + background, one-factor EIV on the indicators",
+  "classes": [
+   "twin",
+   "low_angle",
+   "general"
+  ],
+  "weights": "area (D1 l1local face area, normalised to mean 1 per placement) times 1 / placements",
+  "outlier": true,
+  "maxiter": 4000
+ },
+ "bootstrap": {
+  "draws": 200,
+  "side_draws": 100,
+  "unit": "grain",
+  "grains": "grains in the fitted rows",
+  "row_weight": "(n_i + n_j) / 2",
+  "seed": 77,
+  "init": "full-data fit",
+  "ok_flag": "draws with ok = False are refitted from the default start; still failing draws are dropped and counted"
+ },
+ "outliers": {
+  "fraction_of_rows_per_placement": 0.05,
+  "seed": 2026,
+  "velocity": "uniform in +-3 x p99 |y| of the headline velocity"
+ },
+ "survival": {
+  "grain_term": "faces of a grain that vanishes in (t_k-1, t_k] (T2 grain_vanish time): grain rate 1.5 V(k-1) / t_life (MacPherson-Srolovitz self-similar shrinkage, V ~ (t_v - t)^1.5), curvature integral K = (curv + tl_turn - pi E / 3) / ms_scale from the mesh at k-1; face row y = s rate / A_g, x = s K / A_g (s = +1 when the vanishing grain is the face's j); grains on the box wall or with open mesh edges are left out",
+  "ms_scale": 1.0521199915798092,
+  "face_term": "faces that vanish while both grains survive (T2 face_vanish time): y = d1 / (3 t_life) (M1 constant rate, post hoc there, fresh here), x = reference indicator at k-1 (scale-corrected)",
+  "estimate": "per class OLS through the origin, face area weights (rim mesh area at k-1); judged against the truth instantaneous v vs kappa at k-1 on the same faces (clause e)"
+ },
+ "judging": {
+  "a": "ratios within 10% of assigned, 95% interval inside 15%",
+  "b": "absolute within 15% of the truth fit on matched rows",
+  "c": "usable curvature on >= 40% of face intervals and >= 60% of general class area",
+  "d": "5% of rows per placement as outliers move ratios <= 3%",
+  "e": "survival term within 15% of truth on short-lived faces",
+  "f": "displacement arms judged on displacement vs truth only"
+ }
+}
