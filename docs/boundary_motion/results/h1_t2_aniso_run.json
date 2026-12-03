@@ -1,0 +1,20 @@
+{
+ "n": 256,
+ "dx_um": 1.0,
+ "seeds": 800,
+ "relaxed_steps": 132,
+ "steps": 632,
+ "s_alpha_vox": 2.806243040080456,
+ "s_beta_vox": 1.5,
+ "dt_min": 3.125,
+ "pairs_clipped": 2613,
+ "pairs_total": 320400,
+ "slot_overflow": 117267,
+ "pair_class_fractions": {
+  "twin": 0.013068039950062421,
+  "low_angle": 0.09106117353308364,
+  "general": 0.8933739076154806
+ },
+ "seed": 41,
+ "states_dir": "runs/h1/t2_aniso"
+}

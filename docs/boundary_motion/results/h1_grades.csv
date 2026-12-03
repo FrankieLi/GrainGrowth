@@ -1,0 +1,24 @@
+clause,item,old,new,rule,old_pass,new_pass
+h2,twin M gamma vs matched-row truth,-0.0641326,-0.0118499,within +-10%,True,True
+h2,low_angle M gamma vs matched-row truth,0.0159206,-0.0117106,within +-10%,True,True
+h2,general M gamma vs matched-row truth,0.0833022,-0.0156043,within +-10%,True,True
+h2,twin ratio vs assigned,-0.162963,0.0724333,-25% to -5%,True,False
+h2,low-angle ratio vs assigned,-0.0424712,0.0433717,within +-10%,True,True
+h3 (a),twin ratio err [95%],"-0.163 [-0.236, -0.092]","+0.072 [-0.029, +0.167]","point within 10%, interval inside 15%",False,False
+h3 (a),low_angle ratio err [95%],"-0.042 [-0.096, +0.029]","+0.043 [-0.014, +0.120]","point within 10%, interval inside 15%",True,True
+h3 (b),twin vs matched truth [95%],"-0.064 [-0.119, -0.017]","-0.012 [-0.078, +0.047]",within 15%,True,True
+h3 (b),low_angle vs matched truth [95%],"+0.016 [-0.026, +0.055]","-0.012 [-0.046, +0.026]",within 15%,True,True
+h3 (b),general vs matched truth [95%],"+0.083 [+0.020, +0.134]","-0.016 [-0.061, +0.031]",within 15%,True,True
+h3 (d),"twin ratio shift, 5% outliers",-0.00671128,0.0142884,within 3%,True,True
+h3 (d),"low_angle ratio shift, 5% outliers",-0.00477652,-0.000709352,within 3%,True,True
+h3 (f),piece ray slope on truth displacement (all rows),"1.0032 [1.0006, 1.0058], far 0","1.0045 [1.0016, 1.0070], far 0",0.98 to 1.02 (M1c f),True,True
+h3 (g),"twin, truth displacement through the model",-0.0795479,-0.0439103,within 5%,False,True
+h3 (g),"low_angle, truth displacement through the model",0.0136107,-0.0256597,within 5%,True,True
+h3 (g),"general, truth displacement through the model",0.0808151,-0.0203514,within 5%,False,True
+h4,D6 (b) median [95%] (frozen truth quad + c4),"+0.015 [-0.000, +0.040]","+0.026 [+0.011, +0.041]",within 15%,True,True
+h4,D6 (b) area-weighted RMS [95%] (frozen truth),"0.114 [0.078, 0.157]","0.360 [0.116, 0.583]",within 15%,True,False
+h4 sweep,"D6 (b) median / RMS, truth quad + c4",+0.015 / 0.114 (n 221),+0.026 / 0.360 (n 176),both within 15%,True,False
+h4 sweep,"D6 (b) median / RMS, truth quad + c3",+0.027 / 0.120 (n 224),+0.041 / 0.372 (n 177),both within 15%,True,False
+h4 sweep,"D6 (b) median / RMS, truth quad + c2",+0.061 / 0.139 (n 210),+0.079 / 0.399 (n 173),both within 15%,True,False
+h4 sweep,"D6 (b) median / RMS, truth q2 + c4",+0.070 / 0.145 (n 202),+0.089 / 0.400 (n 175),both within 15%,True,False
+h4 sweep,"D6 (b) median / RMS, truth q2 + c2",+0.124 / 0.189 (n 196),+0.146 / 0.449 (n 172),both within 15%,False,False

@@ -1,0 +1,801 @@
+{
+ "h1": {
+  "gsim": [
+   {
+    "clause": "grains 100 to 500",
+    "old": "498 / 302 / 185 / 138 / 104",
+    "new": "500 / 318 / 204 / 136 / 100",
+    "tolerance": "every state",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "aniso MS median vs assigned mix",
+    "old": "-0.034 (n 319)",
+    "new": "-0.085 (n 330)",
+    "tolerance": "within 0.05 of old",
+    "old_status": "met",
+    "new_status": "fails"
+   },
+   {
+    "clause": "aniso MS median, 95% (grain bootstrap, post hoc)",
+    "old": "[-0.116, +0.062]",
+    "new": "[-0.152, -0.015]",
+    "tolerance": "reported",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "aniso MS IQR",
+    "old": "-0.424 / 0.271",
+    "new": "-0.354 / 0.204",
+    "tolerance": "reported",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "angle mean, worst |mean - 120| (deg)",
+    "old": "0.013",
+    "new": "0.013",
+    "tolerance": "1 deg",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "Herring network, worst bin (deg)",
+    "old": "1.12",
+    "new": "0.89",
+    "tolerance": "2 deg",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "Herring network, sd (deg)",
+    "old": "2.62 (28248)",
+    "new": "2.31 (28797)",
+    "tolerance": "reported",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "class slopes / assigned",
+    "old": "1.086 / 1.080 / 1.097",
+    "new": "1.091 / 1.065 / 1.066",
+    "tolerance": "within 10%",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "class slopes / all-face slope",
+    "old": "0.996 / 0.991 / 1.006",
+    "new": "1.022 / 0.998 / 0.999",
+    "tolerance": "within 10%",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "null (one mobility) RMS ratio",
+    "old": "1.552",
+    "new": "1.537",
+    "tolerance": "reported (> 1: contrast visible)",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "v dt / h",
+    "old": "1.000 / 1.003 / 1.004 / 1.000",
+    "new": "0.998 / 0.993 / 1.001 / 0.998",
+    "tolerance": "0.95 to 1.05",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "kernel triangle violations",
+    "old": "0",
+    "new": "0",
+    "tolerance": "0",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "volume sum rel. error",
+    "old": "1.1e-07",
+    "new": "2.2e-16",
+    "tolerance": "round-off (as T2)",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "pair classes twin / low / general",
+    "old": "0.025 / 0.080 / 0.892",
+    "new": "0.013 / 0.091 / 0.893",
+    "tolerance": "reported",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "grains vanishing per interval",
+    "old": "200 / 116 / 48 / 34",
+    "new": "184 / 114 / 68 / 36",
+    "tolerance": "reported",
+    "old_status": "met",
+    "new_status": "met"
+   },
+   {
+    "clause": "size CV",
+    "old": "0.359 / 0.371 / 0.354 / 0.354 / 0.378",
+    "new": "0.331 / 0.373 / 0.397 / 0.365 / 0.386",
+    "tolerance": "reported",
+    "old_status": "met",
+    "new_status": "met"
+   }
+  ],
+  "all_met": false,
+  "old": {
+   "grains": [
+    498,
+    302,
+    185,
+    138,
+    104
+   ],
+   "ms": {
+    "n": 319,
+    "grains": 141,
+    "median": -0.033585758615311545,
+    "median_ci": [
+     -0.11630177803443553,
+     0.062469416869672
+    ],
+    "iqr": [
+     -0.42431819033689916,
+     0.2712168613773651
+    ]
+   },
+   "angle_mean_worst": 0.01300000000000523,
+   "angle_rms_dev": [
+    12.0324,
+    12.9188,
+    13.4092,
+    12.755,
+    12.9297
+   ],
+   "herring_bin_worst": 1.12161,
+   "herring_bins": [
+    0.575954,
+    0.390109,
+    0.247091,
+    0.0926446,
+    -0.0916518,
+    -0.0116776,
+    -0.203441,
+    -0.986836,
+    -1.12161
+   ],
+   "herring_std": 2.61581,
+   "herring_angles": 28248,
+   "class_ratio": {
+    "twin": 1.08573,
+    "low_angle": 1.08025,
+    "general": 1.09666
+   },
+   "class_rel": {
+    "twin": 0.9962470866748638,
+    "low_angle": 0.9912187333688132,
+    "general": 1.0062762658053623
+   },
+   "class_faces": {
+    "twin": 394,
+    "low_angle": 1305,
+    "general": 2381
+   },
+   "all_ratio": 1.08982,
+   "null_ratio": 1.55163,
+   "law_slope": [
+    1.12683,
+    1.11729,
+    1.09908,
+    1.0579,
+    1.03924
+   ],
+   "vdt": [
+    0.999695,
+    1.0028975,
+    1.00389,
+    1.00031
+   ],
+   "volume_rel": 1.13413e-07,
+   "swept_unassigned": 1.96278e-05,
+   "triangle": 0,
+   "vanish_grains": [
+    200,
+    116,
+    48,
+    34
+   ],
+   "vanish_faces": [
+    1826,
+    1061,
+    461,
+    338
+   ],
+   "size_cv": [
+    0.359012,
+    0.371444,
+    0.354396,
+    0.35381,
+    0.377769
+   ],
+   "pair_class_fractions": {
+    "twin": 0.024634831460674158,
+    "low_angle": 0.08049313358302122,
+    "general": 0.8923751560549313
+   },
+   "pairs_clipped_frac": 0.008420724094881399,
+   "steps": 667,
+   "relaxed_steps": 132
+  },
+  "new": {
+   "grains": [
+    500,
+    318,
+    204,
+    136,
+    100
+   ],
+   "ms": {
+    "n": 330,
+    "grains": 140,
+    "median": -0.08470250444235483,
+    "median_ci": [
+     -0.15186748754787038,
+     -0.015468636412367752
+    ],
+    "iqr": [
+     -0.3537998098801093,
+     0.20421236114457314
+    ]
+   },
+   "angle_mean_worst": 0.01300000000000523,
+   "angle_rms_dev": [
+    10.9069,
+    11.5075,
+    12.324,
+    12.5577,
+    13.1312
+   ],
+   "herring_bin_worst": 0.887089,
+   "herring_bins": [
+    0.738273,
+    0.232138,
+    0.122532,
+    -0.0409475,
+    0.145404,
+    0.0678718,
+    0.0397368,
+    -0.887089,
+    -0.871977
+   ],
+   "herring_std": 2.31404,
+   "herring_angles": 28797,
+   "class_ratio": {
+    "twin": 1.09053,
+    "low_angle": 1.06516,
+    "general": 1.06615
+   },
+   "class_rel": {
+    "twin": 1.0220237481607828,
+    "low_angle": 0.9982474719548655,
+    "general": 0.9991752809199367
+   },
+   "class_faces": {
+    "twin": 136,
+    "low_angle": 993,
+    "general": 3091
+   },
+   "all_ratio": 1.06703,
+   "null_ratio": 1.53745,
+   "law_slope": [
+    1.10529,
+    1.08244,
+    1.06069,
+    1.03987,
+    1.0658
+   ],
+   "vdt": [
+    0.9975575,
+    0.993475,
+    1.000575,
+    0.998475
+   ],
+   "volume_rel": 2.22045e-16,
+   "swept_unassigned": 1.94409e-05,
+   "triangle": 0,
+   "vanish_grains": [
+    184,
+    114,
+    68,
+    36
+   ],
+   "vanish_faces": [
+    1744,
+    1058,
+    598,
+    337
+   ],
+   "size_cv": [
+    0.330833,
+    0.373264,
+    0.397207,
+    0.364767,
+    0.386485
+   ],
+   "pair_class_fractions": {
+    "twin": 0.013068039950062421,
+    "low_angle": 0.09106117353308364,
+    "general": 0.8933739076154806
+   },
+   "pairs_clipped_frac": 0.008155430711610488,
+   "steps": 632,
+   "relaxed_steps": 132
+  }
+ },
+ "h2": {
+  "rows": [
+   {
+    "clause": "h2",
+    "item": "twin M gamma vs matched-row truth",
+    "old": -0.06413263581532358,
+    "new": -0.011849937847188241,
+    "rule": "within +-10%",
+    "old_pass": true,
+    "new_pass": true
+   },
+   {
+    "clause": "h2",
+    "item": "low_angle M gamma vs matched-row truth",
+    "old": 0.015920550253476717,
+    "new": -0.01171060594996387,
+    "rule": "within +-10%",
+    "old_pass": true,
+    "new_pass": true
+   },
+   {
+    "clause": "h2",
+    "item": "general M gamma vs matched-row truth",
+    "old": 0.08330223703817552,
+    "new": -0.015604283986798695,
+    "rule": "within +-10%",
+    "old_pass": true,
+    "new_pass": true
+   },
+   {
+    "clause": "h2",
+    "item": "twin ratio vs assigned",
+    "old": -0.16296325906801612,
+    "new": 0.07243334013285652,
+    "rule": "-25% to -5%",
+    "old_pass": true,
+    "new_pass": false
+   },
+   {
+    "clause": "h2",
+    "item": "low-angle ratio vs assigned",
+    "old": -0.04247121844152346,
+    "new": 0.043371711879924835,
+    "rule": "within +-10%",
+    "old_pass": true,
+    "new_pass": true
+   }
+  ],
+  "passed": false,
+  "bands_from_both": {
+   "twin M gamma vs matched-row truth": {
+    "band": [
+     -0.1,
+     0.1
+    ],
+    "points": [
+     -0.06413263581532358,
+     -0.011849937847188241
+    ],
+    "ci_union": [
+     -0.11898732002118473,
+     0.047050873113201774
+    ]
+   },
+   "low_angle M gamma vs matched-row truth": {
+    "band": [
+     -0.05,
+     0.05
+    ],
+    "points": [
+     0.015920550253476717,
+     -0.01171060594996387
+    ],
+    "ci_union": [
+     -0.045583200687035696,
+     0.05486557772613021
+    ]
+   },
+   "general M gamma vs matched-row truth": {
+    "band": [
+     -0.1,
+     0.1
+    ],
+    "points": [
+     0.08330223703817552,
+     -0.015604283986798695
+    ],
+    "ci_union": [
+     -0.06120673409507482,
+     0.134277092421083
+    ]
+   },
+   "twin ratio vs assigned": {
+    "band": [
+     -0.2,
+     0.2
+    ],
+    "points": [
+     -0.16296325906801612,
+     0.07243334013285652
+    ],
+    "ci_union": [
+     -0.2359147744395811,
+     0.16735839484090387
+    ]
+   },
+   "low_angle ratio vs assigned": {
+    "band": [
+     -0.05,
+     0.05
+    ],
+    "points": [
+     -0.04247121844152346,
+     0.043371711879924835
+    ],
+    "ci_union": [
+     -0.09576362651716375,
+     0.11965123123880161
+    ]
+   }
+  },
+  "matched_truth": {
+   "old": [
+    0.4016152472233477,
+    0.5643009765169924,
+    0.9211234101353432
+   ],
+   "new": [
+    0.42425286221100317,
+    0.5502639178781267,
+    0.8824602409248704
+   ]
+  },
+  "readback": {
+   "old": [
+    0.4846168758069092,
+    0.6516600784291736,
+    1.1009403952778478
+   ],
+   "new": [
+    0.4807364896990302,
+    0.6410765584612744,
+    1.0814902185048234
+   ]
+  },
+  "headline": {
+   "old": [
+    0.3758586028352916,
+    0.5732849585717171,
+    0.9978550507878501
+   ],
+   "new": [
+    0.4192254921623111,
+    0.5438199939673727,
+    0.8686900807184199
+   ]
+  },
+  "ratios": {
+   "old": [
+    0.37666653341939277,
+    0.5745172689350859,
+    1.0
+   ],
+   "new": [
+    0.4825950030597854,
+    0.6260230271279549,
+    1.0
+   ]
+  },
+  "matched_truth_ratios": {
+   "old": [
+    0.4360059062708408,
+    0.6126225544892819
+   ],
+   "new": [
+    0.48076144684587846,
+    0.6235566117986433
+   ]
+  }
+ },
+ "h3": [
+  {
+   "clause": "h3 (a)",
+   "item": "twin ratio err [95%]",
+   "old": "-0.163 [-0.236, -0.092]",
+   "new": "+0.072 [-0.029, +0.167]",
+   "rule": "point within 10%, interval inside 15%",
+   "old_pass": false,
+   "new_pass": false
+  },
+  {
+   "clause": "h3 (a)",
+   "item": "low_angle ratio err [95%]",
+   "old": "-0.042 [-0.096, +0.029]",
+   "new": "+0.043 [-0.014, +0.120]",
+   "rule": "point within 10%, interval inside 15%",
+   "old_pass": true,
+   "new_pass": true
+  },
+  {
+   "clause": "h3 (b)",
+   "item": "twin vs matched truth [95%]",
+   "old": "-0.064 [-0.119, -0.017]",
+   "new": "-0.012 [-0.078, +0.047]",
+   "rule": "within 15%",
+   "old_pass": true,
+   "new_pass": true
+  },
+  {
+   "clause": "h3 (b)",
+   "item": "low_angle vs matched truth [95%]",
+   "old": "+0.016 [-0.026, +0.055]",
+   "new": "-0.012 [-0.046, +0.026]",
+   "rule": "within 15%",
+   "old_pass": true,
+   "new_pass": true
+  },
+  {
+   "clause": "h3 (b)",
+   "item": "general vs matched truth [95%]",
+   "old": "+0.083 [+0.020, +0.134]",
+   "new": "-0.016 [-0.061, +0.031]",
+   "rule": "within 15%",
+   "old_pass": true,
+   "new_pass": true
+  },
+  {
+   "clause": "h3 (d)",
+   "item": "twin ratio shift, 5% outliers",
+   "old": -0.00671127632232793,
+   "new": 0.014288411328242878,
+   "rule": "within 3%",
+   "old_pass": true,
+   "new_pass": true
+  },
+  {
+   "clause": "h3 (d)",
+   "item": "low_angle ratio shift, 5% outliers",
+   "old": -0.004776524516970082,
+   "new": -0.0007093524121749573,
+   "rule": "within 3%",
+   "old_pass": true,
+   "new_pass": true
+  },
+  {
+   "clause": "h3 (f)",
+   "item": "piece ray slope on truth displacement (all rows)",
+   "old": "1.0032 [1.0006, 1.0058], far 0",
+   "new": "1.0045 [1.0016, 1.0070], far 0",
+   "rule": "0.98 to 1.02 (M1c f)",
+   "old_pass": true,
+   "new_pass": true
+  },
+  {
+   "clause": "h3 (g)",
+   "item": "twin, truth displacement through the model",
+   "old": -0.07954791929456873,
+   "new": -0.04391033637490782,
+   "rule": "within 5%",
+   "old_pass": false,
+   "new_pass": true
+  },
+  {
+   "clause": "h3 (g)",
+   "item": "low_angle, truth displacement through the model",
+   "old": 0.013610728235591285,
+   "new": -0.0256597143725672,
+   "rule": "within 5%",
+   "old_pass": true,
+   "new_pass": true
+  },
+  {
+   "clause": "h3 (g)",
+   "item": "general, truth displacement through the model",
+   "old": 0.08081505991705806,
+   "new": -0.02035141020379294,
+   "rule": "within 5%",
+   "old_pass": false,
+   "new_pass": true
+  }
+ ],
+ "h4": {
+  "rows": [
+   {
+    "clause": "h4",
+    "item": "D6 (b) median [95%] (frozen truth quad + c4)",
+    "old": "+0.015 [-0.000, +0.040]",
+    "new": "+0.026 [+0.011, +0.041]",
+    "rule": "within 15%",
+    "old_pass": true,
+    "new_pass": true
+   },
+   {
+    "clause": "h4",
+    "item": "D6 (b) area-weighted RMS [95%] (frozen truth)",
+    "old": "0.114 [0.078, 0.157]",
+    "new": "0.360 [0.116, 0.583]",
+    "rule": "within 15%",
+    "old_pass": true,
+    "new_pass": false
+   },
+   {
+    "clause": "h4 sweep",
+    "item": "D6 (b) median / RMS, truth quad + c4",
+    "old": "+0.015 / 0.114 (n 221)",
+    "new": "+0.026 / 0.360 (n 176)",
+    "rule": "both within 15%",
+    "old_pass": true,
+    "new_pass": false
+   },
+   {
+    "clause": "h4 sweep",
+    "item": "D6 (b) median / RMS, truth quad + c3",
+    "old": "+0.027 / 0.120 (n 224)",
+    "new": "+0.041 / 0.372 (n 177)",
+    "rule": "both within 15%",
+    "old_pass": true,
+    "new_pass": false
+   },
+   {
+    "clause": "h4 sweep",
+    "item": "D6 (b) median / RMS, truth quad + c2",
+    "old": "+0.061 / 0.139 (n 210)",
+    "new": "+0.079 / 0.399 (n 173)",
+    "rule": "both within 15%",
+    "old_pass": true,
+    "new_pass": false
+   },
+   {
+    "clause": "h4 sweep",
+    "item": "D6 (b) median / RMS, truth q2 + c4",
+    "old": "+0.070 / 0.145 (n 202)",
+    "new": "+0.089 / 0.400 (n 175)",
+    "rule": "both within 15%",
+    "old_pass": true,
+    "new_pass": false
+   },
+   {
+    "clause": "h4 sweep",
+    "item": "D6 (b) median / RMS, truth q2 + c2",
+    "old": "+0.124 / 0.189 (n 196)",
+    "new": "+0.146 / 0.449 (n 172)",
+    "rule": "both within 15%",
+    "old_pass": false,
+    "new_pass": false
+   }
+  ],
+  "old": {
+   "b": {
+    "n": 221,
+    "median": 0.014806489980641047,
+    "rms": 0.11350217426298763,
+    "mean": 0.01947972395210837,
+    "within15": 0.9140271493212669,
+    "median_ci": [
+     -0.00021724215661578228,
+     0.04013666675715033
+    ],
+    "rms_ci": [
+     0.07750379699745708,
+     0.15723253644818191
+    ],
+    "passed": true
+   },
+   "c": [
+    0.6756744366363677,
+    0.9146410512344341
+   ],
+   "n_grains": 47
+  },
+  "new": {
+   "b": {
+    "n": 176,
+    "median": 0.026076033733761106,
+    "rms": 0.36007948052359356,
+    "mean": 0.05007574444714054,
+    "within15": 0.8579545454545454,
+    "median_ci": [
+     0.01124819777305297,
+     0.040568202664307815
+    ],
+    "rms_ci": [
+     0.11556382961290212,
+     0.5833301458402906
+    ],
+    "passed": false
+   },
+   "c": [
+    0.0,
+    1.6549110502429996
+   ],
+   "n_grains": 42,
+   "interval_form": {
+    "interval_vs_instant": {
+     "n": 176,
+     "median": 0.007430614216428211,
+     "iqr": [
+      -0.07663069347044771,
+      0.07029459817933953
+     ]
+    },
+    "interval_vs_assigned": {
+     "n": 176,
+     "median": -0.13020179899051254,
+     "iqr": [
+      -0.4951366030067089,
+      0.17894291588502498
+     ]
+    },
+    "instant_vs_assigned": {
+     "n": 176,
+     "median": -0.15421337821802428,
+     "iqr": [
+      -0.5075615077810347,
+      0.24583622866467358
+     ]
+    },
+    "estimate_vs_assigned": {
+     "n": 176,
+     "median": -0.11831314736369786,
+     "iqr": [
+      -0.504489910501118,
+      0.1728001922998445
+     ]
+    },
+    "estimate_vs_instant": {
+     "n": 176,
+     "median": 0.029087412129177537,
+     "iqr": [
+      -0.0874542927949489,
+      0.12458590447958362
+     ]
+    }
+   }
+  }
+ },
+ "placements": {
+  "m1c_old": [
+   12,
+   13,
+   14
+  ],
+  "m1c_new": [
+   12,
+   13,
+   15
+  ],
+  "d6_old": [
+   21,
+   22,
+   24
+  ],
+  "d6_new": [
+   21,
+   22,
+   23
+  ]
+ }
+}

@@ -115,7 +115,7 @@ def main():
                     used.append(seed)
                     print(f"placement {seed}: {wall:.0f} s", flush=True)
                 else:
-                    failed[seed] = err.strip().splitlines()[-1]
+                    failed[seed] = "\n".join(err.strip().splitlines()[-5:])  # tail, H1
                     print(f"placement {seed} failed after {wall:.0f} s: {failed[seed]}",
                           flush=True)
                     if spares:
