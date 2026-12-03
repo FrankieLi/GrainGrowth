@@ -60,7 +60,7 @@ def ms_aniso(truth_pkl, h_um=4.0):
     """Isotropic MS form on the truth operator against the faces' assigned area mix."""
     from ggm.motion import d6
     tr = pickle.loads(Path(truth_pkl).read_bytes())
-    e = []
+    e, gid = [], []
     for t in tr:
         D = d6.ms_driving(t["two_pi_L"], t["E"])
         R = (3 * t["V"] / (4 * np.pi)) ** (1 / 3)
@@ -68,8 +68,16 @@ def ms_aniso(truth_pkl, h_um=4.0):
         ok = (np.isfinite(k) & np.isfinite(t["mg_assigned"]) & (R >= 5 * h_um * 1e-3)
               & (np.abs(D) >= 0.1 * 8 * np.pi * R))
         e.append(k[ok] / t["mg_assigned"][ok] - 1)
-    e = np.concatenate(e)
-    return dict(n=int(len(e)), median=float(np.median(e)),
+        gid.append(t["grain_id"][ok])
+    e, gid = np.concatenate(e), np.concatenate(gid)
+    # bootstrap over grains (all states of a grain together), added after the new run
+    rng = np.random.default_rng(0)
+    ids = np.unique(gid)
+    by = {i: e[gid == i] for i in ids}
+    bs = [np.median(np.concatenate([by[i] for i in rng.choice(ids, len(ids))]))
+          for _ in range(1000)]
+    return dict(n=int(len(e)), grains=int(len(ids)), median=float(np.median(e)),
+                median_ci=[float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))],
                 iqr=[float(np.percentile(e, 25)), float(np.percentile(e, 75))])
 
 
@@ -126,6 +134,9 @@ def gsim_rows(o, n):
     add("aniso MS median vs assigned mix", f"{o['ms']['median']:+.3f} (n {o['ms']['n']})",
         f"{n['ms']['median']:+.3f} (n {n['ms']['n']})", "within 0.05 of old", True,
         abs(n["ms"]["median"] - o["ms"]["median"]) <= 0.05)
+    ci = lambda b: f"[{b['ms']['median_ci'][0]:+.3f}, {b['ms']['median_ci'][1]:+.3f}]"
+    add("aniso MS median, 95% (grain bootstrap, post hoc)", ci(o), ci(n), "reported", True,
+        True)
     add("aniso MS IQR", fmt_list(o["ms"]["iqr"]), fmt_list(n["ms"]["iqr"]), "reported",
         True, True)
     add("angle mean, worst |mean - 120| (deg)", f"{o['angle_mean_worst']:.3f}",
@@ -234,8 +245,9 @@ def grade_rows(mo, mn, do, dn, swo, swn):
     return rows
 
 
-def outward(x, step=0.05):
-    return math.floor(min(x) / step) * step, math.ceil(max(x) / step) * step
+def symm(x, step=0.05):
+    b = math.ceil(max(abs(v) for v in x) / step - 1e-9) * step
+    return [-b, b]
 
 
 def main():
@@ -255,12 +267,22 @@ def main():
     wcsv(RES / "h1_grades.csv", gr)
     h2 = [r for r in gr if r["clause"] == "h2"]
     h2_pass = all(r["new_pass"] for r in h2)
-    # bands from the two realizations together (used only if h2 fails): every point
-    # estimate of both realizations, rounded outward to 5%
+    # bands from the two realizations together (used only if h2 fails): symmetric about
+    # zero at the largest |point estimate| of either realization rounded up to 5%, with the
+    # union of the two 95% intervals beside
     bands = {}
-    for r in h2:
-        lo, hi = outward([r["old"], r["new"]])
-        bands[r["item"]] = [lo, hi]
+    for nm in NAMES:
+        pts = [mo["b"][nm]["err"], mn["b"][nm]["err"]]
+        bands[f"{nm} M gamma vs matched-row truth"] = dict(
+            band=symm(pts), points=pts,
+            ci_union=[min(mo["b"][nm]["lo"], mn["b"][nm]["lo"]),
+                      max(mo["b"][nm]["hi"], mn["b"][nm]["hi"])])
+    for nm in NAMES[:2]:
+        pts = [mo["a"][nm]["ratio_err"], mn["a"][nm]["ratio_err"]]
+        bands[f"{nm} ratio vs assigned"] = dict(
+            band=symm(pts), points=pts,
+            ci_union=[min(mo["a"][nm]["lo"], mn["a"][nm]["lo"]),
+                      max(mo["a"][nm]["hi"], mn["a"][nm]["hi"])])
     summary = dict(
         h1=dict(gsim=gs, all_met=all(r["new_status"] == "met" for r in gs),
                 old=o, new=n),
@@ -288,7 +310,9 @@ def main():
         print(r)
     for r in gr:
         print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
-    print("h2 passed", h2_pass, "bands", bands)
+    print("h2 passed", h2_pass)
+    for k, v in bands.items():
+        print(k, v)
 
 
 if __name__ == "__main__":
