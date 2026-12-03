@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N146, N141-N145 reserved for T3a) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N152, N147-N151 reserved for T3b) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -45,6 +45,14 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- T3a (merged, built and run, not passed as written, N141-N145): Anneal0-seeded threshold
+  dynamics on the full volume at 2 um inside a fitted cylinder wall (neutral wetting), 2,294
+  grains; runs A (measured orientations; twin faces 12.3% by count, 21.9% by area), B (permuted,
+  seed 51; 2.0%), C (equal M gamma), 6 states each, 9-12 min per run. Misses: low-angle slope
+  1.11-1.13 over assigned, Herring end bins 2.2-2.6 deg, contact at state 0 (C also 1), memory
+  8.15-8.56 GB decimal. 2 um vs 1 um truth: displacement 17-21%, curvature 18%, +8-10% fast.
+  Tolerances not committed before runs (review). Frozen pipeline needs ~136 GB at full volume.
+  Runs in runs/t3a.
 - H1 (merged, not passed, N135-N139): new T2 seed 41; physics clauses met; M1c absolute
   -1.2 / -1.2 / -1.6%, low-angle ratio +4.3%, twin ratio +7.2% (old -16%). Bands now (N139):
   absolute +-10%, twin ratio +-20% with no low bias, low-angle ratio +-10% (floor), no survival
@@ -80,13 +88,14 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- T3a implementer in worktree gg-bm-t3a. Subagents return findings text; the loop commits it.
+- T3b implementer in worktree gg-bm-t3b. Subagents return findings text; the loop commits it.
 
 ## Next action
 
-1. T3a running (N140): Anneal0-seeded simulator, realizations A (measured orientations) and B
-   (permuted, seed 51), cost probe first. Seeds used: 11-13, 21-23, 31-33, 41-43, 51.
-2. Then T3b: frozen pipeline scored blind on T3a states (grader committed first).
+1. T3b running (N146): phase 1 make the pipeline runnable at full volume and freeze the grader;
+   phase 2 score A, B, C blind against truth-fit class slopes. Seeds used: 11-13, 21-23, 31-33,
+   41-43, 51, 52; 61 reserved for a T3b throwaway smoke run.
+2. Then E0 (null pair on Anneal0) and P0 (pre-registration, needs Frankie's sign-off).
 
 ## Waiting on the owner
 

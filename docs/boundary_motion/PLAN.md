@@ -579,7 +579,41 @@ G-cost on a region holding at least 300 grains, stop after the cost probe and re
 
 ## T3b: frozen pipeline on the Anneal0-seeded states (T3, part 2)
 
-Planned, to be decided after T3a. Blind: configs and the grader committed before any score;
-frozen M1c (and D6 as a whole-grain cross-check, median only, error over assigned mobility) on
-the T3a states of A and B; bands as revised in N139, with the twin band re-established if the
-class composition differs from T2.
+Decided by the loop (Frankie delegated decisions for this thread on 2026-12-03), D-20261130-N146.
+T3a states (findings_t3a.md) for A (measured orientations, twin faces 12% by count), B (orientations
+permuted, T2-like composition) and C (equal M and gamma) on the full volume at 2 um. The T3a
+review found the frozen M1c and D6 scripts cannot run unchanged at this size: they rebuild the
+virtual experiment from states with T2-only paths, and `direct_d1._grain_gradients` keeps a
+full-volume gradient per grain (about 136 GB at state 0).
+**Phase 1, runnable (committed before any T3a measurement).**
+1. Memory refactor: per-grain padded bounding boxes in `_grain_gradients` and anything else
+   holding per-grain full volumes. Bit-identity test on a T2 placement (and an H1 placement)
+   against the current code.
+2. Wrapper for T3a states: state paths, label 0 as exterior (never a grain, no faces on the wall
+   counted as grain boundaries), placements from the measured 4 um grid offset (3 placements
+   plus 2 spares, fixed in a config). Mesher timeout set from a timing smoke test.
+3. Smoke test only on a throwaway: the T3a refinement sub-box states or a new small run with seed
+   61. Never on A, B or C.
+4. Grader and frozen config committed: what is scored, truth definition, state window, bands.
+   Record the measurement start time in the run directory.
+**Phase 2, scored (no grader or config edits after the first measurement).**
+- States 1 to 5 as the five-state sequence; interval 0-1 reported separately (state 0 still
+  relaxing).
+- Primary: class-mean M gamma (twin, low angle, general) and the twin/general and
+  low-angle/general ratios from the frozen M1c headline, against the simulation's own truth-fit
+  slope per class on the same faces and states (m_fit in `t3a_*_mobility.csv`). Secondary,
+  informational: against assigned, with the truth's own bias (1.04-1.13) beside it.
+- C as the null: C's truth-fit slopes split by A's class labels give the scheme's geometric
+  per-class bias; the estimated A/C class ratios are reported (the bias cancels there).
+- D6: per-grain median as a whole-grain cross-check, error over assigned mobility; no RMS band.
+- The A-vs-B spread is reported as the variance between realizations.
+- Cheap truth check: rerun the T3a 1 um refinement sub-box, coarsen its states to 2 um and
+  re-measure the truth, to separate truth-measurement error from trajectory divergence.
+**Judging rule.** (b1) runnable: bit-identity holds, the smoke test completes under the timeout
+and memory 8 GB per process. (b2) A: absolute class-mean M gamma within +-10% of truth-fit per
+class, twin ratio within +-20%, low-angle ratio within +-10% (N139 bands). (b3) B, the same bands.
+(b4) C null: estimated class ratios by A's labels within +-10% of C's truth-fit ratios.
+(b5) D6 median within +-10% (informational). Bands against assigned are informational only.
+**Budget** 5 hours (refactor and smoke test about 2 hours, scoring about 3); Opus implementer.
+**Stop rule.** If the refactor breaks bit-identity, or the smoke test cannot complete in 8 GB
+and the timeout, stop before any T3a measurement and report.
