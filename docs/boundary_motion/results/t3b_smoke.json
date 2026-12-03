@@ -1,0 +1,297 @@
+{
+ "run": {
+  "box": [
+   [
+    0,
+    70
+   ],
+   [
+    102,
+    252
+   ],
+   [
+    125,
+    275
+   ]
+  ],
+  "seed": 61,
+  "shape": [
+   160,
+   320,
+   320
+  ],
+  "grains_start": 1055,
+  "grains": [
+   811,
+   442,
+   295
+  ],
+  "steps": 49,
+  "wall_s_sim": 190.15407395362854,
+  "wall_s": 196.29145979881287,
+  "peak_gb": 5.588025344,
+  "state_ids": [
+   "t3b_smoke_s0",
+   "t3b_smoke_s1",
+   "t3b_smoke_s2"
+  ]
+ },
+ "m1c": {
+  "start": "2026-12-03 15:26:25 -0800",
+  "end": "2026-12-03 15:28:52 -0800",
+  "used": [
+   1,
+   2,
+   3
+  ],
+  "failed": {},
+  "info": {
+   "2": {
+    "wall_s": 141.76633358403342,
+    "peak_gb_self": 1.571160064,
+    "peak_gb_mesher": 1.432600576,
+    "stages": {
+     "states": 95.24228054203559,
+     "intervals": 46.40344379103044,
+     "total": 141.64572579204105
+    }
+   },
+   "3": {
+    "wall_s": 142.73344279197045,
+    "peak_gb_self": 1.597800448,
+    "peak_gb_mesher": 1.429962752,
+    "stages": {
+     "states": 95.84296049998375,
+     "intervals": 46.76984279201133,
+     "total": 142.6128047920065
+    }
+   },
+   "1": {
+    "wall_s": 146.34044262499083,
+    "peak_gb_self": 1.574600704,
+    "peak_gb_mesher": 1.41303808,
+    "stages": {
+     "states": 99.20066383300582,
+     "intervals": 47.01718266599346,
+     "total": 146.21784800000023
+    }
+   }
+  },
+  "mesher_timeout_s": 900
+ },
+ "d6": {
+  "start": "2026-12-03 15:28:53 -0800",
+  "end": "2026-12-03 15:30:55 -0800",
+  "used": [
+   1,
+   2,
+   3
+  ],
+  "failed": {},
+  "info": {
+   "1": {
+    "wall_s": 120.04466308403062,
+    "peak_gb_self": 1.664761856,
+    "peak_gb_mesher": 1.076576256,
+    "stages": {}
+   },
+   "2": {
+    "wall_s": 121.19014445797075,
+    "peak_gb_self": 1.66043648,
+    "peak_gb_mesher": 1.10051328,
+    "stages": {}
+   },
+   "3": {
+    "wall_s": 121.99410095799249,
+    "peak_gb_self": 1.655472128,
+    "peak_gb_mesher": 1.101709312,
+    "stages": {}
+   }
+  },
+  "mesher_timeout_s": 900
+ },
+ "mesher_calls": [
+  {
+   "file": "d6_mesher_p1.jsonl",
+   "state": "t3b_smoke_s0",
+   "labels": 805,
+   "mesher_s": 30.780897666991223,
+   "tris": 767086
+  },
+  {
+   "file": "d6_mesher_p1.jsonl",
+   "state": "t3b_smoke_s1",
+   "labels": 440,
+   "mesher_s": 19.48891687503783,
+   "tris": 551694
+  },
+  {
+   "file": "d6_mesher_p1.jsonl",
+   "state": "t3b_smoke_s2",
+   "labels": 294,
+   "mesher_s": 16.87597170897061,
+   "tris": 468388
+  },
+  {
+   "file": "d6_mesher_p2.jsonl",
+   "state": "t3b_smoke_s0",
+   "labels": 803,
+   "mesher_s": 31.301836541038938,
+   "tris": 769231
+  },
+  {
+   "file": "d6_mesher_p2.jsonl",
+   "state": "t3b_smoke_s1",
+   "labels": 441,
+   "mesher_s": 19.83671229198808,
+   "tris": 552269
+  },
+  {
+   "file": "d6_mesher_p2.jsonl",
+   "state": "t3b_smoke_s2",
+   "labels": 293,
+   "mesher_s": 16.883284666982945,
+   "tris": 469334
+  },
+  {
+   "file": "d6_mesher_p3.jsonl",
+   "state": "t3b_smoke_s0",
+   "labels": 804,
+   "mesher_s": 31.240259957965463,
+   "tris": 769540
+  },
+  {
+   "file": "d6_mesher_p3.jsonl",
+   "state": "t3b_smoke_s1",
+   "labels": 439,
+   "mesher_s": 19.70842870796332,
+   "tris": 552936
+  },
+  {
+   "file": "d6_mesher_p3.jsonl",
+   "state": "t3b_smoke_s2",
+   "labels": 294,
+   "mesher_s": 17.11402012500912,
+   "tris": 467968
+  },
+  {
+   "file": "m1c_mesher_p1.jsonl",
+   "state": "t3b_smoke_s0",
+   "labels": 805,
+   "mesher_s": 24.915187333012,
+   "tris": 767522
+  },
+  {
+   "file": "m1c_mesher_p1.jsonl",
+   "state": "t3b_smoke_s1",
+   "labels": 440,
+   "mesher_s": 16.41508933401201,
+   "tris": 550400
+  },
+  {
+   "file": "m1c_mesher_p1.jsonl",
+   "state": "t3b_smoke_s2",
+   "labels": 294,
+   "mesher_s": 13.270197917008772,
+   "tris": 467164
+  },
+  {
+   "file": "m1c_mesher_p2.jsonl",
+   "state": "t3b_smoke_s0",
+   "labels": 803,
+   "mesher_s": 25.16174841701286,
+   "tris": 768545
+  },
+  {
+   "file": "m1c_mesher_p2.jsonl",
+   "state": "t3b_smoke_s1",
+   "labels": 441,
+   "mesher_s": 16.45388854201883,
+   "tris": 550995
+  },
+  {
+   "file": "m1c_mesher_p2.jsonl",
+   "state": "t3b_smoke_s2",
+   "labels": 293,
+   "mesher_s": 13.282844708999619,
+   "tris": 468110
+  },
+  {
+   "file": "m1c_mesher_p3.jsonl",
+   "state": "t3b_smoke_s0",
+   "labels": 804,
+   "mesher_s": 25.34909291600343,
+   "tris": 769486
+  },
+  {
+   "file": "m1c_mesher_p3.jsonl",
+   "state": "t3b_smoke_s1",
+   "labels": 439,
+   "mesher_s": 16.43807737500174,
+   "tris": 551786
+  },
+  {
+   "file": "m1c_mesher_p3.jsonl",
+   "state": "t3b_smoke_s2",
+   "labels": 294,
+   "mesher_s": 13.299949000007473,
+   "tris": 467726
+  }
+ ],
+ "mesher_s_max": 31.301836541038938,
+ "timing_run": {
+  "start": "2026-12-03 15:22:02 -0800",
+  "end": "2026-12-03 15:24:37 -0800",
+  "used": [
+   1,
+   2,
+   3
+  ],
+  "failed": {},
+  "info": {
+   "1": {
+    "wall_s": 149.6953437079792,
+    "peak_gb_self": 1.435844608,
+    "peak_gb_mesher": 1.128480768,
+    "stages": {
+     "states": 104.17856416699942,
+     "intervals": 45.37765008304268,
+     "total": 149.55621583398897
+    }
+   },
+   "3": {
+    "wall_s": 151.14548991603078,
+    "peak_gb_self": 1.38387456,
+    "peak_gb_mesher": 1.129234432,
+    "stages": {
+     "states": 105.44349775003502,
+     "intervals": 45.580055459053256,
+     "total": 151.02355466602603
+    }
+   },
+   "2": {
+    "wall_s": 154.90187054203125,
+    "peak_gb_self": 1.365721088,
+    "peak_gb_mesher": 1.129627648,
+    "stages": {
+     "states": 108.82944962498732,
+     "intervals": 45.93284741602838,
+     "total": 154.76229862496257
+    }
+   }
+  },
+  "mesher_timeout_s": 3600
+ },
+ "analysis": {
+  "m1c_start_window_s": 142,
+  "d6_s": 42,
+  "d6_truth_peak_gb_one_state": 0.873,
+  "note": "M1c analysis (frozen analyse_m1c.py) on the smoke start window and the D6 analysis ran end to end; the grader ran on the smoke start window"
+ },
+ "mask_voxels_4um": {
+  "smoke_state0": 1575000,
+  "full_start": 3497916,
+  "ratio": 2.2208990476190476
+ },
+ "peak_gb_max": 1.664761856
+}

@@ -86,7 +86,7 @@
  ],
  "spare_rule": "a placement whose measurement fails (exception, mesher timeout) is replaced by the next spare in order, decided before any fit; M1c and D6 separately",
  "mesher_timeout_s": 900,
- "mesher_timeout_rule": "max(900 s, 10 x the projected full-volume call rounded up to 100 s); projected call = longest smoke mesher call (27.5 s, state 0, 805 labels, 3 placements in parallel; runs/t3b/smoke_timing) x mask-voxel ratio full / smoke at 4 um (3,497,916 / 1,575,000 = 2.22) = 61 s, so 10 x = 610 s and the frozen M1c / D6 value 900 s is kept",
+ "mesher_timeout_rule": "max(900 s, 10 x the projected full-volume call rounded up to 100 s); projected call = longest smoke mesher call x mask-voxel ratio full / smoke at 4 um (3,497,916 / 1,575,000 = 2.22). Timing run (runs/t3b/smoke_timing): 27.5 s -> 61 s; final smoke test (M1c and D6, results/t3b_smoke.json): 31.3 s -> 70 s; 10 x = 700 s, so the frozen M1c / D6 value 900 s is kept",
  "pool": 3,
  "windows": {
   "main": {
@@ -170,5 +170,6 @@
    2
   ]
  },
- "pool_rule": "smoke peak 1.44 GB per measurement process (mesher 1.13 GB) x 2.22 = 3.2 GB projected; 3 processes in parallel stay under 16 GB and each under 8 GB"
+ "pool_rule": "smoke peak 1.44 GB per measurement process (mesher 1.13 GB) x 2.22 = 3.2 GB projected; 3 processes in parallel stay under 16 GB and each under 8 GB",
+ "frozen": "phase 1 step 4: committed with grade_t3b.py after the smoke test, before any measurement of A, B or C; no edit after runs/t3b/measure_start.txt"
 }
