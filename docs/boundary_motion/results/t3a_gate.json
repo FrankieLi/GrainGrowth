@@ -1,0 +1,306 @@
+{
+ "tolerances": {
+  "angle_mean_deg": 1.0,
+  "angle_rms_deg": 3.0,
+  "herring_bin_deg": 2.0,
+  "class_slope": 0.1,
+  "volume_rel": 0.001,
+  "contact_mean_deg": 1.0,
+  "contact_median_abs_deg": 3.0,
+  "wall_hours": 3.0,
+  "peak_gb": 8.0,
+  "grains_min": 100
+ },
+ "t1": {
+  "grains": 2294,
+  "filled_fraction": 0.03580589127926457,
+  "A": {
+   "twin": {
+    "faces": 1599,
+    "face_fraction": 0.12302839116719243,
+    "area_fraction": 0.2191842884046274
+   },
+   "low_angle": {
+    "faces": 600,
+    "face_fraction": 0.04616449949988459,
+    "area_fraction": 0.058200699488835085
+   },
+   "general": {
+    "faces": 10798,
+    "face_fraction": 0.830807109332923,
+    "area_fraction": 0.7226150121065376
+   }
+  },
+  "B": {
+   "twin": {
+    "faces": 266,
+    "face_fraction": 0.020466261444948834,
+    "area_fraction": 0.020523002421307505
+   },
+   "low_angle": {
+    "faces": 387,
+    "face_fraction": 0.02977610217742556,
+    "area_fraction": 0.02688835082055421
+   },
+   "general": {
+    "faces": 12344,
+    "face_fraction": 0.9497576363776256,
+    "area_fraction": 0.9525886467581383
+   }
+  }
+ },
+ "runs": {
+  "equal_angle_mean_dev_deg": 0.025000000000005684,
+  "equal_angle_rms_deg": 2.78373,
+  "equal_pass": true,
+  "A": {
+   "volume_max_rel": 0.0,
+   "exterior_changed": 0,
+   "contact_mean_deg": [
+    1.64282,
+    0.879071,
+    0.560774,
+    0.601322,
+    0.493906,
+    0.481503
+   ],
+   "contact_median_abs_deg": [
+    3.23564,
+    1.87403,
+    1.59036,
+    1.52955,
+    1.43887,
+    1.33898
+   ],
+   "contact_rms_deg": [
+    5.93328,
+    3.69227,
+    3.17253,
+    3.05848,
+    3.04943,
+    2.81013
+   ],
+   "angle_mean_dev_deg": [
+    0.11899999999999977,
+    0.031999999999996476,
+    0.021000000000000796,
+    0.015000000000000568,
+    0.01300000000000523,
+    0.01300000000000523
+   ],
+   "triangle_violations": 0,
+   "grains": [
+    2001,
+    1128,
+    741,
+    554,
+    442,
+    360
+   ],
+   "grains_core": [
+    1410,
+    813,
+    535,
+    389,
+    313,
+    264
+   ],
+   "pass_volume": true,
+   "pass_wall": true,
+   "pass_contact": false,
+   "class_slope_over_assigned": {
+    "twin": 1.06674,
+    "low_angle": 1.11353,
+    "general": 1.04169
+   },
+   "class_slope_over_all_face": {
+    "twin": 1.0143199452304885,
+    "low_angle": 1.0588106648410163,
+    "general": 0.990500912825194
+   },
+   "pass_class_slopes": false,
+   "herring_worst_bin_deg": 2.18571,
+   "pass_herring": false,
+   "wall_h": 0.19084559698899586,
+   "wall_h_sim": 0.1755640392171012,
+   "peak_gb": 7.459815424,
+   "pass_cost": true,
+   "pass_grains": true
+  },
+  "B": {
+   "volume_max_rel": 0.0,
+   "exterior_changed": 0,
+   "contact_mean_deg": [
+    1.67129,
+    0.953087,
+    0.616425,
+    0.530953,
+    0.440106,
+    0.354809
+   ],
+   "contact_median_abs_deg": [
+    3.12545,
+    1.8932,
+    1.63037,
+    1.45286,
+    1.41255,
+    1.32979
+   ],
+   "contact_rms_deg": [
+    5.89941,
+    3.71753,
+    3.12831,
+    2.97326,
+    3.00151,
+    2.92925
+   ],
+   "angle_mean_dev_deg": [
+    0.09999999999999432,
+    0.030000000000001137,
+    0.019000000000005457,
+    0.016000000000005343,
+    0.012000000000000455,
+    0.009000000000000341
+   ],
+   "triangle_violations": 0,
+   "grains": [
+    1873,
+    1052,
+    716,
+    539,
+    418,
+    342
+   ],
+   "grains_core": [
+    1300,
+    739,
+    510,
+    382,
+    306,
+    251
+   ],
+   "pass_volume": true,
+   "pass_wall": true,
+   "pass_contact": false,
+   "class_slope_over_assigned": {
+    "twin": 1.08452,
+    "low_angle": 1.12956,
+    "general": 1.09748
+   },
+   "class_slope_over_all_face": {
+    "twin": 0.9873544487031253,
+    "low_angle": 1.0283591737147328,
+    "general": 0.9991533216194316
+   },
+   "pass_class_slopes": false,
+   "herring_worst_bin_deg": 2.57593,
+   "pass_herring": false,
+   "wall_h": 0.16005161497328016,
+   "wall_h_sim": 0.1455966458055708,
+   "peak_gb": 8.151236608,
+   "pass_cost": false,
+   "pass_grains": true
+  },
+  "C": {
+   "volume_max_rel": 0.0,
+   "exterior_changed": 0,
+   "contact_mean_deg": [
+    1.73671,
+    1.03823,
+    0.736987,
+    0.441458,
+    0.455923,
+    0.396982
+   ],
+   "contact_median_abs_deg": [
+    3.15019,
+    1.85425,
+    1.63193,
+    1.45409,
+    1.36251,
+    1.30454
+   ],
+   "contact_rms_deg": [
+    5.63354,
+    3.64475,
+    3.16026,
+    2.96323,
+    2.86988,
+    2.84181
+   ],
+   "angle_mean_dev_deg": [
+    0.09900000000000375,
+    0.027000000000001023,
+    0.016999999999995907,
+    0.01099999999999568,
+    0.010000000000005116,
+    0.007999999999995566
+   ],
+   "triangle_violations": 0,
+   "grains": [
+    1865,
+    1021,
+    693,
+    501,
+    399,
+    328
+   ],
+   "grains_core": [
+    1297,
+    719,
+    491,
+    356,
+    297,
+    254
+   ],
+   "pass_volume": true,
+   "pass_wall": true,
+   "pass_contact": false,
+   "wall_h": 0.15324343893263076,
+   "wall_h_sim": 0.13923908975389268,
+   "peak_gb": 8.560787456,
+   "pass_cost": false,
+   "pass_grains": true
+  }
+ },
+ "t3_refine": {
+  "t3a_refine_A": [
+   {
+    "state": 0,
+    "n": 2,
+    "dx_um": 2,
+    "faces_matched": 734,
+    "disp_rel_rms": NaN,
+    "disp_rms_um": NaN,
+    "velocity_rel_rms": 0.359796,
+    "velocity_faces": 712,
+    "curvature_rel_rms": 0.154944,
+    "area_rel_rms": 0.0299687
+   },
+   {
+    "state": 1,
+    "n": 2,
+    "dx_um": 2,
+    "faces_matched": 433,
+    "disp_rel_rms": 0.172341,
+    "disp_rms_um": 0.62762,
+    "velocity_rel_rms": 0.289132,
+    "velocity_faces": 419,
+    "curvature_rel_rms": 0.179966,
+    "area_rel_rms": 0.0293824
+   },
+   {
+    "state": 2,
+    "n": 2,
+    "dx_um": 2,
+    "faces_matched": 336,
+    "disp_rel_rms": 0.210158,
+    "disp_rms_um": 0.717093,
+    "velocity_rel_rms": 0.464931,
+    "velocity_faces": 332,
+    "curvature_rel_rms": 0.181563,
+    "area_rel_rms": 0.0356702
+   }
+  ]
+ }
+}

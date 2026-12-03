@@ -1,0 +1,267 @@
+{
+ "start": {
+  "shape": [
+   70,
+   307,
+   336
+  ],
+  "spacing_mm": [
+   0.004,
+   0.004,
+   0.004
+  ],
+  "labels_in_file": 2699,
+  "grains_in_file": 2430,
+  "unindexed_fraction_file": 0.5300224079859956,
+  "mask_voxels": 3497916,
+  "mask_fraction": 0.48443295885129295,
+  "cyl_radius_um": 502.56209368887215,
+  "cyl_rms_um": 15.575444537211169,
+  "cyl_axis": [
+   0.999371776913695,
+   0.030974755700240338,
+   -0.017222543879287927
+  ],
+  "cyl_point_mm": [
+   0.192,
+   0.11024813265132702,
+   0.1292797817020828
+  ],
+  "edge_radius_um_min": 458.3094623142089,
+  "edge_radius_um_max": 528.2506254618353,
+  "edge_radius_um_mean": 503.9168558319963,
+  "layer_edge_rms_um": [
+   5.51,
+   4.87,
+   5.35,
+   3.98,
+   4.03,
+   4.39,
+   4.66,
+   4.19,
+   4.75,
+   4.78,
+   3.66,
+   3.78,
+   3.69,
+   3.86,
+   4.58,
+   4.73,
+   4.78,
+   5.4,
+   4.78,
+   4.92,
+   4.82,
+   28.38,
+   21.91,
+   20.37,
+   43.05,
+   24.67,
+   24.78,
+   22.0,
+   32.14,
+   30.56,
+   27.48,
+   29.9,
+   29.35,
+   22.56,
+   32.52,
+   24.96,
+   25.17,
+   23.96,
+   22.86,
+   21.31,
+   23.37,
+   71.83,
+   16.61,
+   15.89,
+   69.18,
+   68.85,
+   68.16,
+   4.71,
+   4.36,
+   3.75,
+   4.03,
+   3.96,
+   4.01,
+   4.53,
+   3.8,
+   3.88,
+   3.7,
+   4.18,
+   4.04,
+   4.23,
+   4.01,
+   3.68,
+   4.23,
+   4.67,
+   6.94,
+   7.07,
+   6.02,
+   6.39,
+   5.15,
+   5.55
+  ],
+  "layers_excluded_1based": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "indexed_outside_mask_voxels": 20869,
+  "indexed_outside_mask_fraction_of_indexed": 0.006149627277010814,
+  "filled_voxels": 125246,
+  "filled_fraction_of_mask": 0.03580589127926457,
+  "filled_fraction_fit_layers": 0.0128582585087604,
+  "filled_fraction_excluded_layers": 0.07463544644966748,
+  "min_voxels": 8,
+  "grains_dropped_small": 127,
+  "voxels_dropped_small": 457,
+  "grains_lost_to_mask": 9,
+  "grains": 2294,
+  "grains_without_measured_quat": 0,
+  "orientation_spread_median_deg": 0.06765005895050749,
+  "orientation_spread_p90_deg": 0.12438235304145027,
+  "grains_spread_over_2deg": 42
+ },
+ "fine": {
+  "factor": 2,
+  "spacing_um": 2.0,
+  "shape": [
+   160,
+   528,
+   538
+  ],
+  "margin_vox": 10,
+  "mask_voxels": 27983944,
+  "sigma_vox": 1.0,
+  "fine_filled_voxels": 50543,
+  "changed_voxels": 411073,
+  "changed_fraction": 0.014689602008923403,
+  "boundary_area_vox": 2480356.6666666665,
+  "mean_gross_disp_um": 0.331462813815755,
+  "changed_dist_p50_vox": 0.0,
+  "changed_dist_p99_vox": 0.0,
+  "changed_dist_max_vox": 0.0,
+  "grains_lost": 0
+ },
+ "A": {
+  "measured_grid": {
+   "faces": 12997,
+   "classes": {
+    "twin": {
+     "faces": 1599,
+     "face_fraction": 0.12302839116719243,
+     "area_fraction": 0.2191842884046274
+    },
+    "low_angle": {
+     "faces": 600,
+     "face_fraction": 0.04616449949988459,
+     "area_fraction": 0.058200699488835085
+    },
+    "general": {
+     "faces": 10798,
+     "face_fraction": 0.830807109332923,
+     "area_fraction": 0.7226150121065376
+    }
+   }
+  },
+  "fine_grid": {
+   "faces": 13043,
+   "classes": {
+    "twin": {
+     "faces": 1599,
+     "face_fraction": 0.12259449513148815,
+     "area_fraction": 0.21665463470784674
+    },
+    "low_angle": {
+     "faces": 602,
+     "face_fraction": 0.04615502568427509,
+     "area_fraction": 0.05809081738661549
+    },
+    "general": {
+     "faces": 10842,
+     "face_fraction": 0.8312504791842368,
+     "area_fraction": 0.7252545479055378
+    }
+   }
+  },
+  "all_pairs_sampled": {
+   "twin": 0.020839481964293752,
+   "low_angle": 0.029588462750551502,
+   "general": 0.9495720552851548
+  }
+ },
+ "B": {
+  "measured_grid": {
+   "faces": 12997,
+   "classes": {
+    "twin": {
+     "faces": 266,
+     "face_fraction": 0.020466261444948834,
+     "area_fraction": 0.020523002421307505
+    },
+    "low_angle": {
+     "faces": 387,
+     "face_fraction": 0.02977610217742556,
+     "area_fraction": 0.02688835082055421
+    },
+    "general": {
+     "faces": 12344,
+     "face_fraction": 0.9497576363776256,
+     "area_fraction": 0.9525886467581383
+    }
+   }
+  },
+  "fine_grid": {
+   "faces": 13043,
+   "classes": {
+    "twin": {
+     "faces": 268,
+     "face_fraction": 0.02054742007206931,
+     "area_fraction": 0.020535230678615932
+    },
+    "low_angle": {
+     "faces": 390,
+     "face_fraction": 0.029901096373533696,
+     "area_fraction": 0.02695069085328069
+    },
+    "general": {
+     "faces": 12385,
+     "face_fraction": 0.949551483554397,
+     "area_fraction": 0.9525140784681034
+    }
+   }
+  },
+  "all_pairs_sampled": {
+   "twin": 0.02114462080246512,
+   "low_angle": 0.029938622073043236,
+   "general": 0.9489167571244916
+  }
+ },
+ "t2_reference": "T2 twin pairs 2.5% (seed 21), 1.3% (seed 41), over all pairs",
+ "wall_s": 345.5524878501892,
+ "peak_gb": 8.716926976
+}
