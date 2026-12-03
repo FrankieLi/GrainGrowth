@@ -1,0 +1,5 @@
+model,cls,rows,rows_injected,frac_injected,ratio_clean,ratio_injected,shift,shift_lo,shift_hi,pi_background,m_general_shift,boot_failed
+with background,twin,4096,205,0.0500488,0.376667,0.374139,-0.00671128,-0.017017,0.00323372,0.0634426,0.00274167,0
+with background,low_angle,4096,205,0.0500488,0.574517,0.571773,-0.00477652,-0.0149783,0.00370121,0.0634426,0.00274167,0
+without background,twin,4096,205,0.0500488,0.386456,0.376394,-0.0260367,-0.123897,0.102618,0,-0.0501578,0
+without background,low_angle,4096,205,0.0500488,0.581764,0.583184,0.002442,-0.0693016,0.083115,0,-0.0501578,0

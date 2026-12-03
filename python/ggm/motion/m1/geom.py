@@ -164,7 +164,7 @@ def _pieces(T: np.ndarray) -> np.ndarray:
 
 def _hits(points, verts, tris, k: int = 12):
     """`recon_r1.signed_normal_distance` that also returns the hit triangle (index into
-    tris)."""
+    tris) and the distance to the closest point."""
     tv = verts[tris]
     n = _unit(np.cross(tv[:, 1] - tv[:, 0], tv[:, 2] - tv[:, 0]))
     k = min(k, len(tris))
@@ -181,19 +181,49 @@ def _hits(points, verts, tris, k: int = 12):
         best[better] = dd[better]
         sd[better] = ((points - q) * n[t]).sum(1)[better]
         hit[better] = t[better]
-    return sd, n[hit], hit
+    return sd, n[hit], hit, best
 
 
-def piece_ray(A: R.SurfMesh, B: R.SurfMesh, cap: float | None = None):
-    """Mesh ray displacement (`recon_r2.displacement`, arm `ray`) where a ray is rejected only
-    when it reaches a different piece of the same grain pair: each face is split into pieces
-    (connected triangle sets) in both meshes, every source piece is matched to the
-    destination piece that receives the largest area share of its rays, provided that it is
-    also that destination's largest contributor (mutual match; a piece that crossed a
-    periodic wall or vanished has no counterpart and all its rays are left out); rays
-    landing on any other piece are left out (forward and backward). With `cap` (mm) a ray-length cap is
-    applied on top (M1 behaviour when no piece rule is wanted, use `cap` alone via
-    m1.measure.capped_ray). Returns (pairs, d, rejected fraction, n pieces A, n pieces B)."""
+FAR_H = 8.0      # far-landing guard (M1c): ray length and piece-centroid distance, units of h
+
+
+def _piece_centroids(cen, area, pid, n):
+    w = np.bincount(pid, area, n)
+    c = np.stack([np.bincount(pid, area * cen[:, k], n) for k in range(3)], 1)
+    return c / np.maximum(w, 1e-300)[:, None], w
+
+
+def piece_match(psrc, hp, w, n_s: int, n_d: int, ok=None) -> np.ndarray:
+    """Mutual area-share match of source pieces to destination pieces. psrc (n,) source piece
+    of each ray, hp (n,) destination piece it lands on, w (n,) source area, ok (n,) rays that
+    may vote. Returns the destination of each source piece, -1 where unmatched."""
+    ok = np.ones(len(psrc), bool) if ok is None else ok
+    share = np.zeros((n_s, n_d))
+    np.add.at(share, (psrc[ok], hp[ok]), w[ok])
+    match = share.argmax(1)
+    owner = share.argmax(0)              # mutual match: one source per destination
+    mutual = (owner[match] == np.arange(n_s)) & (share.max(1) > 0)
+    return np.where(mutual, match, -1)
+
+
+def piece_ray(A: R.SurfMesh, B: R.SurfMesh, cap: float | None = None,
+              far_h: float | None = FAR_H, h: float | None = None):
+    """Mesh ray displacement (`recon_r2.displacement`, arm `ray`) where a ray is rejected when
+    it reaches a different piece of the same grain pair, or lands far away. Each face is split
+    into pieces (connected triangle sets) in both meshes. Whenever either side has more than
+    one piece (M1c: 2 to 1 and 1 to 2 included; M1b applied the rule only when the destination
+    had more than one piece), every source piece is matched to the destination piece that
+    receives the largest area share of its rays, provided that it is also that destination's
+    largest contributor (mutual match; a piece that crossed a periodic wall or vanished has no
+    counterpart and all its rays are left out); rays landing on any other piece are left out
+    (forward and backward).
+    Far-landing guard (`far_h`, units of h; None switches it off): rays longer than far_h h,
+    or whose closest point on the destination is farther than that, neither vote nor count, and a matched pair of pieces whose area centroids are farther apart
+    than max(far_h h, 2 sqrt(source piece area)) is unmatched (for example a face that jumped
+    across a periodic wall as a single piece). With `cap` (mm) a ray-length cap is applied on
+    top. Returns (pairs, d, rejected fraction, n pieces A, n pieces B)."""
+    h = float(A.h if h is None else h)
+    far = None if far_h is None else far_h * h
     pa = {tuple(p) for p in A.face_pairs().tolist()}
     pb = {tuple(p) for p in B.face_pairs().tolist()}
     pairs = sorted(pa & pb)
@@ -207,24 +237,32 @@ def piece_ray(A: R.SurfMesh, B: R.SurfMesh, cap: float | None = None):
         ma, mb = np.flatnonzero(A.face_mask(i, j)), np.flatnonzero(B.face_mask(i, j))
         pca, pcb = _pieces(A.triangles[ma]), _pieces(B.triangles[mb])
         npa[f], npb[f] = pca.max() + 1, pcb.max() + 1
+        multi = npa[f] > 1 or npb[f] > 1
         vals = []
         nrej = tot = 0
-        for (src, msrc, nsrc, asrc, psrc, dst, mdst, pdst, sgn) in (
-                (ca, ma, na, aa, pca, B, mb, pcb, -1.0), (cb, mb, nb, ab_, pcb, A, ma, pca, 1.0)):
-            sd, nf, hit = _hits(src[msrc], dst.vertices, dst.triangles[mdst])
+        for (src, msrc, nsrc, asrc, psrc, dcen, mdst, adst, pdst, dst, sgn) in (
+                (ca, ma, na, aa, pca, cb, mb, ab_, pcb, B, -1.0),
+                (cb, mb, nb, ab_, pcb, ca, ma, aa, pca, A, 1.0)):
+            sd, nf, hit, dist_hit = _hits(src[msrc], dst.vertices, dst.triangles[mdst])
             cosv = np.clip((nsrc[msrc] * nf).sum(1), 0.3, 1.0)
             r = sd / cosv
             hp = pdst[hit]
             w = asrc[msrc]
-            keep = np.ones(len(r), bool)
-            if pdst.max() > 0:
-                n_s, n_d = psrc.max() + 1, pdst.max() + 1
-                share = np.zeros((n_s, n_d))
-                np.add.at(share, (psrc, hp), w)
-                match = share.argmax(1)
-                owner = share.argmax(0)          # mutual match: one source per destination
-                mutual = owner[match] == np.arange(n_s)
-                keep = (hp == match[psrc]) & mutual[psrc]
+            near = np.ones(len(r), bool) if far is None else \
+                (np.abs(r) <= far) & (dist_hit <= far)
+            keep = near.copy()
+            n_s, n_d = psrc.max() + 1, pdst.max() + 1
+            if multi or far is not None:
+                match = piece_match(psrc, hp, w, n_s, n_d, near) if multi \
+                    else np.zeros(1, int)
+                if far is not None:
+                    cs, ws = _piece_centroids(src[msrc], w, psrc, n_s)
+                    cd, _ = _piece_centroids(dcen[mdst], adst[mdst], pdst, n_d)
+                    okm = match >= 0
+                    dist = np.full(n_s, np.inf)
+                    dist[okm] = np.linalg.norm(cs[okm] - cd[match[okm]], axis=1)
+                    match = np.where(dist <= np.maximum(far, 2 * np.sqrt(ws)), match, -1)
+                keep &= (match[psrc] >= 0) & (hp == match[psrc])
             if cap is not None:
                 keep &= np.abs(r) <= cap
             nrej += int((~keep).sum())

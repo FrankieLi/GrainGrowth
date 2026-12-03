@@ -1,0 +1,37 @@
+bed,subset,arm,rows,rows_subset,slope,rms_um,max_abs_um,rejected_mean
+t1v,all,d1,375,375,1.0012,0.08787,0.556301,nan
+t1v,all,piece,375,375,0.988759,0.0960536,0.468353,0
+t1v,all,cap3h,375,375,0.988257,0.0963367,0.468353,nan
+t1v,all,none,375,375,0.988759,0.0960536,0.468353,nan
+t1v,fast (|d| >= 3 um),d1,102,102,1.00739,0.119958,0.556301,nan
+t1v,fast (|d| >= 3 um),piece,102,102,0.992501,0.112977,0.468353,0
+t1v,fast (|d| >= 3 um),cap3h,102,102,0.991694,0.113413,0.468353,nan
+t1v,fast (|d| >= 3 um),none,102,102,0.992501,0.112977,0.468353,nan
+t1v,single piece both sides,d1,375,375,1.0012,0.08787,0.556301,nan
+t1v,single piece both sides,piece,375,375,0.988759,0.0960536,0.468353,0
+t1v,single piece both sides,cap3h,375,375,0.988257,0.0963367,0.468353,nan
+t1v,single piece both sides,none,375,375,0.988759,0.0960536,0.468353,nan
+t1g,all,d1,1440,1440,1.0231,0.226307,1.99046,nan
+t1g,all,piece,1440,1440,1.01444,0.231785,2.52055,0.0041442
+t1g,all,cap3h,1440,1440,1.01374,0.228964,2.52055,nan
+t1g,all,none,1440,1440,1.08064,3.85871,140.497,nan
+t1g,fast (|d| >= 3 um),d1,178,178,1.03229,0.294686,1.60072,nan
+t1g,fast (|d| >= 3 um),piece,178,178,1.00452,0.215346,1.27168,0.00432719
+t1g,fast (|d| >= 3 um),cap3h,178,178,1.00445,0.215553,1.27168,nan
+t1g,fast (|d| >= 3 um),none,178,178,1.02505,1.56374,17.7298,nan
+t1g,wrap-around (pieces > 1),d1,851,851,1.02659,0.209894,1.57605,nan
+t1g,wrap-around (pieces > 1),piece,851,851,1.02053,0.231464,2.52055,0.00701252
+t1g,wrap-around (pieces > 1),cap3h,851,851,1.01932,0.226701,2.52055,nan
+t1g,wrap-around (pieces > 1),none,851,851,1.13517,4.99921,140.497,nan
+t1g,single piece both sides,d1,589,589,1.01832,0.248451,1.99046,nan
+t1g,single piece both sides,piece,589,589,1.00611,0.232255,2.51977,0
+t1g,single piece both sides,cap3h,589,589,1.0061,0.232248,2.51977,nan
+t1g,single piece both sides,none,589,589,1.00611,0.232255,2.51977,nan
+t1g,"one side single, other several",d1,39,39,1.02122,0.234806,1.18355,nan
+t1g,"one side single, other several",piece,39,39,1.02301,0.25425,1.40823,0.0372625
+t1g,"one side single, other several",cap3h,39,39,1.02274,0.254626,1.40702,nan
+t1g,"one side single, other several",none,39,39,0.94759,0.42678,1.40702,nan
+t1g,wrap-around and fast,d1,88,88,1.04054,0.263367,0.814393,nan
+t1g,wrap-around and fast,piece,88,88,1.00899,0.178613,0.883358,0.00875272
+t1g,wrap-around and fast,cap3h,88,88,1.00888,0.179107,0.901452,nan
+t1g,wrap-around and fast,none,88,88,1.04657,2.08481,17.7298,nan

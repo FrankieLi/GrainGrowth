@@ -1,0 +1,60 @@
+candidate,role,bed,cls,m,matched_truth,err,ok,rows,pi,draws,tau
+rc_het,candidate,t1v truth displacement,all (one class),-42.9705,-29.8581,0.439159,True,375,0.00316954,,
+rc_het,candidate,t1v law surrogate,all (one class),0.978757,1.00155,-0.022758,True,375,,20,
+rc_het,candidate,t1g truth displacement,all (one class),10.6798,-20.0953,-1.53146,True,1376,0.0677312,,
+rc_het,candidate,t1g law surrogate,all (one class),0.997332,0.999525,-0.00219431,True,1376,,20,
+rc_het,candidate,t2 M1b rows,twin,0.404661,0.401445,0.00801088,True,1066,0.0488979,,
+rc_het,candidate,t2 M1b rows,low_angle,0.605187,0.564227,0.072594,True,3642,0.0488979,,
+rc_het,candidate,t2 M1b rows,general,1.05254,0.923502,0.139722,True,7611,0.0488979,,
+rc_hom,candidate,t1v truth displacement,all (one class),-42.962,-29.8581,0.438876,True,375,0.00332867,,
+rc_hom,candidate,t1v law surrogate,all (one class),0.97589,1.00155,-0.0256209,True,375,,20,
+rc_hom,candidate,t1g truth displacement,all (one class),10.6769,-20.0953,-1.53131,True,1376,0.0677355,,
+rc_hom,candidate,t1g law surrogate,all (one class),0.873431,0.999525,-0.126154,True,1376,,20,
+rc_hom,candidate,t2 M1b rows,twin,0.383458,0.401445,-0.044807,True,1066,0.080432,,
+rc_hom,candidate,t2 M1b rows,low_angle,0.582263,0.564227,0.0319652,True,3642,0.080432,,
+rc_hom,candidate,t2 M1b rows,general,1.00764,0.923502,0.0911096,True,7611,0.080432,,
+rc_het_broad,candidate,t1v truth displacement,all (one class),-43.0604,-29.8581,0.442169,True,375,0.0001,,
+rc_het_broad,candidate,t1v law surrogate,all (one class),0.967321,1.00155,-0.0341767,True,375,,20,
+rc_het_broad,candidate,t1g truth displacement,all (one class),10.7424,-20.0953,-1.53457,True,1376,0.0001,,
+rc_het_broad,candidate,t1g law surrogate,all (one class),0.24906,0.999525,-0.750822,True,1376,,20,
+rc_het_broad,candidate,t2 M1b rows,twin,0.393951,0.401445,-0.018667,True,1066,0.00344144,,
+rc_het_broad,candidate,t2 M1b rows,low_angle,0.600232,0.564227,0.0638115,True,3642,0.00344144,,
+rc_het_broad,candidate,t2 M1b rows,general,1.01042,0.923502,0.0941204,True,7611,0.00344144,,
+rc_hom_broad,candidate,t1v truth displacement,all (one class),-43.0259,-29.8581,0.441013,True,375,0.0001,,
+rc_hom_broad,candidate,t1v law surrogate,all (one class),0.953052,1.00155,-0.0484228,True,375,,20,
+rc_hom_broad,candidate,t1g truth displacement,all (one class),10.6995,-20.0953,-1.53244,True,1376,0.0001,,
+rc_hom_broad,candidate,t1g law surrogate,all (one class),0.233914,0.999525,-0.765975,True,1376,,20,
+rc_hom_broad,candidate,t2 M1b rows,twin,0.375477,0.401445,-0.0646877,True,1066,0.0141312,,
+rc_hom_broad,candidate,t2 M1b rows,low_angle,0.572836,0.564227,0.0152573,True,3642,0.0141312,,
+rc_hom_broad,candidate,t2 M1b rows,general,0.893875,0.923502,-0.0320813,True,7611,0.0141312,,
+eiv_size,candidate,t1v truth displacement,all (one class),-45.3851,-29.8581,0.520027,True,375,0.0001,,0.000519089
+eiv_size,candidate,t1v law surrogate,all (one class),0.966397,1.00155,-0.0350988,True,375,,20,
+eiv_size,candidate,t1g truth displacement,all (one class),9.66881,-20.0953,-1.48115,True,1376,0.00230225,,0.0105034
+eiv_size,candidate,t1g law surrogate,all (one class),0.613076,0.999525,-0.386632,True,1376,,20,
+eiv_size,candidate,t2 M1b rows,twin,0.418827,0.401445,0.043298,True,1066,0.0238247,,0.00920777
+eiv_size,candidate,t2 M1b rows,low_angle,0.635544,0.564227,0.126396,True,3642,0.0238247,,0.00920777
+eiv_size,candidate,t2 M1b rows,general,1.15691,0.923502,0.252741,True,7611,0.0238247,,0.00920777
+eiv_size_fixtau,candidate,t1v truth displacement,all (one class),-46.1199,-29.8581,0.544637,True,375,0.0001,,0.00868828
+eiv_size_fixtau,candidate,t1v law surrogate,all (one class),0.981781,1.00155,-0.019739,True,375,,20,
+eiv_size_fixtau,candidate,t1g truth displacement,all (one class),9.66198,-20.0953,-1.48081,True,1376,0.000270373,,0.00868828
+eiv_size_fixtau,candidate,t1g law surrogate,all (one class),1.07925e+08,0.999525,1.07976e+08,False,1376,,20,
+eiv_size_fixtau,candidate,t2 M1b rows,twin,0.414127,0.401445,0.0315913,True,1066,0.0368988,,0.00868828
+eiv_size_fixtau,candidate,t2 M1b rows,low_angle,0.633211,0.564227,0.122261,True,3642,0.0368988,,0.00868828
+eiv_size_fixtau,candidate,t2 M1b rows,general,1.14786,0.923502,0.242947,True,7611,0.0368988,,0.00868828
+rc_ols,reported beside,t1v truth displacement,all (one class),-42.9104,-29.8581,0.437148,True,375,,,
+rc_ols,reported beside,t1v law surrogate,all (one class),0.95282,1.00155,-0.0486545,True,375,,20,
+rc_ols,reported beside,t1g truth displacement,all (one class),10.6724,-20.0953,-1.53109,True,1376,,,
+rc_ols,reported beside,t1g law surrogate,all (one class),0.23374,0.999525,-0.766149,True,1376,,20,
+rc_ols,reported beside,t2 M1b rows,twin,0.37264,0.401445,-0.0717533,True,1066,,,
+rc_ols,reported beside,t2 M1b rows,low_angle,0.563967,0.564227,-0.000462015,True,3642,,,
+rc_ols,reported beside,t2 M1b rows,general,0.827441,0.923502,-0.104018,True,7611,,,
+eiv_m1b_4ind,reported beside,t2 M1b rows,twin,0.45352,0.401445,0.129719,True,1066,0.0215636,,
+eiv_m1b_4ind,reported beside,t2 M1b rows,low_angle,0.641749,0.564227,0.137394,True,3642,0.0215636,,
+eiv_m1b_4ind,reported beside,t2 M1b rows,general,1.16236,0.923502,0.258649,True,7611,0.0215636,,
+ols_rim,reported beside,t1v truth displacement,all (one class),-35.4972,-29.8581,0.188866,True,375,,,
+ols_rim,reported beside,t1v law surrogate,all (one class),0.869811,1.00155,-0.131535,True,375,,20,
+ols_rim,reported beside,t1g truth displacement,all (one class),7.41683,-20.0953,-1.36908,True,1376,,,
+ols_rim,reported beside,t1g law surrogate,all (one class),0.19695,0.999525,-0.802956,True,1376,,20,
+ols_rim,reported beside,t2 M1b rows,twin,0.317674,0.401445,-0.208674,True,1066,,,
+ols_rim,reported beside,t2 M1b rows,low_angle,0.388374,0.564227,-0.311672,True,3642,,,
+ols_rim,reported beside,t2 M1b rows,general,0.395384,0.923502,-0.571864,True,7611,,,

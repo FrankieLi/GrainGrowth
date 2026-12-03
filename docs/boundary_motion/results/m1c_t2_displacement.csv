@@ -1,0 +1,25 @@
+subset,arm,rows,slope,slope_lo,slope_hi,rms_um,far_3h_rows
+all,mesh_piece,4096,1.00321,1.00061,1.00579,0.458684,0
+all,mesh_cap3h,4034,0.930471,0.925046,0.936158,0.609294,0
+all,mesh_none,4096,0.895305,0.864589,0.933262,5.17778,261
+all,d1,4096,1.06927,1.05963,1.0791,1.08356,46
+fast |d| >= 3 um,mesh_piece,2138,1.00327,1.00063,1.0058,0.567759,0
+fast |d| >= 3 um,mesh_cap3h,2076,0.925446,0.919774,0.931586,0.834268,0
+fast |d| >= 3 um,mesh_none,2138,0.891426,0.858769,0.93162,7.31173,190
+fast |d| >= 3 um,d1,2138,1.08358,1.07308,1.09418,1.5478,46
+fast |d| >= 3 h,mesh_piece,136,1.00425,0.997716,1.01114,1.06135,0
+fast |d| >= 3 h,mesh_cap3h,78,0.781279,0.765143,0.798815,3.16859,0
+fast |d| >= 3 h,mesh_none,136,0.885383,0.805385,0.970019,12.3671,29
+fast |d| >= 3 h,d1,136,1.27004,1.24107,1.29286,5.26386,36
+wrap-around (pieces > 1),mesh_piece,1053,1.01451,1.00796,1.01979,0.547626,0
+wrap-around (pieces > 1),mesh_cap3h,1039,0.934315,0.921597,0.943392,0.609882,0
+wrap-around (pieces > 1),mesh_none,1053,0.592127,0.480627,0.741515,8.99831,261
+wrap-around (pieces > 1),d1,1053,1.05743,1.04589,1.07352,0.876346,3
+"one side single, other several",mesh_piece,372,1.00117,0.990465,1.0126,0.744437,0
+"one side single, other several",mesh_cap3h,358,0.893336,0.872797,0.915268,0.899141,0
+"one side single, other several",mesh_none,372,0.0129671,-0.307748,0.335791,17.5034,242
+"one side single, other several",d1,372,1.08704,1.06736,1.11703,1.39144,3
+single piece both sides,mesh_piece,3043,0.999157,0.996623,1.00146,0.407996,0
+single piece both sides,mesh_cap3h,2995,0.92905,0.922742,0.935679,0.609004,0
+single piece both sides,mesh_none,3043,1.00397,0.99999,1.00738,0.475355,0
+single piece both sides,d1,3043,1.07351,1.0609,1.08584,1.17194,43
