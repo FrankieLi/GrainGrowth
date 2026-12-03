@@ -1,0 +1,71 @@
+{
+ "old_commit": "e2a86c9",
+ "cases": [
+  {
+   "case": "T2 aniso (seed 21), M1c placement 11",
+   "shape": [
+    64,
+    64,
+    64
+   ],
+   "grains": [
+    495,
+    302
+   ],
+   "checks": {
+    "areas_s0_l1local": true,
+    "areas_s0_smooth": true,
+    "voxel_faces_s0": true,
+    "areas_s1_l1local": true,
+    "areas_s1_smooth": true,
+    "voxel_faces_s1": true,
+    "d1_pair": true,
+    "d1_disp": true,
+    "d1_area": true
+   },
+   "identical": true,
+   "faces": [
+    3399,
+    2081
+   ],
+   "wall_s": {
+    "new": 2.4668498749961145,
+    "old": 10.219422457972541
+   }
+  },
+  {
+   "case": "H1 T2 aniso (seed 41), M1c placement 12",
+   "shape": [
+    64,
+    64,
+    64
+   ],
+   "grains": [
+    498,
+    316
+   ],
+   "checks": {
+    "areas_s0_l1local": true,
+    "areas_s0_smooth": true,
+    "voxel_faces_s0": true,
+    "areas_s1_l1local": true,
+    "areas_s1_smooth": true,
+    "voxel_faces_s1": true,
+    "d1_pair": true,
+    "d1_disp": true,
+    "d1_area": true
+   },
+   "identical": true,
+   "faces": [
+    3440,
+    2172
+   ],
+   "wall_s": {
+    "new": 2.562281166028697,
+    "old": 10.554038459027652
+   }
+  }
+ ],
+ "all_identical": true,
+ "peak_rss_gb": 3.593142272
+}
