@@ -77,7 +77,7 @@ def run_fit(spec, D, w, default_start=False):
     if k == "ols":
         return ols_origin(D[spec["x"]], D[spec["y"]], D["cls"], w), dict(ok=True)
     if k == "rc":
-        f = CFG["fit"]
+        f = spec["fitcfg"]
         init = None if default_start else spec.get("init")
         r = rcal.fit_rc(D["x_rim_raw"], D["nvar"], D[spec["y"]], D["cls"], D["size"], w=w,
                         bins=f["size_bins_h2"], min_rows=f["min_rows"],
@@ -94,7 +94,7 @@ def run_fit(spec, D, w, default_start=False):
     X = np.stack([D[f"x_{q}"] for q in spec["inds"]], 1)
     G = np.stack([D[f"g_{q}"] for q in spec["inds"]], 1)
     fixed = np.array([q == "rim_raw" for q in spec["inds"]])
-    z = np.log(D["size"] / CFG["fit"]["A0_h2"]) if spec.get("size_prior") else None
+    z = np.log(D["size"] / spec["fitcfg"]["A0_h2"]) if spec.get("size_prior") else None
     init = None if default_start else spec.get("init")
     r = fit_eiv(X, D[spec["y"]], D["cls"], w=w, g=G, fixed=fixed, outlier=True, init=init,
                 z=z)
@@ -127,6 +127,8 @@ def boot(pool, spec, D, n, wkey="w0", default_start=False):
 
 def prepared(spec, D, wkey="w0"):
     sp = dict(spec)
+    sp["fitcfg"] = {k: CFG["fit"][k] for k in ("size_bins_h2", "min_rows", "s2_floor",
+                                               "A0_h2")}
     if sp["kind"] == "rc" and sp.get("broad"):
         sp["vb_min"] = rcal.broad_vb(D[sp["y"]])
     m, ex = run_fit(sp, D, D[wkey])
