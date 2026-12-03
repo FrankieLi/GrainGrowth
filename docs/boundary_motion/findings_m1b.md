@@ -4,13 +4,49 @@ Branch `feature/boundary-motion-m1b`. **Status: not passed as pre-registered.**
 - Pass: (c) coverage (99.96% of face intervals carry a usable curvature, general 99.999% by
   area) and (d) injected outliers (5.0% of rows per placement move the ratios by +0.14% and
   -0.02%).
-- Mixed: (a) the low-angle ratio passes (-7.0% [-9.8, -4.1]); twin fails on the point estimate
-  (-11.3% [-14.8, -7.2]), its interval inside 15%. (e) the grain survival term reads +6.6%
-  (general) and +8.8% (low angle) against the truth on the same faces; twin +22.8% fails.
+- Fail: (a) the low-angle ratio passes (-7.0% [-9.8, -4.1]); twin fails on the point estimate
+  (-11.3% [-14.8, -7.2]), its interval inside 15%. (e) fails: on strictly paired rows the grain
+  survival term reads +25.5 / +11.6 / +13.7% (twin / low angle / general), and faces that vanish
+  while both grains survive have no working term.
 - Fail: (b) +16 / +16 / +26% against the matched-row truth fit (-4 / 0 / +6% against T2's
   read-back fit). The piece-rule mesh displacement reads 0.83 of truth on T2 (0.50 on
   wrap-around faces) although it passed on T1v and T1g (f).
 Decisions D-20261130-N117 to N121. Run: about 45 minutes on 3 cores.
+
+## Corrections from the independent review
+
+The review confirmed the blind order (frozen config ab4c0d7 at 09:48:23, T2 measurement from
+09:48:28, one scored analysis at 10:29; run_config differs only by the placement swap) and the
+pre-registered grading, and corrected these readings (scratch scripts a2-a10.py, not committed):
+- **The excess is in the mixture-EIV model, not the reference.** The estimator rows use the same
+  end-state pairing as the matched-row truth, so the pairing cannot explain a gap between them.
+  With truth displacement: OLS 0.401 / 0.564 / 0.924; mixture + background on noise-free truth
+  curvature 0.422 / 0.592 / 0.970; rim-only EIV 0.428 / 0.635 / 1.157; four-indicator EIV
+  0.454 / 0.642 / 1.162; rim de-attenuation with the frozen noise model 0.393 / 0.574 / 0.964.
+  About +5% of the general excess comes from the background term and about +20% from the EIV
+  likelihood (likely a size-independent latent prior while the latent spread falls with face
+  size; not verified). The ratio errors have the same source (truth-displacement EIV ratios
+  0.390 / 0.552). The matched-row truth stays the (b) reference, as pre-registered.
+- **The latent curvature is not consistent.** On T2 rows the calibrated D3 1.5 h, D3 2 h and
+  taubin read 0.80 / 0.88 / 0.74 of truth while the rim reads 0.98 to 1.02; D3 and taubin errors
+  correlate at 0.39. Free loadings near 1 signal a misfitting factor model.
+- **Rim scale on T2.** Calibrated rim against truth is 1.006 / 1.004 / 0.937 by class, 0.97 to
+  1.03 for faces of 8 to 256 h^2 and 0.67 to 0.71 below 8 h^2 (5% of rows, 0.5% of area weight).
+  T2 runs on a single q bin (12,178 of 12,184 rows have q >= 0.8). T2's energies (1 : 0.7 : 0.6)
+  give Young angles of about 107 to 145 degrees, not 120; the 120-degree beds were the closer
+  choice, and T2 itself confirms the scale.
+- **Survival.** Truth is finite on 4,234 of 5,427 grain-term rows; on strictly paired rows the
+  errors are +25.5 / +11.6 / +13.7%. The vanishing time is T2's truth (oracle timing; real data
+  only bound it within the interval). 660 of 1,167 grains are usable (403 touch the wall, 171
+  have open edges). The twin failure is structural: one grain rate is shared by all of a grain's
+  faces, so twin faces inherit a mostly general mix. (e) fails.
+- **Displacement.** The piece rule almost never acts on T2 (0.24% of rays rejected; piece arm
+  0.828 against 0.825 with no rule). The error is 290 rows (2.4%) off by more than 3 h: 242 have
+  one side with a single piece, where `geom.piece_ray` skips the rule (it applies only when the
+  destination has more than one piece, against its docstring), and 33 are single-piece faces
+  with far landings. Dropping those rows gives slope 1.001. The tests cover only 2 to 2 pieces.
+- **Run notes.** Four orphaned multiprocessing workers (PPID 1, idle, cwd gg-bm-t1v) predate
+  M1b; left for the owner.
 
 ![M1b](results/m1b_t2.png)
 
@@ -66,9 +102,9 @@ Panels, left to right:
 | EIV without background | 0.692 | 1.298 | 2.504 | |
 | M1 design on its own rows (D3 2 h reference) | 0.465 | 0.635 | 1.111 | 0.419, 0.572 |
 
-- **The latent curvature is consistent.** Free loadings of D3 1.5 h, D3 2 h and taubin
-  against the calibrated rim are 0.997, 0.995 and 0.973.
-- **The excess over the matched truth is in the reference, not the estimators.** Truth
+- **Free loadings** of D3 1.5 h, D3 2 h and taubin against the calibrated rim are 0.997, 0.995
+  and 0.973, but on T2 those indicators read 0.74 to 0.88 of truth (corrections above).
+- **Superseded (review):** the excess is in the mixture-EIV model, not the reference. Truth
   displacement through the same model reproduces the headline. The matched-row truth regresses
   interval displacement on the mean of the end-state curvatures, and it reads 16% below
   T2's own read-back fit on the general class. On T1v that pairing was already a poor stand-in
@@ -82,8 +118,9 @@ Panels, left to right:
 
 - Piece rule 0.83 [0.77, 0.88] (RMS 9.7 um), 0.50 on wrap-around faces.
 - 3 h cap 0.93; D1 1.07, and 1.26 on faces moving 3 h or more. No arm sits in 0.98-1.02.
-- **The exact-bed pass did not transfer.** Mutual piece matching mispairs pieces on T2's
-  many small wrap-around faces. The mixture's background absorbs most of these rows, so the
+- **The exact-bed pass did not transfer** because of a code gap: the rule is skipped when one
+  side has a single piece (corrections above). The mixture's background absorbs most of these rows,
+  so the
   class values hardly move. They must not be used to rank the arms.
 
 ## Survival (`m1b_t2_survival.csv`)
