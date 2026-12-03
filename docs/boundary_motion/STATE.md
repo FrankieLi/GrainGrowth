@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N116) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N122, N117-N121 reserved for M1b) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -79,3 +79,4 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
   fails (N102); along-face freedom is real. Frankie to say if more is wanted.
 - Q0, Q1, Q4, Q5 from the v1 plan (N54); none needed before P0.
 - Overrule or keep any loop decision N21-N37.
+- Frankie (2026-12-03): the loop makes the decisions for this thread and logs each one.
