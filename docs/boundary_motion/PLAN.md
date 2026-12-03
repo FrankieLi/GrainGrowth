@@ -417,3 +417,40 @@ placements and seeds across arms; a difference under 3% is a tie. **Budget** 2 h
 Opus implementer. **Stop rule.** If (a) fails because the estimators cannot resolve curvature on
 T2 faces (D3 needs 2 r <= R), report which faces are in regime and fit only those, stating the
 coverage.
+
+## M1b: curvature scale, coverage and survival for mobility recovery
+
+Chosen by the loop after Frankie told it on 2026-12-03 to make these decisions for this thread
+(D-20261130-N116). M1 recovered class ratios but absolute values inherited D3's low scale
+(0.77-0.86), only 12% of face intervals had a curvature, the 3 h ray cap truncated fast faces,
+and the survival term overshot (N111-N115).
+**Blind design.** Every calibration and design choice below is fixed on exact beds only (T0
+analytic shapes, T1v driven cluster, T1g); T2 is run once with the frozen design, after the code
+and the frozen configuration are committed (the commit order is the evidence).
+**Deliverables** (extend `python/ggm/motion/m1/`, scripts `scripts/boundary_motion/m1b/`):
+1. Curvature indicators: (i) D3 off r 2 h; (ii) D3 off r 1.5 h; (iii) a face-mean curvature
+   from the face mesh by the rim identity (the integral of kappa n over a face equals a boundary
+   integral of the conormal, N23 signs), which needs no ball free of a third grain; (iv) the
+   mesh taubin interior mean. Calibrate each indicator's scale against truth as a function of
+   R/h and face size on T0 and T1v only; report the calibrated scales.
+2. Mixture + errors-in-variables with three or more indicators, the reference loading set by
+   the exact-bed calibration (not by assuming one indicator is unbiased); area weights in the
+   fit; bootstrap fit flags checked.
+3. Mesh ray arm: replace the fixed 3 h cap by rejecting only rays that reach a different piece
+   of the same grain pair (wrap-around or split faces); verify on T1g wrap-around faces and on
+   fast T1v faces that displacement slopes against truth stay within 0.98-1.02.
+4. Survival: a grain-level term (MacPherson-Srolovitz rate from the grain volume at k-1 and its
+   vanishing time, with mean width and triple-line length from the mesh), checked on T2 truth
+   events only after the design is frozen; the M1 constant-rate face term reported beside.
+5. Same reporting as M1: per class, per interval and pooled, matched-row truth, coverage.
+**Judging rule.** On T2 aniso, with the frozen design: (a) class ratios within 10% of assigned,
+with the 95% interval inside 15%; (b) absolute M gamma per class within 15% of T2's truth fit on
+matched rows, simulator bias reported apart; (c) at least 40% of face intervals (and 60% of the
+general class by area) carry a usable curvature; (d) 5% of rows per placement injected as
+outliers move the ratios by at most 3%; (e) the survival term brings short-lived faces within
+15% of the truth on those faces; (f) displacement arms judged on displacement against truth
+only (standing rule), never on class ratios. Held-out law checks are reported, not gated (T1g's
+own floor exceeds the M1 margin, N115). Bootstrap over grains; ties under 3%. **Budget** 2.5
+hours of runs; Opus implementer. **Stop rule.** If the rim-identity curvature cannot reach
+calibrated scale within 10% on T0/T1v small faces, report it and run with D3 r 1.5 h as the
+coverage arm, stating the coverage reached.
