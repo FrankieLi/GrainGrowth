@@ -1,13 +1,49 @@
 # D6 findings: grain-level MacPherson-Srolovitz mobility
 
 Branch `feature/boundary-motion-d6`. **Status: not passed as pre-registered.**
-- Pass: (a) L and E within 3% on exact shapes (worst cell 1.3% and 2.5%); (b) per-grain
+- Pass after a validation-informed rule change: (a) L and E within 3% on exact shapes (worst
+  cell 1.3% and 2.5%; under the first, median scale no E candidate passed). Not established:
+  (b) per-grain
   effective M gamma against the same grains' truth MS fit: median +1.5% [-0.0, +4.0],
   area-weighted RMS 11.4% [7.8, 15.7] (221 grain intervals, 47 grains).
 - Fail: (c) composition regression ratios 0.676 / 0.915 (assigned 0.45 / 0.60); general
   0.716, -35% against T2's read-back fit (twin and low angle within 0.4%).
 - Reported: (d) vanishing grains; bracketed life too long for small grains.
 Decisions D-20261130-N129 to N133. Run: about 4 minutes of compute in total on 3 cores.
+
+## Corrections from the independent review
+
+The review confirmed the blind order (analysis, estimators and config byte-identical to the
+freeze commit) and the MS convention and sign, and corrected these readings (scratch scripts
+`d6_altb.py` and reruns `d6_res{A-D}`, not committed):
+- **(a).** Under the first scale rule (median ratio) E c2 read 3.1% on validation and every E
+  candidate failed (c3 3.6%, mesh 3.4%, c4 10%), so the stop rule would have stopped D6 before
+  T2. PLAN named no scale rule and the scales were fitted on calibration placements only, but
+  (a) is a pass after a validation-informed rule change, marginal at 2.5% against 3%.
+- **(b) is not established.** The D rule (fixed before the freeze, not in PLAN) drops 58% of
+  rows and filters on the estimate's D too, which correlates with error. Alternatives: both
+  sides at 0.05 / 0.1 / 0.2: median +1.3 / +1.5 / +4.4%, RMS 13.9 / 11.4 / 6.3%; truth only at
+  0.1 / 0.05: +2.4 / +1.9%, RMS 12.2 / 15.6%; rule-free per-grain pooled fit: +1.2%, RMS 35%.
+  Other truth operators validated to 1.8% on exact beds move the result: quad + c3 +2.7% /
+  12.0%, quad + c2 +6.1% / 13.9%, q2 + c4 +7.0% / 14.5%, q2 + c2 +12.4% / 18.9% (fails). The
+  bootstrap upper bound of the RMS is 15.7%. The median is consistent (+0.3% to +12%); the RMS
+  is not established at the reference's precision.
+- **Why the reference is weak.** On T2, pi E / 3 and 2 pi L nearly cancel: D is 2% to 8% of
+  2 pi L for grains above 20 um, so a 1% error in L or E is a 10% to 50% error in D. The E
+  estimate and the E truth share the tangent-projected plaquette count (cells 2 at 4 um, 4 at
+  1 um), which allows common-mode cancellation; L (mesh vs voxel) and V are independent.
+- **(c), third cause.** Besides the composition method and 72 grains, the isotropic MS form is
+  misspecified on anisotropic T2 (Young angles not 120 degrees; effective k 13-14% below the
+  assigned area mix). Truth-input ratios swing from 0.80 / 1.08 to 2.15 / 2.32 across truth
+  operators, so the regression is unidentified. The twin and low-angle agreement carries no
+  information: the twin bootstrap interval is 0 to 1.17.
+- **(d).** The vanishing truth is the instantaneous rate at k-1 and the estimates are averaged
+  over the life, so part of the oracle overshoot is that mismatch plus acceleration. The life =
+  dt lower bound holds below 3 h only (60% of grains at 3-5 h, 21% at 5 h or more). 19 grains of
+  5 h or more vanishing within one interval may be tracking or label effects.
+- **Placement 23.** A genuine, reproducible mesher crash: xdm_mesh exited non-zero after
+  "features protection has reached maximal number of loops" (rerun, 47 s); `measure_d6.py`
+  logged only the last line.
 
 ![D6](results/d6_t2.png)
 
@@ -148,7 +184,7 @@ Panels, left to right:
 - The isotropic MS form ignores anisotropic Young angles. The "effective M gamma" is a
   definition, about 13% below the faces' area-mix assignment.
 - The (a) scale rule was changed once before the freeze (see Blind design).
-- The mesher failed on one placement (23); its error message was truncated.
+- The mesher crashed reproducibly on placement 23 (corrections above).
 
 ## Reproduce
 
