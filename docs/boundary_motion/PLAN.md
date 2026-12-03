@@ -534,3 +534,52 @@ truth per class, twin ratio between -25% and -5% of assigned, low-angle ratio wi
 are revised from the two realizations together and say so. **Budget** 1.5 hours (simulation
 about 45 minutes, scoring about 30 minutes); Opus implementer. **Stop rule.** If the new T2
 run fails a physics clause it passed before, stop and report before scoring.
+
+## T3a: Anneal0-seeded simulator (T3, part 1)
+
+Decided by the loop (Frankie delegated decisions for this thread on 2026-12-03), D-20261130-N140.
+T3 in the full plan is "T2's method started from the measured Anneal0 grains and orientations,
+mobility from misorientation, the full Ni volume, full pipeline end to end; errors at Ni
+conditions; G-cost". It is split in two: T3a builds and verifies the simulation and writes its
+states; T3b scores the frozen pipeline on them blind. Inherited from H1 (N139 and its review):
+the bands are the spread of two point estimates, the twin class is unresolved, the variance
+between realizations exceeds the bootstrap intervals, and the T2 twin band may not transfer.
+**Start state.** `data/anneal0_4um.npz` (70 x 307 x 336 at 4 um, 2,431 labels, 53% label 0).
+Cylinder mask from rows Q2/Q3 of "Carried over" (radius about 497 um, edge wander +-40 um,
+layers 22-45 narrower and noisier); unindexed voxels inside the mask filled from the nearest
+grain (report the filled fraction); grains below a stated size dropped and reported. Upsample
+to the simulation grid with a smoothing that does not move boundaries by more than h/4.
+**Method.** T2's multiphase threshold dynamics, non-periodic: the cylinder exterior is a fixed
+phase with neutral wetting (grain-wall energy equal for all grains, so boundaries meet the wall
+at 90 degrees) and no motion. M and gamma from the T2 property model (`t2_property_model.json`,
+classes over misorientation) with the measured orientations. Grid: first a cost probe, then the
+finest grid that meets G-cost (each run at most 3 hours and 8 GB on the Mac, run alone):
+the full volume at 2 um, or a stated sub-volume at 1 um. The choice and its reasons are
+reported.
+**Realizations.** A: measured orientations. B: the same start geometry with orientations
+permuted among grains (seed 51; seeds 11-13, 21-23, 31-33, 41-43 are used). C (only if budget
+remains): equal M and gamma, the network counterfactual of the earlier analysis (test 4).
+**Deliverables.** Code in `python/ggm/motion/t3/` reusing `t2/`, scripts in
+`scripts/boundary_motion/t3/`, tests. Per run at least 5 states at intervals giving v dt / h near
+1 at h = 4 um; groundtruth in the I0 format (labels, per-face area, mean v and kappa, grain
+volumes and rates, events, property model); the virtual-experiment volume at h = 4 um
+(centre-point sampling, the measured label format) per state. Runs under `runs/t3a/`.
+**Judging rule.** (t1) start-state report: grains, filled fraction, class fractions by face count
+and area for A and B (twin, low angle, general), against T2's 1.3-2.5% twin pairs.
+(t2) physics clauses at the chosen grid as in T2: junction angles near 120 degrees on an
+equal-energy check, Herring bins, class slopes over assigned within 10%, volume conservation
+under 0.1% inside the mask, the wall fixed and contact angles near 90 degrees.
+(t3) groundtruth error from a refinement study on a sub-box (grid against half grid) for
+displacement, velocity and curvature, beside T2's 14-31% / 29-34% / 19%.
+(t4) G-cost met, with wall time and peak memory per run.
+(t5) grain count stays at or above 100 in the scored region over the states.
+**Budget** 5 hours of runs; Opus implementer. **Stop rule.** If no grid of 2 um or finer meets
+G-cost on a region holding at least 300 grains, stop after the cost probe and report the options
+(coarser grid with its truth error, smaller region, or a local real-space kernel).
+
+## T3b: frozen pipeline on the Anneal0-seeded states (T3, part 2)
+
+Planned, to be decided after T3a. Blind: configs and the grader committed before any score;
+frozen M1c (and D6 as a whole-grain cross-check, median only, error over assigned mobility) on
+the T3a states of A and B; bands as revised in N139, with the twin band re-established if the
+class composition differs from T2.

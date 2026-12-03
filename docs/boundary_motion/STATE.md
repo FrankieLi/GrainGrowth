@@ -7,13 +7,13 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N140, N135-N139 reserved for H1) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N146, N141-N145 reserved for T3a) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
 | artifacts | Progress https://claude.ai/artifact/Be6h5uhCZVyEZDk4nxiuWb, Decision log https://claude.ai/artifact/JqQuG9AMDGK9DqqYQzQf81 |
 
-Track branch `feature/boundary-motion` (local, not pushed), worktree
+Track branch `feature/boundary-motion` (pushed after each merge), worktree
 `/Users/sfli/Research/Worktree/gg-bm` (`data`, `deps` symlinked from the main checkout).
 Python: `uv run --group dev ...` from the worktree root; tests `uv run --group dev pytest -q tests`.
 
@@ -45,6 +45,13 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- H1 (merged, not passed, N135-N139): new T2 seed 41; physics clauses met; M1c absolute
+  -1.2 / -1.2 / -1.6%, low-angle ratio +4.3%, twin ratio +7.2% (old -16%). Bands now (N139):
+  absolute +-10%, twin ratio +-20% with no low bias, low-angle ratio +-10% (floor), no survival
+  term. They are the spread of two point estimates; interval union about +-12 to 13% / +-24% /
+  +-12%; realization variance exceeds the bootstrap; twin error unresolved and depends on class
+  composition. D6: median only, error over assigned mobility (relative RMS ill-defined where
+  truth k <= 0). D1 state-4 anomaly is one face (wrap or matching). Runs in runs/h1.
 - D6 (merged, not passed, N129-N134): grain-level MS per-grain median consistent (+0.3 to
   +12% across rules and truth operators), RMS not established (D is 2-8% of 2 pi L on T2);
   class split unidentified (composition regression, MS misspecified on anisotropic T2). Kept as
@@ -73,12 +80,13 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- Nothing. Subagents return findings text; the loop commits it.
+- T3a implementer in worktree gg-bm-t3a. Subagents return findings text; the loop commits it.
 
 ## Next action
 
-1. H1 running: new T2 seed, rescore frozen M1c and D6 unchanged (held-out test of the bands).
-2. Then T3 (Anneal0-seeded simulator).
+1. T3a running (N140): Anneal0-seeded simulator, realizations A (measured orientations) and B
+   (permuted, seed 51), cost probe first. Seeds used: 11-13, 21-23, 31-33, 41-43, 51.
+2. Then T3b: frozen pipeline scored blind on T3a states (grader committed first).
 
 ## Waiting on the owner
 
