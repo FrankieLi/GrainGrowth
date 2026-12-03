@@ -13,7 +13,9 @@ Writes (docs/boundary_motion/results):
 - m1c_design_rays.csv: the M1c piece rule on T1v and T1g (slopes against truth);
 - scripts/boundary_motion/m1c/frozen_config.json (with --freeze).
 
-Candidates (declared before any of them was scored on T1v):
+Candidates (rc_het, rc_hom, eiv_size and eiv_size_fixtau were declared first; rc_het_broad,
+rc_hom_broad and the 3 p99(|y|)^2 background floor were added during the design pass after
+the first candidates were scored on the M1b T2 truth rows; all before the freeze):
 - rc_het: rim de-attenuation (regression calibration, `rcal`) with the frozen size-dependent
   noise model, prior moments per class and size bin, then the class mixture with a robust
   background whose mode variance carries the de-attenuation uncertainty (sigma^2 + m^2 v);

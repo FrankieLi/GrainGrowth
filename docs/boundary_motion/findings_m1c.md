@@ -9,6 +9,36 @@ Branch `feature/boundary-motion-m1c`. **Status: not passed as pre-registered.**
   15% (grain term -24 / -33 / -35%, face term -98 / -117 / -30%).
 Decisions D-20261130-N123 to N127. Run: about 35 minutes on 3 cores (15 of them a mesher hang).
 
+## Corrections from the independent review
+
+The review confirmed the blind order (84b8dd9 changes no design value; the smoke test ran on
+placements already used for design) and every number, and added these points:
+- **Design and scored rows are the same faces.** T2 placements are sub-voxel shifts of one
+  periodic microstructure, so placements 6, 8, 9 (design) and 12, 13, 14 (scored) share every
+  face, truth velocity, truth curvature and the reference (matched truth 0.4014 / 0.5642 /
+  0.9235 against 0.4016 / 0.5643 / 0.9211). Only voxelization noise is independent, and it alone
+  moved (g) general from -3.2% to +8.1%. With displacement at 1.003, (b) is close to the (g)
+  quantity that was minimised on the design rows: (b) passes on its wording but is not
+  independent of the selection, and the 6.5% vs 9.1% selection margin is within noise.
+- **The chosen model was added during the design pass.** rc_het_broad, rc_hom_broad (chosen)
+  and the 3 p99(|y|)^2 background floor were added after the first four candidates were scored
+  on the M1b T2 truth rows (the factor 3 matches the clause-d outlier spread). The design script
+  docstring is corrected.
+- **The chosen model is the least robust to a wrong noise model.** On the T1g surrogate
+  (where the rim error is 1.3 to 3.5 times the model) rc_hom_broad reads 0.234 of truth (-77%);
+  the free-background variants hold 0.87 to 1.0.
+- **The T1v surrogate passed every candidate** (-2% to -5%), so the stop rule gated nothing.
+- **Twin ratio decomposition.** Matched truth 0.436 (-3.1%); headline arm against truth
+  curvature 0.447 (-0.6%); the same model fed truth displacement 0.371 (-17.5%). About 14 of the
+  16 points come from the curvature model (twin -8%, general +8%).
+- **Piece rule.** The two PLAN-named checks pass (T1g single piece 1.006, fast T1v 0.993); the
+  two extra subsets (1.021, 1.023) match D1's own bed floor (1.027, 1.021).
+- **Survival.** The face-term midpoint reads -12% for general (twin and low angle about -100%);
+  the bracket likelihood offered in PLAN was not tried; the linear-radius face model is
+  unvalidated.
+- On the scored rows the no-background variant (-6.5 / +0.1 / +5.5%) beats the chosen model on
+  general, more evidence that the floor tuning did not carry over.
+
 ![M1c](results/m1c_t2.png)
 
 Panels, left to right:
@@ -107,7 +137,8 @@ Truth displacement through each candidate on the M1b T2 rows, relative to the ma
   (self-similar extrapolation from the previous interval, clipped to [0.05 dt, dt]).
 - **Grain term:** -24 / -33 / -35% (midpoint -25 / -25 / -28%); 391 vanishing grains per
   placement. The extrapolated life is 1.55 times the truth (median): grains speed up before they
-  vanish, so the previous interval's rate is too slow. M1b with the truth time read +25 / +12 / +14%.
+  vanish, so the previous interval's rate is too slow. M1b with the truth time read +25 / +12 /
+  +14%.
 - **Face term** (v = d1 / t_life, which corrects the factor 9 in the M1 term): -98 / -117 / -30%
   (midpoint -92 / -115 / -12%) on 349 faces per placement. No face-level term works.
 
