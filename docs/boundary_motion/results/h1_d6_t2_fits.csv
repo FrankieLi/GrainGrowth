@@ -1,0 +1,11 @@
+arm,twin,low_angle,general
+assigned,0.45,0.6,1
+T2 read-back truth fit,0.485,0.652,1.101
+M1c matched-row truth,0.402,0.564,0.921
+M1c headline,0.376,0.573,0.998
+D6 truth composition fit,0,1.0554,0.601391
+D6 headline (composition fit),0,0.99174,0.599271
+"D6 headline, interval 1",0,1.60254,0.517091
+"D6 headline, interval 2",0.0310587,0.70072,0.591039
+"D6 headline, interval 3",0.620981,0.514816,0.504751
+"D6 headline, interval 4",0,0.0472061,0.999718

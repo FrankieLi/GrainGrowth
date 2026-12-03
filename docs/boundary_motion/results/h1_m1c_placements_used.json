@@ -1,0 +1,13 @@
+{
+ "start": "2026-12-03 12:38:37 -0800",
+ "used": [
+  12,
+  13,
+  15
+ ],
+ "failed": {
+  "11": "    rec, sm = state_indicators(v, seed * 100 + k, mesh=mesh)\n              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sfli/Research/Worktree/gg-bm-h1/python/ggm/motion/m1/indicators.py\", line 56, in state_indicators\n    S = Q.mesh_r2(vol)\nsubprocess.TimeoutExpired: Command '['/Users/sfli/Research/GrainGrowth/build/mesher/xdm_mesh', '--input', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_wgjuyit4/in.inr', '--out', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_wgjuyit4/mesh', '--no-medit', '--no-binary', '--seed', '0', '--facet-topology', '2', '--facet-distance', '0.001', '--facet-size', '0.004', '--edge-size', '0.004', '--init', 'centroid']' timed out after 900 seconds",
+  "14": "    rec, sm = state_indicators(v, seed * 100 + k, mesh=mesh)\n              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sfli/Research/Worktree/gg-bm-h1/python/ggm/motion/m1/indicators.py\", line 56, in state_indicators\n    S = Q.mesh_r2(vol)\nsubprocess.TimeoutExpired: Command '['/Users/sfli/Research/GrainGrowth/build/mesher/xdm_mesh', '--input', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_pqkzdkio/in.inr', '--out', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_pqkzdkio/mesh', '--no-medit', '--no-binary', '--seed', '0', '--facet-topology', '2', '--facet-distance', '0.001', '--facet-size', '0.004', '--edge-size', '0.004', '--init', 'centroid']' timed out after 900 seconds"
+ },
+ "end": "2026-12-03 13:10:50 -0800"
+}

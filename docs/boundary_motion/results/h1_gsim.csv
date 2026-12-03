@@ -1,0 +1,17 @@
+clause,old,new,tolerance,old_status,new_status
+grains 100 to 500,498 / 302 / 185 / 138 / 104,500 / 318 / 204 / 136 / 100,every state,met,met
+aniso MS median vs assigned mix,-0.034 (n 319),-0.085 (n 330),within 0.05 of old,met,fails
+"aniso MS median, 95% (grain bootstrap, post hoc)","[-0.116, +0.062]","[-0.152, -0.015]",reported,met,met
+aniso MS IQR,-0.424 / 0.271,-0.354 / 0.204,reported,met,met
+"angle mean, worst |mean - 120| (deg)",0.013,0.013,1 deg,met,met
+"Herring network, worst bin (deg)",1.12,0.89,2 deg,met,met
+"Herring network, sd (deg)",2.62 (28248),2.31 (28797),reported,met,met
+class slopes / assigned,1.086 / 1.080 / 1.097,1.091 / 1.065 / 1.066,within 10%,met,met
+class slopes / all-face slope,0.996 / 0.991 / 1.006,1.022 / 0.998 / 0.999,within 10%,met,met
+null (one mobility) RMS ratio,1.552,1.537,reported (> 1: contrast visible),met,met
+v dt / h,1.000 / 1.003 / 1.004 / 1.000,0.998 / 0.993 / 1.001 / 0.998,0.95 to 1.05,met,met
+kernel triangle violations,0,0,0,met,met
+volume sum rel. error,1.1e-07,2.2e-16,round-off (as T2),met,met
+pair classes twin / low / general,0.025 / 0.080 / 0.892,0.013 / 0.091 / 0.893,reported,met,met
+grains vanishing per interval,200 / 116 / 48 / 34,184 / 114 / 68 / 36,reported,met,met
+size CV,0.359 / 0.371 / 0.354 / 0.354 / 0.378,0.331 / 0.373 / 0.397 / 0.365 / 0.386,reported,met,met

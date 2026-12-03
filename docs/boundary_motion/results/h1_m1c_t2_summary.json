@@ -1,0 +1,460 @@
+{
+ "config": "frozen_config.json",
+ "placements": [
+  12,
+  13,
+  15
+ ],
+ "measured": {
+  "start": "2026-12-03 12:38:37 -0800",
+  "used": [
+   12,
+   13,
+   15
+  ],
+  "failed": {
+   "11": "    rec, sm = state_indicators(v, seed * 100 + k, mesh=mesh)\n              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sfli/Research/Worktree/gg-bm-h1/python/ggm/motion/m1/indicators.py\", line 56, in state_indicators\n    S = Q.mesh_r2(vol)\nsubprocess.TimeoutExpired: Command '['/Users/sfli/Research/GrainGrowth/build/mesher/xdm_mesh', '--input', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_wgjuyit4/in.inr', '--out', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_wgjuyit4/mesh', '--no-medit', '--no-binary', '--seed', '0', '--facet-topology', '2', '--facet-distance', '0.001', '--facet-size', '0.004', '--edge-size', '0.004', '--init', 'centroid']' timed out after 900 seconds",
+   "14": "    rec, sm = state_indicators(v, seed * 100 + k, mesh=mesh)\n              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sfli/Research/Worktree/gg-bm-h1/python/ggm/motion/m1/indicators.py\", line 56, in state_indicators\n    S = Q.mesh_r2(vol)\nsubprocess.TimeoutExpired: Command '['/Users/sfli/Research/GrainGrowth/build/mesher/xdm_mesh', '--input', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_pqkzdkio/in.inr', '--out', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_pqkzdkio/mesh', '--no-medit', '--no-binary', '--seed', '0', '--facet-topology', '2', '--facet-distance', '0.001', '--facet-size', '0.004', '--edge-size', '0.004', '--init', 'centroid']' timed out after 900 seconds"
+  },
+  "end": "2026-12-03 13:10:50 -0800"
+ },
+ "assigned": [
+  0.45,
+  0.6,
+  1.0
+ ],
+ "headline_arm": "y_piece",
+ "model": "rc_hom_broad",
+ "piece_no_value_rows_per_placement": 18.0,
+ "coverage": {
+  "twin": {
+   "count": 1.0,
+   "area": 1.0
+  },
+  "low_angle": {
+   "count": 1.0,
+   "area": 1.0
+  },
+  "general": {
+   "count": 0.9997899380317193,
+   "area": 0.9999959799634013
+  },
+  "all": {
+   "count": 0.9998432110379429,
+   "area": 0.9999974363070274
+  }
+ },
+ "rows_fitted_per_placement": 4251,
+ "matched_truth": [
+  0.42425286221100317,
+  0.5502639178781267,
+  0.8824602409248704
+ ],
+ "matched_truth_count": [
+  0.4332578723871715,
+  0.5223363660124742,
+  0.7928558589233954
+ ],
+ "readback_truth": [
+  0.4807364896990302,
+  0.6410765584612744,
+  1.0814902185048234
+ ],
+ "bootstrap_default_start_check": {
+  "draws": 20,
+  "max_rel_change": 6.146973158249747e-05,
+  "failed": 0
+ },
+ "survival": {
+  "cases": {
+   "grain term (MS), extrapolate": {
+    "twin": -0.0011688076870142172,
+    "low_angle": -0.1727828065800645,
+    "general": -0.38989237073255834
+   },
+   "grain term (MS), midpoint": {
+    "twin": 0.20618815264640222,
+    "low_angle": -0.025314644237149908,
+    "general": -0.3032660278395951
+   },
+   "face term (shrinking face), extrapolate": {
+    "twin": -1.0,
+    "low_angle": -0.9588699148585232,
+    "general": -0.2889576277101754
+   },
+   "face term (shrinking face), midpoint": {
+    "twin": -1.0,
+    "low_angle": -0.9301852270871882,
+    "general": -0.20742817224546073
+   }
+  },
+  "grain_rows_per_placement": 3324.3333333333335,
+  "grains_vanishing_per_placement": 398.0,
+  "face_rows_per_placement": 344.6666666666667,
+  "grain_tlife_vs_truth_median": 1.4455445544554455,
+  "face_tlife_vs_truth_median": 0.9705882352941176
+ },
+ "clauses": {
+  "a": {
+   "twin": {
+    "ratio_err": 0.07243334013285652,
+    "lo": -0.02851661432991659,
+    "hi": 0.16735839484090387,
+    "pass_point": true,
+    "pass_interval": 0.0
+   },
+   "low_angle": {
+    "ratio_err": 0.043371711879924835,
+    "lo": -0.014299434528392885,
+    "hi": 0.11965123123880161,
+    "pass_point": true,
+    "pass_interval": 1.0
+   }
+  },
+  "b": {
+   "twin": {
+    "err": -0.011849937847188241,
+    "lo": -0.0775482128264735,
+    "hi": 0.047050873113201774,
+    "pass_point": true,
+    "vs_assigned": -0.06838779519486426
+   },
+   "low_angle": {
+    "err": -0.01171060594996387,
+    "lo": -0.045583200687035696,
+    "hi": 0.02568554805397083,
+    "pass_point": true,
+    "vs_assigned": -0.09363334338771212
+   },
+   "general": {
+    "err": -0.015604283986798695,
+    "lo": -0.06120673409507482,
+    "hi": 0.03072516069003295,
+    "pass_point": true,
+    "vs_assigned": -0.1313099192815801
+   }
+  },
+  "c": {
+   "all_count": 0.9998432110379429,
+   "general_area": 0.9999959799634013,
+   "pass_": 1.0
+  },
+  "d": {
+   "twin": {
+    "shift": 0.014288411328242878,
+    "lo": -0.0014031512285795245,
+    "hi": 0.0353385679910488,
+    "frac": 0.05002352203230359,
+    "pass_point": 1.0
+   },
+   "low_angle": {
+    "shift": -0.0007093524121749573,
+    "lo": -0.007771802419377513,
+    "hi": 0.00522910470593496,
+    "frac": 0.05002352203230359,
+    "pass_point": 1.0
+   }
+  },
+  "e": {
+   "grain_term": {
+    "twin": {
+     "err": -0.0011688076870142172,
+     "pass_": true
+    },
+    "low_angle": {
+     "err": -0.1727828065800645,
+     "pass_": false
+    },
+    "general": {
+     "err": -0.38989237073255834,
+     "pass_": false
+    }
+   },
+   "face_term": {
+    "twin": {
+     "err": -1.0,
+     "pass_": false
+    },
+    "low_angle": {
+     "err": -0.9588699148585232,
+     "pass_": false
+    },
+    "general": {
+     "err": -0.2889576277101754,
+     "pass_": false
+    }
+   }
+  },
+  "f": [
+   {
+    "subset": "all",
+    "arm": "mesh_piece",
+    "rows": 4247,
+    "slope": 1.0044799158044162,
+    "slope_lo": 1.0015693646755177,
+    "slope_hi": 1.0070292407835304,
+    "rms_um": 0.4952282079106571,
+    "far_3h_rows": 0
+   },
+   {
+    "subset": "all",
+    "arm": "mesh_cap3h",
+    "rows": 4188,
+    "slope": 0.9315245044769286,
+    "slope_lo": 0.9260986293928011,
+    "slope_hi": 0.9369520464307269,
+    "rms_um": 0.6321204464882864,
+    "far_3h_rows": 1
+   },
+   {
+    "subset": "all",
+    "arm": "mesh_none",
+    "rows": 4247,
+    "slope": 0.8137131796330069,
+    "slope_lo": 0.7647069030466733,
+    "slope_hi": 0.8646135927520306,
+    "rms_um": 6.334047092044318,
+    "far_3h_rows": 309
+   },
+   {
+    "subset": "all",
+    "arm": "d1",
+    "rows": 4247,
+    "slope": 1.0763186872870536,
+    "slope_lo": 1.0655811637283474,
+    "slope_hi": 1.084425410021239,
+    "rms_um": 1.1716834117243786,
+    "far_3h_rows": 49
+   },
+   {
+    "subset": "fast |d| >= 3 um",
+    "arm": "mesh_piece",
+    "rows": 2204,
+    "slope": 1.0044730932512882,
+    "slope_lo": 1.0016727474466502,
+    "slope_hi": 1.0071215793226127,
+    "rms_um": 0.6034118532001406,
+    "far_3h_rows": 0
+   },
+   {
+    "subset": "fast |d| >= 3 um",
+    "arm": "mesh_cap3h",
+    "rows": 2145,
+    "slope": 0.9260267379274624,
+    "slope_lo": 0.9202835891673694,
+    "slope_hi": 0.9314964245364422,
+    "rms_um": 0.8630001785238437,
+    "far_3h_rows": 1
+   },
+   {
+    "subset": "fast |d| >= 3 um",
+    "arm": "mesh_none",
+    "rows": 2204,
+    "slope": 0.8069788367885062,
+    "slope_lo": 0.7559915588076018,
+    "slope_hi": 0.8590850638351781,
+    "rms_um": 8.86768150536084,
+    "far_3h_rows": 226
+   },
+   {
+    "subset": "fast |d| >= 3 um",
+    "arm": "d1",
+    "rows": 2204,
+    "slope": 1.0923887050701493,
+    "slope_lo": 1.0810006555438392,
+    "slope_hi": 1.1004676718240054,
+    "rms_um": 1.6936356364393652,
+    "far_3h_rows": 49
+   },
+   {
+    "subset": "fast |d| >= 3 h",
+    "arm": "mesh_piece",
+    "rows": 137,
+    "slope": 1.0008361621058324,
+    "slope_lo": 0.9939981582292086,
+    "slope_hi": 1.00754301111712,
+    "rms_um": 1.0655301398470296,
+    "far_3h_rows": 0
+   },
+   {
+    "subset": "fast |d| >= 3 h",
+    "arm": "mesh_cap3h",
+    "rows": 85,
+    "slope": 0.7814770770958789,
+    "slope_lo": 0.766457165238238,
+    "slope_hi": 0.7966891573674801,
+    "rms_um": 3.2494750643772723,
+    "far_3h_rows": 1
+   },
+   {
+    "subset": "fast |d| >= 3 h",
+    "arm": "mesh_none",
+    "rows": 137,
+    "slope": 0.9490431707199101,
+    "slope_lo": 0.8815625194097294,
+    "slope_hi": 0.9996203072146111,
+    "rms_um": 7.368489080318366,
+    "far_3h_rows": 14
+   },
+   {
+    "subset": "fast |d| >= 3 h",
+    "arm": "d1",
+    "rows": 137,
+    "slope": 1.3117541568836686,
+    "slope_lo": 1.2866995291625292,
+    "slope_hi": 1.3285992761450964,
+    "rms_um": 5.894378846102323,
+    "far_3h_rows": 35
+   },
+   {
+    "subset": "wrap-around (pieces > 1)",
+    "arm": "mesh_piece",
+    "rows": 1061,
+    "slope": 1.0231366060680782,
+    "slope_lo": 1.013660578060839,
+    "slope_hi": 1.029616244522332,
+    "rms_um": 0.6490397780205052,
+    "far_3h_rows": 0
+   },
+   {
+    "subset": "wrap-around (pieces > 1)",
+    "arm": "mesh_cap3h",
+    "rows": 1051,
+    "slope": 0.9350522803606096,
+    "slope_lo": 0.9237608926444945,
+    "slope_hi": 0.9474919889139966,
+    "rms_um": 0.6949295037515318,
+    "far_3h_rows": 1
+   },
+   {
+    "subset": "wrap-around (pieces > 1)",
+    "arm": "mesh_none",
+    "rows": 1061,
+    "slope": 0.3047077976891059,
+    "slope_lo": 0.1544804623343405,
+    "slope_hi": 0.4296234338895028,
+    "rms_um": 11.581684891953689,
+    "far_3h_rows": 309
+   },
+   {
+    "subset": "wrap-around (pieces > 1)",
+    "arm": "d1",
+    "rows": 1061,
+    "slope": 1.063196763557641,
+    "slope_lo": 1.049723999381581,
+    "slope_hi": 1.0768023385732552,
+    "rms_um": 1.0223034411945964,
+    "far_3h_rows": 5
+   },
+   {
+    "subset": "one side single, other several",
+    "arm": "mesh_piece",
+    "rows": 421,
+    "slope": 1.0151812971811425,
+    "slope_lo": 1.0029270650348499,
+    "slope_hi": 1.0262328551915931,
+    "rms_um": 0.8390676868026227,
+    "far_3h_rows": 0
+   },
+   {
+    "subset": "one side single, other several",
+    "arm": "mesh_cap3h",
+    "rows": 411,
+    "slope": 0.9021817579598924,
+    "slope_lo": 0.8844331816471367,
+    "slope_hi": 0.9191078079368548,
+    "rms_um": 0.9673325563589549,
+    "far_3h_rows": 1
+   },
+   {
+    "subset": "one side single, other several",
+    "arm": "mesh_none",
+    "rows": 421,
+    "slope": -0.5611608672119734,
+    "slope_lo": -0.8314633492557895,
+    "slope_hi": -0.2903835903356381,
+    "rms_um": 20.172342107343226,
+    "far_3h_rows": 290
+   },
+   {
+    "subset": "one side single, other several",
+    "arm": "d1",
+    "rows": 421,
+    "slope": 1.0883367698089461,
+    "slope_lo": 1.0646385813557941,
+    "slope_hi": 1.1098086842706365,
+    "rms_um": 1.4716810179626485,
+    "far_3h_rows": 5
+   },
+   {
+    "subset": "single piece both sides",
+    "arm": "mesh_piece",
+    "rows": 3185,
+    "slope": 0.9975031785801839,
+    "slope_lo": 0.9953179188675074,
+    "slope_hi": 1.000504338522826,
+    "rms_um": 0.41296447864748054,
+    "far_3h_rows": 0
+   },
+   {
+    "subset": "single piece both sides",
+    "arm": "mesh_cap3h",
+    "rows": 3137,
+    "slope": 0.930125608470845,
+    "slope_lo": 0.9237845559497724,
+    "slope_hi": 0.9366453678395049,
+    "rms_um": 0.6033492995771431,
+    "far_3h_rows": 0
+   },
+   {
+    "subset": "single piece both sides",
+    "arm": "mesh_none",
+    "rows": 3185,
+    "slope": 1.0040575947117754,
+    "slope_lo": 1.001573049061456,
+    "slope_hi": 1.008167803544157,
+    "rms_um": 0.45979292528195614,
+    "far_3h_rows": 0
+   },
+   {
+    "subset": "single piece both sides",
+    "arm": "d1",
+    "rows": 3185,
+    "slope": 1.0812256784222842,
+    "slope_lo": 1.0662443517513842,
+    "slope_hi": 1.0906672285121881,
+    "rms_um": 1.2296194888496292,
+    "far_3h_rows": 44
+   }
+  ],
+  "g": {
+   "twin": {
+    "err": -0.04391033637490782,
+    "pass_": true
+   },
+   "low_angle": {
+    "err": -0.0256597143725672,
+    "pass_": true
+   },
+   "general": {
+    "err": -0.02035141020379294,
+    "pass_": true
+   }
+  }
+ },
+ "headline": {
+  "m": [
+   0.4192254921623111,
+   0.5438199939673727,
+   0.8686900807184199
+  ],
+  "ratio": [
+   0.4825950030597854,
+   0.6260230271279549,
+   1.0
+  ],
+  "ok": true,
+  "pi": 0.017997382089070656,
+  "boot_failed": 0
+ }
+}
