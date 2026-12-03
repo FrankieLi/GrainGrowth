@@ -454,3 +454,34 @@ own floor exceeds the M1 margin, N115). Bootstrap over grains; ties under 3%. **
 hours of runs; Opus implementer. **Stop rule.** If the rim-identity curvature cannot reach
 calibrated scale within 10% on T0/T1v small faces, report it and run with D3 r 1.5 h as the
 coverage arm, stating the coverage reached.
+
+## M1c: fit model, piece rule and survival timing
+
+Decided by the loop (Frankie delegated decisions for this thread on 2026-12-03), D-20261130-N122.
+M1b reached 99.96% curvature coverage with the rim identity, but (a) and (b) failed because the
+mixture-EIV likelihood overshoots: truth displacement through it reads +20% (general) while a
+rim de-attenuation with the frozen noise model or a noise-free mixture reproduces the matched
+truth within 5%; D3 and taubin read 0.74-0.88 of truth on T2 and their errors correlate; the
+piece rule is skipped when one side has a single piece; the survival term used oracle vanishing
+times (N119-N121).
+**Blind design.** As in M1b: all choices fixed on exact beds (T0, T1v, T1g) and on truth
+displacement through the fit (no estimated T2 displacement, no T2 class fits) before the frozen
+configuration is committed; T2 scored once on fresh placements 11, 12, 13 (spares 14, 15, used in
+order on a failure, decided before any fit).
+**Deliverables.**
+1. Fit model diagnosed and fixed on T1v and on T2 truth displacement with T2 truth curvature
+   withheld from the design (only the rim indicator and the frozen noise model): candidates (i)
+   rim de-attenuation (regression calibration) with the frozen size-dependent noise model plus
+   a robust background, (ii) the mixture-EIV with a size-dependent latent prior. Pick the one
+   whose truth-displacement fit is within 5% of the matched truth on T1v and on T2 truth rows;
+   D3 and taubin dropped as indicators unless re-calibrated for interior-sampling bias.
+2. Piece rule: apply the mutual match whenever either side has more than one piece, plus a
+   far-landing guard (centroid-distance sanity check); tests for 2-to-1 and 1-to-2; verify on
+   T1g single-piece cases and fast T1v faces (slope 0.98-1.02).
+3. Survival timing: the vanishing time bracketed in (t_{k-1}, t_k] (midpoint or likelihood over
+   the bracket), never the truth time; a face-level term for faces that vanish while both grains
+   survive (shrinking-face model from the face area at k-1), or report that none works.
+**Judging rule.** As M1b (a)-(f), with (b) against the matched-row truth, (e) on strictly paired
+rows, and in addition: (g) the chosen fit model reproduces the matched truth within 5% per class
+when fed truth displacement. **Budget** 2 hours of runs; Opus implementer. **Stop rule.** If no
+candidate meets (g) on T1v, stop before T2 and report.

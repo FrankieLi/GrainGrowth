@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N122, N117-N121 reserved for M1b) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N128, N123-N127 reserved for M1c) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -45,6 +45,9 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- M1b (merged, not passed, N117-N121): rim-identity face curvature gives 99.96% coverage on
+  T2 at scale 0.94-1.01; blind design held; (a) twin -11%, (b) +16-26% from the mixture-EIV
+  likelihood (review); piece rule has a single-piece gap; survival term needs bracketed timing.
 - M1 (merged, not passed as pre-registered, N113-N115): on T2 in-regime faces (12%; general
   5%) class ratios 0.455 / 0.653 vs 0.45 / 0.60; absolute values inherit D3's low scale
   (0.77-0.86 of true curvature) and read +11-21% vs matched truth; the 3 h mesh ray cap
@@ -66,10 +69,8 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Next action
 
-1. Curvature scale and coverage for M1: a third curvature indicator (D3 r 1.5 h or D4) or the
-   mesh companion as reference; a curvature that reaches small faces (rim integral of
-   conormals); a cap that rejects only wrap-around rays; a grain-level survival term.
-2. D6, then T3 (Anneal0-seeded simulator).
+1. M1c running (fit model, piece rule, survival timing; blind on placements 11-13).
+2. Then D6, then T3 (Anneal0-seeded simulator).
 
 ## Waiting on the owner
 
