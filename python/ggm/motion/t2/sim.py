@@ -32,6 +32,12 @@ Two changes against the textbook scheme, both to make it usable as groundtruth o
 
 The domain is periodic. Units: lengths in the unit of dx, time in the unit of dx^2 / m.
 Arrays are (z, y, x). Labels run 1..G; 0 is never a phase.
+
+`exterior=True` (step T3a) allows label 0 as a fixed exterior: its voxels are never updated and
+no grain enters them. With one grain-exterior energy and kernel for every grain, the exterior's
+term in phi_i is the same for every i and cancels from the choice, so leaving it out is exact:
+neutral wetting, boundaries meet the wall at 90 degrees. The domain must leave at least `pad`
+voxels of exterior around the grains so that no box wraps.
 """
 from __future__ import annotations
 
@@ -88,13 +94,14 @@ class ThresholdDynamics:
     def __init__(self, labels, m_tab, gamma_tab, *, dx: float = 1.0, s_min: float = 1.5,
                  m_lo: float | None = None, m_hi: float | None = None,
                  theta_c: float = 3e-3, theta_band: float = 2e-2, kmax: int = 8,
-                 workers: int = 3):
+                 workers: int = 3, exterior: bool = False):
         labels = np.asarray(labels)
+        self.exterior = bool(exterior)
         self.shape = tuple(int(s) for s in labels.shape)
         self.nvox = int(labels.size)
         self.G = int(labels.max())
-        if labels.min() < 1:
-            raise ValueError("labels must be 1..G")
+        if labels.min() < (0 if self.exterior else 1):
+            raise ValueError("labels must be 1..G (0 allowed only with exterior=True)")
         G1 = self.G + 1
         self.dx = float(dx)
         off = ~np.eye(G1, dtype=bool)
@@ -146,6 +153,9 @@ class ThresholdDynamics:
         self.lo, self.size = initial_boxes(self.l1, self.G)
         self.alive = np.zeros(G1, bool)
         self.vol = np.bincount(self.l1.ravel(), minlength=G1).astype(float)   # voxels
+        self.n_exterior = int(self.vol[0])
+        self.vol[0] = 0.0                                   # label 0 is never a phase
+        self._inside = (self.l1.reshape(-1) > 0) if self.exterior else None
         self.alive[1:] = self.vol[1:] > 0
         self.t = 0.0
         self.n_steps = 0
@@ -209,13 +219,17 @@ class ThresholdDynamics:
 
     def _tfs(self, fs, s):
         key = (fs, s)
-        if key not in self._tf:
-            self._tf[key] = (_gauss_tf(fs[0], s, False)[:, None, None]
-                             * _gauss_tf(fs[1], s, False)[None, :, None]
-                             * _gauss_tf(fs[2], s, True)[None, None, :])
+        tf = self._tf.get(key)
+        if tf is None:
+            # kept in a local: another worker thread may clear the cache meanwhile (T3a hit a
+            # KeyError here with 2,000 grains, where the cache passes 4,000 shapes)
+            tf = (_gauss_tf(fs[0], s, False)[:, None, None]
+                  * _gauss_tf(fs[1], s, False)[None, :, None]
+                  * _gauss_tf(fs[2], s, True)[None, None, :])
             if len(self._tf) > 4000:
                 self._tf.clear()
-        return self._tf[key]
+            self._tf[key] = tf
+        return tf
 
     def lin_index(self, idx):
         ny, nx = self.shape[1], self.shape[2]
@@ -285,7 +299,10 @@ class ThresholdDynamics:
                     if Bv is not None:
                         self._B[e, c] = Bv
                     cnt[e] = c + 1
-        act = np.flatnonzero((cnt >= 2) & ~pure)
+        if self._inside is None:
+            act = np.flatnonzero((cnt >= 2) & ~pure)
+        else:
+            act = np.flatnonzero((cnt >= 2) & ~pure & self._inside)
         c_act = cnt[act]
         T = np.zeros(G1 * G1)
         new_lab, new_vox = [], []
@@ -373,6 +390,7 @@ class ThresholdDynamics:
 
     def triangle_violations(self, triples: np.ndarray) -> int:
         """Number of triples (n, 3) whose kernel masses break the triangle inequality."""
+        triples = triples[(triples > 0).all(1)] if len(triples) else triples
         if len(triples) == 0:
             return 0
         m = self.mass_tab
@@ -382,7 +400,8 @@ class ThresholdDynamics:
         return int(((a >= b + c) | (b >= a + c) | (c >= a + b)).sum())
 
     def naive_adjacency(self) -> np.ndarray:
-        """(G+1, G+1) symmetric count of voxel faces between different labels (periodic)."""
+        """(G+1, G+1) symmetric count of voxel faces between different labels (periodic);
+        row and column 0 (exterior) are zero."""
         G1 = self.G + 1
         out = np.zeros(G1 * G1)
         for ax in range(3):
@@ -391,6 +410,7 @@ class ThresholdDynamics:
             m = a != b
             out += np.bincount(a[m].astype(np.int64) * G1 + b[m], minlength=G1 * G1)
         out = out.reshape(G1, G1)
+        out[0, :] = out[:, 0] = 0                # the exterior (label 0) is not a face
         return out + out.T
 
 

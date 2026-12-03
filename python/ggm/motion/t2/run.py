@@ -51,6 +51,7 @@ class RunConfig:
     time_unit: str = "min"
     workers: int = 3
     write_labels: bool = True
+    exterior: bool = False             # label 0 is a fixed exterior with neutral wetting (T3a)
 
 
 @dataclass
@@ -80,7 +81,7 @@ class Run:
         self.tables = tables or pair_tables(self.quats, self.model, cfg.seed + 2, cfg.m_iso)
         self.sim = ThresholdDynamics(labels, self.tables["m"], self.tables["gamma"], dx=cfg.dx,
                                      s_min=cfg.s_min, m_lo=cfg.m_lo, m_hi=cfg.m_hi,
-                                     workers=cfg.workers)
+                                     workers=cfg.workers, exterior=cfg.exterior)
         G1 = G + 1
         self.G1 = G1
         self.nadj = self.sim.naive_adjacency()
@@ -214,6 +215,7 @@ class Run:
             if len(self.window) > 1 else np.zeros(self.G1)
         ids = np.flatnonzero(np.bincount(pair.ravel(), minlength=self.G1) > 0) \
             if p.labels is None else np.unique(p.labels)
+        ids = ids[ids > 0]                      # label 0 is the exterior (T3a), never a grain
         vol_at = self._vol_at(p.time)
         faces = FaceTable.empty_like_pairs(pair)
         faces.area[:] = tab["area"] * dx ** 2
@@ -232,7 +234,7 @@ class Run:
         fine = FineLabels()
         if p.labels is not None:
             fine = FineLabels(labels=p.labels, spacing=np.full(3, dx), origin=np.full(3, dx / 2))
-        notes = dict(source="ggm.motion.t2", periodic=True, config=_cfg_json(cfg),
+        notes = dict(source="ggm.motion.t2", periodic=not cfg.exterior, config=_cfg_json(cfg),
                      kernel=dict(s_alpha=sim.s_a, s_beta=sim.s_b, dt=sim.dt, m_lo=sim.m_lo,
                                  m_hi=sim.m_hi, pairs_clipped=sim.n_clipped,
                                  single=bool(sim.single)),
