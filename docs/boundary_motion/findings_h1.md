@@ -44,8 +44,10 @@ of them two mesher timeouts.
   grain state at R_eq >= 5 h, against the faces' assigned area mix.
 - T2 graded MacPherson-Srolovitz on the isotropic run only, so this is not a clause the
   anisotropic run passed before.
-- The difference between the realizations has a 95% interval of -16 to +7 points (grain
-  bootstrap), so the 5-point tolerance set before the run was tighter than the noise.
+- The row was committed before its result could be seen, and it fails as written. The
+  difference between the realizations has a 95% interval of -16 to +7 points (grain bootstrap,
+  added after the run in 5caa1c6), which suggests the 5-point tolerance was tighter than the
+  noise; that interval is post hoc and does not change the grade.
 - Twin pairs are 1.3% of pairs against 2.5%. There are 136 twin faces in the read-back against
   394, and 131 M1c twin face intervals per placement against 355.
 
@@ -63,24 +65,40 @@ of them two mesher timeouts.
 - The headline follows the new matched-row truth within 1.6% in every class. The headline arm
   against truth curvature reads +4.1 / +1.2 / +0.4%.
 - The twin ratio moved from -16.3% to +7.2% of assigned between realizations. The matched-row
-  truth ratio moved too, from -3.1% to +6.9%. So the "twin ratio low by about 15%" carried in
-  N128 was a property of the first microstructure (few twin faces, curvature-model noise),
-  not a systematic bias.
+  truth ratio moved too, from -3.1% to +6.9%. The "twin ratio low by about 15%" carried in N128
+  therefore does not hold up. That is all two draws can show: the twin error has no consistent
+  sign across them and stays unresolved at about +-20%.
+- Half of the old -16% came from the general class reading +8.3% high; the old twin absolute
+  was only -6.4%.
+- The shift between realizations (about 23 points) is roughly 3.5 times the within-realization
+  95% half-width (7 to 10%). The face bootstrap understates the spread between realizations.
+- The twin fraction (1.3% against 2.5% of pairs) depends on the orientation draws, so the two
+  realizations differ in class composition, not only in geometry.
 - Coverage 99.98% of face intervals; 4,251 rows per placement.
 - Survival with bracketed timing still fails: grain term -0.1 / -17 / -39%, face term
   -100 / -96 / -29%.
 
 ## Bands from both realizations (proposed; h2 failed)
 
-| quantity | seed 21 | seed 41 | union of 95% intervals | proposed band |
-|---|---|---|---|---|
-| twin absolute | -6.4% | -1.2% | -11.9 to +4.7 | +-10% |
-| low-angle absolute | +1.6% | -1.2% | -4.6 to +5.5 | +-10% |
-| general absolute | +8.3% | -1.6% | -6.1 to +13.4 | +-10% |
-| twin ratio | -16.3% | +7.2% | -23.6 to +16.7 | +-20%, no low bias |
-| low-angle ratio | -4.2% | +4.3% | -9.6 to +12.0 | +-10% |
+| quantity | seed 21 | seed 41 | grader (symmetric) | union of 95% intervals | proposed band |
+|---|---|---|---|---|---|
+| twin absolute | -6.4% | -1.2% | +-7% | -11.9 to +4.7 | +-10% (interval union about +-12%) |
+| low-angle absolute | +1.6% | -1.2% | +-5% | -4.6 to +5.5 | +-10% (carried band kept as floor) |
+| general absolute | +8.3% | -1.6% | +-9% | -6.1 to +13.4 | +-10% (interval union about +-13%) |
+| twin ratio | -16.3% | +7.2% | +-17% | -23.6 to +16.7 | +-20%, no low bias (union about +-24%) |
+| low-angle ratio | -4.2% | +4.3% | +-5% | -9.6 to +12.0 | +-10% (carried band kept as floor; union about +-12%) |
 
-Two realizations are a small sample; the twin band rests on few twin faces in each.
+- These bands are the observed spread of two point estimates, rounded up. They are not
+  coverage intervals. The interval-union column is the more cautious reading, and the shift
+  between realizations exceeds the within-realization intervals.
+- Band rule changed after the run. The rule committed before the run (1980758) was "every point
+  estimate, rounded outward", asymmetric; it gives twin ratio [-20%, +10%], twin absolute
+  [-10%, 0], general absolute [-5%, +10%]. Commit 5caa1c6, made after the run and disclosed in
+  its message, replaced it with a symmetric +-max|point| rule (the grader column). The proposed
+  band keeps the carried +-10% as a floor for the low-angle rows.
+- Two realizations are a small sample; the twin band rests on few twin faces in each
+  (131 and 355 face intervals). A later step with a different twin fraction must re-establish
+  the twin band.
 
 ## D6 on the new states (`results/h1_d6_t2_*`, `h1_d6_sweep.csv`)
 
@@ -98,8 +116,15 @@ Two realizations are a small sample; the twin band rests on few twin faces in ea
   error.
   - Without the three largest rows the RMS is 14.5%.
   - Per interval the RMS is 52 / 13 / 6 / 21%.
-- This is the near-cancellation of 2 pi L and pi E / 3 that the D6 review identified. The
-  area-weighted RMS is not a stable statistic on 40 to 50 grains.
+- Correction from the review: these rows have truth k = -0.012, so the truth rate runs against
+  the isotropic MS drive while |D| is moderate (D0 about -0.106, 1.7 times the D-rule
+  threshold). 12 new rows (grains 58, 212, 444, 523) and 14 old rows have truth k <= 0. The
+  relative error has near-zero or negative denominators there, so the area-weighted relative
+  RMS is ill-defined on these grains, not only noisy.
+- Post hoc metric (not pre-registered): (k_est - k_true) / assigned mobility has median +1.5% on
+  both realizations and RMS 10.5% (new) against 8.0% (old).
+- The 176 rows are 3 placements of about 59 truth grain-intervals, so the effective sample is
+  small.
 - Class regression (c) is unidentified again: twin 0, low-angle ratio 1.65.
 
 ## Limits
@@ -107,8 +132,13 @@ Two realizations are a small sample; the twin band rests on few twin faces in ea
 - Two realizations of one property model, grid and schedule; the twin class is thin in both.
 - The new run's final state has exactly 100 grains, at the floor of the clause.
 - The D1 chain check at state 4 reads relative RMS 0.64 to 0.72 (0.25 to 0.43 in states 1 to
-  3; old run 0.22 to 0.42). Not investigated; the M1c piece arm is not affected (1.0045).
-- The mesher timed out on 2 of 5 M1c placements (old run: 1 of 4).
+  3; old run 0.22 to 0.42). The review traced it to one face (254|762, 744 um^2): estimated
+  -86.8 um against truth -9.8 um, 87% of the squared error. Without it the RMS is 0.91 um
+  (relative about 0.23), in line with the old run; bias -2%. It looks like a D1 matching or
+  periodic-wrap failure on one face. The M1c piece arm is not affected (1.0045).
+- The mesher timed out on 2 of 5 M1c placements (old run: 1 of 4). M1c used its last spare;
+  one more failure would have left no result.
+- The mesher (`deps/`) is linked from the main checkout and has no pinned version.
 
 ## Reproduce
 
@@ -132,3 +162,13 @@ uv run --group dev python -W ignore scripts/boundary_motion/h1/sweep_d6_h1.py \
 uv run --group dev python scripts/boundary_motion/h1/grade_h1.py
 uv run --group dev pytest -q tests                                                # 201 pass
 ```
+
+## Corrections from the independent review
+
+- Bands: the pre-run band rule was replaced after the run; N139 now states the floor and the
+  interval-union values beside the proposed bands.
+- Twin: "a property of the first microstructure, not a systematic bias" replaced by "no
+  consistent sign across two realizations; unresolved at about +-20%".
+- D6 (h4): the dominant rows have truth k <= 0; the relative RMS is ill-defined there. The
+  absolute-over-mobility metric is reported as post hoc.
+- D1 state 4: one outlier face, now described in Limits.
