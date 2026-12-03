@@ -1,0 +1,95 @@
+{
+ "realization": "B",
+ "factor": 2,
+ "dx_um": 2.0,
+ "shape": [
+  160,
+  528,
+  538
+ ],
+ "mask_voxels": 27983944,
+ "relaxed_steps": 4,
+ "steps": 130,
+ "s_alpha_vox": 2.806243040080456,
+ "s_beta_vox": 1.5,
+ "dt_min": 12.5,
+ "pairs_clipped": 23115,
+ "slot_overflow": 419131,
+ "kernel_mass_margin": 0.9080680319494502,
+ "workers": 6,
+ "wall_s_sim": 524.1479249000549,
+ "wall_s_total": 576.1858139038086,
+ "peak_gb_sim": 8.151236608,
+ "peak_gb_total": 8.151236608,
+ "vexp": [
+  {
+   "run": "B",
+   "state_id": "t3a_B_s0",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 1849
+  },
+  {
+   "run": "B",
+   "state_id": "t3a_B_s1",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 1044
+  },
+  {
+   "run": "B",
+   "state_id": "t3a_B_s2",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 715
+  },
+  {
+   "run": "B",
+   "state_id": "t3a_B_s3",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 533
+  },
+  {
+   "run": "B",
+   "state_id": "t3a_B_s4",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 414
+  },
+  {
+   "run": "B",
+   "state_id": "t3a_B_s5",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 340
+  }
+ ],
+ "states_dir": "/Users/sfli/Research/Worktree/gg-bm-t3a/runs/t3a/B/states",
+ "pair_class_fractions": {
+  "twin": 0.02108194037347281,
+  "low_angle": 0.029620112917103758,
+  "general": 0.9492979467094235
+ },
+ "grains_vol_positive_end": 823,
+ "grains_state0": 1873,
+ "note": "grains_start (written by the run) was mislabeled: it counted grains with volume > 0 at the end; renamed after the run, grains_state0 added from the states CSV"
+}

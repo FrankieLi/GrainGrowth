@@ -1,0 +1,4 @@
+run,state,time_min,grains,angle_pieces,angle_mean,angle_rms_dev,angle_median_abs_dev,contact_pieces,contact_mean_deg,contact_median_abs_deg,contact_rms_deg,contact_lateral_pieces,contact_lateral_mean_deg,contact_lateral_median_abs_deg,contact_end_pieces,contact_end_mean_deg,contact_end_median_abs_deg,exterior_voxels,exterior_changed,volume_direct_rel_err,volume_ledger_rel_err,grains_core
+equal,0,0,162,68,119.931,8.14969,4.76837,498,0.885239,4.75358,8.92754,332,0.685321,5.67814,166,1.28507,2.9777,1120000,0,0,0,69
+equal,1,125,105,109,119.967,3.49937,1.97896,514,0.723362,2.52469,4.07611,343,0.491906,2.66417,171,1.18763,2.1776,1120000,0,0,0,45
+equal,2,250,87,110,119.975,2.78373,1.5854,496,0.678139,2.13425,3.57756,337,0.697519,2.13779,159,0.637062,2.13071,1120000,0,0,0,33

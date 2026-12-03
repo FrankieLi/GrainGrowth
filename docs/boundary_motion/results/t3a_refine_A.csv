@@ -1,0 +1,4 @@
+run,state,n,n_ref,dx_um,faces_ref,faces_matched,disp_rel_rms,disp_rel_bias,disp_rel_rms_lo,disp_rel_rms_hi,disp_rms_um,disp_ref_rms_um,velocity_faces,velocity_rel_rms,velocity_rel_bias,velocity_rel_rms_lo,velocity_rel_rms_hi,curvature_rel_rms,curvature_rel_bias,curvature_rel_rms_lo,curvature_rel_rms_hi,area_rel_rms,area_rel_bias,area_rel_rms_lo,area_rel_rms_hi
+A,0,2,4,2,737,734,nan,nan,nan,nan,nan,nan,712,0.359796,0.147924,0.294479,0.430317,0.154944,-0.0276597,0.135883,0.175138,0.0299687,-0.00630904,0.0156322,0.0480239
+A,1,2,4,2,447,433,0.172341,0.0756448,0.147821,0.195645,0.62762,3.64172,419,0.289132,0.0996524,0.240661,0.335886,0.179966,0.0193934,0.141813,0.225493,0.0293824,-0.0039891,0.021497,0.0412332
+A,2,2,4,2,350,336,0.210158,0.0967374,0.178235,0.242595,0.717093,3.41216,332,0.464931,0.158846,0.321275,0.602163,0.181563,0.040089,0.151149,0.220958,0.0356702,-0.00228914,0.0284759,0.0449979

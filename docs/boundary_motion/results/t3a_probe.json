@@ -1,0 +1,19 @@
+{
+ "note": "Cost probe of 2026-12-03, run with a scratch copy of the run_t3 probe logic before the probe sub-command existed (same upsampling, kernels and workers). Peak memory is ru_maxrss of the whole process, start-state build included. Machine: 10 cores, 16 GB, other work running (load about 2-3).",
+ "workers": 6,
+ "probes": [
+  {"grid": "full volume, 2 um", "shape": [160, 528, 538], "voxels_M": 45.5, "mask_voxels_M": 28.0,
+   "grains": 2294, "dt_min": 12.5, "steps": 12, "step_s_mean": 5.90, "snapshot_s": 11.3,
+   "grains_after_12_steps": 1523, "rms_disp_um_after_12_steps": 2.91, "peak_gb": 5.90},
+  {"grid": "sub-volume 400 um square x 280 um, 1 um", "box_measured_vox": [[0, 70], [127, 227], [150, 250]],
+   "shape": [304, 424, 424], "voxels_M": 54.7, "mask_voxels_M": 44.8, "grains": 522, "dt_min": 3.125,
+   "steps": 8, "step_s_mean": 6.29, "snapshot_s": 18.9, "grains_after_8_steps": 478,
+   "rms_disp_um_after_8_steps": 0.72, "peak_gb": 8.05}
+ ],
+ "extrapolation": {
+  "assumed_schedule": "settle 50 min + 5 intervals of 4 um RMS, about 1750 min of simulated time",
+  "full_2um": "about 140 steps x 6 s + 6 snapshots x 40 s: about 20 min, peak about 6-8 GB",
+  "sub_1um": "about 560 steps x 6.3 s + snapshots: about 65 min; peak at or above 8 GB; 522 grains at the start, projected under 100 by state 5 (T2 and the 2 um probe lose about 40% per interval); four cut faces become artificial walls",
+  "measured_after_choice": "A 146 steps, 11.5 min, 7.46 GB; B 130 steps, 9.6 min, 8.15 GB (decimal)"
+ }
+}

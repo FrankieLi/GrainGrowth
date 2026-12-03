@@ -1,0 +1,89 @@
+{
+ "realization": "C",
+ "factor": 2,
+ "dx_um": 2.0,
+ "shape": [
+  160,
+  528,
+  538
+ ],
+ "mask_voxels": 27983944,
+ "grains_state0": 1856,
+ "relaxed_steps": 4,
+ "steps": 129,
+ "s_alpha_vox": 2.806243040080456,
+ "s_beta_vox": 1.5,
+ "dt_min": 12.5,
+ "pairs_clipped": 0,
+ "slot_overflow": 406342,
+ "kernel_mass_margin": 2.0,
+ "workers": 6,
+ "wall_s_sim": 501.2607231140137,
+ "wall_s_total": 551.6763801574707,
+ "peak_gb_sim": 8.560787456,
+ "peak_gb_total": 8.560787456,
+ "vexp": [
+  {
+   "run": "C",
+   "state_id": "t3a_C_s0",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 1837
+  },
+  {
+   "run": "C",
+   "state_id": "t3a_C_s1",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 1006
+  },
+  {
+   "run": "C",
+   "state_id": "t3a_C_s2",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 687
+  },
+  {
+   "run": "C",
+   "state_id": "t3a_C_s3",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 499
+  },
+  {
+   "run": "C",
+   "state_id": "t3a_C_s4",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 396
+  },
+  {
+   "run": "C",
+   "state_id": "t3a_C_s5",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 327
+  }
+ ],
+ "states_dir": "/Users/sfli/Research/Worktree/gg-bm-t3a/runs/t3a/C/states",
+ "pair_class_fractions": null
+}

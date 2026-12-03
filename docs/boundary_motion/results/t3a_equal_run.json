@@ -1,0 +1,43 @@
+{
+ "box_measured_vox": [
+  [
+   0,
+   70
+  ],
+  [
+   147,
+   207
+  ],
+  [
+   170,
+   230
+  ]
+ ],
+ "fine": {
+  "factor": 2,
+  "spacing_um": 2.0,
+  "shape": [
+   160,
+   140,
+   140
+  ],
+  "margin_vox": 10,
+  "mask_voxels": 2016000,
+  "sigma_vox": 1.0,
+  "fine_filled_voxels": 0,
+  "changed_voxels": 31036,
+  "changed_fraction": 0.01539484126984127,
+  "boundary_area_vox": 181165.33333333334,
+  "mean_gross_disp_um": 0.342626256678982,
+  "changed_dist_p50_vox": 0.0,
+  "changed_dist_p99_vox": 0.0,
+  "changed_dist_max_vox": 0.0,
+  "grains_lost": 0
+ },
+ "steps": 26,
+ "dt_min": 12.5,
+ "s_alpha": 2.806243040080456,
+ "s_beta": 1.5,
+ "wall_s": 17.07457995414734,
+ "peak_gb": 3.068329984
+}
