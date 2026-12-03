@@ -11,15 +11,19 @@ volume at 2 um. The stop rule did not fire.
   - low-angle class slope over assigned: 1.114 (A) and 1.130 (B), tolerance 10%
   - Herring bins at the ends: 90-105 and 135-160 degrees, worst 2.19 deg (A) and 2.58 deg (B),
     tolerance 2 deg
-  - contact angles at state 0 only, in A, B and C: mean 1.64 to 1.74 deg against 1 deg, median
-    |dev| 3.13 to 3.24 deg against 3 deg. States 1 to 5 are within both tolerances.
+  - contact angles: A and B fail at state 0 only, C at states 0 and 1 (state-1 mean 1.04 deg).
+    State 0: mean 1.64 to 1.74 deg against 1 deg, median |dev| 3.13 to 3.24 deg against 3 deg.
+    For A and B, states 1 to 5 are within both tolerances.
+- Start state: the h/4 upsampling bound holds only as a mean (0.33 um); 1.47% of the mask
+  voxels move by one fine voxel (2 um, h/2).
 - (t3) reported, against the half grid. On a 240 um sub-box, 2 um against 1 um gives 17% / 21%
   (displacement, intervals 1 / 2), 29% / 46% (velocity) and 18% (curvature). T2 gave 14-31% /
   29-34% / 19% at 1 um against 0.5 um. The coarse grid runs fast: +7.6% and +9.7% displacement
   bias.
 - (t4) met by time, failed by memory as written. Wall time is 9.2 to 11.5 min per run, alone,
   on 6 workers. Peak memory is 7.46 GB (A), 8.15 GB (B) and 8.56 GB (C) in decimal GB (6.95,
-  7.59 and 7.97 GiB). B and C exceed the 8 GB written in the gate (decimal).
+  7.59 and 7.97 GiB). B and C exceed the 8 GB written in the gate (decimal); so does the start
+  step (8.72 GB, 8.12 GiB).
 - (t5) met: grains in the core (at least 20 um from the exterior) 1,410 to 264 (A), 1,300 to 251
   (B), 1,297 to 254 (C); whole mask 2,001 to 360, 1,873 to 342, 1,865 to 328.
 Decisions D-20261130-N141 to N145.
@@ -100,10 +104,16 @@ Decisions D-20261130-N141 to N145.
 | triangle violations | 0 | 0 | 0 | 0 | met |
 | v dt / h (interval RMS) | 3.93-4.02 um | 3.93-4.03 um | 3.95-4.08 um | about 4 um | met |
 
-- Tolerances (`TOL` in `run_t3.py`) were committed in the script before any T3a run. One gate
-  change was made after the A results were visible. The Herring filter (`expected_hi < 160`)
-  meant to drop the total row but also dropped the 135-160 bin. It was fixed to drop only the
-  90-160 total. The fix is what makes Herring fail; before it, it read 1.74 deg.
+- Tolerances (`TOL` in `run_t3.py`) were written in the uncommitted script before the runs; the
+  script was first committed at 14:41, after all runs, and was edited at 14:19 between runs A
+  and B (Herring filter, field rename). This is not verifiable from git.
+- One gate change was made after the A results were visible. The Herring filter
+  (`expected_hi < 160`) meant to drop the total row but also dropped the 135-160 bin. It was
+  fixed to drop only the 90-160 total, as in H1's grader. Under the old filter A's worst bin was
+  1.88 deg (128-135, pass) and B's 2.05 deg (90-105, fail): the fix flips A only.
+- The equal-energy check is judged at the last sub-box state, while the contact clause is judged
+  at every state; the PLAN left this open. The mean contact deviation is zero by construction
+  (signed by label order), so the median |dev| is the part that tests something.
 - The contact clause as written takes every state, so it fails on state 0 alone (50 min after
   the start). By state 1 A and B meet both parts; C's state-1 mean is 1.04 deg, just over the
   1 deg mean tolerance, so C meets it from state 2. The lateral and end walls behave alike
@@ -143,9 +153,17 @@ both grids. Bootstrap over faces (indicative only).
 
 - Grains in the sub-box: 2 um 170, 99, 80; 1 um 174, 105, 83. Faces matched: 433 of 447 and 336
   of 350.
-- This is 2 um against 1 um, not against the limit. T2 found 1 um itself 14% to 31% off 0.5 um.
-  The 2 um truth error against the limit is therefore larger than these numbers, roughly the sum
-  if the errors are systematic. The PLAN asks only for grid against half grid.
+- This is 2 um against 1 um, not against the limit, and it mixes two things: divergence of the
+  two trajectories (dominant for per-face displacement and velocity) and the error of measuring
+  the truth on a 2 um grid.
+- Against the limit, Richardson extrapolation gives about 2 times the 2-vs-1 error for a
+  first-order scheme (34-42% displacement) and 4/3 for second order. T2 found 1 um still +8%
+  fast against 0.5 um, so the bias does not halve per refinement; the 2 um fast bias against the
+  limit is plausibly +15% or more.
+- For mobility scoring the figure that matters is the class-mean bias, measured directly: class
+  slope over assigned is 1.04 to 1.13 and differs by class and realization. Per-face errors of
+  17-21% (18% curvature) cannot support a per-face 10% band; class means over hundreds of faces
+  can, if scored against the simulation's own truth-fit slope.
 - The interval here is longer (250 min, 3.4 to 3.6 um RMS) than T2's 100 min common-state
   interval (1.8 um). As a fraction of the interval displacement the error is close to T2's at
   1 um; in um it is 2.4 times larger.
@@ -196,9 +214,19 @@ both grids. Bootstrap over faces (indicative only).
 - Curvature is NaN on 13% to 46% of faces (no interior), as in T2.
 - State 0 of each run is 50 min after the measured start and still relaxing (junction and
   contact angles); T3b may want to treat interval 0-1 separately.
-- Fixed in the T2 code (`sim.py`): one worker thread could clear the transfer-function cache
-  between another thread's insert and read (KeyError). It first appeared with 2,000 grains. It
-  now reads through a local variable. T2 results are unaffected (a crash, not a wrong value).
+- Fixed in the T2 code (`sim.py`): the transfer-function cache inserted a key, cleared itself
+  when it held more than 4,000 shapes, then read the key it had just cleared. That is a
+  deterministic KeyError (first reached with about 2,000 grains), not a thread race. It now reads
+  through a local variable. The review checked T2 bit-identity: old and new `sim.py` give
+  identical states and transfers with exterior=False.
+- Some labels hold twin lamellae: 4 of 60 sampled twin-face grains have over 10% of their voxels
+  Sigma3-related to the reference orientation, which picks one variant.
+- Hand-off to T3b: the frozen M1c and D6 scripts rebuild virtual experiments from the states
+  (random placements, hard-coded T2 state names) and do not read `vexp/*.npz`. At the full
+  volume (80 x 264 x 269) `direct_d1._grain_gradients` would hold a full-volume gradient per
+  grain, about 136 GB at state 0. The mesher timeout (900 s) and label-0 handling inside the
+  volume are untested at this size. The vexp `meta_json` origin carries the tie-break offset
+  (-0.019999996 against -0.02), and there are 5 all-exterior z-layers at each end.
 - The `grains_start` field written in the A and B run JSONs counted grains at the end. It was
   renamed after the runs (`grains_vol_positive_end`, plus `grains_state0`), with a note in the
   file; the script now writes `grains_state0`.
@@ -221,3 +249,14 @@ uv run --group dev python scripts/boundary_motion/t3/run_t3.py gate --tags A B C
 
 The probe numbers in `t3a_probe.json` came from a scratch copy of the probe logic, run before
 the `probe` sub-command existed. The sub-command was smoke-tested afterwards on a small box.
+
+## Corrections from the independent review
+
+- Tolerances were not committed before the runs (first commit after all runs); stated as such.
+- Herring: the post-run filter fix flips A only; B fails under either filter.
+- Contact: C fails at states 0 and 1, not state 0 only.
+- The cache fix was a deterministic KeyError, not a race; T2 bit-identity checked.
+- Start-state h/4 bound holds as a mean only; the start step exceeded 8 GB.
+- (t3): the 2-vs-1 numbers mix trajectory divergence and truth-measurement error; the
+  class-slope bias is the figure for T3b.
+- T3b cannot run the frozen pipeline unchanged on the full volume (memory in D1 gradients).
