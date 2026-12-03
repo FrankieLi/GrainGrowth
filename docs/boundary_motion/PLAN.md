@@ -485,3 +485,30 @@ order on a failure, decided before any fit).
 rows, and in addition: (g) the chosen fit model reproduces the matched truth within 5% per class
 when fed truth displacement. **Budget** 2 hours of runs; Opus implementer. **Stop rule.** If no
 candidate meets (g) on T1v, stop before T2 and report.
+
+## D6: grain-level MacPherson-Srolovitz mobility
+
+Decided by the loop (Frankie delegated decisions for this thread on 2026-12-03), D-20261130-N128.
+M1, M1b and M1c are closed as the documented M1 result, not passed: coverage and displacement
+are solved (rim curvature on 99.9% of face intervals, mesh piece ray slope 1.003), and the
+remaining error is the curvature model (absolute about +-8%, twin ratio about 15% low, moving
+by about 10 points between voxelization realizations of the same faces). D6 estimates mobility
+without local curvature, as an independent cross-check.
+**Method.** Per grain, dV/dt = -M gamma (2 pi L - pi E / 3) (kappa = k1 + k2, N23), with V from
+voxel counts (or the mesh), the mean width L and the triple-line length E from integral
+geometry on the voxel labels or the mesh, averaged over the interval (trapezoid of the two
+states; report the bias against the instantaneous form on T2 truth). One effective M gamma per
+grain; class mobilities from a grain-composition regression (each grain's rate as the
+area-weighted mix of its faces' classes, non-negative least squares, robust loss).
+**Blind design.** L and E estimators and the regression are fixed on exact beds (T0 spheres and
+caps, Kelvin cells or T1v grains, T1g grains) and frozen before scoring on T2; T2 is scored once
+on a fresh placement set (placements 21, 22, 23; spares 24, 25).
+**Judging rule.** (a) L and E on exact shapes within 3% at R/h at least 5; (b) per-grain
+effective M gamma on T2 (grains of at least 5 h radius, not touching vanishing in the interval)
+within 15% of the same grains' truth MS fit, median and area-weighted RMS reported; (c) class
+mobilities from the composition regression with ratios within 15% of assigned and absolute within
+20% of the T2 truth fit, reported beside M1c; (d) vanishing grains: the MS term with bracketed
+timing reported (no oracle times). Bootstrap over grains; ties under 3%. A new T2 realization is
+not required here (D6 does not use the M1 reference), but the shared-microstructure caveat is
+stated. **Budget** 1.5 hours of runs; Opus implementer. **Stop rule.** If (a) fails, report and
+stop before T2.

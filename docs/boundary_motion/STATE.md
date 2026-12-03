@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N128, N123-N127 reserved for M1c) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N134, N129-N133 reserved for D6) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -45,6 +45,10 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- M1c (merged, not passed, N123-N127): piece-rule fix gives T2 displacement slope 1.003; rim
+  de-attenuation fit -6 / +2 / +8% vs matched truth, twin ratio -16% (model); survival fails
+  with bracketed timing. Design and scored placements share faces (review). M1 closed (N128):
+  bias bands absolute +-10%, twin ratio low ~15%, no survival term. Runs in runs/m1c.
 - M1b (merged, not passed, N117-N121): rim-identity face curvature gives 99.96% coverage on
   T2 at scale 0.94-1.01; blind design held; (a) twin -11%, (b) +16-26% from the mixture-EIV
   likelihood (review); piece rule has a single-piece gap; survival term needs bracketed timing.
@@ -69,8 +73,9 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Next action
 
-1. M1c running (fit model, piece rule, survival timing; blind on placements 11-13).
-2. Then D6, then T3 (Anneal0-seeded simulator).
+1. D6 running (grain-level MacPherson-Srolovitz mobility, curvature-free cross-check).
+2. Then T3 (Anneal0-seeded simulator). A future M1 revisit needs a new T2 realization (new
+   seed), a validated noise model and a pre-registered candidate set (M1c review).
 
 ## Waiting on the owner
 
