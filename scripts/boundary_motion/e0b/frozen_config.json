@@ -1,0 +1,66 @@
+{
+ "step": "E0b",
+ "decided": "2026-12-03",
+ "plan": "docs/boundary_motion/PLAN.md E0b, D-20261130-N164; step 0: this config, ggm/motion/e0b.py, analyse_e0b.py, grade_e0b.py, measure_e0b.py and the A2 run option of run_t3.py are committed before any E0b measurement (pilot or otherwise) on A2 or real data; runs/e0b/start.txt records the time and HEAD after that commit (N165)",
+ "g_blind": "as E0: no velocity-curvature statistic, no mobility fit, no class ratio, no regression of displacement on curvature on real data; real data enter only through geometry (rim curvature, null displacement between halves, sizes, wall adjacency, curvature sign against grain volumes, confidence and labels); class face shares (counts of faces per misorientation class) are geometry",
+ "e0_config": "scripts/boundary_motion/e0/frozen_config.json (split, preparation, indicator, displacement, truth rule, size and R/h bins, statistics, bootstrap: all unchanged)",
+ "h_um": 4.0,
+ "measurement": "E0's: ggm.motion.e0 (prep_labels, half_volume, measure_volume) and geom.piece_ray, the functions of scripts/boundary_motion/e0/measure_e0.py, unchanged; outputs under runs/e0b/<dataset>",
+ "datasets": {
+  "A": {"dir": "runs/e0/A", "states": "runs/t3a/A/states/t3a_A_s{k}", "role": "map source: E0's A measurement reused (measured 2026-12-03 17:47-17:58, E0 config)"},
+  "A2": {"vexp": "runs/e0b/t3a_A2/A2/vexp/t3a_A2_s{k}_h4.npz", "states": "runs/e0b/t3a_A2/A2/states/t3a_A2_s{k}", "dir": "runs/e0b/A2", "role": "held-out test of the maps, same composition as A", "run": "uv run --group dev python scripts/boundary_motion/t3/run_t3.py run --tag A2 --start runs/t3a --runs runs/e0b/t3a_A2 --results runs/e0b/t3a_A2/results (alone, 6 workers): measured orientations (quats_A of runs/t3a/start/start.npz), pair draw seed 71 (pair_tables), the same start labels, fine grid, kernels, settling (4 steps), 4 um snapshot schedule, 6 states and 4 um vexp as A. The T3a memory fix is not applied (no test was run; A's peak 7.46 GB, run alone)"},
+  "real": {"path": "data/anneal0_4um.npz", "dir": "runs/e0b/real", "role": "step 2, one state, geometry only; header metadata only before runs/e0b/real_start.txt"}
+ },
+ "sim_states": [0, 1, 2, 3, 4, 5],
+ "sim_intervals": [1, 2, 3, 4, 5],
+ "area_floor": {
+  "min_area_um2": 64.0,
+  "rule": "every E0b row (A, A2 and real; curvature, null displacement, interval displacement, tier features) needs a measured full-resolution rim area >= 64 um^2 (4 h^2; a null row without a full-resolution face takes the mean of its half areas, as E0's size source); curvature rows on simulation also keep E0's truth rule (truth area >= 64 um^2, valid fraction >= 0.2)"
+ },
+ "classes": {
+  "names": ["twin", "low_angle", "general"],
+  "simulation": "T3a face class of the state (faces.cls: the pair table class, from the measured misorientation of the grain orientations)",
+  "real": "PropertyModel.classify (scripts/boundary_motion/t2/t2_property_model.json) on the measured orientations of the two grains: quats_A of runs/t3a/start/start.npz (each grain's quaternion at its most interior high-confidence voxel), mapped to file ids through orig_id; faces with a grain lacking an orientation are class -1 and take the pooled values",
+  "min_rows": 100,
+  "fallback": "a (class, size bin) cell with fewer than min_rows rows on the map side (A) takes the pooled M of its bin; on the target side (A2 or real) a cell with fewer than min_rows rows takes the target's pooled Q_null (and on A2 its pooled Q_full) of the bin"
+ },
+ "maps": {
+  "curvature": "M_k(c, b) = Q_full(c, b) / Q_null(c, b) on A (E0's standardised robust variances), cells with fallback as above; pooled M_k(b) beside",
+  "curvature_prediction": "per size bin b of a target: pred = sum_c w_c M_k(c, b) Q_null,t(c, b), w_c the target's face share of class c in bin b (class -1 rows count as their own cell with the pooled M and pooled Q); on A2 obs = sum_c w_c Q_full,A2(c, b) with the same cells; ratio = sqrt(pred / obs) (ggm.motion.e0b.mixture)",
+  "curvature_per_class": "for each (c, b) cell with >= min_rows rows in both A and A2: ratio = sqrt(M_k,A(c, b) Q_null,A2(c, b) / Q_full,A2(c, b)); the cell is judged only if it is also powered: A against itself (A's draws [165, b] against an independent draw set [169, b] of the same rows) gives an upper bound sqrt(M_A / M_A') under ub, i.e. a perfect map could pass the upper-bound clause at A's row count. Unpowered cells are reported, not judged, and stay in the pooled mixture",
+  "power_check_disclosure": "written before the step-0 commit from E0's A outputs only (allowed: A is the map source): the self comparison gives upper bounds 1.25 (twin 16-64, 264 rows), 1.35 (low angle 16-64, 131), 1.27 (low angle >=256, 255), 1.23 (twin >=256, 389), 1.25 (low angle 64-256, 581) and 1.05-1.10 for general and twin 64-256 cells: with 100 rows as the only judging floor, a perfect map would fail the upper-bound clause on small cells by sampling alone. A self comparison of A's pooled bins and y_piece bins (upper bounds 1.04-1.10) was computed in the same check; no A2 or real number existed",
+  "displacement": "as E0 (pooled over classes): M_y(b) = s^2(e_full_y) / s^2(d0) on A; ratio = sqrt(M_y,A(b) s^2(d0, A2)(b) / s^2(e_full_y, A2)(b))",
+  "bootstrap": "grain bootstrap as E0 (200 draws, row weight (n_i + n_j) / 2), independent draws for A (seeds [165, b]) and A2 (seeds [166, b]); the ratio's draw b uses A's draw b and A2's draw b; upper bound = 97.5th percentile of the ratio draws (the upper end of the two-sided 95% interval)"
+ },
+ "criteria": {
+  "e1": "step 0 committed before any E0b measurement: the first commit time of this config, grade_e0b.py, analyse_e0b.py, measure_e0b.py and ggm/motion/e0b.py precedes the time in runs/e0b/start.txt, which precedes the A2 run's start (runs/e0b/t3a_A2/run_start.txt), the A2 E0 measurement start (runs/e0b/A2/measure_log.json) and runs/e0b/real_start.txt; none of these files is committed again after start.txt (else labelled post hoc)",
+  "e2": {
+   "rule": "both maps pass on A2: (i) k^ pooled mixture: every size bin with >= min_rows rows in both A and A2 has ratio within [pred_lo, pred_hi] and its upper bound under ub; (ii) k^ per class: every powered (class, bin) cell with >= min_rows rows in both A and A2 likewise (maps.curvature_per_class); (iii) y_piece: every size bin with >= min_rows null and interval rows in both A and A2 likewise; (iv) for k^ and y_piece the judged bins hold >= min_row_share of A's rows of the quantity",
+   "min_rows": 100,
+   "pred_lo": 0.85,
+   "pred_hi": 1.15,
+   "ub": 1.25,
+   "min_row_share": 0.8,
+   "stop_rule": "if either map fails on A2, step 2 is not run (no real-data read); E0 is closed and P0 pre-registers a wider bar without a real-data noise term (option c)"
+  },
+  "twin_systematic": {
+   "rule": "the twin common-mode k^ error is invisible to a between-halves null; it is carried into P0 as a simulation-tier systematic. Per size bin with >= min_rows twin rows in both A and A2: u_b = envelope of |r - 1| over r = M_twin(A2, b) / M_twin(A, b) and the 95% interval of its draws (ggm.motion.e0b.twin_systematic); other bins take the largest u_b of the computed bins (none computed: u = 0.5). Reported beside: the common-mode excess E(ds, b) = M_twin(ds, b) / M_general(ds, b) for A and A2",
+   "use": "on real data (step 2) the twin cells' predicted full-resolution noise M_twin(A) Q_null is scaled by (1 + u_b) and 1 / (1 + u_b); the dilution forecast is recomputed at both ends and the bias bar widened by the larger change (Delta_cm)"
+  },
+  "e3": {
+   "rule": "as E0 e3 with the class-stratified prediction: F2(b) = Q_null(real, b) / Q_null(A, b) per size bin and per R/h bin with 95% intervals (pooled classes) and per class beside; predicted real full-resolution Q_full(b) = pooled mixture of the stratified map; displacement s^2(d0 real) / s^2(d0 A) per size bin and the predicted real full-resolution sd sqrt(M_y,A s^2(d0 real))",
+   "widening_factor": "F = sqrt(sum_b L_b F2_b) (E0), L_b the leverage share (rim area x k^2, real full resolution, floor applied) of size bin b",
+   "bias_bar": "E0's dilution forecast with per-row nvar_true = Q x nvar_model, Q the row's cell value (A: Q_full,A(c, b) with fallback; real: M_k(c, b) Q_null,real(c, b) with fallback): Delta = D_real / D_sim - 1; Delta_cm from the twin systematic; P0's T3b-tier bar (X1, N156: mean -5.2%, per class -3.2 to -7.4%) widened to [-7.4 + 100 min(Delta - |Delta_cm|, 0), -3.2 + 100 max(Delta + |Delta_cm|, 0)] %, W = (5.2 + 100 (|Delta| + |Delta_cm|)) / 5.2"
+  },
+  "e4": {
+   "outlier_rule": "recalibrated (E0's <= 1% branch was unreachable: 3.3-7.0% on simulation): r = pooled rate of null displacements beyond 4 robust sd, median and MAD per size bin (ggm.motion.e0b.binned_tail_rates), floor applied, states pooled; reference = max(r_A, r_A2); if r_real <= factor x reference P0 keeps the frozen M1c broad background (3 p99(|y|)^2 floor) as its only outlier model; otherwise P0 also flags, before the fit, face intervals whose null displacement |d0 - median_b| between halves at either end state exceeds 4 robust sd of its size bin (real data's own bins), and reports results with and without the flag",
+   "factor": 1.5,
+   "tier_rule": "E0's L1 distance (4 size-bin face fractions, 4 R/h-bin face fractions, wall-adjacent face fraction, leverage share of faces whose k^ says the smaller grain grows), floor applied to every tier; T3b tier = T3a A and A2 states 1-5 pooled (full resolution); T2/H1 tier as E0; the nearer tier is proposed. Class face shares of real data (twin, low angle, general) reported beside A and A2, not in the L1"
+  }
+ },
+ "reported": "as E0 (k^ rms, sign agreement, null bias and tails, offset-ignored diagnostic, noise share, layers 22-45, label noise near boundaries); per-class Q_null of real data; E0's unfloored map numbers are not reused",
+ "pool": 3,
+ "pool_rule": "E0: 3 workers, peaks 2.4 GB per process and 3.0 GB mesher; never beside the A2 simulation",
+ "mesher_timeout_s": 900,
+ "post_hoc_rule": "no edit of this config or the step-0 scripts after runs/e0b/start.txt; anything added later is labelled post hoc"
+}
