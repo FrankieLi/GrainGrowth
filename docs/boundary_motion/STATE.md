@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N158, N153-N157 reserved for X1) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N164, N159-N163 reserved for E0) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -45,6 +45,11 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- X1 (merged, N153-N156): T3b's absolute gap = row selection ~0, truth definition 4-7%
+  (time averaging: interval truth vs read-back; read-back also population-dependent), curvature
+  model 2-10% (part leftover noise, part scale). Post hoc choice: P0 absolute reference is
+  matched-row interval truth with read-back and assigned beside it. Bias bar per tier: T3b
+  (2 um, wall) -5.2% (sd 1.8, per class to -7.4%), primary; T2/H1 -0.2%. Runs in runs/x1.
 - T3b (merged, not passed as written, N147-N151): pipeline made runnable at full volume
   (D1 boxes, face-by-face smoothing, bit-identical; peaks 2.5-3.3 GB); scored blind on T3a
   states 1-5. Class ratios hold (A +0.3 / -0.2%, B -1.3 / -3.5%, C null -2.3 / -2.8%); absolutes
@@ -94,13 +99,13 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- X1 implementer in worktree gg-bm-x1. Subagents return findings text; the loop commits it.
+- E0 implementer in worktree gg-bm-e0. Subagents return findings text; the loop commits it.
 
 ## Next action
 
-1. X1 running (N152): post hoc diagnostic of the absolute-scale bias on existing outputs.
-   Seeds used: 11-13, 21-23, 31-33, 41-43, 51, 52, 61.
-2. Then E0 (null pair on Anneal0) and P0 (pre-registration, needs Frankie's sign-off).
+1. E0 running (N158): null pair on Anneal0 (odd vs even layers), G-blind; split validated on T3a
+   A first. Seeds used: 11-13, 21-23, 31-33, 41-43, 51, 52, 61.
+2. Then P0 (pre-registration; the loop drafts it, Frankie signs). Stop there for Frankie.
 
 ## Waiting on the owner
 

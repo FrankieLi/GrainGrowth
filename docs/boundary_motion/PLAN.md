@@ -644,3 +644,37 @@ reported as unexplained; (x3) the curvature-model term is localized to a face su
 as uniform; (x4) the reference and bias bar are stated with the evidence. **Budget** 1.5 hours;
 Opus implementer. **Stop rule.** If (x1) leaves more than 4 points unexplained in any class,
 report the residual and stop rather than adding terms.
+
+## E0: null pair on Anneal0 (odd against even layers)
+
+Decided by the loop (Frankie delegated decisions for this thread on 2026-12-03), D-20261130-N158.
+The first step that reads real voxels. **G-blind applies:** no velocity-curvature statistic, no
+mobility fit, no class ratio on real data until P0 is signed. E0 measures the noise floor and
+bias of the estimators on a pair with no motion: the odd and the even layers of
+`data/anneal0_4um.npz`, two half-z-resolution views of one state (8 um z spacing, offset 4 um).
+Its outputs set P0's noise model, outlier rule and which bias-bar tier P0 cites (X1, N156).
+**Step 0, pre-registration of E0 itself.** Before any real-data number: commit the E0 config,
+the grader, and the pass/fail criteria below with their thresholds, as in T3b.
+**Step 1, validate the split on simulated states.** Apply the identical odd/even split to T3a A
+states (vexp at 4 um), where truth curvature is known. Show how the half-difference statistics
+map to the full-resolution errors of k^ (rim curvature as the frozen M1c uses it) and of the
+displacement `y_piece`, with the z-spacing scaling from half to full measured, not assumed.
+Report the map with intervals.
+**Step 2, real data (geometry only).**
+- Curvature null per face-size bin and estimated R/h bin: variance of the half difference of k^
+  against the M1b/`nvar` noise model used for de-attenuation; k^ rms; sign agreement between
+  halves. This sets the dilution share of the curvature term (X1 (x3)).
+- Displacement null: noise floor and bias of `y_piece` between halves, with the known 4 um z
+  offset modelled or removed (by interpolating or by the step-1 map); outlier and heavy-tail
+  rate. This sets P0's outlier rule.
+- Which tier the real data resembles: face-size distribution, estimated R/h distribution,
+  background-responsibility fraction of the frozen fit's noise component (computed on k^ only,
+  no velocity), wall adjacency, and the share of faces where the estimated curvature says the
+  smaller grain grows (sign from geometry only), against T3b and T2/H1.
+- Label-noise level near boundaries (conf), to feed the virtual-experiment corruption settings.
+**Judging rule.** (e1) step 0 committed before any real-data read (git time against the run's
+recorded start); (e2) step-1 map established with intervals; (e3) real-data noise ratios stated
+against the simulation's, per bin, with the factor by which P0's bias bar must widen; (e4) the
+outlier rule and the tier proposed for P0, with evidence. **Budget** 3 hours; Opus implementer.
+**Stop rule.** If the step-1 map cannot be established (the split does not predict
+full-resolution error on simulated states), report that before touching real data.
