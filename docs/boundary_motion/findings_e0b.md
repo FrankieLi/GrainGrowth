@@ -67,9 +67,10 @@ simulation took 12.4 min alone (peak 7.57 GB) and its E0 measurement 9.8 min on 
   - A per-class cell is judged only with at least 100 rows in A and in A2 and if it is powered.
     Powered means that A against itself (independent draws of the same rows) gives an upper
     bound under 1.25.
-  - This power rule is a clarification written into step 0 from A alone. With the 100-row
-    floor as the only gate, a perfect map would fail the upper-bound clause on small cells by
-    sampling alone (self upper bounds 1.25-1.35 for cells of 131-264 rows).
+  - This power rule is an addition to PLAN's per-class gate that loosens it (fewer judged cells),
+    written into step 0 from A alone before any A2 number. With the 100-row floor as the only gate,
+    a perfect map would fail the upper-bound clause on small cells by sampling alone (self upper
+    bounds 1.25-1.35 for cells of 131-264 rows).
 - Rows (A / A2): curvature 14,337 / 14,252; null 25,592 / 25,454; interval 14,878 / 14,833.
 
 ## k^ map on A2 (`results/e0b_step1_curvature.csv`, `e0b_step1_per_class.csv`)
@@ -121,12 +122,13 @@ simulation took 12.4 min alone (peak 7.57 GB) and its E0 measurement 9.8 min on 
 | 64-256 | 1.04 | 0.86 | 1.31 / 1.08 | 0.83 [0.65, 1.02] | 0.35 |
 | >=256 | 1.69 | 2.36 | 1.84 / 2.51 | 1.40 [0.90, 1.83] | 0.83 |
 
-- The twin common-mode error depends on the realization, not only on composition. At
-  >=256 h^2 the large-face twin noise variance relative to the null is known only to within a
-  factor of about 1.8 either way (u = 0.83).
+- The twin common-mode error depends on the realization, not only on composition. At >=256 h^2 the
+  large-face twin noise variance relative to the null is known only to within a factor of about 1.8
+  (u = 0.83; the measured A2/A interval is [0.90, 1.83], symmetric only by construction of the
+  envelope).
 - Null displacement tails beyond 4 robust sd (median and MAD per size bin, floor applied): 4.3%
   in A and 4.3% in A2; beyond 3 sd 6.9% and 6.8%; beyond 6 sd 1.9% and 1.9%. The recalibrated
-  outlier reference is therefore 4.3%, with threshold 1.5 x 4.3% = 6.4%. It was not applied,
+  outlier reference is therefore 4.3%, with threshold 1.5 x 4.33% = 6.5%. It was not applied,
   because no real data were read.
 
 ## What P0 should take
@@ -140,10 +142,10 @@ simulation took 12.4 min alone (peak 7.57 GB) and its E0 measurement 9.8 min on 
     in A).
   - The pooled k^ map transfers within 6% when composition matches (mixture 0.94-1.02,
     unstratified 0.99-1.02). The y_piece map transfers within 8% (0.95-1.08).
-  - Twin faces at >=256 h^2 carry a common-mode k^ error 1.8-2.5 times the general level
-    relative to the null, varying by 40% between realizations. A P0 bar that does not model
-    this should give the twin class an extra simulation-tier systematic of that size (u about
-    0.35-0.83 on the noise variance, by size bin).
+  - Twin faces at >=256 h^2 have E = M_twin / M_general (a ratio of full-error-to-null variance
+    ratios) of 1.8-2.5 relative to the null, varying by 40% between realizations. A P0 bar that
+    does not model this should give the twin class an extra simulation-tier systematic of that size
+    (u about 0.35-0.83 on the noise variance, by size bin).
   - Null displacement has heavy tails: 4.3% beyond 4 robust sd on simulation. Any outlier rule
     P0 adopts must be calibrated against that, not against a Gaussian tail.
 
@@ -176,3 +178,24 @@ uv run --group dev pytest -q tests                                              
 Run directory: `runs/e0b/{t3a_A2,A2,logs}`, `runs/e0b/{start.txt,step1.json}` (not committed).
 Results: `results/e0b_step1_{curvature,per_class,displacement,twin,cells}.csv`,
 `results/e0b_grades.json`, `results/e0b_t3a_A2_{run.json,states.csv}`.
+
+## Corrections from the independent review
+
+- The power rule is an addition to PLAN's gate that loosens it, set from A alone before any A2
+  number. It does not change the outcome under the frozen seeds.
+- The powered status of the failing cells depends on the bootstrap seed: self upper bounds over
+  four seed pairs are 1.20-1.27 (low angle 64-256) and 1.16-1.25 (twin >=256). Under one pair
+  (7/8) neither failing cell would be judged and step 1 would likely pass. The fail stands under
+  the frozen seeds, but it is at the judge's resolution limit, not evidence that the stratified
+  map is wrong. The twin >=256 point (0.846, 0.004 under the edge, interval containing 1) does
+  not depend on the seed.
+- Outlier threshold 1.5 x 4.33% = 6.5% (not 6.4%).
+- The twin "1.8-2.5" figure is E = M_twin / M_general, a ratio of variance ratios.
+- The mixture bootstrap holds A2's face shares fixed. A2's run.json lacks pair_seed (it is in the
+  state notes).
+- An honest alternative to closing E0 outright: on a same-composition hold-out the pooled k^ and
+  y_piece maps passed with margin (upper bounds <= 1.18), and the real data have A's composition.
+  P0 could pre-register a pooled-only real-data null read, used only to widen the bar, with the
+  owner's sign-off.
+- The large-face y_piece M_y jump recurs (A 1.39, A2 1.20, B 1.08); P0 should carry a 10-15%
+  systematic on large-face displacement noise.
