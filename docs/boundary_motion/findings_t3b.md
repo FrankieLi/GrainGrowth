@@ -46,7 +46,8 @@ Wall time about 2 h 08 min (14:58 to 17:06), at most 6 cores.
     and 5 were used; their state-0 calls took 232 s.
   - B and C used placements 1-3, with state-0 calls of 84-110 s.
   - While A's D6 ran, the machine also carried the truth check and the B analysis. That may
-    explain the slow state-0 calls, but not the hangs. The cause is not established.
+    explain the slow state-0 calls; load-slowing past 900 s is not excluded. The cause is
+    undetermined. The killed meshers peaked at 1.6-1.8 GB, below completed calls (2.3 GB).
 
 ## Main window (graded; `results/t3b_grades.csv`)
 
@@ -78,7 +79,24 @@ What the table shows:
   -5.4 / -2.5 / -0.1% (B).
 - Matched-row truth is the truth at the estimator's own rows. It is 4 to 6% below the
   read-back fit. Against it the headline is -7.4 / -6.0 / -7.0% (A) and -5.3 / -6.0 / -4.8%
-  (B). So the common shortfall splits between which rows are kept and the estimator itself.
+  (B).
+- Decomposition (from the independent review, post hoc):
+  - Row selection is about 0 +- 2%: the read-back definition refitted on the estimator's own
+    rows lands within +0.5 / -2.3 / -1.1% (A), -0.6 / +1.4 / +1.3% (B), +1.1 / +1.1 / +0.5% (C)
+    of the full read-back fit.
+  - 4-6% is the truth definition: interval displacement over dt (matched rows) against the 50-min
+    rate-window velocity (read-back). On the same faces the instantaneous slope at the end of an
+    interval is about 8-10% above the slope at its start.
+  - 3-7% is the curvature model: the headline arm on truth curvature reads +3.0 / +0.8 / -0.3%
+    (A), +1.5 / +0.8 / -0.5% (B), -0.5 / -1.3 / -0.5% (C) against matched rows, so displacement
+    is within +-3% and the shortfall is `rc_hom_broad` on the calibrated rim curvature. On T2 the
+    same model error was class-dependent (about -9 / +1 / +8%); here it is nearly uniform.
+- Reference change: M1c and H1 were judged against matched-row truth (the N139 bands come from
+  that reference). Against the read-back fit, M1c read -22 / -12 / -9% on T2 and -13 / -15 / -20%
+  on H1. The T3b PLAN (N146) carried the N139 bands onto the read-back fit, which sits 4-6% above
+  matched truth here. Against matched rows, A and B are -4.8 to -7.4%, inside +-10%.
+- The bias is not fully common: A/C general is -5.4% (A general -11.3% against C -6.2%), so it
+  varies by about +-3% across realizations.
 - M1c's own clause (g) (truth displacement, same model) gives -10.5 / -6.8 / -6.8% (A) and
   -5.8 / -6.6 / -4.8% (B).
 - A/C class ratios, reported only: estimate over truth is -2.9% (twin), -2.9% (low angle) and
@@ -110,13 +128,16 @@ What the table shows:
   - curvature: relative RMS 16 / 14 / 11%, bias -4.5 / -2.2 / -2.3% (states 0 / 1 / 2);
   - area: relative RMS 0.7-0.8%;
   - displacement (swept volume): relative RMS 3.2 / 2.4%, bias +1.4 / +0.75%.
-- Class slope of the 1 um truth velocity on 2 um curvature against 1 um curvature:
+- Class slope of the 1 um truth velocity on 2 um curvature against 1 um curvature, on faces
+  valid on both grids (263 of 737 at state 0, 226 of 448 at state 1):
   - twin 1.017 / 1.002 / 0.992;
   - low angle 0.98 / 0.95 / 1.00 (10-12 faces);
   - general 0.993 / 1.007 / 1.002.
-- Conclusion: measuring curvature on the 2 um grid barely moves m_fit. T3a's 2 um vs 1 um
-  differences in displacement (17-21%) and velocity (29-46%) are mostly the two trajectories
-  diverging, not measurement.
+- Conclusion: on that subset, measuring curvature on the 2 um grid barely moves m_fit; the -2 to
+  -4.5% curvature bias may partly cancel against noise attenuation. States 0-2 are
+  start-affected. Velocity was not re-measured, so the rate-window definition (the actual 4-6%
+  contributor) is untested, and "T3a's velocity gap is mostly trajectory divergence" is an
+  inference.
 - Method check: the 1 um re-measurement against the state's own truth gives curvature 6-8%
   RMS and displacement 10-15% RMS. The displacement figure compares swept volume with the
   simulator's own displacement, so it checks the method, not the truth.
@@ -125,8 +146,10 @@ What the table shows:
 
 - The frozen `grade_t3b.py` requires the main-window truth fit of A and B to reproduce
   `t3a_<tag>_mobility.csv` to 1e-6 relative with equal face counts. As written it exits:
-  - A has one more general face (8,617 against 8,616). The extra face has a stored valid
-    fraction of exactly 0.2, and m_fit differs by 1.0e-5 relative.
+  - A has one more general face (8,617 against 8,616), m_fit 1.0e-5 relative. Four faces of
+    states 1-2 have a stored valid fraction of exactly 0.2, the threshold, because
+    `np.round(valid_frac, 4)` in `t2/run.py` rounds the stored value; the net difference is one
+    face.
   - B differs by 4.5e-6, which is the CSV's 6-digit rounding.
 - `grade_t3b_posthoc.py` was written after the first measurement. It runs the frozen grader
   with only that check relaxed (2e-5 relative, 1 face).
@@ -142,9 +165,8 @@ What the table shows:
 - The truth is the 2 um simulation's own fit, which is already 3-11% above assigned. The truth
   check finds little curvature-measurement bias at 2 um, but only on a sub-box and over two
   intervals.
-- The common slow bias is not located. The matched-row comparison suggests about half comes
-  from which rows the estimator keeps and about half from the estimator itself. That split is
-  a reading of the reported numbers, not a test.
+- The common slow bias is decomposed only post hoc (review): row selection about 0 +- 2%,
+  truth definition 4-6%, curvature model 3-7%. No interval or test backs the split yet.
 - D6 on A rests on spares 4 and 5. The cause of the three state-0 mesher hangs is not known.
 - Low-angle classes have 456-741 truth faces in A and B, but only 10-12 per state in the truth
   check.
@@ -153,6 +175,10 @@ What the table shows:
   was killed, and the chain's own D6 step was stopped before it started.
 
 ## Reproduce
+
+Not committed: `runs/t3b/d6_truth_runner.py` precomputed `d6_truth.pkl` with the frozen
+`truth_task` (15:38), which `cmd_d6` reuses; `runs/t3b/chain.sh` and `chain2.sh` sequenced the
+steps below.
 
 ```
 uv run --group dev python -W ignore scripts/boundary_motion/t3b/bitid_t3b.py
@@ -171,3 +197,14 @@ uv run --group dev python -W ignore scripts/boundary_motion/t3b/grade_t3b_postho
 ```
 
 Run directories: `runs/t3b/{A,B,C,smoke,smoke_timing,truthcheck,logs}`.
+
+## Corrections from the independent review
+
+- The "half row selection, half estimator" reading was wrong: row selection is about 0 +- 2%,
+  the truth definition 4-6%, the curvature model 3-7%.
+- The T2/H1 "within 2-8%" was against matched-row truth; T3b's bands moved to the read-back
+  fit. Against matched rows A and B are -4.8 to -7.4%.
+- Truth check: face subset stated; velocity not re-measured.
+- Mesher hangs: cause undetermined; load-slowing not excluded.
+- Threshold faces: four faces at stored valid fraction 0.2 (rounding), net one face.
+- Reproduce: the uncommitted D6 truth precompute and chain scripts named.
