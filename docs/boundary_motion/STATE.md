@@ -31,9 +31,6 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - R3: mesh-smooth (local-linear fit of mesher feature edges) best for triple-line position on
   networks; the 120-degree wedge is biased about 0.16 h where energies differ; the D3/D4 network
   curvature floor is mostly coverage (interior vs whole face), not removed by extrapolation.
-- R1: D3 beats Monge curvature on every curved bin; closest-point mesh differencing is 4% short
-  (D1 beats it at h 4); the post-hoc ray arm ties D1 at h 4 and wins at h 2. Mesher drops small
-  enclosed grains with --init image; centroid fallback (N70).
 - D4: level-set curvature 0.18% for R/h >= 5 (best on tori and tilted cylinders; D3 at 3 h
   wins on spheres); displacement best at h 2 except sub-voxel networks.
 - T1v: tracker verified (closed forms 2.9e-4, angles 0.9 deg, MacPherson-Srolovitz 0.13%,
