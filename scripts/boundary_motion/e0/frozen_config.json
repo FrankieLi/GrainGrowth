@@ -1,0 +1,78 @@
+{
+ "step": "E0",
+ "decided": "2026-12-03",
+ "plan": "docs/boundary_motion/PLAN.md E0, D-20261130-N158; step 0: this config, grade_e0.py and the criteria below are committed before any real-data read (N159)",
+ "g_blind": "no velocity-curvature statistic, no mobility fit, no class ratio, no regression of displacement on curvature on real data; real data enter only through geometry: rim curvature, the null displacement between halves, sizes, wall adjacency, curvature sign against grain volumes, confidence and labels",
+ "h_um": 4.0,
+ "m1c_config": "scripts/boundary_motion/m1c/frozen_config.json",
+ "indicator": "rim_raw of M1c: geom.rim_curvature on the raw split mesh, scale per q bin and validity (q >= 0.15, A >= 1 h^2) from the M1c config; noise model sd = c (A / h^2)^-p per state from the M1c config (noise_rim)",
+ "displacement": "M1c headline arm: geom.piece_ray (piece rule M1c, far guard 8 h) between lap-smoothed (0.5 h) split meshes",
+ "split": {
+  "rule": "even layers 0, 2, 4, ... and odd layers 1, 3, 5, ... of the measured volume (z first); each half prepared on its own voxels at z spacing 2 h, then placed on the common grid (centres h/2 below the full grid, nz + 1 layers, measured layer l fills voxels l and l + 1, so each slab is centred on its sampling plane and the halves are offset by h as measured): ggm.motion.e0.half_volume",
+  "z_offset": "modelled: the halves sit on one grid at their measured planes (primary). Diagnostic only: the odd mesh moved by -h in z (offset ignored), null displacement re-measured",
+  "min_voxels_full": 8,
+  "min_voxels_half": 4,
+  "prep": "voxels outside the sample mask 0; unindexed voxels inside it filled from the nearest labelled voxel of the same volume (z distance 2 h on a half); grains below min_voxels dropped and filled; ids kept (ggm.motion.e0.prep_labels). Simulated states: mask = label > 0. Real data: mask = ggm.motion.t3.start.fit_mask (the T3a cylinder, layers 22-45 left out of the fit)"
+ },
+ "datasets": {
+  "A": {"vexp": "runs/t3a/A/vexp/t3a_A_s{k}_h4.npz", "states": "runs/t3a/A/states/t3a_A_s{k}", "role": "map (step 1)"},
+  "B": {"vexp": "runs/t3a/B/vexp/t3a_B_s{k}_h4.npz", "states": "runs/t3a/B/states/t3a_B_s{k}", "role": "held-out prediction test of the map (step 1)"},
+  "real": {"path": "data/anneal0_4um.npz", "role": "step 2, one state, geometry only"}
+ },
+ "sim_states": [0, 1, 2, 3, 4, 5],
+ "sim_intervals": [1, 2, 3, 4, 5],
+ "truth": {
+  "curvature": "T3a face curvature at the state, faces with curvature valid fraction >= 0.2 and area >= 64 um^2 (the T3b truth rule)",
+  "displacement": "T3a face displacement of interval k (state k), finite",
+  "min_valid": 0.2,
+  "min_area_um2": 64.0
+ },
+ "bins": {
+  "size_h2": [1.0, 16.0, 64.0, 256.0, 1e9],
+  "size_labels": ["<16", "16-64", "64-256", ">=256"],
+  "size_source": "full-resolution rim area of the face at the state (interval: at k - 1); a face without a full-resolution value takes the mean of its half areas",
+  "Rh": [0.0, 3.0, 6.0, 12.0, 1e9],
+  "Rh_labels": ["<3", "3-6", "6-12", ">=12"],
+  "Rh_source": "estimated R/h = 1 / (|k^| h), k^ the calibrated full-resolution rim (the X1 observable split)",
+  "dilution_size_h2": "M1c fit size_bins_h2"
+ },
+ "statistics": {
+  "spread": "robust variance (1.4826 MAD)^2 about the median, per bin; plain variance beside",
+  "curvature_standardised": "z = error / sqrt(nvar): full-resolution error e_full = k^_full - k_t over the frozen single-state sd at the full rim area; half difference d = k^_odd - k^_even over sqrt(nvar_even + nvar_odd); half errors e_even, e_odd over their own sd",
+  "Q_null": "s^2(d / sqrt(nvar_even + nvar_odd)): the half difference against the frozen noise model (1 = the model holds for independent halves)",
+  "Q_full": "s^2(e_full / sqrt(nvar_full)): the full-resolution error against the frozen noise model (simulation only)",
+  "map_curvature": "M_k = Q_full / Q_null per size bin (A); predicted full-resolution noise ratio of real data = M_k(A) x Q_null(real)",
+  "map_displacement": "M_y = s^2(e_full_y) / s^2(d0) per size bin (A), e_full_y = full-resolution piece-ray interval displacement - truth displacement (um), d0 = null displacement even -> odd at a state (um; truth 0), states 0-5 pooled",
+  "z_scaling": "Z = s^2(half error) / s^2(full error) per bin (the half to full scaling, measured): curvature from e_even, e_odd against e_full; displacement from the even and odd interval displacements against the full one",
+  "independence": "I = s^2(d) / (s^2(e_even) + s^2(e_odd)) (curvature, standardised) and s^2(d0) / s^2(e_half_y) (displacement): 1 when the null difference carries the whole half-resolution error",
+  "bootstrap": "grain bootstrap as M1c (grains resampled, row weight (n_i + n_j) / 2), 200 draws, seeds [159, b]; a ratio's interval from paired draws (same grains in numerator and denominator); real against simulation ratios from independent draws",
+  "tails": "fraction of rows beyond 3, 4, 6 robust sd of the bin (Gaussian 2.7e-3, 6.3e-5, 2e-9)"
+ },
+ "criteria": {
+  "e1": "step 0 committed before any real-data read: the git commit time of this config and grade_e0.py precedes the time in runs/e0/real_start.txt (written once by measure_e0.py at the first real-data read)",
+  "e2": {
+   "rule": "the step-1 map is established for a quantity (k^ and y_piece separately) when (i) in every size bin with at least min_rows rows in both A and B, the B full-resolution robust sd predicted from B's own null statistic with A's map lies within [pred_lo, pred_hi] of B's observed full-resolution robust sd, (ii) those bins hold at least min_row_share of the quantity's A rows, and (iii) every such bin's M has a 95% grain-bootstrap interval reported",
+   "min_rows": 100,
+   "pred_lo": 0.85,
+   "pred_hi": 1.15,
+   "min_row_share": 0.8,
+   "stop_rule": "if the map fails for k^ or for y_piece, step 2 is not run: no real-data read (PLAN stop rule)"
+  },
+  "e3": {
+   "rule": "real against simulation noise ratio per size bin and per R/h bin: F2 = Q_null(real) / Q_null(A) with 95% interval; predicted real full-resolution Q_full = M_k(A) x Q_null(real) where the map exists; displacement: s^2(d0 real) / s^2(d0 A) per size bin",
+   "widening_factor": "noise widening factor F = sqrt(sum_b L_b F2_b), L_b the leverage share (rim area x k^2, real full resolution) of size bin b; bins without a map use F2 alone",
+   "bias_bar": "predicted extra dilution of the curvature term on real data: Delta = D_real / D_sim - 1, D = e0.dilution_factor (frozen de-attenuation moments, pooled classes, M1c size bins, area weights) with nvar_true = Q_full x nvar_model, Q_full(sim) measured on A, Q_full(real) = M_k(A) Q_null(real) (bins without a map: M of the nearest mapped bin). P0's T3b-tier bar (X1, N156: mean -5.2%, per class -3.2 to -7.4%) widened to [-7.4 + 100 min(Delta, 0), -3.2 + 100 max(Delta, 0)] %, widening factor W = (5.2 + 100 |Delta|) / 5.2",
+   "check": "on A the dilution model is compared with the direct attenuation slope sum w kappa k_t / sum w kappa^2 (simulation only)"
+  },
+  "e4": {
+   "outlier_rule": "from the real null displacement: if its rate beyond 4 robust sd is at most twice A's and at most 1%, P0 keeps the frozen M1c broad background (3 p99(|y|)^2 floor) as its only outlier model; otherwise P0 also flags, before the fit, face intervals whose null displacement |d0| between halves at either end state exceeds 4 robust sd of its size bin (measured on every real state), and reports results with and without the flag",
+   "tier_rule": "L1 distance between real and each tier over: 4 size-bin face fractions, 4 R/h-bin face fractions (valid k^ faces), wall-adjacent face fraction, leverage share of faces whose k^ says the smaller grain grows; T3b tier = T3a A states 1-5 (full resolution, this measurement); T2/H1 tier = mean of the T2 and H1 distances (their M1c placements' state records, states 0-4, h = 4 um); the nearer tier is proposed for P0",
+   "smaller_grain_grows": "sign from geometry only: k^ > 0 moves the face so grain i grows (D-N23); a face says the smaller grain grows when sign(k^) differs from sign(V_i - V_j), voxel volumes of the same volume"
+  },
+  "reported": "k^ rms (full resolution, robust and plain) per bin; sign agreement between halves (count and leverage share); null displacement bias (area-weighted mean and median per size bin) and tails; the offset-ignored diagnostic; noise share of the de-attenuation (1 - lambda, frozen model and E0-measured noise; the background responsibility of the frozen fit needs velocity and is not computed under G-blind); layers 22-45 against the rest (face centroid z); label noise near boundaries: conf quantiles and unindexed fraction in the boundary band against the interior; rate of band voxels with at most one same-label 6-neighbour (lonely) and with none (isolated); the VirtualExperiment label_noise p that reproduces the lonely rate on T3a A state 0 (placement parity 0, p on a grid 0-0.3, linear interpolation), the band-only missing fraction = unindexed band voxels / band voxels"
+ },
+ "pool": 3,
+ "pool_rule": "timing test on A state 1: about 1 min per volume, peak 2.2 GB per process and 2.6 GB mesher; 3 workers stay under 16 GB, each under 8 GB",
+ "mesher_timeout_s": 900,
+ "post_hoc_rule": "no edit of this config or grade_e0.py after runs/e0/real_start.txt; anything added later is labelled post hoc"
+}
