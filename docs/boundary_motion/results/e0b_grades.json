@@ -1,0 +1,307 @@
+{
+ "e1": {
+  "start": "2026-12-03 18:32:38-08:00",
+  "a2_run_start": "2026-12-03 18:32:45-08:00",
+  "a2_measure_start": "2026-12-03 18:46:12-08:00",
+  "real_start": "None",
+  "committed": {
+   "scripts/boundary_motion/e0b/frozen_config.json": [
+    "2026-12-03 18:32:31-08:00",
+    "2026-12-03 18:32:31-08:00"
+   ],
+   "scripts/boundary_motion/e0b/grade_e0b.py": [
+    "2026-12-03 18:32:31-08:00",
+    "2026-12-03 18:32:31-08:00"
+   ],
+   "scripts/boundary_motion/e0b/analyse_e0b.py": [
+    "2026-12-03 18:32:31-08:00",
+    "2026-12-03 18:32:31-08:00"
+   ],
+   "scripts/boundary_motion/e0b/measure_e0b.py": [
+    "2026-12-03 18:32:31-08:00",
+    "2026-12-03 18:32:31-08:00"
+   ],
+   "python/ggm/motion/e0b.py": [
+    "2026-12-03 18:32:31-08:00",
+    "2026-12-03 18:32:31-08:00"
+   ]
+  },
+  "edited_after_start": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "pass_": true
+ },
+ "e2": {
+  "pass_": false,
+  "verdict": {
+   "curvature_mixture": true,
+   "curvature_per_class": false,
+   "displacement": true,
+   "judged_row_share_k": 1.0,
+   "judged_row_share_y": 1.0
+  },
+  "curvature": [
+   {
+    "bin": "<16",
+    "judged": false,
+    "ratio": NaN,
+    "ratio_ci": [
+     null,
+     null
+    ],
+    "upper": null,
+    "inside": false
+   },
+   {
+    "bin": "16-64",
+    "judged": true,
+    "ratio": 1.018182122951241,
+    "ratio_ci": [
+     0.9438443741404223,
+     1.0820843178620607
+    ],
+    "upper": 1.0820843178620607,
+    "inside": true
+   },
+   {
+    "bin": "64-256",
+    "judged": true,
+    "ratio": 1.02162609998341,
+    "ratio_ci": [
+     0.9909995141102879,
+     1.0699717060224152
+    ],
+    "upper": 1.0699717060224152,
+    "inside": true
+   },
+   {
+    "bin": ">=256",
+    "judged": true,
+    "ratio": 0.9402113526579047,
+    "ratio_ci": [
+     0.8793282969782705,
+     1.0249618734212707
+    ],
+    "upper": 1.0249618734212707,
+    "inside": true
+   }
+  ],
+  "per_class": [
+   {
+    "bin": "16-64",
+    "cls": "twin",
+    "judged": false,
+    "powered": false,
+    "ratio": 1.0416347197925977,
+    "ratio_ci": [
+     0.7706751228531734,
+     1.2666479061129232
+    ],
+    "upper": 1.2666479061129232,
+    "inside": false
+   },
+   {
+    "bin": "16-64",
+    "cls": "low_angle",
+    "judged": false,
+    "powered": false,
+    "ratio": 1.0384904596458517,
+    "ratio_ci": [
+     0.7881985663920965,
+     1.3243358521431412
+    ],
+    "upper": 1.3243358521431412,
+    "inside": false
+   },
+   {
+    "bin": "16-64",
+    "cls": "general",
+    "judged": true,
+    "powered": true,
+    "ratio": 1.0130166971756405,
+    "ratio_ci": [
+     0.9392288199226779,
+     1.0869859365300427
+    ],
+    "upper": 1.0869859365300427,
+    "inside": true
+   },
+   {
+    "bin": "64-256",
+    "cls": "twin",
+    "judged": true,
+    "powered": true,
+    "ratio": 1.0973180637201905,
+    "ratio_ci": [
+     0.9923507864895179,
+     1.236473277253325
+    ],
+    "upper": 1.236473277253325,
+    "inside": true
+   },
+   {
+    "bin": "64-256",
+    "cls": "low_angle",
+    "judged": true,
+    "powered": true,
+    "ratio": 1.087336384969412,
+    "ratio_ci": [
+     0.9104422343948843,
+     1.336142329712148
+    ],
+    "upper": 1.336142329712148,
+    "inside": false
+   },
+   {
+    "bin": "64-256",
+    "cls": "general",
+    "judged": true,
+    "powered": true,
+    "ratio": 0.997741960855844,
+    "ratio_ci": [
+     0.9630898944106705,
+     1.0432656777847602
+    ],
+    "upper": 1.0432656777847602,
+    "inside": true
+   },
+   {
+    "bin": ">=256",
+    "cls": "twin",
+    "judged": true,
+    "powered": true,
+    "ratio": 0.8457919323164508,
+    "ratio_ci": [
+     0.7393251704261945,
+     1.0533864384385963
+    ],
+    "upper": 1.0533864384385963,
+    "inside": false
+   },
+   {
+    "bin": ">=256",
+    "cls": "low_angle",
+    "judged": false,
+    "powered": false,
+    "ratio": 0.9584333981411557,
+    "ratio_ci": [
+     0.7823685830940834,
+     1.243297198574631
+    ],
+    "upper": 1.243297198574631,
+    "inside": true
+   },
+   {
+    "bin": ">=256",
+    "cls": "general",
+    "judged": true,
+    "powered": true,
+    "ratio": 0.9877740197909184,
+    "ratio_ci": [
+     0.8940511737637682,
+     1.0679305539712471
+    ],
+    "upper": 1.0679305539712471,
+    "inside": true
+   }
+  ],
+  "displacement": [
+   {
+    "bin": "<16",
+    "judged": true,
+    "ratio": 1.0689814636437078,
+    "ratio_ci": [
+     0.96961262092389,
+     1.178106126689742
+    ],
+    "upper": 1.178106126689742,
+    "inside": true
+   },
+   {
+    "bin": "16-64",
+    "judged": true,
+    "ratio": 0.9545750083474823,
+    "ratio_ci": [
+     0.9021703787135417,
+     0.9989243554543438
+    ],
+    "upper": 0.9989243554543438,
+    "inside": true
+   },
+   {
+    "bin": "64-256",
+    "judged": true,
+    "ratio": 1.0038529705051744,
+    "ratio_ci": [
+     0.9576926066065667,
+     1.0468988443576497
+    ],
+    "upper": 1.0468988443576497,
+    "inside": true
+   },
+   {
+    "bin": ">=256",
+    "judged": true,
+    "ratio": 1.0755020474021648,
+    "ratio_ci": [
+     0.9914127971224014,
+     1.1760892882000031
+    ],
+    "upper": 1.1760892882000031,
+    "inside": true
+   }
+  ],
+  "twin": [
+   {
+    "bin": "<16",
+    "M_twin_A": NaN,
+    "M_twin_A2": NaN,
+    "E_A": NaN,
+    "E_A2": NaN,
+    "u": null,
+    "u_used": 0.8295049698989738
+   },
+   {
+    "bin": "16-64",
+    "M_twin_A": 0.9849410075263688,
+    "M_twin_A2": 0.9077773129256552,
+    "E_A": 1.4622897941310027,
+    "E_A2": 1.3830432506239483,
+    "u": 0.6836802122688352,
+    "u_used": 0.6836802122688352
+   },
+   {
+    "bin": "64-256",
+    "M_twin_A": 1.0387336735449284,
+    "M_twin_A2": 0.8626589924083737,
+    "E_A": 1.3085273112144793,
+    "E_A2": 1.0818180143410083,
+    "u": 0.3459144960385244,
+    "u_used": 0.3459144960385244
+   },
+   {
+    "bin": ">=256",
+    "M_twin_A": 1.686346398327282,
+    "M_twin_A2": 2.357326361638257,
+    "E_A": 1.8402690648298503,
+    "E_A2": 2.5099752994402107,
+    "u": 0.8295049698989738,
+    "u_used": 0.8295049698989738
+   }
+  ],
+  "rule": "both maps pass on A2: (i) k^ pooled mixture: every size bin with >= min_rows rows in both A and A2 has ratio within [pred_lo, pred_hi] and its upper bound under ub; (ii) k^ per class: every powered (class, bin) cell with >= min_rows rows in both A and A2 likewise (maps.curvature_per_class); (iii) y_piece: every size bin with >= min_rows null and interval rows in both A and A2 likewise; (iv) for k^ and y_piece the judged bins hold >= min_row_share of A's rows of the quantity"
+ },
+ "e3": {
+  "pass_": false,
+  "note": "step 2 not run (stop rule or pending)"
+ },
+ "e4": {
+  "pass_": false,
+  "note": "step 2 not run (stop rule or pending)"
+ },
+ "all_pass": false
+}
