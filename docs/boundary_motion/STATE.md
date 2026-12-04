@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N170, N165-N169 reserved for E0b) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N171) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -40,6 +40,10 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
   first order in time and mesh); driven Voronoi cluster (independent speeds) runs clean.
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- E0b (merged, stopped at step 1, N165-N168): same-composition hold-out A2 (pair seed 71);
+  pooled k^ and y_piece maps passed, two per-class k^ cells failed (twin >=256 0.846; low angle
+  upper bound 1.34), at the judge's resolution limit. No real data read. E0 closed (option c).
+  Runs in runs/e0b.
 - E0 (merged, stopped at step 1, N159-N162): no real data read. Odd/even split validated on T3a:
   y_piece map transfers A->B (1.03-1.13, marginal at >=256 h^2); k^ map fails at >=256 (1.18),
   from A's large twin faces whose error is common to both halves (invisible to any half null).
@@ -99,14 +103,14 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- E0b implementer in worktree gg-bm-e0b. Subagents return findings text; the loop commits it.
+- Nothing; loop paused at P0 for Frankie. Subagents return findings text; the loop commits it.
 
 ## Next action
 
-1. E0b running (N164): same-composition hold-out A2 (pair seed 71), class-stratified k^ map,
-   step 0 before any measurement; real data only if both maps pass. Seeds used: 11-13, 21-23,
-   31-33, 41-43, 51, 52, 61, 71.
-2. Then P0 (pre-registration; the loop drafts it, Frankie signs). Stop there for Frankie.
+1. Waiting on Frankie (N170): sign P0 (docs/boundary_motion/P0_preregistration.md), Q0
+   (Anneal1-5 files), and include or not the optional widen-only real null read.
+2. After signature: compute the bars (P0 section 8), freeze the commit, then E1.
+   Seeds used: 11-13, 21-23, 31-33, 41-43, 51, 52, 61, 71.
 
 ## Waiting on the owner
 
