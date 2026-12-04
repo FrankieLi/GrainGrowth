@@ -1,0 +1,6 @@
+{"state": "t3a_C_s0", "seed": 0, "timeout_s": 900, "n_tets": 4677085, "n_tris": 1717653, "n_dropped": 0, "mesher_s": 83.97425062500406, "n_labels": 1837, "n_grains_first": 1837, "centroid_fallback": false, "n_grains": 1837}
+{"state": "t3a_C_s1", "seed": 0, "timeout_s": 900, "n_tets": 3343225, "n_tris": 1221041, "n_dropped": 0, "mesher_s": 63.2115716249682, "n_labels": 1010, "n_grains_first": 1010, "centroid_fallback": false, "n_grains": 1010}
+{"state": "t3a_C_s2", "seed": 0, "timeout_s": 900, "n_tets": 2822418, "n_tris": 1028179, "n_dropped": 0, "mesher_s": 48.35892554197926, "n_labels": 687, "n_grains_first": 687, "centroid_fallback": false, "n_grains": 687}
+{"state": "t3a_C_s3", "seed": 0, "timeout_s": 900, "n_tets": 2531079, "n_tris": 920953, "n_dropped": 0, "mesher_s": 43.382149459037464, "n_labels": 497, "n_grains_first": 497, "centroid_fallback": false, "n_grains": 497}
+{"state": "t3a_C_s4", "seed": 0, "timeout_s": 900, "n_tets": 2319058, "n_tris": 843827, "n_dropped": 1, "mesher_s": 40.12361150002107, "n_labels": 397, "n_grains_first": 397, "centroid_fallback": false, "n_grains": 397}
+{"state": "t3a_C_s5", "seed": 0, "timeout_s": 900, "n_tets": 2167514, "n_tris": 788862, "n_dropped": 0, "mesher_s": 31.491893999977037, "n_labels": 326, "n_grains_first": 326, "centroid_fallback": false, "n_grains": 326}

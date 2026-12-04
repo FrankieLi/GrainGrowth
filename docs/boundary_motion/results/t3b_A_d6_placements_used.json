@@ -1,0 +1,46 @@
+{
+ "start": "2026-12-03 16:18:39 -0800",
+ "end": "2026-12-03 16:46:13 -0800",
+ "used": [
+  4,
+  5
+ ],
+ "failed": {
+  "1": "  File \"/Users/sfli/Research/Worktree/gg-bm-t3b/python/ggm/motion/recon_r1.py\", line 166, in _run_mesher\n    r = subprocess.run([str(mesher), \"--input\", str(lab_inr), \"--out\", str(out), \"--no-medit\",\n                        \"--no-binary\", \"--seed\", str(seed), *args],\n                       capture_output=True, text=True, timeout=timeout)\nsubprocess.TimeoutExpired: Command '['/Users/sfli/Research/GrainGrowth/build/mesher/xdm_mesh', '--input', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_e3g9lgtq/in.inr', '--out', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_e3g9lgtq/mesh', '--no-medit', '--no-binary', '--seed', '8100', '--facet-topology', '2', '--facet-distance', '0.001', '--facet-size', '0.004', '--edge-size', '0.004', '--init', 'centroid']' timed out after 900 seconds",
+  "3": "  File \"/Users/sfli/Research/Worktree/gg-bm-t3b/python/ggm/motion/recon_r1.py\", line 166, in _run_mesher\n    r = subprocess.run([str(mesher), \"--input\", str(lab_inr), \"--out\", str(out), \"--no-medit\",\n                        \"--no-binary\", \"--seed\", str(seed), *args],\n                       capture_output=True, text=True, timeout=timeout)\nsubprocess.TimeoutExpired: Command '['/Users/sfli/Research/GrainGrowth/build/mesher/xdm_mesh', '--input', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_g2ik3ec6/in.inr', '--out', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_g2ik3ec6/mesh', '--no-medit', '--no-binary', '--seed', '8300', '--facet-topology', '2', '--facet-distance', '0.001', '--facet-size', '0.004', '--edge-size', '0.004', '--init', 'centroid']' timed out after 900 seconds",
+  "2": "  File \"/Users/sfli/Research/Worktree/gg-bm-t3b/python/ggm/motion/recon_r1.py\", line 166, in _run_mesher\n    r = subprocess.run([str(mesher), \"--input\", str(lab_inr), \"--out\", str(out), \"--no-medit\",\n                        \"--no-binary\", \"--seed\", str(seed), *args],\n                       capture_output=True, text=True, timeout=timeout)\nsubprocess.TimeoutExpired: Command '['/Users/sfli/Research/GrainGrowth/build/mesher/xdm_mesh', '--input', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_1cnjphuu/in.inr', '--out', '/var/folders/pq/yzy02mjj3mb4nrt818f1xjcc0000gr/T/r1mesh_1cnjphuu/mesh', '--no-medit', '--no-binary', '--seed', '8200', '--facet-topology', '2', '--facet-distance', '0.001', '--facet-size', '0.004', '--edge-size', '0.004', '--init', 'centroid']' timed out after 900 seconds"
+ },
+ "info": {
+  "1": {
+   "wall_s": 976.2551015419886,
+   "peak_gb_self": 1.08199936,
+   "peak_gb_mesher": 1.636122624,
+   "stages": {}
+  },
+  "3": {
+   "wall_s": 980.5798401249922,
+   "peak_gb_self": 0.989970432,
+   "peak_gb_mesher": 1.763508224,
+   "stages": {}
+  },
+  "2": {
+   "wall_s": 981.1522696250468,
+   "peak_gb_self": 1.002684416,
+   "peak_gb_mesher": 1.774977024,
+   "stages": {}
+  },
+  "4": {
+   "wall_s": 670.0821828750195,
+   "peak_gb_self": 3.427303424,
+   "peak_gb_mesher": 2.300297216,
+   "stages": {}
+  },
+  "5": {
+   "wall_s": 670.665510166029,
+   "peak_gb_self": 3.45882624,
+   "peak_gb_mesher": 2.36716032,
+   "stages": {}
+  }
+ },
+ "mesher_timeout_s": 900
+}

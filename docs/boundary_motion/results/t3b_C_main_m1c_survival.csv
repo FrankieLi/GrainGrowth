@@ -1,0 +1,13 @@
+case,cls,rows_per_placement,m_est,m_truth_same_rows,err,err_lo,err_hi,extrapolated_frac
+"grain term (MS), extrapolate",twin,104,1.02996,1.19463,-0.137844,-0.226698,-0.0165623,0.533728
+"grain term (MS), extrapolate",low_angle,47,0.932291,1.26183,-0.261157,-0.333516,-0.144377,0.533728
+"grain term (MS), extrapolate",general,975.667,1.03663,1.22082,-0.150872,-0.196546,-0.112389,0.533728
+"grain term (MS), midpoint",twin,104,1.10802,1.19463,-0.0724955,-0.179006,0.0611093,0.533728
+"grain term (MS), midpoint",low_angle,47,0.991088,1.26183,-0.21456,-0.36795,-0.00308942,0.533728
+"grain term (MS), midpoint",general,975.667,1.21322,1.22082,-0.00622883,-0.0741633,0.0453785,0.533728
+"face term (shrinking face), extrapolate",twin,3,0.314041,1.02429,-0.693405,-0.912689,-0.594166,0.575203
+"face term (shrinking face), extrapolate",low_angle,9.33333,0.426897,1.17377,-0.636302,-0.858381,-0.494504,0.575203
+"face term (shrinking face), extrapolate",general,151.667,0.967255,1.13113,-0.14488,-0.37525,0.0840789,0.575203
+"face term (shrinking face), midpoint",twin,3,0.578403,1.02429,-0.43531,-0.912689,-0.215133,0.575203
+"face term (shrinking face), midpoint",low_angle,9.33333,0.522361,1.17377,-0.554972,-0.776705,-0.398633,0.575203
+"face term (shrinking face), midpoint",general,151.667,1.26587,1.13113,0.119116,-0.154224,0.343557,0.575203

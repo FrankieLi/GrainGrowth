@@ -1,0 +1,4 @@
+state,faces_1um,faces_2um_matched,check_curv_1um_vs_state_n,check_curv_1um_vs_state_rel_rms,check_curv_1um_vs_state_rel_bias,check_area_1um_vs_state_n,check_area_1um_vs_state_rel_rms,check_area_1um_vs_state_rel_bias,curvature_2um_n,curvature_2um_rel_rms,curvature_2um_rel_bias,area_2um_n,area_2um_rel_rms,area_2um_rel_bias,check_disp_1um_vs_state_n,check_disp_1um_vs_state_rel_rms,check_disp_1um_vs_state_rel_bias,displacement_2um_n,displacement_2um_rel_rms,displacement_2um_rel_bias
+0,737,737,688,0.0572285,0.000702876,737,0.00114071,-0.000319796,432,0.159361,-0.0447549,737,0.00777701,-0.00415389,,,,,,
+1,448,448,432,0.0729444,0.00669634,448,0.000963585,-0.0004805,316,0.140196,-0.0216458,448,0.00723292,-0.00362873,448,0.152261,-0.0567121,448,0.0319239,0.0138911
+2,350,350,342,0.0835977,0.00459983,350,0.00126128,-0.000568099,265,0.112775,-0.0229292,350,0.00682481,-0.00416127,350,0.10439,-0.0269973,350,0.0240704,0.00745242
