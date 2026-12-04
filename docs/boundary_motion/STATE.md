@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N152, N147-N151 reserved for T3b) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N158, N153-N157 reserved for X1) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -45,6 +45,12 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 - v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- T3b (merged, not passed as written, N147-N151): pipeline made runnable at full volume
+  (D1 boxes, face-by-face smoothing, bit-identical; peaks 2.5-3.3 GB); scored blind on T3a
+  states 1-5. Class ratios hold (A +0.3 / -0.2%, B -1.3 / -3.5%, C null -2.3 / -2.8%); absolutes
+  8-12% below the read-back truth-fit (fails the bands), 5-7% below matched-row truth. Review
+  decomposition: rows ~0 +- 2%, truth definition 4-6%, curvature model 3-7%. N146 had moved the
+  bands to the read-back reference (loop's error). D6 median +1-2%. Runs in runs/t3b.
 - T3a (merged, built and run, not passed as written, N141-N145): Anneal0-seeded threshold
   dynamics on the full volume at 2 um inside a fitted cylinder wall (neutral wetting), 2,294
   grains; runs A (measured orientations; twin faces 12.3% by count, 21.9% by area), B (permuted,
@@ -88,13 +94,12 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- T3b implementer in worktree gg-bm-t3b. Subagents return findings text; the loop commits it.
+- X1 implementer in worktree gg-bm-x1. Subagents return findings text; the loop commits it.
 
 ## Next action
 
-1. T3b running (N146): phase 1 make the pipeline runnable at full volume and freeze the grader;
-   phase 2 score A, B, C blind against truth-fit class slopes. Seeds used: 11-13, 21-23, 31-33,
-   41-43, 51, 52; 61 reserved for a T3b throwaway smoke run.
+1. X1 running (N152): post hoc diagnostic of the absolute-scale bias on existing outputs.
+   Seeds used: 11-13, 21-23, 31-33, 41-43, 51, 52, 61.
 2. Then E0 (null pair on Anneal0) and P0 (pre-registration, needs Frankie's sign-off).
 
 ## Waiting on the owner

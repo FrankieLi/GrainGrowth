@@ -617,3 +617,30 @@ class, twin ratio within +-20%, low-angle ratio within +-10% (N139 bands). (b3) 
 **Budget** 5 hours (refactor and smoke test about 2 hours, scoring about 3); Opus implementer.
 **Stop rule.** If the refactor breaks bit-identity, or the smoke test cannot complete in 8 GB
 and the timeout, stop before any T3a measurement and report.
+
+## X1: locate the absolute-scale bias (diagnostic, post hoc)
+
+Decided by the loop (Frankie delegated decisions for this thread on 2026-12-03), D-20261130-N152.
+T3b (findings_t3b.md) kept the class ratios within 0.2-3.5% but read every absolute class
+mobility 8-12% below the read-back truth-fit; the review decomposed it post hoc into row
+selection about 0 +- 2%, truth definition 4-6% (interval displacement against the 50-min
+rate-window velocity) and curvature model 3-7% (`rc_hom_broad` on calibrated rim curvature). The
+N139 bands were set against matched-row truth, and N146 moved them to the read-back fit.
+**Method.** Post hoc only: no rescoring of T3b, no band or config edits, no new simulation runs
+beyond the existing T3a/T3b outputs (`runs/t3a`, `runs/t3b/*`) and the T2/H1 M1c outputs.
+1. Three-way decomposition (row selection, truth definition, curvature model) for A, B, C, main
+   and start windows, with bootstrap intervals over faces and the spread over placements.
+2. Truth definition: read-back (rate-window velocity at interval ends) against interval truth
+   (interval displacement over dt) on the same faces; the end-0 against end-1 slope gap and the
+   effect of the rate-window length; the same on T2 and H1 so the three are comparable.
+3. Curvature model shortfall split by face size, R/h, curvature sign, and wall adjacency
+   (T3a only), compared with T2 and H1.
+4. A recommendation: which truth is the absolute reference for P0 (matched-row interval truth as
+   in M1c and H1, or read-back), and a stated common-scale bias bar with its spread over
+   realizations (T2, H1, A, B, C).
+**Judging rule (diagnostic).** (x1) the decomposition terms sum to the observed gap within 2
+points per class; (x2) the truth-definition term is explained (rate window, interval timing) or
+reported as unexplained; (x3) the curvature-model term is localized to a face subset or reported
+as uniform; (x4) the reference and bias bar are stated with the evidence. **Budget** 1.5 hours;
+Opus implementer. **Stop rule.** If (x1) leaves more than 4 points unexplained in any class,
+report the residual and stop rather than adding terms.
