@@ -3,18 +3,29 @@
 Branch `feature/boundary-motion-e0`. **Status: stopped at step 1 by the pre-registered stop rule;
 no real-data voxel was read.** The curvature map failed the held-out test in one size bin, so as
 written step 2 (real data) was not run.
-- (e1) met, vacuously. Step 0 was committed in a84bd32 (2026-12-03 17:52:07 -0800) and no
-  real-data read followed, so `runs/e0/real_start.txt` does not exist.
+- (e1) met for real data: no real-data voxel was read (`runs/e0/real_start.txt` does not exist).
+  Step 0 did not precede all of step 1 (review):
+  - the A measurement started at 17:47:55, before the step-0 commit a84bd32 at 17:52:07;
+    `frozen_config.json`, `analyse_e0.py` and `grade_e0.py` were saved again during it
+    (17:48-17:51);
+  - a pilot on T3a A state 1 (`timing.py`, `peek.py`, 17:42-17:46) computed Q_full, Q_null and M
+    per bin before the thresholds were frozen, so the thresholds were set after an A-only look;
+  - B, the held-out set, was measured only after the commit (17:58-18:07); no B statistic existed
+    before it, and the test failed, so there was no favourable tuning.
   - Disclosure: at about 17:44, before step 0, the implementer opened `data/anneal0_4um.npz`
     for its array names, shapes, dtypes, spacing and origin, to plan the split. No voxel value
-    was read.
+    was read. It left no script. (`np.load(...)["labels"].shape` loads the array; future
+    peeks should read only the npy headers.)
 - (e2) not met.
   - y_piece: the displacement map is established. A's map predicts B's full-resolution robust
     sd at 1.03 / 1.00 / 1.05 / 1.13 of the observed (size bins <16 / 16-64 / 64-256 / >=256
     h^2; band 0.85-1.15). Every bin is judged.
   - k^: the curvature map fails. The ratios are 1.09 / 1.06 / **1.18** (16-64 / 64-256 /
-    >=256; the <16 bin has no truth-valid faces). The >=256 bin lies outside the band, 95%
-    interval [1.10, 1.29].
+    >=256; the <16 bin has no truth-valid faces). The >=256 bin lies outside the band. Its 95%
+    interval [1.10, 1.29] is post hoc (`posthoc_e0.py`; review recompute [1.09, 1.27]) and
+    straddles the band edge; the rule judges point estimates, as pre-registered.
+  - y_piece at >=256 is 1.13 [1.06, 1.22] (post hoc), also straddling 1.15, and M_y shows the
+    same jump from A to B at >=256 (1.39 against 1.08). The displacement pass is marginal.
   - Under the config, the map has to hold for both quantities, so the stop rule fired.
 - (e3) not reached: no real-data noise ratio, noise widening factor or widened bias bar.
 - (e4) not reached: no outlier rule and no tier from real data.
@@ -196,3 +207,21 @@ uv run --group dev pytest -q tests                                              
 Run directory: `runs/e0/{A,B,logs}` (not committed). Results:
 `results/e0_step1_{map,prediction}.csv`, `results/e0_step1_summary.json`,
 `results/e0_posthoc_{step1,class}.csv`, `results/e0_grades.json`.
+
+## Corrections from the independent review
+
+- Timeline: step 0 was committed after the A measurement had started and after an A-only pilot of
+  the map; B was measured only after the commit. (e1) holds for real data only.
+- The k^ >=256 interval [1.10, 1.29] is post hoc and straddles the band edge; y_piece at >=256 is
+  1.13 [1.06, 1.22] (post hoc), a marginal pass with the same large-face jump.
+- General faces only: 1.06 [0.98, 1.13] / 1.05 [1.01, 1.10] / 1.10 [1.00, 1.18]. Inside the band
+  at the point estimate, but the upper bound at >=256 crosses it and a systematic 5-10% gap above
+  1 remains; low-angle faces also differ (M at >=256 1.00 in A, 0.57 in B; 11% and 5% of rows).
+  The twin effect explains the point failure, not the whole A-B difference.
+- A common-mode k^ error (twin faces at >=256; half-error correlation 0.57) is invisible to any
+  between-halves null. On real data it can only be carried over from simulation: a limitation
+  of the null, not a fixable composition mismatch.
+- Design defect for any rerun: the e4 outlier rule's "<= 1% beyond 4 robust sd" branch cannot be
+  met on simulation; the null displacement has 3.8-5.7% (A) and 3.3-7.0% (B) beyond 4 sd.
+- Step 2 on real data would need the same area floor as the truth-valid simulation rows
+  (>= 64 um^2), and the unindexed-voxel fill is exercised only on real data.
