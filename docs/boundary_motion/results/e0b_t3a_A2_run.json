@@ -1,0 +1,93 @@
+{
+ "realization": "A2",
+ "factor": 2,
+ "dx_um": 2.0,
+ "shape": [
+  160,
+  528,
+  538
+ ],
+ "mask_voxels": 27983944,
+ "grains_state0": 1995,
+ "relaxed_steps": 4,
+ "steps": 148,
+ "s_alpha_vox": 2.806243040080456,
+ "s_beta_vox": 1.5,
+ "dt_min": 12.5,
+ "pairs_clipped": 23220,
+ "slot_overflow": 663550,
+ "kernel_mass_margin": 0.9200244981812021,
+ "workers": 6,
+ "wall_s_sim": 688.0712242126465,
+ "wall_s_total": 742.5859110355377,
+ "peak_gb_sim": 7.566278656,
+ "peak_gb_total": 7.566278656,
+ "vexp": [
+  {
+   "run": "A2",
+   "state_id": "t3a_A2_s0",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 1982
+  },
+  {
+   "run": "A2",
+   "state_id": "t3a_A2_s1",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 1118
+  },
+  {
+   "run": "A2",
+   "state_id": "t3a_A2_s2",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 722
+  },
+  {
+   "run": "A2",
+   "state_id": "t3a_A2_s3",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 557
+  },
+  {
+   "run": "A2",
+   "state_id": "t3a_A2_s4",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 440
+  },
+  {
+   "run": "A2",
+   "state_id": "t3a_A2_s5",
+   "shape": [
+    80,
+    264,
+    269
+   ],
+   "labels": 350
+  }
+ ],
+ "states_dir": "runs/e0b/t3a_A2/A2/states",
+ "pair_class_fractions": {
+  "twin": 0.02108194037347281,
+  "low_angle": 0.029620112917103758,
+  "general": 0.9492979467094235
+ }
+}

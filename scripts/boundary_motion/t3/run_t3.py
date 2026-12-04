@@ -11,7 +11,9 @@ Commands (slim results to --results, large outputs to --runs = runs/t3a):
     refine    common start on a sub-box at the grid and the half grid, two fixed intervals:
               groundtruth error of displacement, velocity, curvature (t3)
     run       a main run: --tag A (measured orientations), B (permuted, seed 51), C (equal M and
-              gamma); states, groundtruth, virtual experiment at h = 4 um
+              gamma), A2 (E0b: measured orientations, pair seed 71, otherwise A; --start points
+              at runs/t3a/start, its pair table is written under --runs); states, groundtruth,
+              virtual experiment at h = 4 um
     gate      t3a_gate.json from the results
 
 No wall-clock times are written to the per-state results; the run summaries record wall time and
@@ -50,6 +52,7 @@ SIGMA = 1.0                            # upsampling smoothing, fine voxels (2 um
 MARGIN = 10                            # exterior voxels around the mask (>= kernel pad 9)
 PERM_SEED = 51                         # B: orientations permuted among grains
 PAIR_SEED = 52                         # pair draws (M gamma, gamma scatter), A and B
+PAIR_SEED_A2 = 71                      # A2 (E0b, N164): measured orientations, other pair draw
 SETTLE_STEPS = 4                       # steps before state 0 (50 min at 2 um), N143
 CORE_UM = 20.0                         # core: at least 5 h from the exterior (t5)
 # refinement and equal-energy sub-box (measured voxels): full height, 240 um square at the axis
@@ -135,10 +138,19 @@ def load_start(runs: Path) -> S.StartState:
     return st
 
 
-def tables_for(tag: str, runs: Path, G1: int) -> dict:
+def tables_for(tag: str, runs: Path, G1: int, quats=None, out: Path | None = None) -> dict:
     if tag == "C":
         return dict(m=np.full((G1, G1), 1.0e-6), gamma=np.ones((G1, G1)),
                     cls=np.full((G1, G1), -1, np.int64))
+    if tag == "A2":
+        p = out / "tables_A2.npz"
+        if not p.exists():
+            tb = pair_tables(quats, PropertyModel.from_dict(model_dict()), PAIR_SEED_A2)
+            out.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(p, **tb)
+            return tb
+        z = np.load(p)
+        return {k: z[k] for k in z.files}
     z = np.load(runs / "start" / f"tables_{tag}.npz")
     return {k: z[k] for k in z.files}
 
@@ -360,18 +372,20 @@ class PersistT3Run(T3Run):
 def cmd_run(args):
     t0 = time.time()
     tag = args.tag
-    st = load_start(args.runs)
-    z = np.load(args.runs / "start" / f"fine_f{FACTOR}.npz")
+    srun = args.start or args.runs                     # directory holding start/
+    st = load_start(srun)
+    z = np.load(srun / "start" / f"fine_f{FACTOR}.npz")
     lab, dx, origin = z["labels"], float(z["spacing"]), z["origin"]
     quats = st.quats_B if tag == "B" else st.quats
     G1 = int(quats.shape[0])
-    tb = tables_for(tag, args.runs, G1)
+    tb = tables_for(tag, srun, G1, quats, args.runs)
     hook = Hook(lab, st.sample, origin, dx, z_walls_of(lab, origin, dx))
     cfg = t3_config(f"t3a_{tag}", dx, tag, args.workers, relax_steps=SETTLE_STEPS,
                     n_states=args.states, write_labels=True, max_interval_steps=400)
     info = dict(realization=tag, start="data/anneal0_4um.npz via ggm.motion.t3.start",
                 factor=FACTOR, sigma_vox=SIGMA, margin_vox=MARGIN, perm_seed=PERM_SEED
-                if tag == "B" else None, pair_seed=PAIR_SEED if tag != "C" else None,
+                if tag == "B" else None,
+                pair_seed=None if tag == "C" else (PAIR_SEED_A2 if tag == "A2" else PAIR_SEED),
                 grain_ids="start-state ids 1..G; orig_id maps them to the measured file",
                 orig_id=st.orig_id.tolist(),
                 equal_properties=tag == "C")
@@ -559,7 +573,9 @@ def main():
     ap.add_argument("--runs", type=Path, default=ROOT / "runs" / "t3a")
     ap.add_argument("--results", type=Path, default=ROOT / "docs" / "boundary_motion" / "results")
     ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--tag", choices=["A", "B", "C"], default="A")
+    ap.add_argument("--tag", choices=["A", "B", "C", "A2"], default="A")
+    ap.add_argument("--start", type=Path, default=None,
+                    help="directory holding start/ (default --runs); A2 uses runs/t3a")
     ap.add_argument("--tags", nargs="+", default=["A", "B"])
     ap.add_argument("--states", type=int, default=6)
     ap.add_argument("--factor", type=int, default=FACTOR)
