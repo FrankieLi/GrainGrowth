@@ -1,0 +1,175 @@
+{
+ "step": "T3b",
+ "decided": "2026-12-03",
+ "plan": "docs/boundary_motion/PLAN.md T3b, D-20261130-N146; frozen in phase 1 (N147-N149) before any measurement of A, B or C",
+ "h_um": 4.0,
+ "states_dir": {
+  "A": "runs/t3a/A/states",
+  "B": "runs/t3a/B/states",
+  "C": "runs/t3a/C/states",
+  "smoke": "runs/t3b/smoke/states"
+ },
+ "state_prefix": {
+  "A": "t3a_A",
+  "B": "t3a_B",
+  "C": "t3a_C",
+  "smoke": "t3b_smoke"
+ },
+ "states_measured": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "class_model": "scripts/boundary_motion/t2/t2_property_model.json",
+ "class_note": "A and B: the states' own face classes (T2 model on the grain orientations); C (no property model): the same model on C's grain orientations, which are A's (measured), i.e. A's labels",
+ "m1c_config": "scripts/boundary_motion/m1c/frozen_config.json",
+ "d6_config": "scripts/boundary_motion/d6/frozen_config.json",
+ "placement_rule": "centre sampling at h = 4 um on the measured grid (T3a measured_volume, tie to the upper fine voxel) offset by parity (pz, py, px) fine voxels (2 um); on the 2 um fine grid only these 8 lattices exist; (0, 0, 0) is T3a's vexp",
+ "placements": {
+  "1": {
+   "parity": [
+    0,
+    0,
+    0
+   ],
+   "seed": 71,
+   "d6_seed": 81
+  },
+  "2": {
+   "parity": [
+    1,
+    1,
+    1
+   ],
+   "seed": 72,
+   "d6_seed": 82
+  },
+  "3": {
+   "parity": [
+    1,
+    0,
+    1
+   ],
+   "seed": 73,
+   "d6_seed": 83
+  },
+  "4": {
+   "parity": [
+    0,
+    1,
+    0
+   ],
+   "seed": 74,
+   "d6_seed": 84
+  },
+  "5": {
+   "parity": [
+    0,
+    1,
+    1
+   ],
+   "seed": 75,
+   "d6_seed": 85
+  }
+ },
+ "placements_main": [
+  1,
+  2,
+  3
+ ],
+ "placements_spare": [
+  4,
+  5
+ ],
+ "spare_rule": "a placement whose measurement fails (exception, mesher timeout) is replaced by the next spare in order, decided before any fit; M1c and D6 separately",
+ "mesher_timeout_s": 900,
+ "mesher_timeout_rule": "max(900 s, 10 x the projected full-volume call rounded up to 100 s); projected call = longest smoke mesher call x mask-voxel ratio full / smoke at 4 um (3,497,916 / 1,575,000 = 2.22). Timing run (runs/t3b/smoke_timing): 27.5 s -> 61 s; final smoke test (M1c and D6, results/t3b_smoke.json): 31.3 s -> 70 s; 10 x = 700 s, so the frozen M1c / D6 value 900 s is kept",
+ "pool": 3,
+ "windows": {
+  "main": {
+   "states": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "intervals": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "graded": true,
+   "note": "states 1-5 as the five-state sequence (M1c's states 0-4 on T2)"
+  },
+  "start": {
+   "states": [
+    0,
+    1
+   ],
+   "intervals": [
+    1
+   ],
+   "graded": false,
+   "note": "interval 0-1 reported separately (state 0 still relaxing, N145)"
+  },
+  "smoke": {
+   "states": [
+    0,
+    1,
+    2
+   ],
+   "intervals": [
+    1,
+    2
+   ],
+   "graded": false,
+   "note": "throwaway smoke states only (seed 61 sub-box run)"
+  }
+ },
+ "headline": "frozen M1c analysis (scripts/boundary_motion/m1c/analyse_m1c.py, unchanged, config unchanged except the state list and placements) on the window's rows: rc_hom_broad on the calibrated rim curvature, mesh piece ray displacement; summary headline m per class",
+ "truth": {
+  "definition": "truth-fit class slope m_fit: weighted least squares through the origin of the simulation's face velocity on its face curvature, area weights, over the faces of the window's states with finite curvature, curvature valid fraction >= 0.2 and area >= 64 um^2 (run_t2.mobility_rows, as t3a_<tag>_mobility.csv m_fit, which is states 1-5); per class",
+  "min_valid": 0.2,
+  "min_area_um2": 64.0,
+  "classes": [
+   "twin",
+   "low_angle",
+   "general"
+  ],
+  "check": "for A and B, the main window must reproduce m_fit of results/t3a_<tag>_mobility.csv to 1e-6 relative, else the grader stops",
+  "secondary": "matched-row truth of the M1c analysis (truth displacement / dt on the mean truth curvature, same rows and weights) beside, informational",
+  "assigned": "informational: A and B the T2 model's class means (0.45, 0.6, 1.0 um^2/min); C 1.0 for every pair; the truth's own bias (truth-fit / assigned) beside"
+ },
+ "bands": {
+  "abs": 0.1,
+  "twin_ratio": 0.2,
+  "low_angle_ratio": 0.1,
+  "c_null_ratio": 0.1,
+  "d6_median": 0.1
+ },
+ "judging": {
+  "b1": "runnable: bit-identity holds (results/t3b_bitid.json), the smoke test completes under the mesher timeout with peak memory <= 8 GB (decimal) per process, measurement process and mesher",
+  "b2": "A, main window: |m_head / m_fit - 1| <= 0.10 per class; twin ratio (m_twin / m_general over the truth-fit ratio) within +-0.20; low-angle ratio within +-0.10; point estimates",
+  "b3": "B, the same bands",
+  "b4": "C null: C's estimated class ratios (A's labels) within +-0.10 of C's truth-fit ratios (A's labels), twin and low angle",
+  "b5": "D6 (informational): median over the frozen population rows passing the D rule of (k_est - k_true) / assigned M gamma within +-0.10; the frozen relative-error median and RMS beside, no RMS band",
+  "reported": "estimated A/C class ratios against truth-fit A/C; against assigned with the truth bias; A-vs-B spread; interval 0-1; 95% bootstrap intervals of the frozen analysis"
+ },
+ "d6_truth": "the frozen truth operator (frozen_config truth_operator: quad + c4, unscaled voxel arm) on the 2 um fine labels, non-periodic; V and volume rate from the state; grains touching label 0 are wall grains in both measured and truth tables",
+ "cheap_truth_check": "T3a refinement sub-box (run_t3.py SUBBOX, model A tables, settle 50 min, two fixed 250 min intervals) rerun at 1 um only, with labels; each state's labels coarsened 2x2x2 to 2 um (majority, ties to the lowest label, label 0 counted) and the truth re-measured by the T2 snapshot measurement (face_records s_m 2 + face_table) on a 2 um simulator built from them; against the 1 um truth on the same trajectory (faces >= 64 um^2 at 1 um): curvature and area relative RMS and bias, interval displacement as net swept volume over the time-mean measured area on each grid, and per-class slope of the 1 um velocity on 2 um against 1 um curvature. Velocity itself needs the simulator's rate window and is not re-measured",
+ "post_hoc_rule": "no grader or config edit after runs/t3b/measure_start.txt; anything added later is labelled post hoc",
+ "states_measured_by_tag": {
+  "smoke": [
+   0,
+   1,
+   2
+  ]
+ },
+ "pool_rule": "smoke peak 1.44 GB per measurement process (mesher 1.13 GB) x 2.22 = 3.2 GB projected; 3 processes in parallel stay under 16 GB and each under 8 GB",
+ "frozen": "phase 1 step 4: committed with grade_t3b.py after the smoke test, before any measurement of A, B or C; no edit after runs/t3b/measure_start.txt"
+}

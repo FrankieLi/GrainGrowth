@@ -115,6 +115,62 @@ def gauss_operator(P: SplitMesh, s: float, cut: float = 2.5) -> sparse.csr_matri
     return sparse.diags(1.0 / np.maximum(rs, 1e-300)) @ W
 
 
+class FaceGaussOperator:
+    """`gauss_operator(P, s, cut)` applied face by face, without the global matrix (T3b memory
+    refactor, D-20261130-N147). The operator only couples vertices of the same face, so each
+    face's block is built from that face's vertices alone (same pairs, distances, weights, row
+    sums and entry order as the global matrix) and `G @ X` gives the same bits as
+    `gauss_operator(P, s, cut) @ X` (tests/motion/test_t3b_memory.py). With `cache=False`
+    (default) the blocks are rebuilt at every product and the peak memory is one face's block;
+    `cache=True` keeps them for repeated passes."""
+
+    def __init__(self, P: SplitMesh, s: float, cut: float = 2.5, cache: bool = False):
+        self.P, self.s, self.cut, self.cache = P, float(s), float(cut), cache
+        self.n = len(P.mesh.vertices)
+        self._blocks = None
+        self._a = None
+
+    def _groups(self):
+        fov = self.P.face_of_vertex
+        order = np.argsort(fov, kind="stable")
+        cut = np.flatnonzero(np.diff(fov[order])) + 1
+        return np.split(order, cut) if len(order) else []
+
+    def _block(self, fv):
+        V = self.P.mesh.vertices[fv]
+        m = len(fv)
+        tree = cKDTree(V)
+        D = tree.sparse_distance_matrix(tree, self.cut * self.s, output_type="coo_matrix")
+        r, c, d = D.row, D.col, D.data
+        r = np.r_[r, np.arange(m)]; c = np.r_[c, np.arange(m)]; d = np.r_[d, np.zeros(m)]
+        w = self._a[fv][c] * np.exp(-0.5 * (d / self.s) ** 2)
+        W = sparse.coo_matrix((w, (r, c)), shape=(m, m)).tocsr()
+        W.sum_duplicates()
+        rs = np.asarray(W.sum(1)).ravel()
+        return sparse.diags(1.0 / np.maximum(rs, 1e-300)) @ W
+
+    def __matmul__(self, X):
+        if self.s <= 0 or self.n == 0:
+            return sparse.identity(self.n, format="csr") @ X
+        if self._a is None:
+            self._a = vertex_areas(self.P.mesh)
+        X = np.asarray(X)
+        Y = np.empty(X.shape, np.result_type(X.dtype, np.float64))
+        if self._blocks is not None:
+            for fv, G in self._blocks:
+                Y[fv] = G @ X[fv]
+            return Y
+        keep = [] if self.cache else None
+        for fv in self._groups():
+            G = self._block(fv)
+            Y[fv] = G @ X[fv]
+            if keep is not None:
+                keep.append((fv, G))
+        if keep is not None:
+            self._blocks = keep
+        return Y
+
+
 def smooth(P: SplitMesh, s_over_h=S_OVER_H, arm: str = "lap", pin: bool = False,
            h: float | None = None):
     """Yield (s/h, smoothed SurfMesh) for each scale in `s_over_h` (ascending passes reuse
@@ -122,7 +178,7 @@ def smooth(P: SplitMesh, s_over_h=S_OVER_H, arm: str = "lap", pin: bool = False,
     h = P.mesh.h if h is None else h
     X0 = P.mesh.vertices
     J = P.junction if pin else np.zeros(len(X0), bool)
-    G0 = gauss_operator(P, h)
+    G0 = FaceGaussOperator(P, h, cache=True)          # blocks built on first use only
 
     def passes(X, G, n):
         for _ in range(n):
@@ -132,9 +188,9 @@ def smooth(P: SplitMesh, s_over_h=S_OVER_H, arm: str = "lap", pin: bool = False,
 
     def G_s(X, s_h):
         if s_h < 1.0:
-            return passes(X, gauss_operator(P, s_h * h), 1)
+            return passes(X, FaceGaussOperator(P, s_h * h), 1)
         n = int(round(s_h ** 2))
-        return passes(X, G0, n)
+        return passes(X, G0 if n > 1 else FaceGaussOperator(P, h), n)
 
     for s_h in s_over_h:
         if s_h <= 0:

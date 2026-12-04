@@ -103,12 +103,76 @@ SIGMA_NORMAL = 1.5      # voxels: Gaussian for the l1local normals (D-N44)
 SIGMA_TV = 1.0          # voxels: Gaussian for the smooth arm's total variation (D-N44)
 
 
+GRAD_TRUNCATE = 3.0
+
+
+class BoxGradient:
+    """Gradient of one grain's smoothed indicator held on its padded bounding box (T3b memory
+    refactor, D-20261130-N147). Indexed like the full-volume array (3, nz, ny, nx) it replaces:
+    `G[:, i, j, k]` with integer index arrays (every index inside the box), or
+    `G[:, sz, sy, sx]` with slices (zeros outside the box). The box is the grain's bounding box
+    grown by the Gaussian radius + 2 voxels, outside which the full-volume gradient is exactly
+    0, so both forms return the same bits as the full-volume array did."""
+
+    __slots__ = ("lo", "data", "full_shape")
+
+    def __init__(self, lo, data, full_shape):
+        self.lo = np.asarray(lo, np.int64)
+        self.data = data
+        self.full_shape = tuple(full_shape)
+
+    @property
+    def shape(self):
+        return (3,) + self.full_shape
+
+    def __getitem__(self, key):
+        if not (isinstance(key, tuple) and len(key) == 4 and key[0] == slice(None)):
+            raise IndexError("BoxGradient takes G[:, i, j, k]")
+        idx = key[1:]
+        if all(isinstance(s, slice) for s in idx):
+            rng = [s.indices(n) for s, n in zip(idx, self.full_shape)]
+            if any(r[2] != 1 for r in rng):
+                raise IndexError("BoxGradient slices must have step 1")
+            out = np.zeros((3,) + tuple(max(0, b - a) for a, b, _ in rng), self.data.dtype)
+            src, dst = [slice(None)], [slice(None)]
+            for (a, b, _), lo, n in zip(rng, self.lo.tolist(), self.data.shape[1:]):
+                s0, s1 = max(a, lo), min(b, lo + n)
+                if s1 <= s0:
+                    return out
+                src.append(slice(s0 - lo, s1 - lo))
+                dst.append(slice(s0 - a, s1 - a))
+            out[tuple(dst)] = self.data[tuple(src)]
+            return out
+        loc = []
+        for a, (v, lo, n) in enumerate(zip(idx, self.lo.tolist(), self.data.shape[1:])):
+            v = np.asarray(v) - lo
+            if v.size and (v.min() < 0 or v.max() >= n):
+                raise IndexError(f"index outside the grain box on axis {a}")
+            loc.append(v)
+        return self.data[(slice(None),) + tuple(loc)]
+
+
 def _grain_gradients(lab, sp, sigma_vox):
+    """Per grain: gradient (3, ...) of its indicator smoothed by a Gaussian (std `sigma_vox`
+    voxels, truncate 3, mode nearest), as a `BoxGradient` on the grain's padded bounding box.
+    Same bits as filtering the full volume (tests/motion/test_t3b_memory.py), at the memory
+    cost of the boxes instead of one full volume per grain (T3b, D-20261130-N147)."""
+    from scipy.ndimage import find_objects
+
     sig = np.broadcast_to(np.asarray(sigma_vox, float), (3,))
+    lab = np.asarray(lab)
+    pad = [int(GRAD_TRUNCATE * float(s) + 0.5) + 2 for s in sig]   # radius + 2 (gradient)
+    gids = np.unique(lab[lab > 0]).tolist()
+    objs = find_objects(lab.astype(np.int64, copy=False)) if gids else []
     out = {}
-    for g in np.unique(lab[lab > 0]).tolist():
-        phi = gaussian_filter((lab == g).astype(np.float32), sig, mode="nearest", truncate=3.0)
-        out[g] = np.stack(np.gradient(phi, *sp)).astype(np.float32)
+    for g in gids:
+        bb = objs[g - 1]
+        box = tuple(slice(max(0, s.start - p), min(n, s.stop + p))
+                    for s, p, n in zip(bb, pad, lab.shape))
+        phi = gaussian_filter((lab[box] == g).astype(np.float32), sig, mode="nearest",
+                              truncate=GRAD_TRUNCATE)
+        out[g] = BoxGradient([s.start for s in box],
+                             np.stack(np.gradient(phi, *sp)).astype(np.float32), lab.shape)
     return out, sig
 
 
