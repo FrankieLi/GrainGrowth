@@ -1,0 +1,126 @@
+{
+ "e1": {
+  "real_start": null,
+  "committed": [
+   "2026-12-03 17:52:07-08:00",
+   "2026-12-03 17:52:07-08:00"
+  ],
+  "pass_": true,
+  "note": "no real-data read (stop rule or not yet run)"
+ },
+ "e2": {
+  "pass_": false,
+  "by_quantity": {
+   "curvature": {
+    "established": false,
+    "judged_row_share": 1.0,
+    "bins": [
+     {
+      "bin": "<16",
+      "judged": false,
+      "pred_over_obs_sd": NaN,
+      "inside": false,
+      "M_A": NaN,
+      "M_A_ci": [
+       null,
+       null
+      ]
+     },
+     {
+      "bin": "16-64",
+      "judged": true,
+      "pred_over_obs_sd": 1.0867160200187929,
+      "inside": true,
+      "M_A": 0.6903751860896049,
+      "M_A_ci": [
+       0.629587393765289,
+       0.7555365783238307
+      ]
+     },
+     {
+      "bin": "64-256",
+      "judged": true,
+      "pred_over_obs_sd": 1.060057892711837,
+      "inside": true,
+      "M_A": 0.8144394023993845,
+      "M_A_ci": [
+       0.7837677916549439,
+       0.8647992578717727
+      ]
+     },
+     {
+      "bin": ">=256",
+      "judged": true,
+      "pred_over_obs_sd": 1.1777577986539407,
+      "inside": false,
+      "M_A": 1.0439256841637372,
+      "M_A_ci": [
+       0.9371869578466508,
+       1.1763503742882875
+      ]
+     }
+    ]
+   },
+   "displacement": {
+    "established": true,
+    "judged_row_share": 1.0,
+    "bins": [
+     {
+      "bin": "<16",
+      "judged": true,
+      "pred_over_obs_sd": 1.030935054393704,
+      "inside": true,
+      "M_A": 0.8630682972187257,
+      "M_A_ci": [
+       0.7802229808073083,
+       0.9968144167564261
+      ]
+     },
+     {
+      "bin": "16-64",
+      "judged": true,
+      "pred_over_obs_sd": 1.0014215563033009,
+      "inside": true,
+      "M_A": 1.3226021507065064,
+      "M_A_ci": [
+       1.2307706926007629,
+       1.423747271650427
+      ]
+     },
+     {
+      "bin": "64-256",
+      "judged": true,
+      "pred_over_obs_sd": 1.0451386990293776,
+      "inside": true,
+      "M_A": 1.6675432888743018,
+      "M_A_ci": [
+       1.542231800564766,
+       1.7591148283723794
+      ]
+     },
+     {
+      "bin": ">=256",
+      "judged": true,
+      "pred_over_obs_sd": 1.1343694342325106,
+      "inside": true,
+      "M_A": 1.3890316937625375,
+      "M_A_ci": [
+       1.2235596811323328,
+       1.5433187011540122
+      ]
+     }
+    ]
+   }
+  },
+  "rule": "the step-1 map is established for a quantity (k^ and y_piece separately) when (i) in every size bin with at least min_rows rows in both A and B, the B full-resolution robust sd predicted from B's own null statistic with A's map lies within [pred_lo, pred_hi] of B's observed full-resolution robust sd, (ii) those bins hold at least min_row_share of the quantity's A rows, and (iii) every such bin's M has a 95% grain-bootstrap interval reported"
+ },
+ "e3": {
+  "pass_": false,
+  "note": "step 2 not run (stop rule)"
+ },
+ "e4": {
+  "pass_": false,
+  "note": "step 2 not run (stop rule)"
+ },
+ "all_pass": false
+}
