@@ -1,10 +1,13 @@
 # X1 findings: where the absolute-scale bias comes from (post hoc diagnostic)
 
 Branch `feature/boundary-motion-x1`. **Status: diagnostic complete; all four clauses met.**
-- (x1) met. Per class the headline/read-back ratio telescopes exactly into row selection,
-  truth definition, displacement and curvature model (logs add). Added as percentages, the
-  terms match the observed gap within 1.2 points in every class, dataset and window, so the
-  stop rule did not fire.
+- (x1) met, largely by construction: the telescoping is exact, so the 2-point clause only bounds
+  the cross terms of the additive form. The checks that carry weight are the exact reproduction of
+  m_ref and the headline, and the review's term-order check (refitting the curvature term on truth
+  displacement moves it by at most 0.2 points). Per class the headline/read-back ratio telescopes
+  exactly into row selection, truth definition, displacement and curvature model (logs add). Added
+  as percentages, the terms match the observed gap within 1.2 points in every class, dataset and
+  window, so the stop rule did not fire.
   - T3b main window: row selection -2.3 to +1.4%; truth definition -3.6 to -7.1%;
     displacement -1.3 to +3.0%; curvature model -1.9 to -10.1%.
 - (x2) explained: the truth-definition term is time averaging (a trapezoid effect).
@@ -18,16 +21,23 @@ Branch `feature/boundary-motion-x1`. **Status: diagnostic complete; all four cla
     read-back by at most 0.12%.
   - The read-back fit itself depends on the face population. Faces gone by the next state
     read 5-15% above survivors.
-- (x3) T3b: close to uniform. Calibration slopes are 0.90-0.97 (A, B) and 0.96-1.00 (C) in
-  every observable subset with leverage: face size >= 64 h^2, estimated R/h, sign of the
-  estimated curvature and wall adjacency. This points to a multiplicative over-estimate of
-  curvature by the de-attenuated rim, not to a face subset. T2 is different: the term is a
-  class-dependent cancellation between curvature-sign subsets.
-- (x4) stated (section "Recommendation for P0"). Matched-row interval truth is the absolute
-  reference.
-  - Common-scale bias of the headline against it: -3.2% (sd 3.1%, range -6.8 to +1.0%) over
-    T2, H1, A, B and C. Per-class envelope -7.4 to +8.3%.
-  - Against the read-back law: -11.9% (sd 3.4%).
+- (x3) T3b: close to uniform across observable subsets with leverage (face size >= 64 h^2,
+  estimated R/h, sign of the estimated curvature, wall adjacency): calibration slopes 0.90-0.97
+  (A, B) and 0.96-1.00 (C). The slope b is corr(k^, k_t) / rms ratio. On T3b corr is 0.96-0.98
+  and the rms ratio 1.00-1.10: in C (rms ratio 0.996-1.009) the deficit is all dilution by
+  leftover uncorrelated error; in A twin (rms ratio 1.10, corr 0.973) it is mostly scale. So the
+  term is part leftover noise, part scale, and the noise part will differ on real data. On T2
+  and H1 the term is a cancellation between curvature-sign subsets (T2 general b 1.21 / 0.28;
+  H1 general +9.0 / -10.1 points, b 1.08 / 0.09); the "smaller grain grows" subset holds about
+  10% of leverage there against 0.6-1.7% on T3b. T2's near-zero common scale is cancellation,
+  not accuracy.
+- (x4) stated, per tier (section "Recommendation for P0"). Matched-row interval truth is the
+  absolute reference; this choice was made after seeing the numbers (below).
+  - T3b tier (2 um, wall; the P0-like tier): headline against matched truth -5.2% (sd 1.8;
+    A -6.8, B -5.4, C -3.3; per class -3.2 to -7.4%). Every T3b per-class 95% interval lies
+    below zero. C shares A's geometry: two independent class-model realizations plus a null.
+  - T2/H1 tier (1 um, periodic), secondary: -0.2% (sd 1.6; T2 +1.0, H1 -1.3).
+  - Against the read-back fit: -11.9% pooled (sd 3.4%).
 - Post hoc only: no rescoring of T3b, no band, config or grader edit, no simulation, no
   re-measurement. No displacement estimators are ranked by a velocity-curvature statistic.
 
@@ -57,8 +67,9 @@ Decisions D-20261130-N153 to N156. Wall time about 15 min; the diagnostic runs i
   - curvature averaging and end pooling, m_VM / m_RR;
   - the trapezoid, m_M / m_VM.
 - Checks: m_M reproduces m_ref and the headline refit reproduces the stored headline, both
-  exactly. Recomputed read-back fits equal m_rb and the graded truth_fit at both area cuts
-  (4 and 64 um^2).
+  exactly. Recomputed read-back fits equal m_rb and the graded truth_fit. Equality at both area
+  cuts (4 and 64 um^2) is vacuous: no curvature-valid face is below 64 um^2 (minimum valid area
+  132 um^2 on T2 s1, 504 um^2 on A s2).
 - Intervals: grain bootstrap with the M1c seeds ([77, b]), so the stored headline and
   diagnostic draws (100) are paired with recomputed truth draws.
   - Row selection: grains of rows and truth faces are resampled together (seeds [78, b]).
@@ -195,29 +206,35 @@ calibration slope b on observable subsets.
 
 ## Recommendation for P0
 
-- Absolute reference: **matched-row interval truth**, as in M1c and H1.
-  - The headline uses interval displacement / dt and the two-state curvature, so its target
-    is the interval quantity.
-  - The gap between interval and instantaneous truth (-4 to -7% on T3b, -10 to -17% on T2 and
-    H1) is a property of the sampling: dt against face lifetimes and the convexity of v(t).
-    An estimator working from interval data cannot remove it.
-  - Read-back is population-dependent (5-15% between dying and surviving faces). It is a
-    poorer yardstick for an estimator than for the simulator's law.
-- **Common-scale bias bar** of the headline against matched-row truth (class mean of logs,
-  main windows; `results/x1_summary.json`):
+- Absolute reference: **matched-row interval truth**, as in M1c and H1. **This choice is post
+  hoc**: it was made after seeing that the headline reads about -3% against it and -12% against
+  read-back. The reasons are defensible (it was N139's original reference, and the estimator's
+  target is the interval quantity: interval displacement / dt on the two-state curvature), but
+  T3b's verdict is unchanged: its absolutes falling inside +-10% against matched truth is not a
+  pass. P0 should pre-register matched truth as primary, with read-back and assigned always
+  reported beside it.
+- Neither reference equals the assigned M. Read-back sits +3 to +13% above assigned on T3b and
+  +7 to +10% on T2/H1 (population-dependent, see Truth definition). Matched truth is -2 to +7%
+  of assigned on T3b but -6 to -12% on T2/H1. The -4 to -17% between them is the "interval
+  against read-back" gap, not an interval-to-instantaneous offset. An absolute M gamma from P0
+  carries both offsets.
+- Headline against assigned (twin / low angle / general): T2 -16.4 / -4.5 / -0.2%, H1 -6.9 /
+  -9.3 / -13.1%, A -6.3 / -1.4 / -8.4%, B -5.4 / -2.5 / -0.1% (from findings_m1c, findings_h1,
+  findings_t3b; C has no class assignment).
+- **Common-scale bias bar** of the headline against matched-row truth (class mean of logs, main
+  windows; `results/x1_summary.json`), stated per tier:
 
-  | T2 | H1 | A | B | C | mean | sd | range | per-class envelope |
-  |---|---|---|---|---|---|---|---|---|
-  | +1.0 | -1.3 | -6.8 | -5.4 | -3.3 | **-3.2%** | 3.1 | -6.8 to +1.0 | -7.4 to +8.3% |
+  | tier | realizations | mean | sd | per class |
+  |---|---|---|---|---|
+  | T3b (2 um, wall; primary for P0) | A -6.8, B -5.4, C -3.3 | **-5.2%** | 1.8 | -3.2 to -7.4% |
+  | T2/H1 (1 um, periodic; secondary) | T2 +1.0, H1 -1.3 | -0.2% | 1.6 | T2 general +8.3% is a cancellation |
+  | pooled (for reference only) | all five | -3.2% | 3.1 | |
 
-  - The same quantity against the read-back law is -14.8 / -15.9 / -11.3 / -9.7 / -7.8,
-    mean -11.9% (sd 3.4%).
-- P0 should state its absolute class mobilities as interval mobilities, with the
-  -3% +- 3% common-scale bar (envelope +-8.5% per class).
-  - Where an instantaneous M gamma is wanted, state the interval-to-instantaneous offset
-    separately (-4 to -17% in these runs). P0 data cannot measure it; it depends on dt and
-    kinetics.
-  - Class ratios stay the primary claim: they held within 0.2-3.5% on T3b.
+  - Against the read-back law: -14.8 / -15.9 / -11.3 / -9.7 / -7.8, mean -11.9% (sd 3.4%).
+- P0 should state absolute class mobilities as interval mobilities against matched-row truth,
+  with the T3b-tier bar (about -5% +- 2%, per class to -7.4%), widened if E0 finds real-data
+  noise above the simulation's (the dilution part of the curvature term scales with noise).
+  Class ratios stay the primary claim: they held within 0.2-3.5% on T3b.
 
 ## Limits
 
@@ -246,3 +263,28 @@ uv run --group dev python scripts/boundary_motion/x1/tables_x1.py
 Per-dataset detail: `runs/x1/x1_<dataset>.json` (not committed). Slim tables:
 `results/x1_{decomposition,truth,truth_trapezoid,truth_fate,curvature,bias_bar}.csv` and
 `results/x1_summary.json`.
+
+## Corrections from the independent review
+
+- The bias bar is stated per tier: T3b -5.2% (sd 1.8) is primary for P0; T2/H1 -0.2% (sd 1.6)
+  secondary. The pooled sd was mostly the gap between tiers. The +-8.5% per-class envelope is
+  dropped (its +8.3% end is T2's cancellation).
+- The "interval-to-instantaneous offset" is renamed the interval against read-back gap; neither
+  reference equals assigned M; headline against assigned is listed.
+- The choice of matched-row truth is labelled post hoc; T3b's verdict is unchanged.
+- Curvature model: part leftover noise (dilution, all of C's deficit), part scale (A twin); the
+  T2 cancellation also occurs on H1.
+- Wall adjacency: "non-wall" means interior grains only (exterior_grains includes the box faces),
+  9-13% of leverage, 38-145 rows per placement for twin and low angle, no intervals. Non-wall b
+  is mostly lower (0.82-0.96), so "not a wall effect" holds, but "54-100% of the shortfall"
+  follows leverage; the cylinder wall and box truncation cannot be separated.
+- (x1) is exact by construction; the weight-bearing checks are named.
+- Trapezoid: the per-row v'' is inferred from the vbar-vend gap, so the 0.12% rate-window bound
+  holds under the quadratic model (near-vanishing faces have larger v'' at end 1). Model-free
+  support: the window is centred (`t2/run.py::_finish`), disp is the exact time integral of the
+  same flux, and the longer T3b window (50 min) shows a smaller trapezoid than T2/H1 (12.5 min).
+  The convexity is of |v| (sign-aligned).
+- The area-cut equality is vacuous (no valid face below 64 um^2).
+- Population effect, general class, faces gone by the next state: A 7-14% of faces, 25-39% of
+  leverage, median |curvature| 3-4x the survivors; T2 33-49% of faces, 65-82% of leverage. The
+  matched-row reference is effectively a survivor population, as it will be on real data.
