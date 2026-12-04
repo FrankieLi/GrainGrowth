@@ -678,3 +678,37 @@ against the simulation's, per bin, with the factor by which P0's bias bar must w
 outlier rule and the tier proposed for P0, with evidence. **Budget** 3 hours; Opus implementer.
 **Stop rule.** If the step-1 map cannot be established (the split does not predict
 full-resolution error on simulated states), report that before touching real data.
+
+## E0b: null pair with a class-stratified map (E0 repeated)
+
+Decided by the loop (Frankie delegated decisions for this thread on 2026-12-03), D-20261130-N164.
+E0 (findings_e0.md) stopped at step 1: the y_piece map transferred from A to B (marginal at
+>=256 h^2), the k^ map failed at >=256 h^2 (1.18 against 0.85-1.15), driven by A's large twin
+faces, whose curvature error is common to both halves and invisible to any between-halves null.
+B (permuted orientations) is not a same-composition hold-out for A. G-blind applies as in E0.
+**Step 0 (committed before any E0b measurement, pilot or otherwise, on A2 or real data).**
+Lesson from E0: nothing on the hold-out or real data runs before this commit, and the run
+directory records its start time after it.
+- A2: a new T3a realization with measured orientations and a pair-draw seed other than 52
+  (seed 71), the same kernels, settling and schedule as A; run alone. The T3a memory fix
+  (measure the s_m 1.5 records after freeing the s_m 2 ones) may go in first if a test shows it
+  changes no output.
+- A class-stratified curvature map M_k(class x size bin) built from A (E0's A outputs reused).
+  The prediction mixes classes by face shares. Classes come from measured misorientation; face
+  shares are geometry, not a mobility class ratio (G-blind). Classes with under 100 rows fall
+  back to pooled. The y_piece map as in E0.
+- The judge on A2 with A's maps, for k^ (pooled mixture and per class) and y_piece: every judged
+  bin within 0.85-1.15 at the point estimate, and the 95% upper bound under 1.25.
+- The twin common-mode error carried into P0 as a simulation-tier systematic, sized from the twin
+  Q_full / Q_null in A and A2.
+- The e4 outlier rule recalibrated against A's and A2's own null tail rates (E0's branch was
+  unreachable).
+- Real-data rows restricted to the truth-valid simulation area floor (>= 64 um^2).
+- Stop rule unchanged: if either map fails on A2, stop before real data.
+**Step 1.** A2 run, vexp, E0 measurement of A2, judge.
+**Step 2 (only if step 1 passes).** Real data as in E0 step 2, one read covering both quantities:
+noise ratios per bin, the widening factor for P0's bias bar, the outlier rule, the tier.
+**Judging rule.** (e1) step 0 committed before any E0b measurement (git time against recorded
+starts); (e2) both maps pass on A2; (e3) real-data noise ratios and the widening factor stated;
+(e4) outlier rule and tier proposed. **Budget** 2 hours; Opus implementer. If step 1 fails, E0 is
+closed and P0 pre-registers a wider bar without a real-data noise term (option c).

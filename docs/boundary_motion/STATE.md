@@ -7,7 +7,7 @@ Older notes: STATE_HISTORY.md.
 |---|---|
 | plan (full) | Claude doc https://claude.ai/artifact/ThTx4T7phbVFEVGKMmSgUR |
 | plan sections per step | docs/boundary_motion/PLAN.md |
-| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N164, N159-N163 reserved for E0) |
+| decisions | docs/boundary_motion/DECISIONS.md (next free id: D-20261130-N170, N165-N169 reserved for E0b) |
 | derivations, 2021 study | docs/boundary_motion/ANALYSIS.md |
 | formats (groundtruth, property model, measured volume) | docs/boundary_motion/groundtruth_format.md |
 | findings | findings_bm0.md, findings_i0.md, findings_t0.md, findings_t1.md, findings_o1.md; slim results in results/ |
@@ -38,13 +38,13 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
   wins on spheres); displacement best at h 2 except sub-voxel networks.
 - T1v: tracker verified (closed forms 2.9e-4, angles 0.9 deg, MacPherson-Srolovitz 0.13%,
   first order in time and mesh); driven Voronoi cluster (independent speeds) runs clean.
-- D1: swept volume, l1local area best pooled (0.07 um RMS at h 4, 0.035 at h 2); l1face best
-  on planes; smoothed indicator the only arm robust to label noise.
-- D3: integral-invariant curvature, two-radius off arm 0.04-0.4% of kappa for R/h 10-40
-  (valid for 2 r <= R, N52); junction faces floor at 2e-4 to 4e-4 per um.
-- v1 plan items folded in (PLAN.md "Carried over", N54).
 - Push policy (Frankie 2026-11-30): push the track and every step branch after each merge;
   never main, never force.
+- E0 (merged, stopped at step 1, N159-N162): no real data read. Odd/even split validated on T3a:
+  y_piece map transfers A->B (1.03-1.13, marginal at >=256 h^2); k^ map fails at >=256 (1.18),
+  from A's large twin faces whose error is common to both halves (invisible to any half null).
+  Step 0 was committed after an A-only pilot and after A's measurement began (disclosed). Runs
+  in runs/e0.
 - X1 (merged, N153-N156): T3b's absolute gap = row selection ~0, truth definition 4-7%
   (time averaging: interval truth vs read-back; read-back also population-dependent), curvature
   model 2-10% (part leftover noise, part scale). Post hoc choice: P0 absolute reference is
@@ -99,12 +99,13 @@ Python: `uv run --group dev ...` from the worktree root; tests `uv run --group d
 
 ## Running
 
-- E0 implementer in worktree gg-bm-e0. Subagents return findings text; the loop commits it.
+- E0b implementer in worktree gg-bm-e0b. Subagents return findings text; the loop commits it.
 
 ## Next action
 
-1. E0 running (N158): null pair on Anneal0 (odd vs even layers), G-blind; split validated on T3a
-   A first. Seeds used: 11-13, 21-23, 31-33, 41-43, 51, 52, 61.
+1. E0b running (N164): same-composition hold-out A2 (pair seed 71), class-stratified k^ map,
+   step 0 before any measurement; real data only if both maps pass. Seeds used: 11-13, 21-23,
+   31-33, 41-43, 51, 52, 61, 71.
 2. Then P0 (pre-registration; the loop drafts it, Frankie signs). Stop there for Frankie.
 
 ## Waiting on the owner

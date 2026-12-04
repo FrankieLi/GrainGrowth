@@ -58,3 +58,11 @@ Old STATE.md notes, newest first.
 ## Waiting on the owner
 
 - CLAUDE.md worktree line (D-N15).
+
+## Moved from STATE.md (2026-12-03)
+
+- D1: swept volume, l1local area best pooled (0.07 um RMS at h 4, 0.035 at h 2); l1face best
+  on planes; smoothed indicator the only arm robust to label noise.
+- D3: integral-invariant curvature, two-radius off arm 0.04-0.4% of kappa for R/h 10-40
+  (valid for 2 r <= R, N52); junction faces floor at 2e-4 to 4e-4 per um.
+- v1 plan items folded in (PLAN.md "Carried over", N54).
